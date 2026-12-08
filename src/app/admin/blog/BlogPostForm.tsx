@@ -410,8 +410,14 @@ export default function BlogPostForm({
         : formData.length
       formDataToSend.append('length', finalLength)
 
+      // The route verifies the caller's access token, and the browser keeps its
+      // session in local storage, so it has to be sent explicitly.
+      const { data: { session } } = await supabase.auth.getSession()
       const response = await fetch('/api/perplexity', {
         method: 'POST',
+        headers: session?.access_token
+          ? { Authorization: `Bearer ${session.access_token}` }
+          : undefined,
         body: formDataToSend,
       })
 

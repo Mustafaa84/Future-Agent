@@ -2,6 +2,7 @@
 // This version uses a clearer prompt that forces JSON format
 
 import { NextRequest, NextResponse } from 'next/server'
+import { verifyAdminRequest } from '@/lib/verify-admin-request'
 
 interface PerplexityApiResponse {
   choices: Array<{
@@ -23,12 +24,10 @@ interface GeneratedContent {
 
 export async function POST(request: NextRequest) {
   try {
-    // ✅ SECURITY: Verify admin is authenticated before allowing AI generation
-    const { createServerClient } = await import('@/lib/supabase')
-    const supabase = createServerClient()
-    const { data: { session }, error: authError } = await supabase.auth.getSession()
-
-    if (authError || !session || !session.user) {
+    // ✅ SECURITY: only the owner's account may generate. The caller's access
+    // token is checked because the browser keeps its session in local storage,
+    // so a server-side cookie read sees no session and refused everyone.
+    if (!(await verifyAdminRequest(request))) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized: Admin authentication required' },
         { status: 401 }

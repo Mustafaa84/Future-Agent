@@ -6,13 +6,8 @@ export const organizationSchema = {
   '@type': 'Organization',
   name: 'Future Agent',
   url: siteUrl,
-  logo: `${siteUrl}/images/logo.png`,
+  logo: `${siteUrl}/icon.svg`,
   description: 'Discover and compare the best AI tools for your business',
-  sameAs: [
-    'https://twitter.com/futureagent',
-    'https://facebook.com/futureagent',
-    'https://linkedin.com/company/futureagent',
-  ],
 }
 
 // Website Schema
@@ -83,7 +78,7 @@ export function generateArticleSchema({
       name: 'Future Agent',
       logo: {
         '@type': 'ImageObject',
-        url: `${siteUrl}/images/logo.png`,
+        url: `${siteUrl}/icon.svg`,
       },
     },
     mainEntityOfPage: {

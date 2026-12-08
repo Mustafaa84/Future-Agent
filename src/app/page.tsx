@@ -2,10 +2,35 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 
+// The homepage FAQ feeds both the visible section and the FAQPage structured
+// data, so the markup can never drift from the copy on the page.
+const HOME_FAQS = [
+  {
+    question: 'What are autonomous AI agents?',
+    answer: 'Autonomous AI agents are software systems that can perform complex, multi-step tasks with minimal human intervention. Unlike standard chatbots that just respond to prompts, agents can plan, execute workflows, use external tools, and take real actions to achieve a goal — without needing a human to guide each step.',
+  },
+  {
+    question: 'What are the best AI coding tools in 2026?',
+    answer: 'The top AI coding tools in 2026 are Cursor (an AI-first code editor with deep codebase understanding), GitHub Copilot (best for autocomplete and PR review inside existing workflows), Lovable and Bolt.new (for building full apps from a prompt without local setup). Each serves different levels of technical expertise.',
+  },
+  {
+    question: 'What is the best automation tool for small businesses?',
+    answer: 'For non-technical teams, Zapier is the easiest starting point with 8,000+ app integrations. For businesses wanting better value at higher volume, Make.com offers roughly 13x more operations for the same price. For technical teams that want unlimited automations and AI agent workflows, n8n is the most powerful option — and completely free when self-hosted.',
+  },
+  {
+    question: 'Is n8n better than Zapier?',
+    answer: 'n8n is better than Zapier for technical teams, high-volume workflows, and AI-powered automation — especially since n8n is free when self-hosted with no execution limits. Zapier is better for non-technical users who need a wide range of native integrations and the fastest possible setup time.',
+  },
+  {
+    question: 'How do I choose the right AI tool for my needs?',
+    answer: 'Start by identifying the specific task you want to automate or improve. Match the tool to your technical level — non-technical users should start with Zapier or ChatGPT, while developers get more value from Cursor or n8n. Use our AI Tool Finder Quiz for a personalised recommendation based on your goals, budget, and experience level.',
+  },
+]
+
 export const revalidate = 60 // ISR: regenerate every 60 seconds
 
 import JsonLd from '@/components/SEO/JsonLd'
-import { organizationSchema, websiteSchema } from '@/lib/seo/schemas'
+import { organizationSchema, websiteSchema, generateFAQSchema } from '@/lib/seo/schemas'
 import EmailOptInClient from '@/components/EmailOptInClient'
 import { getCategoryIcon } from '@/lib/icons'
 import ErrorBoundary from '@/components/ErrorBoundary'
@@ -132,54 +157,7 @@ export default async function Home() {
       <JsonLd data={organizationSchema} />
       <JsonLd data={websiteSchema} />
 
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: 'What are autonomous AI agents?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Autonomous AI agents are software systems that can perform complex, multi-step tasks with minimal human intervention. Unlike standard chatbots that just respond to prompts, agents can plan, execute workflows, use external tools, and take real actions to achieve a goal — without needing a human to guide each step.',
-              },
-            },
-            {
-              '@type': 'Question',
-              name: 'What are the best AI coding tools in 2026?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'The top AI coding tools in 2026 are Cursor (an AI-first code editor with deep codebase understanding), GitHub Copilot (best for autocomplete and PR review inside existing workflows), Lovable and Bolt.new (for building full apps from a prompt without local setup). Each serves different levels of technical expertise.',
-              },
-            },
-            {
-              '@type': 'Question',
-              name: 'What is the best automation tool for small businesses?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'For non-technical teams, Zapier is the easiest starting point with 8,000+ app integrations. For businesses wanting better value at higher volume, Make.com offers roughly 13x more operations for the same price. For technical teams that want unlimited automations and AI agent workflows, n8n is the most powerful option — and completely free when self-hosted.',
-              },
-            },
-            {
-              '@type': 'Question',
-              name: 'Is n8n better than Zapier?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'n8n is better than Zapier for technical teams, high-volume workflows, and AI-powered automation — especially since n8n is free when self-hosted with no execution limits. Zapier is better for non-technical users who need a wide range of native integrations and the fastest possible setup time.',
-              },
-            },
-            {
-              '@type': 'Question',
-              name: 'How do I choose the right AI tool for my needs?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Start by identifying the specific task you want to automate or improve. Match the tool to your technical level — non-technical users should start with Zapier or ChatGPT, while developers get more value from Cursor or n8n. Use our AI Tool Finder Quiz for a personalised recommendation based on your goals, budget, and experience level.',
-              },
-            },
-          ],
-        }}
-      />
+      <JsonLd data={generateFAQSchema(HOME_FAQS)} />
 
       <div className="min-h-screen bg-gradient-to-b from-slate-950 to-slate-900">
         <ErrorBoundary>
@@ -247,12 +225,6 @@ export default async function Home() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                   </svg>
                   <span>Honest Comparisons</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span>Updated Weekly</span>
                 </div>
               </div>
             </div>
@@ -329,8 +301,7 @@ export default async function Home() {
                     </h2>
 
                     <p className="text-base text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                      Compare any two AI agents side-by-side. Our engine analyzes thousands of data points,
-                      pricing models, and core capabilities to help you choose the champion.
+                      Compare any two AI agents side-by-side on pricing models, features and core capabilities.
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
@@ -409,9 +380,6 @@ export default async function Home() {
                 <h3 className="text-xl font-bold text-white mb-3">
                   Data-Driven Benchmarks
                 </h3>
-                <p className="text-slate-400 leading-relaxed text-sm">
-                  We don&apos;t just write reviews. Our team stress-tests every tool for 48+ hours to uncover hidden limits, pricing &quot;gotchas,&quot; and actual output quality.
-                </p>
               </div>
 
               {/* Card 2: Blueprinting */}
@@ -512,14 +480,6 @@ export default async function Home() {
                         </div>
                       </div>
                     </div>
-                    <div className="flex flex-col items-end gap-1">
-                      <span className="px-2 py-0.5 text-[10px] font-bold bg-cyan-500/10 text-cyan-400 rounded-full border border-cyan-500/20 flex items-center gap-1">
-                        <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                        </svg>
-                        Verified
-                      </span>
-                    </div>
                   </div>
                   <p className="text-slate-400 text-sm mb-4 leading-relaxed">
                     {tool.tagline}
@@ -558,7 +518,7 @@ export default async function Home() {
                 5-Step Evaluation Process
               </h2>
               <p className="text-slate-500 text-sm max-w-2xl mx-auto font-medium">
-                We don&apos;t just list tools. We architect your success through a rigorous, expert-led testing methodology that filters the hype from the ROI.
+                We don&apos;t just list tools. We filter the hype from the ROI.
               </p>
             </div>
 
@@ -594,7 +554,7 @@ export default async function Home() {
                 {
                   step: "03",
                   title: "Stress-Testing",
-                  desc: "48+ hours of hands-on testing in real-world professional workflows.",
+                  desc: "Testing in real-world professional workflows.",
                   color: "from-fuchsia-400 to-fuchsia-600",
                   glow: "shadow-fuchsia-500/20",
                   icon: (
@@ -678,6 +638,33 @@ export default async function Home() {
                   post={post as any}
                   className="bg-slate-900/60 border-slate-800 hover:border-cyan-500/60 hover:bg-slate-900/80 hover:scale-[1.02] shadow-xl"
                 />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ - same copy as the FAQPage structured data above */}
+        <section className="px-4 py-20 bg-slate-950/50 border-y border-slate-800/30">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-10 text-center">
+              Frequently Asked Questions
+            </h2>
+            <div className="space-y-4">
+              {HOME_FAQS.map((faq) => (
+                <details
+                  key={faq.question}
+                  className="group rounded-2xl border border-slate-800 bg-slate-900/60 p-6 open:border-cyan-500/40"
+                >
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-lg font-bold text-white group-open:text-cyan-300 transition-colors">
+                      {faq.question}
+                    </h3>
+                    <span className="mt-0.5 text-xl leading-none text-cyan-400 transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-4 text-slate-400 leading-relaxed">{faq.answer}</p>
+                </details>
               ))}
             </div>
           </div>

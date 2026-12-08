@@ -17,7 +17,7 @@ export function generateMetadata({
   description,
   canonical,
   ogType = 'website',
-  ogImage = '/images/og-default.jpg',
+  ogImage = '/og-image.jpg',
   ogImageAlt = 'Future Agent - AI Tools Directory',
   keywords,
   noindex = false

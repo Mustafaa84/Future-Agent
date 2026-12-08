@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { getTagBySlug } from '@/lib/tags'
+import { getTagBySlug, getTagFromDb } from '@/lib/tags'
 import { supabase } from '@/lib/supabase'
 
 interface Tool {
@@ -26,7 +26,8 @@ export async function generateMetadata({
   params,
 }: TagMetadataParams): Promise<Metadata> {
   const { slug } = await params
-  const tag = getTagBySlug(slug)
+  // Database first: any tag a tool carries has a page.
+  const tag = (await getTagFromDb(slug)) ?? getTagBySlug(slug)
 
   if (!tag) {
     return {
@@ -55,7 +56,7 @@ export default async function TagPage({
   params,
 }: TagMetadataParams) {
   const { slug } = await params
-  const tag = getTagBySlug(slug)
+  const tag = (await getTagFromDb(slug)) ?? getTagBySlug(slug)
 
   if (!tag) {
     notFound()

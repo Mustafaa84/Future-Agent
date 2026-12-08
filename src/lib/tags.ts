@@ -1,3 +1,5 @@
+import { supabase } from '@/lib/supabase'
+
 export interface Tag {
   slug: string;
   name: string;
@@ -81,6 +83,32 @@ export const tags: Record<string, Tag> = {
 
 export function getTagBySlug(slug: string): Tag | undefined {
   return tags[slug];
+}
+
+// The database is the real list of tags: a tool can carry any tag slug, and a
+// hardcoded map silently drifts, which is how /tag/freemium and three others
+// came to 404 while their rows sat in the database. Resolve from the database
+// first and fall back to the map only for presentation details.
+export async function getTagFromDb(slug: string): Promise<Tag | null> {
+  const { data, error } = await supabase
+    .from('tags')
+    .select('slug, name, description, icon')
+    .eq('slug', slug)
+    .maybeSingle()
+
+  if (error || !data) return null
+
+  const fallback = tags[slug]
+  const name = data.name || fallback?.name || data.slug
+
+  return {
+    slug: data.slug,
+    name,
+    description:
+      data.description || fallback?.description || `AI tools tagged ${name}`,
+    color: fallback?.color || 'bg-slate-600',
+    icon: data.icon || fallback?.icon,
+  }
 }
 
 export function getAllTags(): Tag[] {

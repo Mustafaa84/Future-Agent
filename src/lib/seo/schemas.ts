@@ -108,13 +108,6 @@ interface ProductSchema {
     priceCurrency: string
     availability: string
   }
-  aggregateRating?: {
-    '@type': string
-    ratingValue: number
-    reviewCount: number
-    bestRating: number
-    worstRating: number
-  }
   featureList?: string[]
 }
 
@@ -127,8 +120,6 @@ export function generateProductSchema({
   price,
   priceCurrency = 'USD',
   availability = 'InStock',
-  ratingValue,
-  reviewCount,
   features = [],
 }: {
   name: string
@@ -138,8 +129,6 @@ export function generateProductSchema({
   price?: number
   priceCurrency?: string
   availability?: string
-  ratingValue?: number
-  reviewCount?: number
   features?: string[]
 }): ProductSchema {
   const schema: ProductSchema = {
@@ -159,16 +148,6 @@ export function generateProductSchema({
       price: price,
       priceCurrency: priceCurrency,
       availability: `https://schema.org/${availability}`,
-    }
-  }
-
-  if (ratingValue && reviewCount) {
-    schema.aggregateRating = {
-      '@type': 'AggregateRating',
-      ratingValue: ratingValue,
-      reviewCount: reviewCount,
-      bestRating: 5,
-      worstRating: 1,
     }
   }
 

@@ -1,11 +1,8 @@
 'use client'
 
-import { useState, useEffect, Suspense, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
-
-
 interface Tool {
   id: string
   slug: string
@@ -13,8 +10,6 @@ interface Tool {
   tagline: string
   category: string
   logo: string
-  rating: number
-  review_count: number
   pricing_model?: string
   free_trial?: boolean
   published_date?: string
@@ -29,19 +24,27 @@ interface ToolsClientProps {
   tools: Tool[]
   initialCategories: Category[]
   initialCategory?: string
+  initialQuery?: string
+  preselectSlug?: string
+  compareMode?: boolean
 }
 
-function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: ToolsClientProps) {
-  const searchParams = useSearchParams()
+function ToolsContent({
+  tools,
+  initialCategories,
+  initialCategory = 'All',
+  initialQuery = '',
+  preselectSlug = '',
+  compareMode = false,
+}: ToolsClientProps) {
   // Determine if initialCategory is a name OR a slug (best to use slug)
   // But for backward compatibility with existing Server Components, we find the slug if name is passed
   const initialSlug = initialCategories.find(c => c.name === initialCategory || c.slug === initialCategory)?.slug || 'All'
 
   const [selectedCategory, setSelectedCategory] = useState<string>(initialSlug)
-  const [searchQuery, setSearchQuery] = useState<string>('')
+  const [searchQuery, setSearchQuery] = useState<string>(initialQuery)
   const [pricingFilter, setPricingFilter] = useState<'All' | 'Free' | 'Paid'>('All')
-  const [minRating, setMinRating] = useState<number>(0)
-  const [sortBy, setSortBy] = useState<'newest' | 'rating' | 'reviews'>('newest')
+  const [sortBy, setSortBy] = useState<'newest' | 'name'>('newest')
   const [selectedTools, setSelectedTools] = useState<Tool[]>([])
 
   const toggleToolSelection = (tool: Tool) => {
@@ -66,16 +69,10 @@ function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: Too
 
   const hasHandledPreselect = useRef(false)
 
-  // Handle initial search query and pre-selection from URL
+  // Handle pre-selection passed in from the URL (read on the server in page.tsx)
   useEffect(() => {
-    const query = searchParams.get('q')
-    if (query) {
-      setSearchQuery(query)
-    }
-
     if (hasHandledPreselect.current) return
 
-    const preselectSlug = searchParams.get('preselect')
     if (preselectSlug) {
       const tool = tools.find(t => t.slug === preselectSlug)
       if (tool) {
@@ -90,7 +87,7 @@ function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: Too
         })
       }
     }
-  }, [searchParams, tools])
+  }, [preselectSlug, tools])
 
   // Filter and Sort tools
   const filteredTools = tools
@@ -117,16 +114,10 @@ function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: Too
         if (pricingFilter === 'Paid' && isFree) return false
       }
 
-      // Rating filter
-      if (minRating > 0 && (tool.rating || 0) < minRating) {
-        return false
-      }
-
       return true
     })
     .sort((a, b) => {
-      if (sortBy === 'rating') return (b.rating || 0) - (a.rating || 0)
-      if (sortBy === 'reviews') return (b.review_count || 0) - (a.review_count || 0)
+      if (sortBy === 'name') return a.name.localeCompare(b.name)
       // Default: newest
       const dateA = a.published_date ? new Date(a.published_date).getTime() : 0
       const dateB = b.published_date ? new Date(b.published_date).getTime() : 0
@@ -138,8 +129,8 @@ function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: Too
       <section className="mx-auto max-w-6xl px-4 py-12">
         <header className="max-w-4xl">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <h1 className={`${searchParams.get('compare') === 'true' ? 'text-2xl sm:text-4xl' : 'text-4xl sm:text-5xl'} font-extrabold tracking-tight`}>
-              {searchParams.get('compare') === 'true' ? (
+            <h1 className={`${compareMode ? 'text-2xl sm:text-4xl' : 'text-4xl sm:text-5xl'} font-extrabold tracking-tight`}>
+              {compareMode ? (
                 <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent italic">
                   Battle Engine: Select Agents
                 </span>
@@ -148,7 +139,7 @@ function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: Too
               )}
             </h1>
 
-            {searchParams.get('compare') === 'true' && (
+            {compareMode && (
               <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 w-fit shrink-0 backdrop-blur-sm self-start md:self-auto">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
@@ -159,7 +150,7 @@ function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: Too
             )}
           </div>
           <p className="mt-4 text-sm sm:text-base text-slate-400 max-w-2xl font-medium">
-            {searchParams.get('compare') === 'true'
+            {compareMode
               ? 'Click the "+" button on any two agents below to initiate a live side-by-side battle analysis.'
               : 'Compare hand-picked autonomous AI agents and automated tools to build a workflow that actually gets work done.'}
           </p>
@@ -207,17 +198,6 @@ function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: Too
                 </button>
               ))}
             </div>
-
-            {/* Rating Filter */}
-            <select
-              value={minRating}
-              onChange={(e) => setMinRating(parseFloat(e.target.value))}
-              className="bg-slate-900/70 border border-slate-800 text-slate-300 text-xs font-bold rounded-xl px-4 py-3 outline-none focus:border-sky-500 transition-all cursor-pointer"
-            >
-              <option value="0">Any Rating</option>
-              <option value="4.5">★ 4.5+</option>
-              <option value="4">★ 4.0+</option>
-            </select>
           </div>
 
           {/* Sort Control */}
@@ -229,8 +209,7 @@ function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: Too
               className="bg-slate-900/70 border border-slate-800 text-sky-400 text-xs font-bold rounded-xl px-4 py-3 outline-none focus:border-sky-500 transition-all cursor-pointer min-w-[140px]"
             >
               <option value="newest">Latest First</option>
-              <option value="rating">Top Rated</option>
-              <option value="reviews">Most Reviews</option>
+              <option value="name">Name A-Z</option>
             </select>
           </div>
         </div>
@@ -261,12 +240,11 @@ function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: Too
             ))}
           </div>
           {/* Active Filter Indicators */}
-          {(pricingFilter !== 'All' || minRating > 0 || searchQuery) && (
+          {(pricingFilter !== 'All' || searchQuery) && (
             <div className="mt-2 flex flex-wrap gap-2">
               <button
                 onClick={() => {
                   setPricingFilter('All')
-                  setMinRating(0)
                   setSearchQuery('')
                   setSelectedCategory('All')
                 }}
@@ -377,22 +355,9 @@ function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: Too
               {/* Middle: Tagline */}
               <p className="relative z-10 mt-4 line-clamp-3 text-sm text-slate-300 pointer-events-none leading-relaxed">{tool.tagline}</p>
 
-              {/* Bottom: Rating + Status */}
+              {/* Bottom: Status */}
               <div className="relative z-10 mt-auto flex items-center justify-between gap-3 pointer-events-none pt-4 border-t border-slate-800/50">
                 <div className="flex flex-col gap-1">
-                  <div className="flex items-center gap-2 text-xs text-slate-400">
-                    {typeof tool.rating === 'number' && (
-                      <span className="flex items-center gap-1">
-                        <span className="text-amber-400 text-sm">★</span>
-                        <span className="font-bold text-slate-100 italic">
-                          {tool.rating.toFixed(1)}
-                        </span>
-                      </span>
-                    )}
-                    {typeof tool.review_count === 'number' && (
-                      <span className="text-[10px] text-slate-500 font-bold uppercase tracking-tight">({tool.review_count}+)</span>
-                    )}
-                  </div>
                   {tool.pricing_model && (
                     <span className="text-[10px] font-black uppercase tracking-widest text-cyan-400/80 italic">
                       {tool.pricing_model}
@@ -464,9 +429,5 @@ function ToolsContent({ tools, initialCategories, initialCategory = 'All' }: Too
 }
 
 export default function ToolsClient(props: ToolsClientProps) {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-slate-950 px-4 py-12 flex items-center justify-center text-white">Loading directory...</div>}>
-      <ToolsContent {...props} />
-    </Suspense>
-  )
+  return <ToolsContent {...props} />
 }

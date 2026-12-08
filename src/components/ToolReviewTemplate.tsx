@@ -74,8 +74,6 @@ export default function ToolReviewTemplate({ tool, slug }: ToolReviewProps) {
     image: `${siteUrl}/images/tools/${slug}.jpg`,
     url: toolUrl,
     price: typeof tool.pricing[0]?.price === 'number' ? tool.pricing[0].price : undefined,
-    ratingValue: tool.rating,
-    reviewCount: tool.reviewCount,
     features: tool.features.map((f) => f.title),
   })
 

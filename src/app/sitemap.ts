@@ -1,5 +1,9 @@
 import { MetadataRoute } from 'next'
 import { supabase } from '@/lib/supabase'
+import { tags as knownTags } from '@/lib/tags'
+
+// Regenerate hourly instead of freezing the file at build time.
+export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
@@ -110,12 +114,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .from('tags')
     .select('slug')
 
-  const tagPages = tags?.map((tag) => ({
-    url: `${siteUrl}/tag/${tag.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.6,
-  })) || []
+  // /tag/[slug] resolves slugs against the static map in src/lib/tags.ts and
+  // 404s for anything else, so only emit the tags that map can resolve.
+  const tagPages = (tags ?? [])
+    .filter((tag) => Boolean(knownTags[tag.slug]))
+    .map((tag) => ({
+      url: `${siteUrl}/tag/${tag.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    }))
 
   return [
     ...staticPages,

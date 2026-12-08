@@ -78,6 +78,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // CustomGPT.ai was re-slugged by the admin form (dots are stripped).
+      // Keep the old URL alive for links and for the sitemap entries already indexed.
+      {
+        source: '/tools/customgpt-ai',
+        destination: '/tools/customgptai',
+        permanent: true,
+      },
+    ]
+  },
 }
 
 export default nextConfig

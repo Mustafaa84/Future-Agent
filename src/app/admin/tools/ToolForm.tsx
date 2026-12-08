@@ -77,13 +77,17 @@ export default function ToolForm({ mode, toolId }: ToolFormProps) {
       }
     }
 
+    // The slug is generated once, on create. On edit we keep the stored slug so
+    // renaming a tool never changes its public URL and never 404s existing links.
+    const generatedSlug = (formData.get('name') as string)
+      .toLowerCase()
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '')
+
     const payload: Partial<Tool> = {
       // Basic Info
       name: formData.get('name') as string,
-      slug: (formData.get('name') as string)
-        .toLowerCase()
-        .replace(/\s+/g, '-')
-        .replace(/[^a-z0-9-]/g, ''),
+      slug: isEdit && tool?.slug ? tool.slug : generatedSlug,
       tagline: (formData.get('tagline') as string) || null,
       description: formData.get('description') as string,
       category: formData.get('category') as string,

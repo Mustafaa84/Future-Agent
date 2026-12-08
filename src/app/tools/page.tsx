@@ -1,18 +1,35 @@
 import { fetchPublishedTools, fetchCategories } from '@/lib/data-fetching'
 import ToolsClient from './ToolsClient'
 
-export const revalidate = 60 // ISR: regenerate every 60 seconds
-
 export const metadata = {
   title: 'Best AI Agents & Autonomous Software Directory | Future Agent',
   description: 'Browse and compare the world\'s most powerful autonomous AI agents. Expert reviews, feature comparisons, and implementation guides for agentic workflows.',
 }
 
-export default async function ToolsDirectoryPage() {
+interface ToolsDirectoryPageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}
+
+function firstValue(value: string | string[] | undefined): string {
+  return Array.isArray(value) ? value[0] ?? '' : value ?? ''
+}
+
+export default async function ToolsDirectoryPage({ searchParams }: ToolsDirectoryPageProps) {
+  const params = await searchParams
   const [tools, categories] = await Promise.all([
     fetchPublishedTools(),
     fetchCategories().then(cats => cats.filter(c => c.slug !== 'comparisons'))
   ])
 
-  return <ToolsClient tools={tools} initialCategories={categories} />
+  // Query params are read here, on the server, so the grid is part of the
+  // server-rendered HTML instead of waiting for hydration.
+  return (
+    <ToolsClient
+      tools={tools}
+      initialCategories={categories}
+      initialQuery={firstValue(params.q)}
+      preselectSlug={firstValue(params.preselect)}
+      compareMode={firstValue(params.compare) === 'true'}
+    />
+  )
 }

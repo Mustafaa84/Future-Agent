@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { cache } from 'react'
 import { supabase } from '@/lib/supabase'
 import { notFound } from 'next/navigation'
 
@@ -114,6 +116,85 @@ interface ToolRow {
 
 interface PageProps {
   params: Promise<PageParams>
+}
+
+interface ToolMetadataRow {
+  name: string
+  slug: string
+  tagline: string | null
+  description: string | null
+  meta_title: string | null
+  meta_description: string | null
+  og_image: string | null
+}
+
+const getToolForMetadata = cache(async (slug: string) => {
+  const { data } = await supabase
+    .from('ai_tools')
+    .select('name, slug, tagline, description, meta_title, meta_description, og_image')
+    .eq('slug', slug)
+    .eq('published', true)
+    .single<ToolMetadataRow>()
+
+  return data
+})
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params
+  const tool = await getToolForMetadata(slug)
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
+
+  if (!tool) {
+    return {
+      title: 'Tool not found | Future Agent',
+      robots: { index: false, follow: false },
+    }
+  }
+
+  const year = new Date().getFullYear()
+  const title =
+    tool.meta_title?.trim() ||
+    `${tool.name} Review ${year}: Features, Pricing & Alternatives | Future Agent`
+
+  const rawDescription =
+    tool.meta_description?.trim() ||
+    tool.tagline?.trim() ||
+    tool.description?.trim() ||
+    `Read our ${tool.name} review: features, pricing, pros and cons, and how it compares with the alternatives.`
+
+  const description =
+    rawDescription.length > 160
+      ? `${rawDescription.slice(0, 157).trimEnd()}...`
+      : rawDescription
+
+  const url = `${siteUrl}/tools/${tool.slug}`
+  const ogImage = tool.og_image?.trim()
+  const image = ogImage
+    ? ogImage.startsWith('http')
+      ? ogImage
+      : `${siteUrl}${ogImage}`
+    : `${siteUrl}/images/tools/${tool.slug}.jpg`
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      title,
+      description,
+      url,
+      siteName: 'Future Agent',
+      locale: 'en_US',
+      images: [{ url: image, alt: `${tool.name} review` }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [image],
+    },
+  }
 }
 
 export default async function ToolPage({ params }: PageProps) {
@@ -255,8 +336,6 @@ export default async function ToolPage({ params }: PageProps) {
     image: `${siteUrl}/images/tools/${slug}.jpg`,
     url: toolUrl,
     price: (pricingPlans as PricingPlanRecord[] | null)?.[0]?.price ?? undefined,
-    ratingValue: tool.rating ?? undefined,
-    reviewCount: tool.review_count ?? undefined,
     features: (features as FeatureRecord[] | null)?.map((f) => f.title) || [],
   })
 
@@ -331,14 +410,8 @@ export default async function ToolPage({ params }: PageProps) {
                           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                           </svg>
-                          {tool.rating}
                         </div>
                         <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">Expert Choice</span>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-slate-300">{(tool.review_count ?? 0).toLocaleString()}</span>
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">User Reviews</span>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
@@ -428,19 +501,6 @@ export default async function ToolPage({ params }: PageProps) {
                   <div className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
                   <div className="relative z-10">
                     <div className="flex items-start gap-6">
-                      <div className="hidden sm:flex flex-col items-center gap-1 flex-shrink-0">
-                        <div className="w-14 h-14 rounded-2xl bg-slate-950 border border-cyan-500/30 flex items-center justify-center">
-                          <span className="text-2xl font-black text-cyan-400 italic">{tool.rating ?? '—'}</span>
-                        </div>
-                        <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">Score</span>
-                        <div className="flex gap-0.5 mt-1">
-                          {[1,2,3,4,5].map(s => (
-                            <svg key={s} className={`w-2.5 h-2.5 ${s <= Math.round(tool.rating ?? 0) ? 'text-yellow-400' : 'text-slate-700'}`} fill="currentColor" viewBox="0 0 20 20">
-                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                            </svg>
-                          ))}
-                        </div>
-                      </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-3">
                           <span className="text-[10px] font-black uppercase tracking-[0.2em] text-cyan-400">Expert Verdict</span>
@@ -992,16 +1052,6 @@ export default async function ToolPage({ params }: PageProps) {
             <div className="text-center mb-16">
               <span className="text-[10px] font-black uppercase tracking-[0.3em] text-cyan-500 mb-4 inline-block">Community Insights</span>
               <h2 className="text-4xl font-black text-white italic tracking-tight">What Real Users Think</h2>
-              <div className="mt-4 flex justify-center items-center gap-2">
-                <div className="flex text-yellow-400">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <span className="text-sm font-bold text-slate-400">Based on {(tool.review_count ?? 0).toLocaleString()} reviews</span>
-              </div>
             </div>
 
             <div className="rounded-3xl border border-slate-900 bg-slate-900/20 p-4 md:p-8 backdrop-blur-xl">

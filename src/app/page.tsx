@@ -233,48 +233,46 @@ export default async function Home() {
                   <span>Updated Weekly</span>
                 </div>
               </div>
+
+              <div className="flex justify-center">
+                <Link
+                  href="/how-we-review"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+                >
+                  How we review
+                  <span>→</span>
+                </Link>
+              </div>
             </div>
           </section>
         </ErrorBoundary>
 
 
 
-        {/* TOP COMPARISONS STRIP - INFINITY LOOP */}
+        {/* TOP COMPARISONS STRIP - single scrollable track */}
         {comparisonPosts.length > 0 && (
-          <section className="px-4 py-3 bg-slate-900/20 border-b border-slate-800/30 overflow-hidden relative group">
+          <section className="px-4 py-3 bg-slate-900/20 border-b border-slate-800/30 relative">
             <div className="mx-auto max-w-7xl flex items-center gap-8">
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 whitespace-nowrap z-10 bg-slate-950/20 px-4 py-1 rounded backdrop-blur-sm border border-slate-800/50">
                 Top Face-Offs
               </span>
 
-              <div className="relative flex overflow-hidden">
-                <div className="flex animate-marquee whitespace-nowrap gap-4 py-1">
-                  {[...comparisonPosts, ...comparisonPosts].map((comp, idx) => (
-                    <Link
-                      key={`${comp.s}-${idx}`}
-                      href={`/blog/${comp.s}`}
-                      className="group flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-all"
-                    >
-                      <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.a}</span>
-                      <span className={`text-[10px] font-black px-1.5 py-0.5 rounded bg-gradient-to-br ${comp.color} text-white scale-90`}>VS</span>
-                      <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.b}</span>
-                    </Link>
-                  ))}
-                </div>
-                {/* Second track for seamless loop */}
-                <div className="flex absolute top-0 animate-marquee2 whitespace-nowrap gap-4 py-1">
-                  {[...comparisonPosts, ...comparisonPosts].map((comp, idx) => (
-                    <Link
-                      key={`${comp.s}-loop-${idx}`}
-                      href={`/blog/${comp.s}`}
-                      className="group flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-all"
-                    >
-                      <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.a}</span>
-                      <span className={`text-[10px] font-black px-1.5 py-0.5 rounded bg-gradient-to-br ${comp.color} text-white scale-90`}>VS</span>
-                      <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.b}</span>
-                    </Link>
-                  ))}
-                </div>
+              <div
+                tabIndex={0}
+                aria-label="Top face-offs"
+                className="flex flex-1 min-w-0 items-center gap-4 py-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {comparisonPosts.map((comp) => (
+                  <Link
+                    key={comp.s}
+                    href={`/blog/${comp.s}`}
+                    className="group flex shrink-0 items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-all"
+                  >
+                    <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.a}</span>
+                    <span className={`text-[10px] font-black px-1.5 py-0.5 rounded bg-gradient-to-br ${comp.color} text-white scale-90`}>VS</span>
+                    <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.b}</span>
+                  </Link>
+                ))}
               </div>
             </div>
           </section>
@@ -423,15 +421,6 @@ export default async function Home() {
               </div>
             </div>
 
-            <div className="mt-10 text-center">
-              <Link
-                href="/how-we-review"
-                className="inline-flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
-              >
-                How we review
-                <span>→</span>
-              </Link>
-            </div>
           </div>
         </section>
 
@@ -523,102 +512,6 @@ export default async function Home() {
               <span>View All Tools</span>
               <span>→</span>
             </Link>
-          </div>
-        </section>
-
-        {/* OUR TESTING PROCESS */}
-        <section className="px-4 py-24 bg-slate-950/50 border-y border-slate-800/30">
-          <div className="mx-auto max-w-6xl">
-            <div className="text-center mb-20">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[10px] font-extrabold uppercase tracking-widest mb-4">
-                Quality Assurance
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 italic tracking-tight">
-                Evaluation Process
-              </h2>
-              <p className="text-slate-500 text-sm max-w-2xl mx-auto font-medium">
-                We don&apos;t just list tools. We filter the hype from the ROI.
-              </p>
-              <Link
-                href="/how-we-review"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
-              >
-                How we review
-                <span>→</span>
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 lg:gap-8 relative">
-              {/* Connector Line (Desktop Only) */}
-              <div className="hidden md:block absolute top-10 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-700 to-transparent -z-10" />
-
-              {[
-                {
-                  step: "01",
-                  title: "Discovery",
-                  desc: "Scouring the market for emerging AI tools and disruptors.",
-                  color: "from-indigo-400 to-indigo-600",
-                  glow: "shadow-indigo-500/20",
-                  icon: (
-                    <svg className="w-9 h-9 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                  ),
-                },
-                {
-                  step: "02",
-                  title: "Verification",
-                  desc: "Validating company legacy, security protocols, and reliability.",
-                  color: "from-cyan-400 to-cyan-600",
-                  glow: "shadow-cyan-500/20",
-                  icon: (
-                    <svg className="w-9 h-9 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                  ),
-                },
-                {
-                  step: "03",
-                  title: "ROI Analysis",
-                  desc: "Deep-dive into pricing models vs. actual business output.",
-                  color: "from-orange-400 to-orange-600",
-                  glow: "shadow-orange-500/20",
-                  icon: (
-                    <svg className="w-9 h-9 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  ),
-                },
-                {
-                  step: "04",
-                  title: "Verdict",
-                  desc: "Independent scoring and placement.",
-                  color: "from-emerald-400 to-emerald-600",
-                  glow: "shadow-emerald-500/20",
-                  icon: (
-                    <svg className="w-9 h-9 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  ),
-                },
-              ].map((item, idx) => (
-                <div key={idx} className="group flex flex-col items-center text-center">
-                  <div className={`w-20 h-20 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mb-6 group-hover:border-white/20 transition-all relative shadow-2xl ${item.glow} group-hover:scale-110 duration-500`}>
-                    <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-10 transition-opacity rounded-2xl" />
-                    {item.icon}
-                    <div className={`absolute -bottom-2 px-2 py-0.5 bg-gradient-to-r ${item.color} rounded text-[10px] font-black text-white shadow-lg`}>
-                      STEP {item.step}
-                    </div>
-                  </div>
-                  <h3 className="text-sm font-black text-white mb-2 uppercase tracking-wider group-hover:text-cyan-400 transition">
-                    {item.title}
-                  </h3>
-                  <p className="text-slate-500 text-[11px] leading-relaxed font-semibold px-2">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 

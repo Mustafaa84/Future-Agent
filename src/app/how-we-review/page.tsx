@@ -44,6 +44,25 @@ const sections = [
   },
 ]
 
+const steps = [
+  {
+    title: 'Discovery',
+    desc: 'Scouring the market for emerging AI tools and disruptors.',
+  },
+  {
+    title: 'Verification',
+    desc: 'Validating company legacy, security protocols, and reliability.',
+  },
+  {
+    title: 'ROI Analysis',
+    desc: 'Deep-dive into pricing models vs. actual business output.',
+  },
+  {
+    title: 'Verdict',
+    desc: 'Independent scoring and placement.',
+  },
+]
+
 export default function HowWeReviewPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 to-slate-900">
@@ -55,6 +74,29 @@ export default function HowWeReviewPage() {
           Future Agent is written by one person, not a lab. Here is exactly what
           that means for what you read here.
         </p>
+
+        <section className="mb-14">
+          <h2 className="text-2xl font-bold text-white mb-6">
+            Evaluation Process
+          </h2>
+          <ol className="space-y-6">
+            {steps.map((step, i) => (
+              <li key={step.title} className="flex gap-5">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-[11px] font-black text-cyan-400">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-white mb-1">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-slate-400">
+                    {step.desc}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <div className="space-y-10">
           {sections.map((section) => (

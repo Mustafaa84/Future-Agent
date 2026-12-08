@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import BlogCard from '@/components/blog/BlogCard'
+import type { Metadata } from 'next'
 
 interface BlogPost {
   id: string
@@ -20,6 +21,21 @@ interface BlogPost {
 interface Category {
   slug: string
   name: string
+}
+
+export const metadata: Metadata = {
+  title: 'AI Tool Reviews and Comparisons | Future Agent Blog',
+  description:
+    'In-depth reviews, comparisons and pricing breakdowns for AI tools and automation platforms, written from the vendors\' own documentation.',
+  alternates: { canonical: 'https://futureagent.net/blog' },
+  openGraph: {
+    type: 'website',
+    title: 'AI Tool Reviews and Comparisons | Future Agent Blog',
+    description:
+      'In-depth reviews, comparisons and pricing breakdowns for AI tools and automation platforms, written from the vendors\' own documentation.',
+    url: 'https://futureagent.net/blog',
+    siteName: 'Future Agent',
+  },
 }
 
 export const dynamic = 'force-dynamic' // Ensure real-time updates for blog listing

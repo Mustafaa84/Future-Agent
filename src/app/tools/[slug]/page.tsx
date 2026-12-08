@@ -140,6 +140,15 @@ const getToolForMetadata = cache(async (slug: string) => {
   return data
 })
 
+// Cut an over-long description back to the last whole word so it never ends
+// mid-word. Written descriptions are kept under the cap, so this is a safety net.
+function clampDescription(text: string, max: number): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 3)
+  const boundary = cut.replace(/\s+\S*$/, '').trimEnd()
+  return `${boundary}...`
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const tool = await getToolForMetadata(slug)
@@ -163,10 +172,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     tool.description?.trim() ||
     `Read our ${tool.name} review: features, pricing, pros and cons, and how it compares with the alternatives.`
 
-  const description =
-    rawDescription.length > 160
-      ? `${rawDescription.slice(0, 157).trimEnd()}...`
-      : rawDescription
+  // Trim on a word boundary: a generated description must never end mid-word.
+  const description = clampDescription(rawDescription, 160)
 
   const url = `${siteUrl}/tools/${tool.slug}`
   const ogImage = tool.og_image?.trim()

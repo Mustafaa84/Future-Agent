@@ -2,13 +2,8 @@ export const seoConfig = {
   siteName: 'Future Agent',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net',
   siteDescription: 'Discover and compare the best AI tools for your business',
-  defaultOgImage: '/images/og-default.jpg',
+  defaultOgImage: '/og-image.jpg',
   twitterHandle: '@futureagent',
-  social: {
-    twitter: 'https://twitter.com/futureagent',
-    facebook: 'https://facebook.com/futureagent',
-    linkedin: 'https://linkedin.com/company/futureagent',
-  },
 };
 
 // Page-specific SEO templates

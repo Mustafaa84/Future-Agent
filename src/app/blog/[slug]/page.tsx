@@ -512,24 +512,6 @@ export default async function BlogPostPage({
                       AI tools researcher & digital entrepreneur. Building workflows that save time
                       and scale businesses.
                     </p>
-                    <div className="flex flex-wrap gap-2">
-                      <a
-                        href={seoConfig.social.twitter}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors"
-                      >
-                        Twitter
-                      </a>
-                      <a
-                        href={seoConfig.social.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-slate-400 hover:text-slate-300 transition-colors"
-                      >
-                        LinkedIn
-                      </a>
-                    </div>
                   </div>
                 </div>
               </div>

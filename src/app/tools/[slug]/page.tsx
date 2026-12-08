@@ -741,7 +741,7 @@ export default async function ToolPage({ params }: PageProps) {
                         </h3>
                         <div className="flex flex-col gap-1 italic">
                           <div className="flex items-baseline justify-center gap-1">
-                            {plan.price !== null ? (
+                            {typeof plan.price === 'number' && plan.price > 0 ? (
                               <>
                                 <span className="text-3xl md:text-4xl font-black text-white tracking-tighter">
                                   ${plan.price}
@@ -759,7 +759,7 @@ export default async function ToolPage({ params }: PageProps) {
                             )}
                           </div>
 
-                          {plan.price_label && plan.price !== null && (
+                          {plan.price_label && typeof plan.price === 'number' && plan.price > 0 && (
                             <div className="mt-1 text-[10px] font-black text-cyan-400/80 uppercase tracking-widest italic">
                               {plan.price_label}
                             </div>

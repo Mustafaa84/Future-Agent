@@ -261,13 +261,9 @@ export default async function ToolPage({ params }: PageProps) {
     }))
     .filter((tag) => Boolean(tag.name))
 
-  if (tool.published_date) {
-    const publishDate = new Date(tool.published_date)
-    const now = new Date()
-    if (publishDate > now) {
-      notFound()
-    }
-  }
+  // A published_date in the future used to send this page to 404, which took a
+  // live page down over a single bad field. The date is shown as stored and the
+  // admin form refuses future dates at save time, so the page always renders.
 
   const [
     pricingPlansRes,

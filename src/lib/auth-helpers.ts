@@ -1,6 +1,7 @@
 import { createServerClient } from '@/lib/supabase'
 import { cookies } from 'next/headers'
 import { NextRequest } from 'next/server'
+import { isAdminUser } from '@/lib/admin-access'
 
 /**
  * Verify that the request is from an authenticated admin user
@@ -26,6 +27,11 @@ export async function verifyAdminAuth(request: NextRequest) {
 
         if (!session || !session.user) {
             throw new Error('Unauthorized: No active session')
+        }
+
+        // A session is not enough: only the owner's account may act as admin.
+        if (!isAdminUser(session.user)) {
+            throw new Error('Unauthorized: Not an admin account')
         }
 
         // Return the session for further use

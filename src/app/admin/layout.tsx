@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase'
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import type { User } from '@supabase/supabase-js'
+import { isAdminUser } from '@/lib/admin-access'
 
 export default function AdminLayout({
   children,
@@ -23,10 +24,19 @@ export default function AdminLayout({
         data: { session },
       } = await supabase.auth.getSession()
 
-      if (!session && pathname !== '/admin/login') {
-        router.push('/admin/login')
+      if (pathname === '/admin/login') {
+        setLoading(false)
+        return
+      }
+
+      if (!session) {
+        router.replace('/admin/login')
+      } else if (!isAdminUser(session.user)) {
+        // Signed in, but not the owner's account. Leave for the public site
+        // with no message: nothing here may confirm this area exists.
+        router.replace('/')
       } else {
-        setUser(session?.user ?? null)
+        setUser(session.user)
       }
       setLoading(false)
     }
@@ -37,9 +47,11 @@ export default function AdminLayout({
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
+      setUser(session && isAdminUser(session.user) ? session.user : null)
       if (!session && pathname !== '/admin/login') {
-        router.push('/admin/login')
+        router.replace('/admin/login')
+      } else if (session && !isAdminUser(session.user) && pathname !== '/admin/login') {
+        router.replace('/')
       }
     })
 
@@ -65,6 +77,11 @@ export default function AdminLayout({
         <div className="text-white text-lg">Loading...</div>
       </div>
     )
+  }
+
+  // A session that is not the owner's renders nothing while it is redirected.
+  if (!isAdminUser(user)) {
+    return null
   }
 
   return (

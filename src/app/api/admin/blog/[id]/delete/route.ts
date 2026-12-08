@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabase'
 import { cookies } from 'next/headers'
+import { isAdminUser } from '@/lib/admin-access'
 
 export async function POST(
   request: NextRequest,
@@ -18,6 +19,15 @@ export async function POST(
 
     if (authError || !session || !session.user) {
       console.error('Authentication failed:', authError?.message || 'No session')
+      return NextResponse.json(
+        { error: 'Unauthorized: Admin authentication required' },
+        { status: 401 }
+      )
+    }
+
+    // A session is not enough: only the owner's account may act as admin.
+    if (!isAdminUser(session.user)) {
+      console.error('Rejected non-admin account:', session.user.id)
       return NextResponse.json(
         { error: 'Unauthorized: Admin authentication required' },
         { status: 401 }

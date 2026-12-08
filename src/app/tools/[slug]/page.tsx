@@ -298,6 +298,24 @@ export default async function ToolPage({ params }: PageProps) {
   const faqs = faqsRes.data
   const alternatives = alternativesRes.data
   const comparisons = comparisonsRes.data
+
+  // The alternatives cards link by slug. A slug with no published record (a
+  // draft, or one that was never created) must not become a dead link, so look
+  // up which of them actually resolve and render the rest as plain text.
+  const alternativeSlugs = ((alternatives as AlternativeRecord[] | null) || [])
+    .map((alt) => alt.alternative_slug)
+    .filter((value): value is string => Boolean(value))
+  const liveAlternativeSlugs = new Set<string>()
+  if (alternativeSlugs.length > 0) {
+    const { data: liveAlternatives } = await supabase
+      .from('ai_tools')
+      .select('slug')
+      .in('slug', alternativeSlugs)
+      .eq('published', true)
+    for (const row of (liveAlternatives as { slug: string }[] | null) || []) {
+      liveAlternativeSlugs.add(row.slug)
+    }
+  }
   const reviewData = reviewDataRes.data
   const comments = commentsRes.data
   const integrations = integrationsRes.data
@@ -973,26 +991,44 @@ export default async function ToolPage({ params }: PageProps) {
                 </div>
 
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {(alternatives as AlternativeRecord[]).map((alt) => (
-                    <Link
-                      key={alt.id}
-                      href={`/tools/${alt.alternative_slug}`}
-                      className="group relative h-full rounded-3xl border border-slate-800/50 bg-gradient-to-br from-slate-900/80 via-slate-800/50 to-slate-900/80 p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-3 hover:scale-[1.02] hover:border-cyan-500/60 hover:shadow-2xl hover:shadow-cyan-500/20"
-                    >
-                      <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-cyan-500/0 via-cyan-500/5 to-indigo-500/0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  {(alternatives as AlternativeRecord[]).map((alt) => {
+                    const cardClass = 'group relative h-full rounded-3xl border border-slate-800/50 bg-gradient-to-br from-slate-900/80 via-slate-800/50 to-slate-900/80 p-8 backdrop-blur-xl transition-all duration-500'
+                    const body = (
+                      <>
+                        <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-cyan-500/0 via-cyan-500/5 to-indigo-500/0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-                      <div className="relative z-10">
-                        <h3 className="mb-4 text-2xl font-bold text-white transition-all duration-300 group-hover:text-cyan-400">
-                          {alt.alternative_name}
-                        </h3>
-                        <p className="leading-relaxed text-slate-300 transition-colors group-hover:text-slate-200">
-                          {alt.reason}
-                        </p>
-                      </div>
+                        <div className="relative z-10">
+                          <h3 className="mb-4 text-2xl font-bold text-white transition-all duration-300 group-hover:text-cyan-400">
+                            {alt.alternative_name}
+                          </h3>
+                          <p className="leading-relaxed text-slate-300 transition-colors group-hover:text-slate-200">
+                            {alt.reason}
+                          </p>
+                        </div>
+                      </>
+                    )
 
-                      <div className="absolute bottom-6 right-6 h-8 w-8 translate-y-2 rotate-45 border-b-2 border-r-2 border-white/30 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:rotate-0 group-hover:border-cyan-400 group-hover:opacity-100" />
-                    </Link>
-                  ))}
+                    // Only link to a tool that has a published page.
+                    if (!liveAlternativeSlugs.has(alt.alternative_slug)) {
+                      return (
+                        <div key={alt.id} className={cardClass}>
+                          {body}
+                        </div>
+                      )
+                    }
+
+                    return (
+                      <Link
+                        key={alt.id}
+                        href={`/tools/${alt.alternative_slug}`}
+                        className={`${cardClass} hover:-translate-y-3 hover:scale-[1.02] hover:border-cyan-500/60 hover:shadow-2xl hover:shadow-cyan-500/20`}
+                      >
+                        {body}
+
+                        <div className="absolute bottom-6 right-6 h-8 w-8 translate-y-2 rotate-45 border-b-2 border-r-2 border-white/30 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:rotate-0 group-hover:border-cyan-400 group-hover:opacity-100" />
+                      </Link>
+                    )
+                  })}
                 </div>
               </div>
             </section>

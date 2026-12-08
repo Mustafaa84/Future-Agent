@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
+import { isAdminUser } from '@/lib/admin-access'
 
 export default function AdminLoginPage() {
   const router = useRouter()
@@ -17,12 +18,20 @@ export default function AdminLoginPage() {
     setLoading(true)
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
 
       if (error) throw error
+
+      // Only the owner's account is let in. Anyone else is signed straight back
+      // out with the same message a wrong password gives, so the reply never
+      // confirms that an admin area exists.
+      if (!isAdminUser(data.user)) {
+        await supabase.auth.signOut()
+        throw new Error('Invalid login credentials')
+      }
 
       // Login successful
       router.push('/admin/tools')

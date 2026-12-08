@@ -463,7 +463,18 @@ export default async function ToolPage({ params }: PageProps) {
             { icon: '💰', label: 'Starting Price', value: startingPrice || 'Free' },
             { icon: '🆓', label: 'Free Tier', value: hasFree ? 'Yes — available' : 'No free plan' },
             { icon: '📂', label: 'Category', value: tool.category || '—' },
-            { icon: '📅', label: 'Last Reviewed', value: tool.published_date ? new Date(tool.published_date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Recent' },
+            {
+              // Plain calendar outline, no numeral: the stock calendar emoji prints "17" on its face,
+              // which read as a day of the month next to a month-year value.
+              icon: (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-slate-400" aria-hidden="true">
+                  <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
+                  <path d="M8 2.5v4M16 2.5v4M3 10.5h18" />
+                </svg>
+              ),
+              label: 'Last Reviewed',
+              value: tool.published_date ? new Date(tool.published_date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Recent',
+            },
           ]
           return (
             <section className="px-4 py-6 border-b border-slate-800/50 bg-slate-950/40">

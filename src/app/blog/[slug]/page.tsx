@@ -214,6 +214,20 @@ export default async function BlogPostPage({
     post.category === 'Comparison' ||
     post.slug.includes('-vs-');
 
+  // Visible date shows the last substantive rewrite when there is one.
+  // The original publish date stays in the data model and in the schema
+  // (datePublished); dateModified already comes from updated_at.
+  const wasUpdated = Boolean(
+    post.updated_at && post.created_at &&
+    new Date(post.updated_at).getTime() - new Date(post.created_at).getTime() > 24 * 60 * 60 * 1000
+  )
+  const visibleDate = new Date(wasUpdated ? post.updated_at : post.created_at).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'Africa/Cairo'
+  })
+
 
   return (
     <>
@@ -242,11 +256,8 @@ export default async function BlogPostPage({
 
             <div className="flex items-center gap-3 text-xs text-slate-400 mb-4">
               <span>
-                {new Date(post.created_at).toLocaleDateString('en-US', {
-                  month: 'long',
-                  day: 'numeric',
-                  year: 'numeric'
-                })}
+                {wasUpdated ? 'Updated ' : ''}
+                {visibleDate}
               </span>
               <span>•</span>
               <span>{post.reading_time || 5} min read</span>

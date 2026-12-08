@@ -50,14 +50,6 @@ export default async function AboutPage() {
             },
             {
                 '@type': 'Question',
-                name: 'How do you evaluate AI tools?',
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'Every tool undergoes a 48-hour stress-test by our analysts to verify its autonomous capabilities, API stability, and real-world business ROI.'
-                }
-            },
-            {
-                '@type': 'Question',
                 name: 'What are the 5 Power Pillars?',
                 acceptedAnswer: {
                     '@type': 'Answer',

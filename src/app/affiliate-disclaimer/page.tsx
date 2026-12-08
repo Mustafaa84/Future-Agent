@@ -135,7 +135,6 @@ export default function AffiliateDisclaimerPage() {
               Our reviews are based on a combination of:
             </p>
             <ul className="list-disc list-inside text-slate-300 space-y-2 mb-6">
-              <li>Hands-on testing of AI tools and services</li>
               <li>Research into features, pricing, and user experiences</li>
               <li>Analysis of user reviews and feedback from multiple sources</li>
               <li>Comparison with competing products in the market</li>

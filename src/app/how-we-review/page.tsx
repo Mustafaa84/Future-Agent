@@ -1,0 +1,102 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
+
+export const metadata: Metadata = {
+  title: 'How we review | Future Agent',
+  description:
+    'Future Agent is written by one person, not a lab. Here is exactly what that means for what you read here.',
+  alternates: {
+    canonical: `${siteUrl}/how-we-review`,
+  },
+  openGraph: {
+    title: 'How we review | Future Agent',
+    description:
+      'Future Agent is written by one person, not a lab. Here is exactly what that means for what you read here.',
+    url: `${siteUrl}/how-we-review`,
+    siteName: 'Future Agent',
+    images: [
+      {
+        url: `${siteUrl}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        alt: 'Future Agent - how we review AI tools',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+}
+
+const sections = [
+  {
+    heading: 'What we do',
+    body: "For every tool on this site we read the vendor's own pricing page, documentation, plan limits and published policies. We work the numbers ourselves, so you can see what a plan actually costs at the volume you would use. Every review carries the date those prices and limits were read, because they change.",
+  },
+  {
+    heading: 'What we do not do',
+    body: 'We do not run a hands-on trial of every tool before writing about it, and we do not claim to. Where a tool has actually been used, that review says so in its own words. If a review has no such note, treat it as desk research, because that is what it is.',
+  },
+  {
+    heading: 'How rankings work',
+    body: 'No vendor pays for a position, a score or a verdict. Where a tool is the wrong buy for a reader, the review says so even when that tool pays us. Commissions come from affiliate links, which are disclosed on every page that carries them.',
+  },
+]
+
+export default function HowWeReviewPage() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-950 to-slate-900">
+      <div className="mx-auto max-w-3xl px-4 py-20">
+        <h1 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">
+          How we review
+        </h1>
+        <p className="text-lg text-slate-300 leading-relaxed mb-12">
+          Future Agent is written by one person, not a lab. Here is exactly what
+          that means for what you read here.
+        </p>
+
+        <div className="space-y-10">
+          {sections.map((section) => (
+            <section key={section.heading}>
+              <h2 className="text-2xl font-bold text-white mb-3">
+                {section.heading}
+              </h2>
+              <p className="text-slate-400 leading-relaxed">{section.body}</p>
+            </section>
+          ))}
+
+          <section>
+            <h2 className="text-2xl font-bold text-white mb-3">Corrections</h2>
+            <p className="text-slate-400 leading-relaxed">
+              Prices, limits and features change. If something here is out of
+              date or wrong, tell us through the{' '}
+              <Link
+                href="/contact"
+                className="text-cyan-400 hover:text-cyan-300 transition-colors"
+              >
+                contact page
+              </Link>{' '}
+              and we will correct it and date the change.
+            </p>
+          </section>
+        </div>
+
+        <div className="mt-14 flex flex-wrap gap-4">
+          <Link
+            href="/tools"
+            className="rounded-2xl bg-gradient-to-r from-cyan-600 to-cyan-400 px-6 py-3 text-sm font-bold text-white transition-all hover:from-cyan-500 hover:to-cyan-300"
+          >
+            Browse the directory
+          </Link>
+          <Link
+            href="/contact"
+            className="rounded-2xl border border-slate-700 px-6 py-3 text-sm font-bold text-slate-200 transition-all hover:bg-slate-800"
+          >
+            Send a correction
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}

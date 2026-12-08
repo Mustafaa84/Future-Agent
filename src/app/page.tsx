@@ -380,6 +380,9 @@ export default async function Home() {
                 <h3 className="text-xl font-bold text-white mb-3">
                   Data-Driven Benchmarks
                 </h3>
+                <p className="text-slate-400 leading-relaxed text-sm">
+                  Every price, limit and policy here is read from the vendor&apos;s own pages and checked on the date shown on each review. No vendor pays for a ranking. Where a tool is weak, we say so.
+                </p>
               </div>
 
               {/* Card 2: Blueprinting */}
@@ -412,6 +415,16 @@ export default async function Home() {
                   We skip the hype. Every tool in our directory includes a calculated projection of potential time-savings and ROI based on real user data.
                 </p>
               </div>
+            </div>
+
+            <div className="mt-10 text-center">
+              <Link
+                href="/how-we-review"
+                className="inline-flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+              >
+                How we review
+                <span>→</span>
+              </Link>
             </div>
           </div>
         </section>
@@ -515,14 +528,21 @@ export default async function Home() {
                 Quality Assurance
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 italic tracking-tight">
-                5-Step Evaluation Process
+                Evaluation Process
               </h2>
               <p className="text-slate-500 text-sm max-w-2xl mx-auto font-medium">
                 We don&apos;t just list tools. We filter the hype from the ROI.
               </p>
+              <Link
+                href="/how-we-review"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+              >
+                How we review
+                <span>→</span>
+              </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-4 lg:gap-8 relative">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 lg:gap-8 relative">
               {/* Connector Line (Desktop Only) */}
               <div className="hidden md:block absolute top-10 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-700 to-transparent -z-10" />
 
@@ -553,18 +573,6 @@ export default async function Home() {
                 },
                 {
                   step: "03",
-                  title: "Stress-Testing",
-                  desc: "Testing in real-world professional workflows.",
-                  color: "from-fuchsia-400 to-fuchsia-600",
-                  glow: "shadow-fuchsia-500/20",
-                  icon: (
-                    <svg className="w-9 h-9 text-fuchsia-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                  ),
-                },
-                {
-                  step: "04",
                   title: "ROI Analysis",
                   desc: "Deep-dive into pricing models vs. actual business output.",
                   color: "from-orange-400 to-orange-600",
@@ -576,9 +584,9 @@ export default async function Home() {
                   ),
                 },
                 {
-                  step: "05",
+                  step: "04",
                   title: "Verdict",
-                  desc: "Independent scoring and placement by our expert curators.",
+                  desc: "Independent scoring and placement.",
                   color: "from-emerald-400 to-emerald-600",
                   glow: "shadow-emerald-500/20",
                   icon: (

@@ -207,6 +207,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/how-we-review" className="text-slate-400 hover:text-cyan-400 transition">
+                  How We Review
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-slate-400 hover:text-cyan-400 transition">
                   Contact Us
                 </Link>

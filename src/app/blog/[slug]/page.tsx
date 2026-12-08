@@ -257,16 +257,16 @@ export default async function BlogPostPage({
               {post.title}
             </h1>
 
-            <div className="flex items-center gap-3 text-xs text-slate-400 mb-4">
-              <span>{publishedDate}</span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400 mb-4">
+              <span className="whitespace-nowrap">{publishedDate}</span>
               {wasUpdated && (
                 <>
-                  <span>•</span>
-                  <span>Updated {updatedDate}</span>
+                  <span className="hidden sm:inline">•</span>
+                  <span className="whitespace-nowrap">Updated {updatedDate}</span>
                 </>
               )}
-              <span>•</span>
-              <span>{post.reading_time || 5} min read</span>
+              <span className="hidden sm:inline">•</span>
+              <span className="whitespace-nowrap">{post.reading_time || 5} min read</span>
             </div>
 
             {/* Share buttons */}

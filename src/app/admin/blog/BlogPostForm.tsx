@@ -349,6 +349,8 @@ export default function BlogPostForm({
         data.append('scheduled_at', '')
       }
       data.append('reading_time', readingTime.toString())
+      data.append('meta_title', formData.meta_title)
+      data.append('meta_description', formData.meta_description)
 
       let result: { success: boolean; error?: string }
       if (isEdit && initialData?.id) {

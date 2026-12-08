@@ -10,6 +10,19 @@ export const metadata: Metadata = {
     description: 'We help you navigate the complex world of AI agents and autonomous workflows. Discover our methodology and the 5 Power Pillars of the agentic revolution.',
 }
 
+const ABOUT_FAQS = [
+    {
+        question: 'What is Future Agent?',
+        answer:
+            'Future Agent is a specialized research hub and directory focused on the "Agentic Era" of AI—where software moves from providing suggestions to executing tasks autonomously.',
+    },
+    {
+        question: 'What are the 5 Power Pillars?',
+        answer:
+            'We focus on five cornerstone disciplines being re-architected by AI: Marketing, Coding, Content, Workflows, and Intelligence.',
+    },
+]
+
 async function getCategories() {
     const { data } = await supabase
         .from('categories')
@@ -39,24 +52,14 @@ export default async function AboutPage() {
     const faqSchema = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: [
-            {
-                '@type': 'Question',
-                name: 'What is Future Agent?',
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'Future Agent is a specialized research hub and directory focused on the "Agentic Era" of AI—where software moves from providing suggestions to executing tasks autonomously.'
-                }
+        mainEntity: ABOUT_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
             },
-            {
-                '@type': 'Question',
-                name: 'What are the 5 Power Pillars?',
-                acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: 'We focus on five cornerstone disciplines being re-architected by AI: Marketing, Coding, Content, Workflows, and Intelligence.'
-                }
-            }
-        ]
+        })),
     }
 
     return (
@@ -159,6 +162,27 @@ export default async function AboutPage() {
                                     </div>
                                 </div>
                             </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* COMMON QUESTIONS - visible copy for the FAQPage schema above */}
+            <section className="py-16 px-4">
+                <div className="mx-auto max-w-3xl">
+                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
+                        Common questions
+                    </h2>
+                    <div className="space-y-8">
+                        {ABOUT_FAQS.map((faq) => (
+                            <div key={faq.question}>
+                                <h3 className="text-lg font-bold text-white mb-2">
+                                    {faq.question}
+                                </h3>
+                                <p className="text-slate-400 leading-relaxed">
+                                    {faq.answer}
+                                </p>
+                            </div>
                         ))}
                     </div>
                 </div>

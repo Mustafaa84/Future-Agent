@@ -418,7 +418,7 @@ export default async function Home() {
                   ROI-Focused Curation
                 </h3>
                 <p className="text-slate-400 leading-relaxed text-sm">
-                  We skip the hype. Every tool in our directory includes a calculated projection of potential time-savings and ROI based on real user data.
+                  We skip the hype. We work the numbers ourselves, so you can see what a plan actually costs at the volume you would use.
                 </p>
               </div>
             </div>

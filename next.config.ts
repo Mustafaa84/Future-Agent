@@ -87,6 +87,14 @@ const nextConfig: NextConfig = {
         destination: '/tools/customgptai',
         permanent: true,
       },
+      // The Cursor record is now Grok Build. Old links and search results keep
+      // working. statusCode is set explicitly because `permanent: true` answers
+      // 308, and a plain 301 is what was asked for here.
+      {
+        source: '/tools/cursor',
+        destination: '/tools/grok-build',
+        statusCode: 301,
+      },
     ]
   },
 }

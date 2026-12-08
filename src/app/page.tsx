@@ -403,7 +403,7 @@ export default async function Home() {
                   Workflow Blueprinting
                 </h3>
                 <p className="text-slate-400 leading-relaxed text-sm">
-                  Get more than a name. Our smart matching doesn’t just find a tool—it builds a custom AI stack tailored to your specific business goals and team size.
+                  Answer four questions about your task, your budget and your experience level, and the tool finder returns up to three tools from the directory, with the reason each one matched.
                 </p>
               </div>
 

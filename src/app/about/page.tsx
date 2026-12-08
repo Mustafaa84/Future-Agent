@@ -194,7 +194,7 @@ export default async function AboutPage() {
                     <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl transition-transform group-hover:scale-110" />
                     <h2 className="text-2xl md:text-4xl font-black mb-6 relative">Ready to optimize your workflow?</h2>
                     <p className="text-lg text-white/80 mb-10 max-w-2xl mx-auto relative">
-                        Stop guessing. Use our proprietary tool-finder engine to identify the exact agent stack your team needs.
+                        Stop guessing. Answer four short questions and the tool finder will show you up to three tools that fit your task and budget.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4 relative">
                         <Link href="/quiz" className="px-10 py-4 bg-white text-slate-900 rounded-xl font-black text-lg hover:bg-slate-100 transition shadow-xl hover:shadow-cyan-500/25">

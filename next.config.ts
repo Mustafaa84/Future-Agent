@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
         hostname: '*.supabase.co',
         pathname: '/**',
       },
+      // ✅ Images served from this site's own /public folder (post images stored as absolute URLs)
+      {
+        protocol: 'https',
+        hostname: 'futureagent.net',
+        pathname: '/**',
+      },
       // ✅ Common image CDNs
       {
         protocol: 'https',

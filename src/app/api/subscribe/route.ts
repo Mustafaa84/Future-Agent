@@ -10,7 +10,9 @@ export async function POST(request: NextRequest) {
             return rateLimitResponse; // Return 429 if rate limited
         }
 
-        const { email, source, quizData } = await request.json()
+        // quizData is accepted for compatibility with /quiz but there is no
+        // column to store it in (see the note above).
+        const { email, source } = await request.json()
 
         // ✅ Strengthened email validation with comprehensive regex
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -27,25 +29,63 @@ export async function POST(request: NextRequest) {
         const supabase = createAdminClient()
 
         // 1. Database Subscription (Primary System of Record)
-        const { data: existing } = await supabase
-            .from('newsletter_subscribers')
+        // The live table is public.email_subscribers. This route used to write to
+        // newsletter_subscribers, which does not exist in the database, and the
+        // failure was swallowed, so no signup was ever recorded here.
+        // A database failure is logged loudly but never blocks the MailerLite
+        // call below, because MailerLite is what actually reaches the subscriber.
+        // Note: email_subscribers has no meta/jsonb column, so the quiz answers
+        // sent by /quiz are not persisted anywhere. Add a column if we want them.
+        const { data: existing, error: lookupError } = await supabase
+            .from('email_subscribers')
             .select('id')
             .eq('email', email)
-            .single()
+            .maybeSingle()
 
-        if (!existing) {
-            const { error } = await supabase
-                .from('newsletter_subscribers')
+        if (lookupError) {
+            console.error(
+                '[SUBSCRIBE][DB_LOOKUP_FAILED] email_subscribers lookup failed',
+                {
+                    code: lookupError.code,
+                    message: lookupError.message,
+                    details: lookupError.details,
+                    hint: lookupError.hint,
+                    email,
+                }
+            )
+        }
+
+        let dbWrite: 'created' | 'skipped_existing' | 'failed' = 'skipped_existing'
+        let subscriberRowId: string | null = existing?.id ?? null
+
+        if (existing) {
+            dbWrite = 'skipped_existing'
+        } else {
+            const { data: inserted, error: insertError } = await supabase
+                .from('email_subscribers')
                 .insert({
                     email,
                     source: source || 'website',
-                    meta: quizData || {},
                     created_at: new Date().toISOString(),
                 })
+                .select('id')
+                .maybeSingle()
 
-            if (error) {
-                console.error('Database Subscription Error:', error)
-                // Proceed to MailerLite even if DB fails, but log it.
+            if (insertError) {
+                dbWrite = 'failed'
+                console.error(
+                    '[SUBSCRIBE][DB_WRITE_FAILED] email_subscribers insert failed',
+                    {
+                        code: insertError.code,
+                        message: insertError.message,
+                        details: insertError.details,
+                        hint: insertError.hint,
+                        email,
+                    }
+                )
+            } else {
+                dbWrite = 'created'
+                subscriberRowId = inserted?.id ?? null
             }
         }
 
@@ -73,7 +113,30 @@ export async function POST(request: NextRequest) {
 
                 if (!mlResponse.ok) {
                     const errorText = await mlResponse.text()
-                    console.error('MailerLite Error:', errorText)
+                    console.error(
+                        '[SUBSCRIBE][MAILERLITE_FAILED] MailerLite rejected the subscriber',
+                        { status: mlResponse.status, body: errorText.slice(0, 500), email }
+                    )
+                } else if (subscriberRowId) {
+                    // Keep the two systems linked when MailerLite hands back its id.
+                    const mlBody = await mlResponse.json().catch(() => null)
+                    const mlId = mlBody?.data?.id
+                    if (mlId) {
+                        const { error: linkError } = await supabase
+                            .from('email_subscribers')
+                            .update({
+                                mailerlite_subscriber_id: String(mlId),
+                                updated_at: new Date().toISOString(),
+                            })
+                            .eq('id', subscriberRowId)
+
+                        if (linkError) {
+                            console.error(
+                                '[SUBSCRIBE][DB_LINK_FAILED] could not store mailerlite_subscriber_id',
+                                { code: linkError.code, message: linkError.message, email }
+                            )
+                        }
+                    }
                 }
             } catch (mlError) {
                 console.error('MailerLite Exception:', mlError)
@@ -81,7 +144,7 @@ export async function POST(request: NextRequest) {
         }
 
         // ✅ Add rate limit headers to response
-        const response = NextResponse.json({ success: true });
+        const response = NextResponse.json({ success: true, dbWrite });
         return addRateLimitHeaders(response, request, RateLimitPresets.SUBSCRIBE);
 
     } catch (e) {

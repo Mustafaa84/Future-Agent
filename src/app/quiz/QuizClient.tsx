@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import ToolAvatar from '@/components/ToolAvatar'
 
 export type QuizTool = {
   id: string
@@ -320,10 +321,15 @@ export default function QuizClient({ tools }: QuizClientProps) {
                         )}
                         <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                           <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl flex-shrink-0 overflow-hidden">
-                            {rec.tool.logo && (rec.tool.logo.startsWith('http') || rec.tool.logo.startsWith('/'))
-                              ? <img src={rec.tool.logo} alt={rec.tool.name} className="w-8 h-8 object-contain" />
-                              : <span>{rec.tool.logo || rec.tool.name.charAt(0)}</span>
-                            }
+                            <div className="w-8 h-8">
+                              <ToolAvatar
+                                slug={rec.tool.slug}
+                                name={rec.tool.name}
+                                logo={rec.tool.logo}
+                                className="h-full w-full"
+                                fallbackClassName="text-2xl"
+                              />
+                            </div>
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-2 mb-1">

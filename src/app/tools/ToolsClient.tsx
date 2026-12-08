@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
+import ToolAvatar from '@/components/ToolAvatar'
 interface Tool {
   id: string
   slug: string
@@ -310,30 +310,13 @@ function ToolsContent({
               {/* Top: Logo + Category */}
               <div className="relative z-10 flex items-center gap-3 pointer-events-none pr-8">
                 <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg bg-slate-800">
-                  {/* Show emoji OR letter fallback */}
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-500 to-indigo-600 text-2xl text-white font-black italic">
-                    {tool.logo && !tool.logo.startsWith('http') ? (
-                      // Show emoji if logo is emoji
-                      tool.logo
-                    ) : (
-                      // Show first letter if logo is URL or missing
-                      tool.name.charAt(0).toUpperCase()
-                    )}
-                  </div>
-
-                  {/* Logo image (only if it's a URL) */}
-                  {tool.logo && tool.logo.startsWith('http') && (
-                    <Image
-                      src={tool.logo}
-                      alt={tool.name}
-                      width={40}
-                      height={40}
-                      className="absolute inset-0 h-full w-full object-contain"
-                      onError={(e) => {
-                        e.currentTarget.style.opacity = '0'
-                      }}
-                    />
-                  )}
+                  <ToolAvatar
+                    slug={tool.slug}
+                    name={tool.name}
+                    logo={tool.logo}
+                    className="h-full w-full"
+                    fallbackClassName="bg-gradient-to-br from-sky-500 to-indigo-600 text-2xl text-white font-black italic"
+                  />
                 </div>
 
                 <div className="flex flex-col">
@@ -384,11 +367,13 @@ function ToolsContent({
                 <div className="flex -space-x-3">
                   {selectedTools.map(tool => (
                     <div key={tool.id} className="h-12 w-12 rounded-xl border-2 border-slate-900 bg-slate-800 overflow-hidden relative">
-                      {tool.logo && tool.logo.startsWith('http') ? (
-                        <Image src={tool.logo} alt={tool.name} width={48} height={48} className="object-cover h-full w-full" />
-                      ) : (
-                        <div className="h-full w-full flex items-center justify-center bg-cyan-500 text-slate-950 font-black italic">{tool.name.charAt(0)}</div>
-                      )}
+                      <ToolAvatar
+                        slug={tool.slug}
+                        name={tool.name}
+                        logo={tool.logo}
+                        className="h-full w-full"
+                        fallbackClassName="bg-cyan-500 text-slate-950 font-black italic"
+                      />
                     </div>
                   ))}
                   {selectedTools.length === 1 && (

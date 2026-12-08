@@ -1,0 +1,29 @@
+// Local, self-hosted brand marks for the tools in the directory.
+// Each file is the vendor's own icon, downloaded from the vendor's domain and
+// normalised to a 256x256 tile in /public/logos. Keyed by tool slug.
+export const TOOL_LOGOS: Record<string, string> = {
+  'bolt-new': '/logos/bolt-new.png',
+  'chatgpt': '/logos/chatgpt.png',
+  'claude-ai': '/logos/claude-ai.png',
+  'customgptai': '/logos/customgptai.png',
+  'github-copilot': '/logos/github-copilot.png',
+  'google-gemini': '/logos/google-gemini.png',
+  'grok-build': '/logos/grok-build.png',
+  'lovable': '/logos/lovable.png',
+  'make-com': '/logos/make-com.png',
+  'meta-ai': '/logos/meta-ai.png',
+  'microsoft-copilot': '/logos/microsoft-copilot.png',
+  'n8n': '/logos/n8n.png',
+  'open-claw': '/logos/open-claw.png',
+  'perplexity-ai': '/logos/perplexity-ai.png',
+  'zapier': '/logos/zapier.png',
+}
+
+/**
+ * Resolve the avatar for a tool: the self-hosted brand mark when we have one,
+ * otherwise whatever the database holds (an emoji, or a legacy remote URL).
+ */
+export function toolLogoSrc(slug?: string | null, dbLogo?: string | null): string | null {
+  if (slug && TOOL_LOGOS[slug]) return TOOL_LOGOS[slug]
+  return dbLogo ?? null
+}

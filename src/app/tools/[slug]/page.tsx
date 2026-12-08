@@ -7,6 +7,7 @@ export const revalidate = 3600 // ISR: cache for 1 hour — content changes infr
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
+import ToolAvatar from '@/components/ToolAvatar'
 import JsonLd from '@/components/SEO/JsonLd'
 import TagBadge from '@/components/TagBadge'
 import {
@@ -385,19 +386,13 @@ export default async function ToolPage({ params }: PageProps) {
                   {/* Logo - Premium Squircle */}
                   <div className="flex-shrink-0">
                     <div className="w-24 h-24 rounded-2xl bg-slate-950 flex items-center justify-center overflow-hidden shadow-2xl relative group/logo">
-                      {tool.logo && tool.logo.startsWith('http') ? (
-                        <Image
-                          src={tool.logo}
-                          alt={`${tool.name} logo`}
-                          width={96}
-                          height={96}
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center text-3xl font-bold text-white uppercase italic">
-                          {tool.logo || tool.name.charAt(0)}
-                        </div>
-                      )}
+                      <ToolAvatar
+                        slug={tool.slug}
+                        name={tool.name}
+                        logo={tool.logo}
+                        className="h-full w-full"
+                        fallbackClassName="bg-gradient-to-br from-purple-600 to-indigo-600 text-3xl font-bold text-white uppercase italic"
+                      />
                     </div>
                   </div>
 

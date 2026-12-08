@@ -60,7 +60,7 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
         return url.startsWith('http') || url.startsWith('https') || url.startsWith('/');
     };
 
-    const ComparisonToolLogo = ({ tool, color, size = 'large' }: { tool: { logo: string; name: string }, color: string, size?: 'small' | 'large' }) => {
+    const ComparisonToolLogo = ({ tool, color, size = 'large' }: { tool: { logo: string; name: string; slug?: string }, color: string, size?: 'small' | 'large' }) => {
         const dimensions = size === 'small' ? 'w-12 h-12' : 'w-20 h-20 md:w-24 md:h-24';
         const borderColor = color === 'cyan' ? 'border-cyan-400/30' : 'border-purple-400/30';
 
@@ -68,6 +68,7 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
             <ToolLogo
                 name={tool.name}
                 logo={tool.logo}
+                slug={tool.slug}
                 className={`${dimensions} rounded-2xl border ${borderColor} shadow-2xl ring-1 ring-white/10`}
                 iconClassName={size === 'small' ? 'text-lg' : 'text-3xl'}
             />

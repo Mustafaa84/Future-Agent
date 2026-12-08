@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import Image from 'next/image'
+import ToolAvatar from '@/components/ToolAvatar'
 import { getTagBySlug, getTagFromDb } from '@/lib/tags'
 import { supabase } from '@/lib/supabase'
 
@@ -140,19 +140,13 @@ export default async function TagPage({
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-12 h-12 rounded-lg flex items-center justify-center overflow-hidden flex-shrink-0">
-                      {tool.logo && tool.logo.startsWith('http') ? (
-                        <Image
-                          src={tool.logo}
-                          alt={tool.name}
-                          width={48}
-                          height={48}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-purple-600 to-purple-800 flex items-center justify-center text-white font-bold text-xl">
-                          {tool.name.charAt(0)}
-                        </div>
-                      )}
+                      <ToolAvatar
+                        slug={tool.slug}
+                        name={tool.name}
+                        logo={tool.logo}
+                        className="w-full h-full"
+                        fallbackClassName="bg-gradient-to-br from-purple-600 to-purple-800 text-white font-bold text-xl"
+                      />
                     </div>
                     <div className="flex-1">
                       <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition">

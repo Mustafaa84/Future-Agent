@@ -2,18 +2,22 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
+import { toolLogoSrc } from '@/lib/toolLogos'
 
 interface ToolLogoProps {
     name: string
     logo: string | null
+    slug?: string | null
     className?: string
     iconClassName?: string
 }
 
-export default function ToolLogo({ name, logo, className = '', iconClassName = '' }: ToolLogoProps) {
+export default function ToolLogo({ name, logo, slug, className = '', iconClassName = '' }: ToolLogoProps) {
     const [error, setError] = useState(false)
 
-    const isImage = logo && (logo.startsWith('http') || logo.startsWith('/'))
+    const local = toolLogoSrc(slug, null)
+    const src = local ?? logo
+    const isImage = src && (src.startsWith('http') || src.startsWith('/'))
     const showImage = isImage && !error
 
     return (
@@ -30,10 +34,14 @@ export default function ToolLogo({ name, logo, className = '', iconClassName = '
             {/* Actual Image Logo */}
             {showImage && (
                 <Image
-                    src={logo!}
+                    src={src!}
                     alt={name}
                     fill
-                    className="absolute inset-0 object-cover p-3 bg-slate-950"
+                    className={
+                        local
+                            ? 'absolute inset-0 object-contain'
+                            : 'absolute inset-0 object-cover p-3 bg-slate-950'
+                    }
                     onError={() => setError(true)}
                 />
             )}

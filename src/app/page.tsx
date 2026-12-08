@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Image from 'next/image'
+import ToolAvatar from '@/components/ToolAvatar'
 
 // The homepage FAQ feeds both the visible section and the FAQPage structured
 // data, so the markup can never drift from the copy on the page.
@@ -461,20 +461,13 @@ export default async function Home() {
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden">
-                        {typeof tool.logo === 'string' &&
-                          tool.logo.startsWith('http') ? (
-                          <Image
-                            src={tool.logo}
-                            alt={tool.name}
-                            width={48}
-                            height={48}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center text-white font-bold">
-                            {tool.name.charAt(0)}
-                          </div>
-                        )}
+                        <ToolAvatar
+                          slug={tool.slug}
+                          name={tool.name}
+                          logo={tool.logo}
+                          className="w-full h-full"
+                          fallbackClassName="bg-gradient-to-br from-purple-600 to-indigo-600 text-white font-bold"
+                        />
                       </div>
 
                       <div>

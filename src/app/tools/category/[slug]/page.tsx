@@ -26,11 +26,13 @@ export async function generateMetadata({ params }: ToolsCategoryPageProps): Prom
 }
 
 async function getTools() {
+    // `published` is the gate. Filtering on published_date <= now here hid
+    // future-dated tools (and every tool with no date at all) from the category
+    // pages; a bad date must not remove a live tool from the site.
     const { data, error } = await supabase
         .from('ai_tools')
         .select('*')
         .eq('published', true)
-        .lte('published_date', new Date().toISOString())
         .order('published_date', { ascending: false })
         .order('rating', { ascending: false })
 

@@ -19,15 +19,15 @@ export async function fetchCategories() {
 }
 
 // Resilient tools fetching for directory
-// Uses `or` so tools with NULL published_date are always shown when published=true
+// Published is the only gate: a published_date in the future must not hide a
+// live tool, because a single bad date then takes it out of the directory.
+// Future dates are refused at save time in the admin form instead.
 export async function fetchPublishedTools() {
-    const now = new Date().toISOString()
     return await fetchWithRetry(
         async () => await supabase
             .from('ai_tools')
             .select('id, name, slug, logo, tagline, description, category, rating, review_count, pricing_model, starting_price, free_trial, featured, published_date, tags, meta_title, meta_description')
             .eq('published', true)
-            .or(`published_date.is.null,published_date.lte.${now}`)
             .order('published_date', { ascending: false, nullsFirst: false })
             .order('rating', { ascending: false }),
         [] // Fallback

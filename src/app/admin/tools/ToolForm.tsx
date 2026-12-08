@@ -21,6 +21,20 @@ import { revalidateTool } from '@/app/actions/revalidate-tool'
 
 type Tool = any
 
+// The date field renders the stored UTC instant (see the publish-schedule
+// input below), so a submitted value with no zone is that same UTC instant,
+// not local time. Reading it as local time shifted the record back by the
+// browser's UTC offset on every save.
+function parseDateField(value: string): Date | null {
+  if (!value) return null
+  const hasZone = /(?:Z|[+-]\d{2}:?\d{2})$/.test(value)
+  const iso = hasZone
+    ? value
+    : `${value.length === 16 ? `${value}:00` : value}Z`
+  const parsed = new Date(iso)
+  return Number.isNaN(parsed.getTime()) ? null : parsed
+}
+
 interface ToolFormProps {
   mode: 'create' | 'edit'
   toolId?: string
@@ -65,6 +79,19 @@ export default function ToolForm({ mode, toolId }: ToolFormProps) {
     setError('')
 
     const formData = new FormData(e.currentTarget)
+
+    // A future publish date takes the tool off the site: its page 404s and it
+    // drops out of the directory. Refuse it here with a message, rather than
+    // letting an editor save it and discover that later.
+    const enteredDate = parseDateField((formData.get('published_date') as string) || '')
+    if (enteredDate && enteredDate.getTime() > Date.now()) {
+      setSaving(false)
+      setError(
+        'Publish date cannot be in the future. A future date hides the tool from the site and makes its page return 404. Pick today or earlier, or leave the field empty to publish now.'
+      )
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
 
     const parseJsonField = (name: string): any => {
       const value = formData.get(name) as string
@@ -117,18 +144,10 @@ export default function ToolForm({ mode, toolId }: ToolFormProps) {
       })(),
       published_date: (() => {
         const isChecked = formData.get('published') === 'on'
-        const dateValue = formData.get('published_date') as string
+        const parsed = parseDateField((formData.get('published_date') as string) || '')
 
-        // The field is rendered from the stored UTC instant, so the submitted
-        // value has to be read back as UTC as well. Reading it as local time
-        // shifted the record back by the browser's UTC offset on every save.
-        if (dateValue) {
-          const hasZone = /(?:Z|[+-]\d{2}:?\d{2})$/.test(dateValue)
-          const iso = hasZone
-            ? dateValue
-            : `${dateValue.length === 16 ? `${dateValue}:00` : dateValue}Z`
-          return new Date(iso).toISOString()
-        }
+        // Parsed as UTC, matching how the field is rendered (see parseDateField).
+        if (parsed) return parsed.toISOString()
         // If published checkbox is on but no date, publish immediately
         if (isChecked) return new Date().toISOString()
         // Draft — no date
@@ -730,7 +749,7 @@ export default function ToolForm({ mode, toolId }: ToolFormProps) {
                 className={inputClass}
               />
               <p className="text-[10px] font-bold text-slate-500 mt-4 uppercase tracking-[0.1em] italic">
-                💡 Empty = Instant Deployment. Future Date = Scheduled manifestation.
+                💡 Empty = publish now. Dates in the future are refused: they hide the tool and its page returns 404.
               </p>
             </div>
           </div>

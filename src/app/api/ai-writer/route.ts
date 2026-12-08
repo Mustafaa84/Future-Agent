@@ -9,12 +9,20 @@ export async function POST(request: NextRequest) {
   try {
     // Admin only. This endpoint triggers a paid generation run, so being signed
     // in is not enough and an anonymous caller is refused before anything is
-    // sent to the workflow.
+    // sent to the workflow. The caller's access token is verified here: the
+    // browser keeps its session in local storage, so a server-side cookie read
+    // would see no session at all.
     const { createServerClient } = await import('@/lib/supabase')
     const supabase = createServerClient()
-    const { data: { session }, error: authError } = await supabase.auth.getSession()
+    const authHeader = request.headers.get('authorization') || ''
+    const token = authHeader.toLowerCase().startsWith('bearer ')
+      ? authHeader.slice(7).trim()
+      : ''
+    const { data: userData, error: authError } = token
+      ? await supabase.auth.getUser(token)
+      : { data: { user: null }, error: null }
 
-    if (authError || !session || !session.user || !isAdminUser(session.user)) {
+    if (authError || !userData?.user || !isAdminUser(userData.user)) {
       return NextResponse.json(
         { error: 'Unauthorized: Admin authentication required' },
         { status: 401 }

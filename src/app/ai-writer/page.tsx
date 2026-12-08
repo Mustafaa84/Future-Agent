@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { supabase } from '@/lib/supabase'
 
 const N8N_WEBHOOK = '/api/ai-writer'
 
@@ -40,9 +41,15 @@ export default function AIWriterPage() {
     }, 12000)
 
     try {
+      // The endpoint only serves the owner's account, and the server cannot read
+      // the session the browser keeps in local storage, so send its token.
+      const { data: { session } } = await supabase.auth.getSession()
       const res = await fetch(N8N_WEBHOOK, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+        },
         body: JSON.stringify({
           keyword: keyword.trim(),
           tone,

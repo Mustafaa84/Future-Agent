@@ -337,6 +337,8 @@ export default async function ToolPage({ params }: PageProps) {
     url: toolUrl,
     price: (pricingPlans as PricingPlanRecord[] | null)?.[0]?.price ?? undefined,
     features: (features as FeatureRecord[] | null)?.map((f) => f.title) || [],
+    // Same field the "Last Reviewed" tile reads, so the two cannot disagree.
+    dateModified: tool.published_date ? new Date(tool.published_date).toISOString() : undefined,
   })
 
   const faqSchema =

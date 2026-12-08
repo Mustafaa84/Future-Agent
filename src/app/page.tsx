@@ -234,16 +234,6 @@ export default async function Home() {
                     <span className="whitespace-nowrap">Updated Weekly</span>
                   </div>
                 </div>
-
-                <div className="mt-6 flex justify-center">
-                  <Link
-                    href="/how-we-review"
-                    className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/5 px-5 py-2 text-sm font-bold text-cyan-400 transition-colors hover:border-cyan-400/60 hover:bg-cyan-500/10 hover:text-cyan-300"
-                  >
-                    How we review
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
               </div>
             </div>
           </section>
@@ -251,30 +241,42 @@ export default async function Home() {
 
 
 
-        {/* TOP COMPARISONS STRIP - single scrollable track */}
+        {/* TOP COMPARISONS STRIP - INFINITY LOOP */}
         {comparisonPosts.length > 0 && (
-          <section className="px-4 py-3 bg-slate-900/20 border-b border-slate-800/30 relative">
-            <div className="mx-auto max-w-7xl flex items-center gap-8">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 whitespace-nowrap z-10 bg-slate-950/20 px-4 py-1 rounded backdrop-blur-sm border border-slate-800/50">
+          <section className="px-4 py-3 bg-slate-900/20 border-b border-slate-800/30 overflow-hidden relative group">
+            <div className="mx-auto max-w-7xl flex flex-col gap-2 md:flex-row md:items-center md:gap-8">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 whitespace-nowrap z-10 bg-slate-950/20 px-4 py-1 rounded backdrop-blur-sm border border-slate-800/50 self-start md:self-auto">
                 Top Face-Offs
               </span>
 
-              <div
-                tabIndex={0}
-                aria-label="Top face-offs"
-                className="flex flex-1 min-w-0 items-center gap-4 py-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-              >
-                {comparisonPosts.map((comp) => (
-                  <Link
-                    key={comp.s}
-                    href={`/blog/${comp.s}`}
-                    className="group flex shrink-0 items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-all"
-                  >
-                    <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.a}</span>
-                    <span className={`text-[10px] font-black px-1.5 py-0.5 rounded bg-gradient-to-br ${comp.color} text-white scale-90`}>VS</span>
-                    <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.b}</span>
-                  </Link>
-                ))}
+              <div className="relative flex w-full min-w-0 overflow-hidden md:flex-1">
+                <div className="flex animate-marquee whitespace-nowrap gap-4 py-1">
+                  {[...comparisonPosts, ...comparisonPosts].map((comp, idx) => (
+                    <Link
+                      key={`${comp.s}-${idx}`}
+                      href={`/blog/${comp.s}`}
+                      className="group flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-all"
+                    >
+                      <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.a}</span>
+                      <span className={`text-[10px] font-black px-1.5 py-0.5 rounded bg-gradient-to-br ${comp.color} text-white scale-90`}>VS</span>
+                      <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.b}</span>
+                    </Link>
+                  ))}
+                </div>
+                {/* Second track for seamless loop */}
+                <div className="flex absolute top-0 animate-marquee2 whitespace-nowrap gap-4 py-1">
+                  {[...comparisonPosts, ...comparisonPosts].map((comp, idx) => (
+                    <Link
+                      key={`${comp.s}-loop-${idx}`}
+                      href={`/blog/${comp.s}`}
+                      className="group flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-all"
+                    >
+                      <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.a}</span>
+                      <span className={`text-[10px] font-black px-1.5 py-0.5 rounded bg-gradient-to-br ${comp.color} text-white scale-90`}>VS</span>
+                      <span className="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">{comp.b}</span>
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
@@ -514,6 +516,16 @@ export default async function Home() {
               <span>View All Tools</span>
               <span>→</span>
             </Link>
+
+            <div className="mt-10 flex justify-center">
+              <Link
+                href="/how-we-review"
+                className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/5 px-5 py-2 text-sm font-bold text-cyan-400 transition-colors hover:border-cyan-400/60 hover:bg-cyan-500/10 hover:text-cyan-300"
+              >
+                How we review
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </section>
 

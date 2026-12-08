@@ -119,8 +119,16 @@ export default function ToolForm({ mode, toolId }: ToolFormProps) {
         const isChecked = formData.get('published') === 'on'
         const dateValue = formData.get('published_date') as string
 
-        // If a date is explicitly set, use it (scheduling or manual date)
-        if (dateValue) return new Date(dateValue).toISOString()
+        // The field is rendered from the stored UTC instant, so the submitted
+        // value has to be read back as UTC as well. Reading it as local time
+        // shifted the record back by the browser's UTC offset on every save.
+        if (dateValue) {
+          const hasZone = /(?:Z|[+-]\d{2}:?\d{2})$/.test(dateValue)
+          const iso = hasZone
+            ? dateValue
+            : `${dateValue.length === 16 ? `${dateValue}:00` : dateValue}Z`
+          return new Date(iso).toISOString()
+        }
         // If published checkbox is on but no date, publish immediately
         if (isChecked) return new Date().toISOString()
         // Draft — no date

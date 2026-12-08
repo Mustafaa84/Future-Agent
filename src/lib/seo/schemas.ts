@@ -103,6 +103,7 @@ interface ProductSchema {
     priceCurrency: string
     availability: string
   }
+  dateModified?: string
   featureList?: string[]
 }
 
@@ -116,6 +117,7 @@ export function generateProductSchema({
   priceCurrency = 'USD',
   availability = 'InStock',
   features = [],
+  dateModified,
 }: {
   name: string
   description: string
@@ -125,6 +127,7 @@ export function generateProductSchema({
   priceCurrency?: string
   availability?: string
   features?: string[]
+  dateModified?: string
 }): ProductSchema {
   const schema: ProductSchema = {
     '@context': 'https://schema.org',
@@ -135,6 +138,10 @@ export function generateProductSchema({
     url: url,
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
+  }
+
+  if (dateModified) {
+    schema.dateModified = dateModified
   }
 
   if (price) {

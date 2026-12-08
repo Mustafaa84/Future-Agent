@@ -32,11 +32,11 @@ export const metadata: Metadata = {
 const sections = [
   {
     heading: 'What we do',
-    body: "For every tool on this site we read the vendor's own pricing page, documentation, plan limits and published policies. We work the numbers ourselves, so you can see what a plan actually costs at the volume you would use. Every review carries the date those prices and limits were read, because they change.",
+    body: "For every tool on this site we read the vendor's own pages: pricing, documentation, plan limits and published policies. Every figure in a review traces back to the vendor page it was read from, and each review carries the date those prices and limits were read, because they change. Where we have also run the tool ourselves, the review says so and links the log, so you can see what we ran and when.",
   },
   {
     heading: 'What we do not do',
-    body: 'We do not run a hands-on trial of every tool before writing about it, and we do not claim to. Where a tool has actually been used, that review says so in its own words. If a review has no such note, treat it as desk research, because that is what it is.',
+    body: 'We do not claim a hands-on trial for every tool. Most reviews here are desk research against the vendor\'s own pages, and they say so. Where we have run a tool ourselves, the review links the log; where there is no log, treat the review as desk research, because that is what it is.',
   },
   {
     heading: 'How rankings work',
@@ -47,19 +47,19 @@ const sections = [
 const steps = [
   {
     title: 'Discovery',
-    desc: 'Scouring the market for emerging AI tools and disruptors.',
+    desc: 'Finding tools worth covering, and checking they are still current.',
   },
   {
     title: 'Verification',
-    desc: 'Validating company legacy, security protocols, and reliability.',
+    desc: "Reading the vendor's own pricing page, docs, plan limits and policies.",
   },
   {
     title: 'ROI Analysis',
-    desc: 'Deep-dive into pricing models vs. actual business output.',
+    desc: 'Working the numbers at the volume a reader would actually use.',
   },
   {
     title: 'Verdict',
-    desc: 'Independent scoring and placement.',
+    desc: 'A plain answer on who should buy it, and who should not.',
   },
 ]
 

@@ -15,7 +15,7 @@ const HOME_FAQS = [
   },
   {
     question: 'What is the best automation tool for small businesses?',
-    answer: 'For non-technical teams, Zapier is the easiest starting point with 8,000+ app integrations. For businesses wanting better value at higher volume, Make.com offers roughly 13x more operations for the same price. For technical teams that want unlimited automations and AI agent workflows, n8n is the most powerful option — and completely free when self-hosted.',
+    answer: 'For non-technical teams, Zapier is the easiest starting point, with integrations for more than 10,000 apps (Zapier pricing page, read 9 December 2026). Teams running high volumes should price Make.com and n8n against it on their current plans before committing. For technical teams that want unlimited automations and AI agent workflows, n8n is the most powerful option, and free when self-hosted.',
   },
   {
     question: 'Is n8n better than Zapier?',
@@ -231,7 +231,7 @@ export default async function Home() {
                     <svg className="h-5 w-5 shrink-0 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span className="whitespace-nowrap">Updated Weekly</span>
+                    <span className="whitespace-nowrap">Every review dated</span>
                   </div>
                 </div>
               </div>

@@ -34,3 +34,23 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Tool preview images (do not undo the version segment)
+
+Every tool page emits a social preview image, built in one place by
+`src/lib/previewImage.ts` and drawn by `scripts/make-og-images.py`:
+
+    python3 scripts/make-og-images.py tools.json   # one card per published tool
+    # tools.json: GET /rest/v1/ai_tools?select=slug,name,category&published=eq.true
+
+The files live in `public/images/tools/<slug>.jpg`. `scripts/check-data.mjs`
+fails the build if a published tool has no card there, the same way it fails on
+a bad price.
+
+The URL carries a version segment (`?v=2`, `PREVIEW_IMAGE_VERSION`). That is
+load-bearing, not decoration. These files are served as static assets with
+`cache-control: immutable, max-age=31536000`, so when a URL answered 404 before
+the file existed, Cloudflare kept serving that 404 for a year after the file
+shipped. Three tool pages were broken exactly that way. When you regenerate or
+replace a preview image, bump `PREVIEW_IMAGE_VERSION` so the new file gets a
+fresh URL. Removing the query string reintroduces the stale 404.

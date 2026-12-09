@@ -101,6 +101,13 @@ const nextConfig: NextConfig = {
         destination: '/tools/grok-build',
         statusCode: 301,
       },
+      // Dead URL that Search Console has seen impressions for: there is no post
+      // with this slug, so send it to the real small-business automation page.
+      {
+        source: '/blog/best-ai-automation-small-business',
+        destination: '/blog/best-ai-automation-tools-small-business',
+        statusCode: 301,
+      },
     ]
   },
 }

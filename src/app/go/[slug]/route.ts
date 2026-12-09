@@ -2,6 +2,41 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient, withRetry } from '@/lib/supabase'
 import { logAffiliateEvent, logError } from '@/lib/error-logger'
 
+// A failed redirect used to leave nothing behind: logAffiliateEvent only writes
+// to the console, so a 404 on /go/ was invisible in the data. Failures are now
+// recorded in affiliate_clicks, the same table as successful clicks, with
+// tool_id null and a prefixed tool_slug so they can never be counted as clicks.
+// Prefixes: "redirect_fail:" for a person, "redirect_fail_bot:" for a crawler.
+const BOT_UA =
+  /bot|crawl|spider|slurp|curl\/|wget|python-|headless|preview|facebookexternalhit|monitor|uptime/i
+
+async function logRedirectFailure(
+  supabase: ReturnType<typeof createAdminClient>,
+  slug: string,
+  reason: string,
+  headers: Headers
+) {
+  const userAgent = headers.get('user-agent') || ''
+  const prefix = BOT_UA.test(userAgent) ? 'redirect_fail_bot:' : 'redirect_fail:'
+  try {
+    const { error } = await supabase.from('affiliate_clicks').insert({
+      tool_id: null,
+      tool_slug: `${prefix}${slug}`,
+      user_ip: headers.get('x-forwarded-for') || headers.get('x-real-ip') || '',
+      user_agent: userAgent,
+      referrer: headers.get('referer') || '',
+    })
+    if (error) throw new Error(error.message)
+  } catch (err) {
+    // Never let logging break the response the visitor gets.
+    logError(err instanceof Error ? err : String(err), {
+      page: '/go/' + slug,
+      action: 'redirect_failure_insert',
+      metadata: { reason },
+    })
+  }
+}
+
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
@@ -35,6 +70,7 @@ export async function GET(
     logAffiliateEvent('redirect_failure', slug, {
       error: error instanceof Error ? error.message : 'Unknown error'
     })
+    await logRedirectFailure(supabase, slug, 'lookup_error', req.headers)
     return new NextResponse('Link not found', { status: 404 })
   }
 
@@ -67,6 +103,7 @@ export async function GET(
 
   if (!link) {
     logAffiliateEvent('redirect_failure', slug, { reason: 'link not found' })
+    await logRedirectFailure(supabase, slug, 'link_not_found', req.headers)
     return new NextResponse('Link not found', { status: 404 })
   }
 

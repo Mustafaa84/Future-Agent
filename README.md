@@ -54,3 +54,38 @@ the file existed, Cloudflare kept serving that 404 for a year after the file
 shipped. Three tool pages were broken exactly that way. When you regenerate or
 replace a preview image, bump `PREVIEW_IMAGE_VERSION` so the new file gets a
 fresh URL. Removing the query string reintroduces the stale 404.
+
+## Accounts and portals (where the affiliate things actually live)
+
+**Make affiliate dashboard: https://eu1.make.com/user/affiliate**
+
+It is a user-level page, not an organisation page, which is why it was
+unfindable: the organisation sidebar lists 44 links and none of them is
+affiliate, Make's help article describes the dashboard without linking it, and
+the March 2026 welcome email contains no link to it either. Reach it by clicking
+your avatar (top right) and then "Affiliate program" in that menu, next to
+Organizations, Email preferences, Time zone options, API access, 2FA and
+Settings.
+
+Stable and safe to reuse: no query string, no session token in the URL, and it
+is zone-specific (EU accounts are on eu1). Signed out it answers 404, so it only
+renders for an authenticated user.
+
+Payout conditions, both required, not either: at least 100 dollars in commission,
+and that commission must come from at least three distinct referred
+organisations. The dashboard shows them as two counters, "Minimum payout" and
+"Minimum organizations", out of 100 and 3. Make's help article only states the
+money rule; the three-organisation rule is visible in the dashboard and in
+Make's public API reference for GET /api/v2/affiliate/commission-info, which
+returns minimumPayout, minimumOrganizations and availablePayoutDistinctOrgs.
+
+Affiliate link format: any Make URL with ?pc=<code> appended (Make's own welcome
+email), e.g. www.make.com/en/register?pc=roayaonline.
+
+**Zapier affiliate:** PartnerStack portal at https://dash.partnerstack.com,
+account info@futureagent.net, referral link https://try.zapier.com/1c5vmpes22dp
+(one hundred dollars per referral, paid after the customer stays 35 days,
+monthly).
+
+**CustomGPT.ai affiliate:** link is https://customgpt.ai/?fpr=roaya81, approved
+March 2026, 15 to 20 percent for two years.

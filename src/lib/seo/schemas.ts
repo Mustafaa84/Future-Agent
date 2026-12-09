@@ -105,6 +105,13 @@ interface ProductSchema {
   }
   dateModified?: string
   featureList?: string[]
+  aggregateRating?: {
+    '@type': string
+    ratingValue: number
+    reviewCount: number
+    bestRating: number
+    worstRating: number
+  }
 }
 
 // Product/Tool Schema Generator
@@ -118,6 +125,7 @@ export function generateProductSchema({
   availability = 'InStock',
   features = [],
   dateModified,
+  aggregateRating,
 }: {
   name: string
   description: string
@@ -128,6 +136,8 @@ export function generateProductSchema({
   availability?: string
   features?: string[]
   dateModified?: string
+  // Pass this only when the site really has enough approved ratings to average.
+  aggregateRating?: { ratingValue: number; reviewCount: number }
 }): ProductSchema {
   const schema: ProductSchema = {
     '@context': 'https://schema.org',
@@ -155,6 +165,16 @@ export function generateProductSchema({
 
   if (features.length > 0) {
     schema.featureList = features
+  }
+
+  if (aggregateRating && aggregateRating.reviewCount > 0) {
+    schema.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: aggregateRating.ratingValue,
+      reviewCount: aggregateRating.reviewCount,
+      bestRating: 5,
+      worstRating: 1,
+    }
   }
 
   return schema

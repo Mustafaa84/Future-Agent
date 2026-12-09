@@ -1,4 +1,5 @@
 import { supabase, fetchWithRetry, withRetry } from '@/lib/supabase'
+import { summarizeRatings, type RatingSummary } from '@/lib/ratings'
 
 // Resilient category fetching with cache-friendly sorting
 export async function fetchCategories() {
@@ -32,6 +33,36 @@ export async function fetchPublishedTools() {
             .order('rating', { ascending: false }),
         [] // Fallback
     )
+}
+
+// Approved-review averages for the directory grid.
+//
+// Built from tool_comments rows the visitor can actually see, so the grid and
+// the tool page can never disagree, and a tool with too few reviews simply has
+// no entry here.
+export async function fetchRatingSummaries(): Promise<Record<string, RatingSummary>> {
+    const rows = await fetchWithRetry(
+        async () => await supabase
+            .from('tool_comments')
+            .select('tool_id, rating')
+            .eq('approved', true),
+        [] as { tool_id: string; rating: number | null }[]
+    )
+
+    const grouped: Record<string, (number | null)[]> = {}
+    for (const row of (rows as { tool_id: string; rating: number | null }[])) {
+        if (!row?.tool_id) continue
+        grouped[row.tool_id] = grouped[row.tool_id] || []
+        grouped[row.tool_id].push(row.rating)
+    }
+
+    const summaries: Record<string, RatingSummary> = {}
+    for (const [toolId, ratings] of Object.entries(grouped)) {
+        const summary = summarizeRatings(ratings)
+        if (summary) summaries[toolId] = summary
+    }
+
+    return summaries
 }
 
 // Resilient tool fetching by slug

@@ -27,6 +27,8 @@ interface ToolsClientProps {
   initialQuery?: string
   preselectSlug?: string
   compareMode?: boolean
+  // Only tools with enough approved reviews appear here.
+  ratingSummaries?: Record<string, { average: number; count: number }>
 }
 
 function ToolsContent({
@@ -36,6 +38,7 @@ function ToolsContent({
   initialQuery = '',
   preselectSlug = '',
   compareMode = false,
+  ratingSummaries = {},
 }: ToolsClientProps) {
   // Determine if initialCategory is a name OR a slug (best to use slug)
   // But for backward compatibility with existing Server Components, we find the slug if name is passed
@@ -324,6 +327,12 @@ function ToolsContent({
                     }`}>
                     {tool.name}
                   </span>
+                  {ratingSummaries[tool.id] && (
+                    <span className="flex items-center gap-1 text-xs font-bold text-slate-300">
+                      <span className="text-yellow-400" aria-hidden>★</span>
+                      {ratingSummaries[tool.id].average.toFixed(1)}
+                    </span>
+                  )}
                   <div className="pointer-events-auto">
                     <Link
                       href={`/tools/category/${initialCategories.find(c => c.name === tool.category)?.slug || tool.category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')}`}

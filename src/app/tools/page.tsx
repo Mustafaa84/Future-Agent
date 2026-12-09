@@ -1,4 +1,4 @@
-import { fetchPublishedTools, fetchCategories } from '@/lib/data-fetching'
+import { fetchPublishedTools, fetchCategories, fetchRatingSummaries } from '@/lib/data-fetching'
 import ToolsClient from './ToolsClient'
 
 export const metadata = {
@@ -16,9 +16,10 @@ function firstValue(value: string | string[] | undefined): string {
 
 export default async function ToolsDirectoryPage({ searchParams }: ToolsDirectoryPageProps) {
   const params = await searchParams
-  const [tools, categories] = await Promise.all([
+  const [tools, categories, ratingSummaries] = await Promise.all([
     fetchPublishedTools(),
-    fetchCategories().then(cats => cats.filter(c => c.slug !== 'comparisons'))
+    fetchCategories().then(cats => cats.filter(c => c.slug !== 'comparisons')),
+    fetchRatingSummaries()
   ])
 
   // Query params are read here, on the server, so the grid is part of the
@@ -30,6 +31,7 @@ export default async function ToolsDirectoryPage({ searchParams }: ToolsDirector
       initialQuery={firstValue(params.q)}
       preselectSlug={firstValue(params.preselect)}
       compareMode={firstValue(params.compare) === 'true'}
+      ratingSummaries={ratingSummaries}
     />
   )
 }

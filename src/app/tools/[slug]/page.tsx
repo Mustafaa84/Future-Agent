@@ -20,6 +20,7 @@ import Breadcrumbs from '@/components/SEO/Breadcrumbs'
 
 const EmailOptInClient = dynamic(() => import('@/components/EmailOptInClient'))
 import CommentsSection from '@/components/CommentsSection'
+import { summarizeRatings, formatAverage } from '@/lib/ratings'
 import FAQAccordion from '@/components/FAQAccordion'
 
 interface PageParams {
@@ -333,6 +334,12 @@ export default async function ToolPage({ params }: PageProps) {
   }
   const reviewData = reviewDataRes.data
   const comments = commentsRes.data
+
+  // Only approved reviews reach this list, and the average stays hidden until
+  // there are enough of them to be worth showing.
+  const ratingSummary = summarizeRatings(
+    ((comments as { rating: number | null }[] | null) ?? []).map((comment) => comment.rating)
+  )
   const integrations = integrationsRes.data
   const categorySlug = categoryDataRes.data?.slug
 
@@ -368,6 +375,10 @@ export default async function ToolPage({ params }: PageProps) {
     features: (features as FeatureRecord[] | null)?.map((f) => f.title) || [],
     // Same field the "Last Reviewed" tile reads, so the two cannot disagree.
     dateModified: tool.published_date ? new Date(tool.published_date).toISOString() : undefined,
+    // Only when the average is real: no hand-set rating, no review_count fallback.
+    aggregateRating: ratingSummary
+      ? { ratingValue: ratingSummary.average, reviewCount: ratingSummary.count }
+      : undefined,
   })
 
   const faqSchema =
@@ -415,6 +426,14 @@ export default async function ToolPage({ params }: PageProps) {
                       <h1 className="text-4xl md:text-5xl font-black text-white italic tracking-tight">
                         {tool.name}
                       </h1>
+                      {ratingSummary && (
+                        <div className="flex items-center gap-1.5 pb-1">
+                          <span className="text-yellow-400 text-xl leading-none" aria-hidden>★</span>
+                          <span className="text-xl font-bold text-white">
+                            {formatAverage(ratingSummary.average)}
+                          </span>
+                        </div>
+                      )}
                     </div>
 
                     <p className="text-xl text-slate-400 font-medium mb-6">

@@ -28,7 +28,8 @@ export default function CommentsSection({
   const [formData, setFormData] = useState({
     author_name: '',
     author_email: '',
-    rating: 5,
+    // Starts empty so a review can only carry a rating the visitor chose.
+    rating: 0,
     comment_text: '',
   })
   const [loading, setLoading] = useState(false)
@@ -40,6 +41,12 @@ export default function CommentsSection({
     setLoading(true)
     setError('')
     setSuccess(false)
+
+    if (formData.rating < 1 || formData.rating > 5) {
+      setError('Please pick a star rating before submitting')
+      setLoading(false)
+      return
+    }
 
     if (formData.comment_text.length < 10) {
       setError('Comment must be at least 10 characters long')
@@ -84,7 +91,7 @@ export default function CommentsSection({
       setFormData({
         author_name: '',
         author_email: '',
-        rating: 5,
+        rating: 0,
         comment_text: '',
       })
       setSuccess(true)
@@ -187,7 +194,9 @@ export default function CommentsSection({
                   </button>
                 ))}
                 <span className="ml-2 text-slate-400 self-center text-sm">
-                  {formData.rating} {formData.rating === 1 ? 'star' : 'stars'}
+                  {formData.rating === 0
+                    ? 'Pick 1-5 stars'
+                    : `${formData.rating} ${formData.rating === 1 ? 'star' : 'stars'}`}
                 </span>
               </div>
             </div>

@@ -145,8 +145,25 @@ export async function POST(request: NextRequest) {
       created_at: new Date().toISOString(),
     };
 
-    // Rating is standard for both now based on schema check
-    insertData.rating = body.rating !== undefined ? body.rating : 5;
+    // A tool review has to carry the rating the visitor actually picked:
+    // tool_comments.rating has no default, and filling in a 5 would put stars on
+    // the page that nobody gave. Blog comments may legitimately have no rating,
+    // so there we store only a valid one instead of inventing a 5.
+    if (body.tool_id) {
+      const rating = Number(body.rating)
+      if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        return NextResponse.json(
+          { error: 'A rating from 1 to 5 stars is required' },
+          { status: 400 }
+        )
+      }
+      insertData.rating = rating
+    } else if (body.rating !== undefined && body.rating !== null) {
+      const rating = Number(body.rating)
+      if (Number.isInteger(rating) && rating >= 1 && rating <= 5) {
+        insertData.rating = rating
+      }
+    }
 
     const { data, error } = await adminAuthClient
       .from(tableName)

@@ -14,9 +14,11 @@ interface Comment {
     // For tool comments
     tool_id?: string
     tool_name?: string
+    tool_slug?: string
     // For blog comments
     post_id?: string
     post_title?: string
+    post_slug?: string
 }
 
 type CommentTab = 'pending' | 'approved' | 'all'
@@ -57,7 +59,7 @@ export default function CommentsAdminPage() {
                 approved,
                 created_at,
                 post_id,
-                blog_posts(title)
+                blog_posts(title, slug)
             `)
             .order('created_at', { ascending: false })
 
@@ -71,17 +73,17 @@ export default function CommentsAdminPage() {
         }
 
         // 3. Manually fetch tool names if we have tool comments
-        let toolMap: Record<string, string> = {}
+        let toolMap: Record<string, { name: string; slug: string }> = {}
         if (toolComments && toolComments.length > 0) {
             const toolIds = Array.from(new Set(toolComments.map(c => c.tool_id)))
             const { data: tools } = await supabase
                 .from('ai_tools')
-                .select('id, name')
+                .select('id, name, slug')
                 .in('id', toolIds)
 
             if (tools) {
                 tools.forEach(t => {
-                    toolMap[t.id] = t.name
+                    toolMap[t.id] = { name: t.name, slug: t.slug }
                 })
             }
         }
@@ -96,7 +98,8 @@ export default function CommentsAdminPage() {
             approved: c.approved,
             created_at: c.created_at,
             tool_id: c.tool_id,
-            tool_name: toolMap[c.tool_id] || 'Unknown Tool',
+            tool_name: toolMap[c.tool_id]?.name || 'Unknown Tool',
+            tool_slug: toolMap[c.tool_id]?.slug,
         }))
 
         const formattedBlogComments: Comment[] = (blogComments || []).map((c) => {
@@ -114,6 +117,8 @@ export default function CommentsAdminPage() {
                 post_id: c.post_id,
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 post_title: (postData as any)?.title || 'Unknown Post',
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                post_slug: (postData as any)?.slug,
             }
         })
 
@@ -130,7 +135,40 @@ export default function CommentsAdminPage() {
         fetchComments()
     }, [fetchComments])
 
-    const handleApprove = async (commentId: string) => {
+    // The tool and blog pages are cached for an hour, so a moderation action has
+    // to clear that page or the change stays invisible until the cache expires.
+    const revalidateForComment = async (comment: Comment) => {
+        const paths = comment.tool_slug
+            ? [`/tools/${comment.tool_slug}`]
+            : comment.post_slug
+                ? [`/blog/${comment.post_slug}`]
+                : []
+        if (paths.length === 0) return
+
+        try {
+            const { data } = await supabase.auth.getSession()
+            const token = data.session?.access_token
+            if (!token) return
+
+            const response = await fetch('/api/revalidate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({ paths }),
+            })
+
+            if (!response.ok) {
+                console.error('Revalidate failed:', response.status, await response.text())
+            }
+        } catch (err) {
+            console.error('Revalidate error:', err)
+        }
+    }
+
+    const handleApprove = async (comment: Comment) => {
+        const commentId = comment.id
         setActionLoading(commentId)
 
         const [type, id] = commentId.split('_')
@@ -149,14 +187,16 @@ export default function CommentsAdminPage() {
             setComments(prev =>
                 prev.map(c => c.id === commentId ? { ...c, approved: true } : c)
             )
+            await revalidateForComment(comment)
         }
 
         setActionLoading(null)
     }
 
-    const handleReject = async (commentId: string) => {
+    const handleReject = async (comment: Comment) => {
         if (!confirm('Are you sure you want to delete this comment?')) return
 
+        const commentId = comment.id
         setActionLoading(commentId)
 
         const [type, id] = commentId.split('_')
@@ -173,12 +213,14 @@ export default function CommentsAdminPage() {
         } else {
             // Remove from local state
             setComments(prev => prev.filter(c => c.id !== commentId))
+            await revalidateForComment(comment)
         }
 
         setActionLoading(null)
     }
 
-    const handleUnapprove = async (commentId: string) => {
+    const handleUnapprove = async (comment: Comment) => {
+        const commentId = comment.id
         setActionLoading(commentId)
 
         const [type, id] = commentId.split('_')
@@ -196,6 +238,7 @@ export default function CommentsAdminPage() {
             setComments(prev =>
                 prev.map(c => c.id === commentId ? { ...c, approved: false } : c)
             )
+            await revalidateForComment(comment)
         }
 
         setActionLoading(null)
@@ -347,14 +390,14 @@ export default function CommentsAdminPage() {
                                 {!comment.approved ? (
                                     <>
                                         <button
-                                            onClick={() => handleApprove(comment.id)}
+                                            onClick={() => handleApprove(comment)}
                                             disabled={actionLoading === comment.id}
                                             className="px-4 py-2 bg-green-600 hover:bg-green-500 disabled:bg-slate-700 text-white font-semibold rounded-lg transition-colors"
                                         >
                                             {actionLoading === comment.id ? 'Processing...' : '✓ Approve'}
                                         </button>
                                         <button
-                                            onClick={() => handleReject(comment.id)}
+                                            onClick={() => handleReject(comment)}
                                             disabled={actionLoading === comment.id}
                                             className="px-4 py-2 bg-red-600 hover:bg-red-500 disabled:bg-slate-700 text-white font-semibold rounded-lg transition-colors"
                                         >
@@ -364,14 +407,14 @@ export default function CommentsAdminPage() {
                                 ) : (
                                     <>
                                         <button
-                                            onClick={() => handleUnapprove(comment.id)}
+                                            onClick={() => handleUnapprove(comment)}
                                             disabled={actionLoading === comment.id}
                                             className="px-4 py-2 bg-yellow-600 hover:bg-yellow-500 disabled:bg-slate-700 text-white font-semibold rounded-lg transition-colors"
                                         >
                                             {actionLoading === comment.id ? 'Processing...' : '↩ Unapprove'}
                                         </button>
                                         <button
-                                            onClick={() => handleReject(comment.id)}
+                                            onClick={() => handleReject(comment)}
                                             disabled={actionLoading === comment.id}
                                             className="px-4 py-2 bg-red-600 hover:bg-red-500 disabled:bg-slate-700 text-white font-semibold rounded-lg transition-colors"
                                         >

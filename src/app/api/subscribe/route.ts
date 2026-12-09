@@ -1,13 +1,13 @@
 import { createAdminClient } from '@/lib/supabase'
 import { NextRequest, NextResponse } from 'next/server'
-import { applyRateLimit, RateLimitPresets, addRateLimitHeaders } from '@/lib/rate-limit'
+import { checkRateLimit, RateLimitPresets, tooManyRequests, withRateLimitHeaders } from '@/lib/rate-limit'
 
 export async function POST(request: NextRequest) {
     try {
-        // ✅ SECURITY: Apply rate limiting - 5 requests per hour
-        const rateLimitResponse = applyRateLimit(request, RateLimitPresets.SUBSCRIBE);
-        if (rateLimitResponse) {
-            return rateLimitResponse; // Return 429 if rate limited
+        // ✅ SECURITY: Shared rate limit - 5 requests per hour per client IP
+        const limit = await checkRateLimit('subscribe', request, RateLimitPresets.SUBSCRIBE)
+        if (!limit.allowed) {
+            return tooManyRequests(limit)
         }
 
         // quizData is accepted for compatibility with /quiz but there is no
@@ -154,8 +154,10 @@ export async function POST(request: NextRequest) {
 
         // ✅ Add rate limit headers to response
         const recorded = dbWrite !== 'failed' || mailerlite === 'ok'
-        const response = NextResponse.json({ success: recorded, dbWrite, mailerlite, recorded });
-        return addRateLimitHeaders(response, request, RateLimitPresets.SUBSCRIBE);
+        return withRateLimitHeaders(
+            NextResponse.json({ success: recorded, dbWrite, mailerlite, recorded }),
+            limit
+        );
 
     } catch (e) {
         console.error('API Error:', e)

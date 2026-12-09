@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { applyRateLimit, RateLimitPresets, addRateLimitHeaders } from '@/lib/rate-limit';
+import { checkRateLimit, RateLimitPresets, tooManyRequests, withRateLimitHeaders } from '@/lib/rate-limit';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -16,10 +16,10 @@ function escapeHtml(str: string): string {
 
 export async function POST(request: NextRequest) {
   try {
-    // ✅ SECURITY: Apply rate limiting - 3 requests per 5 minutes
-    const rateLimitResponse = applyRateLimit(request, RateLimitPresets.CONTACT_FORM);
-    if (rateLimitResponse) {
-      return rateLimitResponse; // Return 429 if rate limited
+    // ✅ SECURITY: Shared rate limit - 3 requests per 5 minutes per client IP
+    const limit = await checkRateLimit('contact', request, RateLimitPresets.CONTACT_FORM);
+    if (!limit.allowed) {
+      return tooManyRequests(limit);
     }
 
     const { name, email, subject, message } = await request.json();
@@ -76,11 +76,13 @@ export async function POST(request: NextRequest) {
     });
 
     // ✅ Add rate limit headers to response
-    const response = NextResponse.json(
-      { success: true, message: 'Message sent successfully' },
-      { status: 200 }
+    return withRateLimitHeaders(
+      NextResponse.json(
+        { success: true, message: 'Message sent successfully' },
+        { status: 200 }
+      ),
+      limit
     );
-    return addRateLimitHeaders(response, request, RateLimitPresets.CONTACT_FORM);
   } catch (error) {
     console.error('Contact form error:', error);
     return NextResponse.json(

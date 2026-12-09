@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { createHash } from 'crypto';
-import { applyRateLimit, RateLimitPresets, addRateLimitHeaders } from '@/lib/rate-limit';
+import { checkRateLimit, RateLimitPresets, tooManyRequests, withRateLimitHeaders, getClientIp } from '@/lib/rate-limit';
 
 /**
  * Hash IP address for privacy compliance (GDPR)
@@ -14,17 +14,17 @@ function hashIP(ip: string): string {
 
 export async function POST(request: NextRequest) {
     try {
-        // ✅ SECURITY: Apply rate limiting - 100 requests per minute
-        const rateLimitResponse = applyRateLimit(request, RateLimitPresets.ANALYTICS);
-        if (rateLimitResponse) {
-            return rateLimitResponse;
+        // ✅ SECURITY: Shared rate limit - 100 requests per minute per client IP
+        const limit = await checkRateLimit('analytics', request, RateLimitPresets.ANALYTICS);
+        if (!limit.allowed) {
+            return tooManyRequests(limit);
         }
 
         const { path, referrer } = await request.json();
         const userAgent = request.headers.get('user-agent');
 
         // ✅ GDPR Compliant: Hash IP address instead of storing raw IP
-        const rawIP = request.headers.get('x-forwarded-for') || 'unknown';
+        const rawIP = getClientIp(request);
         const hashedIP = hashIP(rawIP);
 
         const { error } = await supabase.from('page_views').insert({
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
 
         if (error) throw error;
 
-        return NextResponse.json({ success: true });
+        return withRateLimitHeaders(NextResponse.json({ success: true }), limit);
     } catch (error) {
         console.error('Analytics Error:', error);
         return NextResponse.json({ error: 'Failed to record view' }, { status: 500 });

@@ -1,9 +1,23 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { isAdminUser } from '@/lib/admin-access'
+import { ADMIN_TOKEN_COOKIE } from '@/lib/admin-cookie'
+
+// Middleware refuses /admin without this cookie, and the admin layout is what
+// normally keeps it fresh. On the login page the layout is not the one running
+// the check, so the page sets the cookie itself before sending the owner in.
+// It also re-syncs an existing session: a cookie that expired after an hour
+// idle would otherwise bounce a signed-in owner back to this form.
+function syncTokenCookie(accessToken: string | undefined) {
+  if (accessToken) {
+    document.cookie = `${ADMIN_TOKEN_COOKIE}=${accessToken}; path=/; max-age=3600; SameSite=Lax; Secure`
+  } else {
+    document.cookie = `${ADMIN_TOKEN_COOKIE}=; path=/; max-age=0; SameSite=Lax; Secure`
+  }
+}
 
 export default function AdminLoginPage() {
   const router = useRouter()
@@ -11,6 +25,19 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    const restore = async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession()
+      if (session && isAdminUser(session.user)) {
+        syncTokenCookie(session.access_token)
+        router.replace('/admin/tools')
+      }
+    }
+    void restore()
+  }, [router])
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -34,6 +61,7 @@ export default function AdminLoginPage() {
       }
 
       // Login successful
+      syncTokenCookie(data.session?.access_token)
       router.push('/admin/tools')
       router.refresh()
     } catch (err) {

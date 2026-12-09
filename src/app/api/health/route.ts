@@ -1,68 +1,77 @@
-import { NextResponse } from 'next/server'
-import { createAdminClient } from '@/lib/supabase'
+import { NextRequest, NextResponse } from 'next/server'
+import { createAdminClient, createServerClient } from '@/lib/supabase'
+import { isAdminUser } from '@/lib/admin-access'
+import { ADMIN_TOKEN_COOKIE } from '@/lib/admin-cookie'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
-interface HealthStatus {
-    status: 'healthy' | 'degraded' | 'unhealthy'
-    timestamp: string
-    checks: {
-        database: {
-            status: 'ok' | 'error'
-            responseTimeMs: number
-            error?: string
-        }
+// The health check reports on the database with the service-role client, so it
+// is owner-only. Before this, anyone could read the raw Postgres error text and
+// the build's version string from it.
+async function isOwner(request: NextRequest): Promise<boolean> {
+    const authorization = request.headers.get('authorization') || ''
+    let token = authorization.toLowerCase().startsWith('bearer ')
+        ? authorization.slice(7).trim()
+        : ''
+    if (!token) {
+        token = request.cookies.get(ADMIN_TOKEN_COOKIE)?.value || ''
     }
-    version: string
+    if (!token) return false
+
+    const supabase = createServerClient()
+    const { data, error } = await supabase.auth.getUser(token)
+    if (error || !data?.user) return false
+    return isAdminUser(data.user)
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+    if (!(await isOwner(request))) {
+        return NextResponse.json(
+            { error: 'Unauthorized' },
+            { status: 401, headers: { 'Cache-Control': 'no-store' } }
+        )
+    }
+
     const startTime = Date.now()
     const supabase = createAdminClient()
 
-    let dbStatus: 'ok' | 'error' = 'error'
-    let dbError: string | undefined
-    let dbResponseTime = 0
+    let databaseOk = false
+    let databaseError: string | undefined
+    let responseTimeMs = 0
 
     try {
         const dbStart = Date.now()
         const { error } = await supabase
             .from('categories')
             .select('*', { count: 'exact', head: true })
-
-        dbResponseTime = Date.now() - dbStart
+        responseTimeMs = Date.now() - dbStart
 
         if (error) {
-            dbError = error.message
+            databaseError = error.message
         } else {
-            dbStatus = 'ok'
+            databaseOk = true
         }
-    } catch (err) {
-        dbError = err instanceof Error ? err.message : 'Unknown database error'
-        dbResponseTime = Date.now() - startTime
+    } catch (error) {
+        databaseError = error instanceof Error ? error.message : 'Database check failed'
+        responseTimeMs = Date.now() - startTime
     }
 
-    const overallStatus: 'healthy' | 'degraded' | 'unhealthy' =
-        dbStatus === 'ok' ? 'healthy' : 'unhealthy'
-
-    const health: HealthStatus = {
-        status: overallStatus,
-        timestamp: new Date().toISOString(),
-        checks: {
-            database: {
-                status: dbStatus,
-                responseTimeMs: dbResponseTime,
-                ...(dbError && { error: dbError }),
+    return NextResponse.json(
+        {
+            status: databaseOk ? 'healthy' : 'unhealthy',
+            timestamp: new Date().toISOString(),
+            checks: {
+                database: {
+                    status: databaseOk ? 'ok' : 'error',
+                    responseTimeMs,
+                    ...(databaseError ? { error: databaseError } : {}),
+                },
             },
         },
-        version: process.env.npm_package_version || '1.0.0',
-    }
-
-    return NextResponse.json(health, {
-        status: overallStatus === 'healthy' ? 200 : 503,
-        headers: {
-            'Cache-Control': 'no-store, no-cache, must-revalidate',
-        },
-    })
+        {
+            status: databaseOk ? 200 : 503,
+            headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate' },
+        }
+    )
 }

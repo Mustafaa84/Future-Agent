@@ -7,6 +7,17 @@ import { logAffiliateEvent, logError } from '@/lib/error-logger'
 // recorded in affiliate_clicks, the same table as successful clicks, with
 // tool_id null and a prefixed tool_slug so they can never be counted as clicks.
 // Prefixes: "redirect_fail:" for a person, "redirect_fail_bot:" for a crawler.
+// The visitor's real address. Behind Cloudflare, x-forwarded-for holds the
+// Cloudflare edge, which is why every stored click IP was an AS13335 address
+// and no traffic analysis was possible. CF-Connecting-IP is the client.
+function clientIp(headers: Headers) {
+  const cf = headers.get('cf-connecting-ip')?.trim()
+  if (cf) return cf
+  const real = headers.get('x-real-ip')?.trim()
+  if (real) return real
+  return (headers.get('x-forwarded-for') || '').split(',')[0].trim()
+}
+
 const BOT_UA =
   /bot|crawl|spider|slurp|curl\/|wget|python-|headless|preview|facebookexternalhit|monitor|uptime/i
 
@@ -22,7 +33,7 @@ async function logRedirectFailure(
     const { error } = await supabase.from('affiliate_clicks').insert({
       tool_id: null,
       tool_slug: `${prefix}${slug}`,
-      user_ip: headers.get('x-forwarded-for') || headers.get('x-real-ip') || '',
+      user_ip: clientIp(headers),
       user_agent: userAgent,
       referrer: headers.get('referer') || '',
     })
@@ -109,7 +120,7 @@ export async function GET(
 
   // Log click (non-blocking with retry)
   const headers = req.headers
-  const userIp = headers.get('x-forwarded-for') || headers.get('x-real-ip') || ''
+  const userIp = clientIp(headers)
   const userAgent = headers.get('user-agent') || ''
   const referrer = headers.get('referer') || ''
 

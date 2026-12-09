@@ -523,12 +523,15 @@ export default async function ToolPage({ params }: PageProps) {
           const hasFree = !!freePlan
           // The editor's own wording wins when set, so the tile and the verdict describe the same product.
           const startingPrice = tool.starting_price?.trim() || (firstPaid ? `$${firstPaid.price}/${firstPaid.period}` : null)
-          // A free plan whose label is a sentence ("included with X") is more useful than "Yes — available".
+          // The free plan's own label says more than "Yes — available" whenever it carries a condition
+          // (self-hosted only, a task allowance, included with a paid plan). A bare "Free" says nothing.
+          const freeLabel = freePlan?.price_label?.trim() || ''
+          const freeLabelIsBare = !freeLabel || /^(\$0|free|free forever)$/i.test(freeLabel)
           const freeTierValue = !hasFree
             ? 'No free plan'
-            : freePlan?.price_label && !/^free/i.test(freePlan.price_label)
-              ? freePlan.price_label
-              : 'Yes — available'
+            : freeLabelIsBare
+              ? 'Yes — available'
+              : freeLabel
           const glanceItems = [
             { icon: '💰', label: 'Starting Price', value: startingPrice || 'Free' },
             { icon: '🆓', label: 'Free Tier', value: freeTierValue },

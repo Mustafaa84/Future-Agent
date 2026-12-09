@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "node scripts/check-routes.mjs && next build",
+    "build": "node scripts/check-routes.mjs && node scripts/check-data.mjs --allow-skip && next build",
     "start": "next start",
     "lint": "next lint",
     "migrate": "tsx scripts/migrate-data.ts"

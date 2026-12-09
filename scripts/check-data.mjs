@@ -18,6 +18,13 @@
 const URL_BASE = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL
 const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
 if (!URL_BASE || !KEY) {
+  // In a build we pass --allow-skip: the key is not always exposed to the
+  // build step, and a missing key must not look like a data problem. Everywhere
+  // else the checks stay strict.
+  if (process.argv.includes('--allow-skip')) {
+    console.warn('data check skipped: NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not in this environment')
+    process.exit(0)
+  }
   console.error('NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required')
   process.exit(1)
 }

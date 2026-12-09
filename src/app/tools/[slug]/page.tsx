@@ -148,6 +148,7 @@ interface ToolRow {
   tags: string[] | string | null
   workflow_steps: string[] | null
   review_intro: string | null
+  starting_price: string | null
 }
 
 interface PageProps {
@@ -517,11 +518,20 @@ export default async function ToolPage({ params }: PageProps) {
         {/* ── At a Glance Strip ─────────────────────────────────────── */}
         {(pricingPlans && pricingPlans.length > 0) && (() => {
           const firstPaid = (pricingPlans as PricingPlanRecord[]).find(p => p.price !== null && p.price > 0)
-          const hasFree = (pricingPlans as PricingPlanRecord[]).some(p => p.price === 0 || p.price === null)
-          const startingPrice = firstPaid ? `$${firstPaid.price}/${firstPaid.period}` : null
+          // A plan with no published price is a quote, not a free tier.
+          const freePlan = (pricingPlans as PricingPlanRecord[]).find(p => p.price === 0)
+          const hasFree = !!freePlan
+          // The editor's own wording wins when set, so the tile and the verdict describe the same product.
+          const startingPrice = tool.starting_price?.trim() || (firstPaid ? `$${firstPaid.price}/${firstPaid.period}` : null)
+          // A free plan whose label is a sentence ("included with X") is more useful than "Yes — available".
+          const freeTierValue = !hasFree
+            ? 'No free plan'
+            : freePlan?.price_label && !/^free/i.test(freePlan.price_label)
+              ? freePlan.price_label
+              : 'Yes — available'
           const glanceItems = [
             { icon: '💰', label: 'Starting Price', value: startingPrice || 'Free' },
-            { icon: '🆓', label: 'Free Tier', value: hasFree ? 'Yes — available' : 'No free plan' },
+            { icon: '🆓', label: 'Free Tier', value: freeTierValue },
             { icon: '📂', label: 'Category', value: tool.category || '—' },
             {
               // Plain calendar outline, no numeral: the stock calendar emoji prints "17" on its face,

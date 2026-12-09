@@ -38,9 +38,11 @@ export async function GET(request: NextRequest) {
     const idField = toolId ? 'tool_id' : 'post_id'
     const idValue = toolId || postId
 
+    // Public columns only. The reviewer's email is never sent to the browser,
+    // and the public database role has no read grant on it either.
     const { data: comments, error } = await supabase
       .from(tableName)
-      .select('*')
+      .select('id, author_name, comment_text, rating, created_at')
       .eq(idField, idValue)
       .eq('approved', true) // Only show approved
       .order('created_at', { ascending: false })

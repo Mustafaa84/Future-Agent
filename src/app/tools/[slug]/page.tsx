@@ -294,7 +294,14 @@ export default async function ToolPage({ params }: PageProps) {
     supabase.from('tool_alternatives').select('*').eq('tool_id', tool.id).order('sort_order', { ascending: true }),
     supabase.from('tool_comparisons').select('*').eq('tool_id', tool.id).order('sort_order', { ascending: true }),
     supabase.from('tool_reviews').select('id, intro').eq('tool_id', tool.id).maybeSingle<{ id: string; intro: string | null }>(),
-    supabase.from('tool_comments').select('*').eq('tool_id', tool.id).eq('approved', true).order('created_at', { ascending: false }),
+    // Only the columns a visitor is meant to see: the reviewer's email stays
+    // server-side, and the public database role has no read grant on it.
+    supabase
+      .from('tool_comments')
+      .select('id, tool_id, author_name, rating, comment_text, approved, created_at')
+      .eq('tool_id', tool.id)
+      .eq('approved', true)
+      .order('created_at', { ascending: false }),
     supabase.from('tool_integrations').select('*').eq('tool_id', tool.id).order('sort_order', { ascending: true }),
     supabase.from('categories').select('slug').eq('name', tool.category).maybeSingle<{ slug: string }>(),
   ])

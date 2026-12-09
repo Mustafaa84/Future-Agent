@@ -197,7 +197,7 @@ export default function Footer() {
             <h3 className="text-sm font-bold text-white mb-4">Resources</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/about" className="text-slate-400 hover:text-cyan-400 transition">
+                <Link href="/reviews" className="text-slate-400 hover:text-cyan-400 transition">
                   About
                 </Link>
               </li>

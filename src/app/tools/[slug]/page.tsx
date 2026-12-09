@@ -23,6 +23,40 @@ import CommentsSection from '@/components/CommentsSection'
 import { summarizeRatings, formatAverage } from '@/lib/ratings'
 import FAQAccordion from '@/components/FAQAccordion'
 
+// Review copy is stored as plain text with blank lines between paragraphs.
+// Split it here so the writing keeps its shape instead of collapsing into one
+// block, and give a closing "Verdict:" line its own emphasis.
+function ReviewParagraphs({
+  text,
+  className,
+  verdictClassName,
+}: {
+  text: string
+  className: string
+  verdictClassName?: string
+}) {
+  const blocks = text
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+
+  return (
+    <>
+      {blocks.map((block, i) => {
+        const isVerdict = /^verdict:/i.test(block)
+        return (
+          <p
+            key={i}
+            className={`${className}${i > 0 ? ' mt-4' : ''}${isVerdict && verdictClassName ? ` ${verdictClassName}` : ''}`}
+          >
+            {block}
+          </p>
+        )
+      })}
+    </>
+  )
+}
+
 interface PageParams {
   slug: string
 }
@@ -545,9 +579,11 @@ export default async function ToolPage({ params }: PageProps) {
                           <span className="text-[10px] font-black uppercase tracking-[0.2em] text-cyan-400">Expert Verdict</span>
                           <div className="flex-1 h-px bg-cyan-500/20" />
                         </div>
-                        <p className="text-base leading-relaxed text-slate-300 font-medium">
-                          {tool.review_intro}
-                        </p>
+                        <ReviewParagraphs
+                          text={tool.review_intro}
+                          className="text-base leading-relaxed text-slate-300 font-medium"
+                          verdictClassName="text-cyan-300 font-bold"
+                        />
                       </div>
                     </div>
                   </div>
@@ -641,9 +677,10 @@ export default async function ToolPage({ params }: PageProps) {
                               </div>
                             )}
 
-                            <p className="text-base leading-loose text-slate-300 group-hover:text-slate-200 transition-colors">
-                              {section.content}
-                            </p>
+                            <ReviewParagraphs
+                              text={section.content}
+                              className="text-base leading-loose text-slate-300 group-hover:text-slate-200 transition-colors"
+                            />
                           </div>
                         </div>
                       </div>

@@ -257,6 +257,16 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
             <p>© {new Date().getFullYear()} Future Agent. All rights reserved.</p>
 
+            <p className="text-slate-500">
+              Also on{' '}
+              <a href="https://twelve.tools" className="text-slate-400 hover:text-cyan-400 transition">Twelve Tools</a>
+              {', '}
+              <a href="https://fazier.com" className="text-slate-400 hover:text-cyan-400 transition">Fazier</a>
+              {' and '}
+              <a href="https://www.toolpilot.ai" className="text-slate-400 hover:text-cyan-400 transition">ToolPilot</a>
+              .
+            </p>
+
             <button
               onClick={scrollToTop}
               className="flex items-center gap-1 text-slate-400 hover:text-cyan-400 transition group"

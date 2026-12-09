@@ -1,0 +1,22 @@
+{
+  "note": "Every tool URL that has been public. check-data.mjs fails if one of these stops resolving and has no redirect.",
+  "slugs": {
+    "bolt-new": "published tool page",
+    "chatgpt": "published tool page",
+    "claude-ai": "published tool page",
+    "cursor": "renamed to grok-build on 2026-12-09; 301 in next.config.ts",
+    "customgpt-ai": "alias of customgptai; 301 in next.config.ts",
+    "customgptai": "published tool page",
+    "github-copilot": "published tool page",
+    "google-gemini": "published tool page",
+    "grok-build": "published tool page",
+    "lovable": "published tool page",
+    "make-com": "published tool page",
+    "meta-ai": "published tool page",
+    "microsoft-copilot": "published tool page",
+    "n8n": "published tool page",
+    "open-claw": "published tool page",
+    "perplexity-ai": "published tool page",
+    "zapier": "published tool page"
+  }
+}

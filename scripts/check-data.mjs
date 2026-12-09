@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readFileSync } from 'node:fs'
 /**
  * Content and pricing data checks.
  *
@@ -106,6 +107,21 @@ for (const post of postsWithContent) {
     if (!toolSlugs.has(slug)) {
       failures.push(`post ${post.slug}: links to ${href}, which is not a tool page`)
     }
+  }
+}
+
+// 5. A URL that has been public must keep resolving: either the tool still has
+// that slug, or next.config.ts redirects it. This is the pin. The Cursor page
+// became Grok Build and the old URL only survived because a redirect was added
+// by hand; nothing would have caught it if that had been forgotten.
+const liveSlugs = JSON.parse(readFileSync(new URL('./live-slugs.json', import.meta.url), 'utf8')).slugs
+const nextConfig = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8')
+const redirectSources = new Set(
+  [...nextConfig.matchAll(/source:\s*['"]\/tools\/([a-z0-9-]+)['"]/g)].map((m) => m[1])
+)
+for (const slug of Object.keys(liveSlugs)) {
+  if (!toolSlugs.has(slug) && !redirectSources.has(slug)) {
+    failures.push(`/tools/${slug} was public and now resolves to nothing: restore the slug or add a redirect in next.config.ts`)
   }
 }
 

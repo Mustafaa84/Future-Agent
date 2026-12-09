@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import ToolAvatar from '@/components/ToolAvatar'
 import {
+  fitLabel,
   scoreTools,
   type Answers,
   type QuizComparison,
@@ -232,7 +233,7 @@ export default function QuizClient({ tools, comparisons }: QuizClientProps) {
                   <div className="text-5xl mb-4">✨</div>
                   <h2 className="text-3xl font-bold text-white mb-2">Your Best Matches</h2>
                   <p className="text-slate-400">
-                    Ranked on your four answers from the {tools.length} tools we have reviewed, not on user ratings.{' '}
+                    Ordered by how well each tool fits your four answers, from the {tools.length} tools we have reviewed. No user ratings are involved.{' '}
                     <Link href="/how-we-review" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-4">
                       How we review
                     </Link>
@@ -248,11 +249,6 @@ export default function QuizClient({ tools, comparisons }: QuizClientProps) {
                           idx === 0 ? 'bg-slate-800/40 border-cyan-500/60 ring-1 ring-cyan-500/20' : 'bg-slate-900/40 border-slate-800'
                         }`}
                       >
-                        {idx === 0 && (
-                          <div className="absolute -top-3 left-6 px-3 py-1 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-[10px] font-bold text-white uppercase tracking-wider">
-                            Best Match
-                          </div>
-                        )}
                         <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                           <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-2xl flex-shrink-0 overflow-hidden">
                             <div className="w-8 h-8">
@@ -268,7 +264,17 @@ export default function QuizClient({ tools, comparisons }: QuizClientProps) {
                           <div className="flex-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-2 mb-1">
                               <h3 className="text-xl font-bold text-white">{rec.tool.name}</h3>
-                              <span className="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold">{rec.matchPct}% Match</span>
+                              <span
+                                className={`px-2 py-0.5 rounded-md border text-xs font-bold ${
+                                  idx === 0
+                                    ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400'
+                                    : idx === 1
+                                      ? 'bg-blue-500/10 border-blue-500/30 text-blue-300'
+                                      : 'bg-slate-700/30 border-slate-600/50 text-slate-300'
+                                }`}
+                              >
+                                {fitLabel(idx)}
+                              </span>
                             </div>
                             {rec.tool.tagline && <p className="text-slate-300 text-sm mb-2 line-clamp-1">{rec.tool.tagline}</p>}
                             <div className="flex flex-wrap gap-2 mb-3">

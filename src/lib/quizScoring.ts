@@ -6,7 +6,7 @@
 //
 // The point weights are unchanged from the original hand-written table:
 // goal up to 50, budget up to 25, experience up to 15, priority up to 10.
-// The percentage is still 40 + score clamped to 55-98.
+// The score orders the results; it is never shown as a percentage.
 
 export type QuizTool = {
   id: string
@@ -33,9 +33,14 @@ export type Answers = {
 export type Recommendation = {
   tool: QuizTool
   score: number
-  matchPct: number
   reasons: string[]
 }
+
+// Rank labels by position in the scored order. No measured percentage is shown,
+// because the score is a points table, not a probability.
+export const FIT_LABELS = ['Best fit', 'Strong fit', 'Good fit'] as const
+
+export const fitLabel = (index: number) => FIT_LABELS[index] ?? 'Also a fit'
 
 export type QuizComparison = {
   postSlug: string
@@ -264,12 +269,9 @@ export function scoreTools(tools: QuizTool[], answers: Answers): Recommendation[
       const priorityText = priorityReason(tool, answers.priority, priority)
       if (priorityText) reasons.push(priorityText)
 
-      const matchPct = score <= 0 ? 0 : Math.max(55, Math.min(98, 40 + score))
-
       return {
         tool,
         score,
-        matchPct,
         reasons: reasons
           .sort((a, b) => b.points - a.points)
           .map((reason) => reason.text)

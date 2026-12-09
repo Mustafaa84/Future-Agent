@@ -23,7 +23,10 @@ export async function GET(
         .from('affiliate_links')
         .select('target_url, tool_id')
         .eq('slug', slug)
-        .single()
+        // maybeSingle, not single: a missing row must fall through to the tool
+        // lookup below, and single() throws on zero rows, which sent every
+        // unknown slug straight to a 404 before the fallback could run.
+        .maybeSingle()
 
       if (error) throw new Error(error.message)
       return data

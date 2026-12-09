@@ -555,7 +555,8 @@ export default async function ToolPage({ params }: PageProps) {
                       <span className="text-2xl flex-shrink-0">{item.icon}</span>
                       <div className="min-w-0">
                         <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{item.label}</div>
-                        <div className="text-sm font-bold text-white truncate">{item.value}</div>
+                        {/* Long values (a dated price, a sentence about the free tier) wrap instead of losing their tail. */}
+                        <div className="text-sm font-bold text-white leading-snug">{item.value}</div>
                       </div>
                     </div>
                   ))}

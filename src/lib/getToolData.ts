@@ -28,20 +28,19 @@ interface AiToolRow {
   published: boolean | null
 }
 
-type QuizTool = Pick<
-  AiToolRow,
-  | 'id'
-  | 'name'
-  | 'slug'
-  | 'category'
-  | 'rating'
-  | 'review_count'
-  | 'logo'
-  | 'published'
-  | 'tags'
-> & {
+export type QuizToolRow = {
+  id: string
+  name: string
+  slug: string
+  logo: string | null
+  tagline: string | null
+  category: string | null
+  tags: string[]
   pricing_model: string | null
   starting_price: string | number | null
+  free_trial: boolean | null
+  website_url: string | null
+  affiliate_slug: string | null
 }
 
 function parseField(field: JsonLike): unknown[] {
@@ -184,65 +183,118 @@ export async function getToolData(slug: string) {
   }
 }
 
-export async function getPublishedToolsForQuiz() {
+export async function getPublishedToolsForQuiz(): Promise<QuizToolRow[]> {
+  // The quiz reads whatever is published. Nothing here lists tool slugs, so a
+  // tool published in the admin enters the quiz with no code change.
   const { data, error } = await supabase
     .from('ai_tools')
-    .select(
-      `
-      id,
-      name,
-      slug,
-      category,
-      rating,
-      review_count,
-      logo,
-      tagline,
-      published,
-      tags,
-      pricing_model,
-      starting_price,
-      free_trial
-    `,
-    )
+    .select('id, name, slug, category, logo, tagline, published, tags, pricing_model, starting_price, free_trial, website_url')
     .eq('published', true)
-    .order('rating', { ascending: false })
+    .order('name', { ascending: true })
 
   if (error || !data) {
     console.error('Error loading published tools for quiz:', error)
     return []
   }
 
-  // Fetch affiliate link status for revenue optimization
-  // NOTE: Works with demo data now, will auto-improve when real affiliate links are added
-  const toolIds = data.map(t => t.id)
+  const toolIds = data.map((tool) => tool.id)
   const { data: affiliateData } = await supabase
     .from('affiliate_links')
-    .select('tool_id')
+    .select('tool_id, slug')
     .in('tool_id', toolIds)
 
-  const affiliateToolIds = new Set(affiliateData?.map(a => a.tool_id) || [])
+  const affiliateSlugs = new Map<string, string>()
+  for (const link of affiliateData || []) {
+    if (link.tool_id && link.slug) affiliateSlugs.set(link.tool_id, link.slug)
+  }
 
   return data.map((tool) => {
-    const typedTool = tool as QuizTool
-    const rawTags = typedTool.tags
-    let tags: unknown[] = []
-
+    const rawTags = (tool as { tags?: JsonLike }).tags
+    let parsedTags: string[] = []
     if (typeof rawTags === 'string') {
       try {
         const parsed = JSON.parse(rawTags) as unknown
-        tags = Array.isArray(parsed) ? parsed : []
+        parsedTags = Array.isArray(parsed) ? parsed.map(String) : []
       } catch {
-        tags = []
+        parsedTags = []
       }
     } else if (Array.isArray(rawTags)) {
-      tags = rawTags
+      parsedTags = rawTags.map(String)
     }
 
     return {
-      ...typedTool,
-      tags,
-      has_affiliate_link: affiliateToolIds.has(tool.id), // NEW: Revenue optimization flag
-      // TODO: Add commission_rate once populated in affiliate_links table
+      id: tool.id,
+      name: tool.name,
+      slug: tool.slug,
+      logo: tool.logo ?? null,
+      tagline: tool.tagline ?? null,
+      category: tool.category ?? null,
+      tags: parsedTags,
+      pricing_model: tool.pricing_model ?? null,
+      starting_price: tool.starting_price ?? null,
+      free_trial: tool.free_trial ?? null,
+      website_url: tool.website_url ?? null,
+      affiliate_slug: affiliateSlugs.get(tool.id) ?? null,
     }
   })
+}
+
+// Comparison posts live in blog_posts with a JSON block the blog template reads.
+// We pull the pair out here so the quiz can offer "Compare with X" without a
+// second hardcoded list.
+export type QuizComparison = {
+  postSlug: string
+  title: string
+  toolSlug: string
+  otherSlug: string
+  otherName: string
+}
+
+export async function getQuizComparisons(): Promise<QuizComparison[]> {
+  const { data, error } = await supabase
+    .from('blog_posts')
+    .select('slug, title, content')
+    .eq('category_slug', 'comparisons')
+
+  if (error || !data) {
+    console.error('Error loading comparison posts for quiz:', error)
+    return []
+  }
+
+  const pairs: QuizComparison[] = []
+
+  for (const post of data) {
+    const content = String(post.content || '')
+    const match = content.match(/comparison-data[^>]*>([\s\S]*?)<\/script>/)
+    if (!match) continue
+
+    try {
+      const parsed = JSON.parse(match[1]) as {
+        toolA?: { slug?: string; name?: string }
+        toolB?: { slug?: string; name?: string }
+      }
+      const a = parsed.toolA
+      const b = parsed.toolB
+      if (!a?.slug || !b?.slug) continue
+
+      pairs.push({
+        postSlug: post.slug,
+        title: post.title || `${a.name} vs ${b.name}`,
+        toolSlug: a.slug,
+        otherSlug: b.slug,
+        otherName: b.name || b.slug,
+      })
+      pairs.push({
+        postSlug: post.slug,
+        title: post.title || `${a.name} vs ${b.name}`,
+        toolSlug: b.slug,
+        otherSlug: a.slug,
+        otherName: a.name || a.slug,
+      })
+    } catch {
+      continue
+    }
+  }
+
+  return pairs
 }

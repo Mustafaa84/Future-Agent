@@ -1,4 +1,4 @@
-import { getPublishedToolsForQuiz } from '@/lib/getToolData'
+import { getPublishedToolsForQuiz, getQuizComparisons } from '@/lib/getToolData'
 import QuizClient from './QuizClient'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
@@ -31,7 +31,10 @@ export const metadata = {
 }
 
 export default async function QuizPage() {
-  const tools = await getPublishedToolsForQuiz()
+  const [tools, comparisons] = await Promise.all([
+    getPublishedToolsForQuiz(),
+    getQuizComparisons(),
+  ])
 
-  return <QuizClient tools={tools} />
+  return <QuizClient tools={tools} comparisons={comparisons} />
 }

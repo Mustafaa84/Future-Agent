@@ -3,117 +3,21 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import ToolAvatar from '@/components/ToolAvatar'
-
-export type QuizTool = {
-  id: string
-  slug: string
-  name: string
-  logo?: string | null
-  tagline?: string | null
-  category: string | null
-  pricing_model?: string | null
-  starting_price?: string | number | null
-  free_trial?: boolean | null
-}
+import {
+  scoreTools,
+  type Answers,
+  type QuizComparison,
+  type QuizTool,
+} from '@/lib/quizScoring'
 
 interface QuizClientProps {
   tools: QuizTool[]
-}
-
-type Answers = {
-  goal: string
-  budget: string
-  experience: string
-  priority: string
+  comparisons: QuizComparison[]
 }
 
 const TOTAL_STEPS = 4
 
-function scoreTools(tools: QuizTool[], answers: Answers) {
-  return tools
-    .map((tool) => {
-      const cat = (tool.category || '').toLowerCase()
-      const pricing = (tool.pricing_model || '').toLowerCase()
-      const startPrice = String(tool.starting_price || '').toLowerCase()
-      const hasFree = tool.free_trial || pricing.includes('free') || startPrice.includes('free') || startPrice === '0'
-      let score = 0
-      const reasons: string[] = []
-
-      // 1. GOAL → CATEGORY match (50 pts max)
-      const catScores: Record<string, Record<string, number>> = {
-        research:    { 'research agents': 50, 'automation agents': 10, 'code agents': 5 },
-        content:     { 'research agents': 50, 'automation agents': 10, 'code agents': 5 },
-        coding:      { 'code agents': 50, 'research agents': 20, 'automation agents': 5 },
-        automation:  { 'automation agents': 50, 'research agents': 10, 'code agents': 10 },
-        marketing:   { 'research agents': 40, 'automation agents': 30, 'code agents': 10 },
-        productivity:{ 'automation agents': 50, 'research agents': 30, 'code agents': 10 },
-      }
-
-      const catScore = (catScores[answers.goal] || {})[cat] || 0
-      score += catScore
-
-      if (catScore >= 50) {
-        const labels: Record<string, string> = {
-          research: 'deep research', content: 'writing and content',
-          coding: 'software development', automation: 'workflow automation',
-          marketing: 'marketing', productivity: 'productivity',
-        }
-        reasons.push(`Top pick for ${labels[answers.goal] || answers.goal}`)
-      } else if (catScore >= 20) {
-        reasons.push('Strong support for your use case')
-      }
-
-      // 2. BUDGET match (25 pts max)
-      const priceNum = parseFloat(startPrice.replace(/[^0-9.]/g, '')) || 0
-      if (answers.budget === 'free') {
-        if (hasFree) { score += 25; reasons.push('Free plan available — no credit card needed') }
-        else score -= 15
-      } else if (answers.budget === 'low') {
-        if (hasFree || priceNum <= 30) { score += 25; reasons.push('Fits your budget comfortably') }
-        else if (priceNum <= 60) score += 10
-      } else if (answers.budget === 'medium') {
-        score += 20
-      } else if (answers.budget === 'high') {
-        score += 15
-        if (cat.includes('automation') || cat.includes('code')) { score += 10; reasons.push('Scales well at higher budget tiers') }
-      }
-
-      // 3. EXPERIENCE match (15 pts max)
-      const easyTools = ['chatgpt', 'claude-ai', 'google-gemini', 'meta-ai', 'perplexity-ai', 'zapier', 'make-com']
-      const advancedTools = ['n8n', 'cursor', 'github-copilot', 'lovable', 'open-claw']
-      if (answers.experience === 'beginner') {
-        if (easyTools.includes(tool.slug)) { score += 15; reasons.push('Beginner-friendly, no technical setup required') }
-        else if (advancedTools.includes(tool.slug)) score -= 5
-      } else if (answers.experience === 'intermediate') {
-        score += 10
-      } else if (answers.experience === 'advanced') {
-        if (advancedTools.includes(tool.slug)) { score += 15; reasons.push('Built for technical users who want full control') }
-        else score += 5
-      }
-
-      // 4. PRIORITY boost (10 pts max)
-      const priorityMap: Record<string, Record<string, number>> = {
-        ease:         { chatgpt: 10, 'claude-ai': 10, 'google-gemini': 8, 'meta-ai': 8, 'perplexity-ai': 8, zapier: 10, 'make-com': 8 },
-        power:        { n8n: 10, cursor: 10, 'claude-ai': 8, 'github-copilot': 8, 'open-claw': 8, lovable: 7 },
-        free:         { chatgpt: 8, 'claude-ai': 8, 'google-gemini': 10, 'meta-ai': 10, 'perplexity-ai': 8, 'make-com': 8, cursor: 8, n8n: 10, 'open-claw': 10 },
-        integrations: { zapier: 10, 'make-com': 10, n8n: 9, chatgpt: 5, 'claude-ai': 5 },
-      }
-      const priorityBoost = (priorityMap[answers.priority] || {})[tool.slug] || 0
-      score += priorityBoost
-      if (priorityBoost >= 9) {
-        const pLabels: Record<string, string> = { ease: 'ease of use', power: 'power and flexibility', free: 'free access', integrations: 'app integrations' }
-        reasons.push(`One of the best for ${pLabels[answers.priority] || answers.priority}`)
-      }
-
-      const matchPct = score <= 0 ? 0 : Math.max(55, Math.min(98, 40 + score))
-      return { tool, score, matchPct, reasons: reasons.slice(0, 2) }
-    })
-    .filter(r => r.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
-}
-
-export default function QuizClient({ tools }: QuizClientProps) {
+export default function QuizClient({ tools, comparisons }: QuizClientProps) {
   const [step, setStep] = useState(1)
   const [answers, setAnswers] = useState<Answers>({ goal: '', budget: '', experience: '', priority: '' })
   const [isAnimating, setIsAnimating] = useState(false)
@@ -155,11 +59,19 @@ export default function QuizClient({ tools }: QuizClientProps) {
 
   const recommendations = showResults ? scoreTools(tools, answers) : []
 
+  const tryHref = (tool: QuizTool) => {
+    if (tool.affiliate_slug) return `/go/${tool.affiliate_slug}`
+    if (tool.website_url) return tool.website_url
+    return null
+  }
+
+  const comparisonsFor = (slug: string) => comparisons.filter((comparison) => comparison.toolSlug === slug)
+
   const questions = [
     {
       key: 'goal' as keyof Answers, icon: '🎯',
       title: 'What do you mainly want AI to help with?',
-      subtitle: "We'll match you to tools built specifically for this.",
+      subtitle: 'We currently review research, automation and code agents, so writing, marketing and productivity answers match to those.',
       options: [
         { value: 'research',    label: 'Research & Analysis',   desc: 'Find info, summarise, answer questions' },
         { value: 'content',     label: 'Writing & Content',     desc: 'Blog posts, copy, emails, social' },
@@ -297,7 +209,12 @@ export default function QuizClient({ tools }: QuizClientProps) {
                 <div className="text-center mb-10">
                   <div className="text-5xl mb-4">✨</div>
                   <h2 className="text-3xl font-bold text-white mb-2">Your Best Matches</h2>
-                  <p className="text-slate-400">Based on your answers, here are the best tools from our reviewed directory.</p>
+                  <p className="text-slate-400">
+                    Ranked on your four answers from the {tools.length} tools we have reviewed, not on user ratings.{' '}
+                    <Link href="/how-we-review" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-4">
+                      How we review
+                    </Link>
+                  </p>
                 </div>
 
                 {recommendations.length > 0 ? (
@@ -345,12 +262,33 @@ export default function QuizClient({ tools }: QuizClientProps) {
                                 ))}
                               </ul>
                             )}
-                            <Link
-                              href={`/tools/${rec.tool.slug}`}
-                              className="mt-4 inline-flex w-full sm:w-auto items-center justify-center px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:border-cyan-500 text-white text-sm font-bold transition-all border border-slate-700"
-                            >
-                              Read Review →
-                            </Link>
+                            <div className="mt-4 flex flex-wrap items-center gap-2">
+                              <Link
+                                href={`/tools/${rec.tool.slug}`}
+                                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:border-cyan-500 text-white text-sm font-bold transition-all border border-slate-700"
+                              >
+                                Read Review →
+                              </Link>
+                              {tryHref(rec.tool) && (
+                                <a
+                                  href={tryHref(rec.tool) as string}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold transition-all"
+                                >
+                                  Try {rec.tool.name} ↗
+                                </a>
+                              )}
+                              {comparisonsFor(rec.tool.slug).slice(0, 1).map((comparison) => (
+                                <Link
+                                  key={comparison.postSlug}
+                                  href={`/blog/${comparison.postSlug}`}
+                                  className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:text-white hover:border-cyan-500 text-sm transition-all"
+                                >
+                                  Compare with {comparison.otherName}
+                                </Link>
+                              ))}
+                            </div>
                           </div>
                         </div>
                       </div>

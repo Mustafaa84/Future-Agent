@@ -260,10 +260,6 @@ export default function Footer() {
             <p className="text-slate-500">
               Also on{' '}
               <a href="https://twelve.tools" className="text-slate-400 hover:text-cyan-400 transition">Twelve Tools</a>
-              {', '}
-              <a href="https://fazier.com" className="text-slate-400 hover:text-cyan-400 transition">Fazier</a>
-              {' and '}
-              <a href="https://www.toolpilot.ai" className="text-slate-400 hover:text-cyan-400 transition">ToolPilot</a>
               .
             </p>
 

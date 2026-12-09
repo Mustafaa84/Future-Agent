@@ -21,6 +21,7 @@ import Breadcrumbs from '@/components/SEO/Breadcrumbs'
 const EmailOptInClient = dynamic(() => import('@/components/EmailOptInClient'))
 import CommentsSection from '@/components/CommentsSection'
 import { summarizeRatings, formatAverage } from '@/lib/ratings'
+import { previewImagePath } from '@/lib/previewImage'
 import FAQAccordion from '@/components/FAQAccordion'
 
 // Review copy is stored as plain text with blank lines between paragraphs.
@@ -213,11 +214,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const url = `${siteUrl}/tools/${tool.slug}`
   const ogImage = tool.og_image?.trim()
+  // The preview file is a static asset with a one-year immutable cache, so a
+  // URL that once answered 404 stays 404 at the edge long after the file
+  // exists (that is exactly what happened to n8n, chatgpt and zapier). The
+  // version segment gives every future change of that file a fresh URL.
   const image = ogImage
     ? ogImage.startsWith('http')
       ? ogImage
       : `${siteUrl}${ogImage}`
-    : `${siteUrl}/images/tools/${tool.slug}.jpg`
+    : `${siteUrl}${previewImagePath(tool.slug)}`
 
   return {
     title,
@@ -404,7 +409,7 @@ export default async function ToolPage({ params }: PageProps) {
   const productSchema = generateProductSchema({
     name: tool.name,
     description: tool.description ?? '',
-    image: `${siteUrl}/images/tools/${slug}.jpg`,
+    image: `${siteUrl}${previewImagePath(slug)}`,
     url: toolUrl,
     price: (pricingPlans as PricingPlanRecord[] | null)?.[0]?.price ?? undefined,
     features: (features as FeatureRecord[] | null)?.map((f) => f.title) || [],

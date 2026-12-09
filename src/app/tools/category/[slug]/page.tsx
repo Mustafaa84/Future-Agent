@@ -35,7 +35,7 @@ async function getTools() {
         .select('*')
         .eq('published', true)
         .order('published_date', { ascending: false })
-        .order('rating', { ascending: false })
+        .order('name', { ascending: true })
 
     if (error) {
         console.error('Error fetching tools:', error)

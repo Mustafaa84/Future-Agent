@@ -483,7 +483,7 @@ export default function ToolForm({ mode, toolId }: ToolFormProps) {
                   <input
                     type="number"
                     name="rating"
-                    defaultValue={t.rating || 4.5}
+                    defaultValue={t.rating ?? 0}
                     step="0.1"
                     min="0"
                     max="5"

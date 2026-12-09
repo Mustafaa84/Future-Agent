@@ -68,7 +68,8 @@ export default async function TagPage({
     .select('id, name, slug, tagline, rating, logo, description, category, tags')
     .eq('published', true)
     .contains('tags', [slug]) // PostgreSQL array contains operator
-    .order('rating', { ascending: false })
+    .order('published_date', { ascending: false })
+    .order('name', { ascending: true })
 
   if (error) {
     console.error('Error fetching tools by tag:', error)

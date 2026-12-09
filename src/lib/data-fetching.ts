@@ -104,7 +104,8 @@ export async function fetchFeaturedTools() {
             .eq('published', true)
             .or(`published_date.is.null,published_date.lte.${new Date().toISOString()}`)
             .gte('published_date', thirtyDaysAgo)
-            .order('rating', { ascending: false })
+            .order('published_date', { ascending: false })
+            .order('name', { ascending: true })
             .limit(3),
         []
     )
@@ -118,8 +119,8 @@ export async function fetchFeaturedTools() {
             .select('id, name, slug, logo, tagline, category, rating')
             .eq('published', true)
             .or(`published_date.is.null,published_date.lte.${new Date().toISOString()}`)
-            .order('rating', { ascending: false })
             .order('published_date', { ascending: false })
+            .order('name', { ascending: true })
             .limit(3),
         []
     )

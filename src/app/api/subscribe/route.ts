@@ -56,6 +56,9 @@ export async function POST(request: NextRequest) {
         }
 
         let dbWrite: 'created' | 'skipped_existing' | 'failed' = 'skipped_existing'
+        // What actually happened, so the caller does not report success for a
+        // signup that was recorded nowhere.
+        let mailerlite: 'ok' | 'failed' | 'skipped' = 'skipped'
         let subscriberRowId: string | null = existing?.id ?? null
 
         if (existing) {
@@ -112,12 +115,17 @@ export async function POST(request: NextRequest) {
                 })
 
                 if (!mlResponse.ok) {
+                    mailerlite = 'failed'
                     const errorText = await mlResponse.text()
                     console.error(
                         '[SUBSCRIBE][MAILERLITE_FAILED] MailerLite rejected the subscriber',
                         { status: mlResponse.status, body: errorText.slice(0, 500), email }
                     )
-                } else if (subscriberRowId) {
+                } else {
+                    mailerlite = 'ok'
+                }
+
+                if (mlResponse.ok && subscriberRowId) {
                     // Keep the two systems linked when MailerLite hands back its id.
                     const mlBody = await mlResponse.json().catch(() => null)
                     const mlId = mlBody?.data?.id
@@ -139,12 +147,14 @@ export async function POST(request: NextRequest) {
                     }
                 }
             } catch (mlError) {
+                mailerlite = 'failed'
                 console.error('MailerLite Exception:', mlError)
             }
         }
 
         // ✅ Add rate limit headers to response
-        const response = NextResponse.json({ success: true, dbWrite });
+        const recorded = dbWrite !== 'failed' || mailerlite === 'ok'
+        const response = NextResponse.json({ success: recorded, dbWrite, mailerlite, recorded });
         return addRateLimitHeaders(response, request, RateLimitPresets.SUBSCRIBE);
 
     } catch (e) {

@@ -23,7 +23,8 @@ export default function QuizClient({ tools, comparisons }: QuizClientProps) {
   const [isAnimating, setIsAnimating] = useState(false)
   const [showResults, setShowResults] = useState(false)
   const [email, setEmail] = useState('')
-  const [emailSent, setEmailSent] = useState(false)
+  const [emailStatus, setEmailStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [emailError, setEmailError] = useState('')
 
   const handleSelect = (key: keyof Answers, value: string) => {
     const updated = { ...answers, [key]: value }
@@ -46,15 +47,36 @@ export default function QuizClient({ tools, comparisons }: QuizClientProps) {
 
   const reset = () => {
     setAnswers({ goal: '', budget: '', experience: '', priority: '' })
-    setStep(1); setShowResults(false); setEmail(''); setEmailSent(false); setIsAnimating(false)
+    setStep(1); setShowResults(false); setEmail(''); setEmailStatus('idle'); setEmailError(''); setIsAnimating(false)
   }
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setEmailStatus('sending')
+    setEmailError('')
     try {
-      await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, source: 'quiz', quizData: answers }) })
-    } catch { /* silent */ }
-    setEmailSent(true)
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source: 'quiz' }),
+      })
+      const result = await response.json().catch(() => null)
+      // The route only reports success when the address was actually stored,
+      // either in the subscriber table or in MailerLite.
+      if (!response.ok || !result?.recorded) {
+        setEmailStatus('error')
+        setEmailError(
+          response.status === 429
+            ? 'Too many signups from this connection. Try again in an hour.'
+            : 'That did not go through. Check the address and try again.',
+        )
+        return
+      }
+      setEmailStatus('sent')
+    } catch {
+      setEmailStatus('error')
+      setEmailError('That did not go through. Check your connection and try again.')
+    }
   }
 
   const recommendations = showResults ? scoreTools(tools, answers) : []
@@ -302,21 +324,26 @@ export default function QuizClient({ tools, comparisons }: QuizClientProps) {
                 )}
 
                 {/* Optional email — shown AFTER results */}
-                {recommendations.length > 0 && !emailSent && (
+                {recommendations.length > 0 && emailStatus !== 'sent' && (
                   <div className="mt-8 p-6 rounded-2xl bg-slate-800/40 border border-slate-700">
-                    <h3 className="text-white font-semibold mb-1">📬 Get your results by email</h3>
-                    <p className="text-slate-400 text-sm mb-4">We will also notify you as we add new tools that match your profile. No spam, unsubscribe anytime.</p>
+                    <h3 className="text-white font-semibold mb-1">📬 Get new reviews by email</h3>
+                    <p className="text-slate-400 text-sm mb-4">We will add you to our list and email you when a new tool review goes up. No spam, unsubscribe anytime.</p>
                     <form onSubmit={handleEmailSubmit} className="flex flex-col sm:flex-row gap-3">
                       <input type="email" placeholder="your@email.com" value={email} onChange={e => setEmail(e.target.value)}
                         className="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-500 text-white outline-none transition text-sm placeholder-slate-600" required />
-                      <button type="submit" className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold transition">Send</button>
+                      <button type="submit" disabled={emailStatus === 'sending'} className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 disabled:opacity-60 text-white text-sm font-bold transition">
+                        {emailStatus === 'sending' ? 'Sending…' : 'Sign up'}
+                      </button>
                     </form>
+                    {emailStatus === 'error' && (
+                      <p className="mt-3 text-sm text-red-300">{emailError}</p>
+                    )}
                   </div>
                 )}
 
-                {emailSent && (
+                {emailStatus === 'sent' && (
                   <div className="mt-8 p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-center">
-                    <p className="text-cyan-300 font-semibold">✅ Done! Check your inbox.</p>
+                    <p className="text-cyan-300 font-semibold">✅ You are on the list. We will email you when a new review goes up.</p>
                   </div>
                 )}
 

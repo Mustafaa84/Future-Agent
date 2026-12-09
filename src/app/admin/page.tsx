@@ -37,9 +37,9 @@ export default async function AdminDashboard() {
     totalVisitorsRes,
     visitorsThisWeekRes,
   ] = await Promise.all([
-    withRetry(async () => await supabase.from('affiliate_clicks').select('*', { count: 'exact', head: true })),
-    withRetry(async () => await supabase.from('affiliate_clicks').select('*', { count: 'exact', head: true }).gte('created_at', sevenDaysAgo.toISOString())),
-    withRetry(async () => await supabase.from('affiliate_clicks').select('*', { count: 'exact', head: true }).gte('created_at', startOfMonth.toISOString())),
+    withRetry(async () => await supabase.from('affiliate_clicks').select('*', { count: 'exact', head: true }).not('tool_id', 'is', null)),
+    withRetry(async () => await supabase.from('affiliate_clicks').select('*', { count: 'exact', head: true }).not('tool_id', 'is', null).gte('created_at', sevenDaysAgo.toISOString())),
+    withRetry(async () => await supabase.from('affiliate_clicks').select('*', { count: 'exact', head: true }).not('tool_id', 'is', null).gte('created_at', startOfMonth.toISOString())),
     withRetry(async () => await supabase.from('page_views').select('*', { count: 'exact', head: true })),
     withRetry(async () => await supabase.from('page_views').select('*', { count: 'exact', head: true }).gte('created_at', sevenDaysAgo.toISOString())),
   ])
@@ -118,6 +118,8 @@ export default async function AdminDashboard() {
   const { data: allClicks } = await supabase
     .from('affiliate_clicks')
     .select('tool_slug, created_at')
+    // Failed redirects are stored here too, with a null tool_id; they are not clicks.
+    .not('tool_id', 'is', null)
     .gte('created_at', startOfMonth.toISOString()) // This month only
 
   const clicksByTool: Record<string, number> = {}

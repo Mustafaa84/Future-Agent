@@ -60,6 +60,8 @@ export default async function AffiliateLinksPage({ searchParams }: AffiliateLink
   const { data: clickRows, error: clickStatsError } = await supabase
     .from('affiliate_clicks')
     .select('tool_id, created_at')
+    // Failed redirects live in this table with a null tool_id; they are not clicks.
+    .not('tool_id', 'is', null)
 
   if (clickStatsError) {
     console.error('Error loading affiliate clicks stats:', clickStatsError)

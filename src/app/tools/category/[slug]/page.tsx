@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 export const dynamic = 'force-dynamic'
 import ToolsClient from '../../ToolsClient'
+import { categoriesWithPublishedTools, categoryHasPublishedTools } from '@/lib/category-visibility'
 import { Metadata } from 'next'
 
 interface ToolsCategoryPageProps {
@@ -61,20 +62,25 @@ async function getCategories() {
 export default async function ToolsCategoryPage({ params }: ToolsCategoryPageProps) {
     const { slug } = await params
 
-    const [tools, categories] = await Promise.all([
+    const [tools, allCategories] = await Promise.all([
         getTools(),
         getCategories()
     ])
 
-    const category = categories.find(c => c.slug === slug)
-    if (!category) {
+    const category = allCategories.find(c => c.slug === slug)
+
+    // A category with no published tool is not a category yet. Serving it as an
+    // empty grid would present a blank page as if it were browseable, so it 404s
+    // like any other unknown slug and the tabs list only categories that hold
+    // tools. It comes back on its own as soon as a tool is published into it.
+    if (!category || !categoryHasPublishedTools(category, tools)) {
         notFound()
     }
 
     return (
         <ToolsClient
             tools={tools}
-            initialCategories={categories}
+            initialCategories={categoriesWithPublishedTools(allCategories, tools)}
             initialCategory={category.slug}
         />
     )

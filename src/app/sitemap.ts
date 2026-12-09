@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { supabase } from '@/lib/supabase'
 import { tags as knownTags } from '@/lib/tags'
+import { categoriesWithPublishedTools } from '@/lib/category-visibility'
 
 // Regenerate hourly instead of freezing the file at build time.
 export const revalidate = 3600
@@ -11,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Fetch LIVE published tools
   const { data: tools } = await supabase
     .from('ai_tools')
-    .select('slug, updated_at')
+    .select('slug, updated_at, category')
     .eq('published', true)
 
   // ✅ NEW: Fetch LIVE published blog posts (Task 1 indexes make this fast!)
@@ -98,15 +99,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const { data: categories } = await supabase
     .from('categories')
-    .select('slug, created_at')
+    .select('slug, name, created_at')
 
   // ✅ NEW: Dynamic directory-specific category pages (SEO Depth!)
-  const toolCategoryPages = categories?.map((cat) => ({
+  // Only categories that hold a published tool: the rest 404 by design, and a
+  // sitemap must not point at pages that do not exist.
+  const publicToolCategories = categoriesWithPublishedTools(
+    (categories ?? []) as { slug: string; name: string; created_at?: string }[],
+    tools ?? []
+  )
+
+  const toolCategoryPages = publicToolCategories.map((cat) => ({
     url: `${siteUrl}/tools/category/${cat.slug}`,
     lastModified: new Date(cat.created_at || new Date()),
     changeFrequency: 'weekly' as const,
     priority: 0.8,
-  })) || []
+  }))
 
   const blogCategoryPages = categories?.map((cat) => ({
     url: `${siteUrl}/blog/category/${cat.slug}`,

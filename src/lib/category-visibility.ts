@@ -39,3 +39,33 @@ export function categoryHasPublishedTools(
   if (!category) return false
   return tools.some((tool) => toolMatchesCategory(tool, category))
 }
+
+export interface PostLike {
+  category?: string | null
+  category_slug?: string | null
+}
+
+function postMatchesCategory(post: PostLike, category: CategoryLike): boolean {
+  const slug = (post.category_slug || '').trim()
+  const name = (post.category || '').trim()
+  if (slug && slug === category.slug) return true
+  return Boolean(name) && name === category.name
+}
+
+/** The blog categories that at least one live published post is filed under. */
+export function categoriesWithPublishedPosts<C extends CategoryLike>(
+  categories: C[],
+  posts: PostLike[]
+): C[] {
+  return categories.filter((category) =>
+    posts.some((post) => postMatchesCategory(post, category))
+  )
+}
+
+export function categoryHasPublishedPosts(
+  category: CategoryLike | undefined,
+  posts: PostLike[]
+): boolean {
+  if (!category) return false
+  return posts.some((post) => postMatchesCategory(post, category))
+}

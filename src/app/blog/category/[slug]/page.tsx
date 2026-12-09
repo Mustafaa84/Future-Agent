@@ -6,6 +6,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import BlogCard from '@/components/blog/BlogCard'
+import { categoriesWithPublishedPosts, categoryHasPublishedPosts } from '@/lib/category-visibility'
 
 interface BlogCategoryPageProps {
     params: Promise<{ slug: string }>
@@ -53,12 +54,14 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
 
     if (!category) notFound()
 
-    // 2. Fetch Blog Posts for this category
+    // 2. Fetch Blog Posts for this category. The same date gate the listing
+    // uses, so a category is never empty here but full on /blog.
     const { data: posts } = await supabase
         .from('blog_posts')
         .select('*')
         .eq('published', true)
         .eq('category_slug', slug)
+        .lte('published_date', new Date().toISOString())
         .order('published_date', { ascending: false })
         .limit(100)
 
@@ -67,6 +70,26 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
         .from('categories')
         .select('name, slug, icon')
         .order('name', { ascending: true })
+
+    // 4. Which categories actually hold a live published post
+    const { data: livePostCategories } = await supabase
+        .from('blog_posts')
+        .select('category, category_slug')
+        .eq('published', true)
+        .lte('published_date', new Date().toISOString())
+
+    // A category with no live published post is not a blog category yet: it
+    // 404s like an unknown slug instead of serving a blank page, exactly as the
+    // directory's categories do. It returns by itself when a post is published
+    // into it.
+    if (!categoryHasPublishedPosts({ slug: category.slug, name: category.name }, livePostCategories || [])) {
+        notFound()
+    }
+
+    const visibleCategories = categoriesWithPublishedPosts(
+        (allCats || []) as { name: string; slug: string; icon?: string | null }[],
+        livePostCategories || []
+    )
 
     const postsWithReadingTime = (posts as BlogPost[])
         ?.map((post) => ({
@@ -119,7 +142,7 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
                         >
                             All Posts
                         </Link>
-                        {allCats?.map((cat) => (
+                        {visibleCategories.map((cat) => (
                             <Link
                                 key={cat.slug}
                                 href={`/blog/category/${cat.slug}`}

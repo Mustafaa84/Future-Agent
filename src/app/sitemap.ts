@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { supabase } from '@/lib/supabase'
 import { tags as knownTags } from '@/lib/tags'
-import { categoriesWithPublishedTools } from '@/lib/category-visibility'
+import { categoriesWithPublishedPosts, categoriesWithPublishedTools } from '@/lib/category-visibility'
 
 // Regenerate hourly instead of freezing the file at build time.
 export const revalidate = 3600
@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ✅ NEW: Fetch LIVE published blog posts (Task 1 indexes make this fast!)
   const { data: posts } = await supabase
     .from('blog_posts')
-    .select('slug, updated_at, published_date')
+    .select('slug, updated_at, published_date, category, category_slug')
     .eq('published', true)
     .lte('published_date', new Date().toISOString())  // Only live posts
     .order('published_date', { ascending: false })
@@ -116,12 +116,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }))
 
-  const blogCategoryPages = categories?.map((cat) => ({
+  // Same rule for the blog: only categories that hold a live published post,
+  // because the empty ones 404.
+  const publicBlogCategories = categoriesWithPublishedPosts(
+    (categories ?? []) as { slug: string; name: string; created_at?: string }[],
+    posts ?? []
+  )
+
+  const blogCategoryPages = publicBlogCategories.map((cat) => ({
     url: `${siteUrl}/blog/category/${cat.slug}`,
     lastModified: new Date(cat.created_at || new Date()),
     changeFrequency: 'weekly' as const,
     priority: 0.8,
-  })) || []
+  }))
 
   // ✅ NEW: Dynamic tag pages
   const { data: tags } = await supabase

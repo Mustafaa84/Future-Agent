@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import BlogCard from '@/components/blog/BlogCard'
+import { categoriesWithPublishedPosts } from '@/lib/category-visibility'
 import type { Metadata } from 'next'
 
 interface BlogPost {
@@ -78,7 +79,17 @@ export default async function BlogPage({
     .select('name, slug, icon')
     .order('name', { ascending: true })
 
-  const categories: Category[] = categoriesData || []
+  // Only categories that hold at least one live published post get a button.
+  const { data: livePostCategories } = await supabase
+    .from('blog_posts')
+    .select('category, category_slug')
+    .eq('published', true)
+    .lte('published_date', new Date().toISOString())
+
+  const categories: Category[] = categoriesWithPublishedPosts(
+    (categoriesData || []) as Category[],
+    livePostCategories || []
+  )
 
   // Icon mapper for emojis
   const getIcon = (iconName: string | null) => {

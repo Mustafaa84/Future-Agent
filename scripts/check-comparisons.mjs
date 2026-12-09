@@ -65,7 +65,8 @@ function hasVerdictSection(content) {
 async function load() {
   if (fromFile) {
     const fs = await import('node:fs/promises')
-    return JSON.parse(await fs.readFile(fromFile, 'utf8'))
+    const parsed = JSON.parse(await fs.readFile(fromFile, 'utf8'))
+    return Array.isArray(parsed) ? parsed : parsed.posts
   }
   if (!url || !key) {
     // In a build we pass --allow-skip: the key is not always exposed to the
@@ -95,8 +96,12 @@ async function load() {
   }
 }
 
+let fixtureToolDates = {}
+
 async function toolDates(slugs) {
-  if (!slugs.length || fromFile || !url || !key) return {}
+  if (!slugs.length) return {}
+  if (fromFile) return fixtureToolDates
+  if (!url || !key) return {}
   const res = await fetch(
     `${url}/rest/v1/ai_tools?select=slug,published_date&slug=in.(${slugs.join(',')})`,
     { headers: { apikey: key, Authorization: `Bearer ${key}` } }
@@ -110,6 +115,11 @@ const failures = []
 const warnings = []
 
 ;(async () => {
+  if (fromFile) {
+    const fs = await import('node:fs/promises')
+    const parsed = JSON.parse(await fs.readFile(fromFile, 'utf8'))
+    if (!Array.isArray(parsed) && parsed.toolDates) fixtureToolDates = parsed.toolDates
+  }
   const posts = await load()
   const comparisons = posts.filter(isComparisonPost)
   if (!comparisons.length) {
@@ -174,11 +184,14 @@ const warnings = []
   const dates = await toolDates([...new Set(checked.flatMap((c) => c.toolSlugs))])
   for (const c of checked) {
     if (!c.verifiedOn) continue
-    const newest = c.toolSlugs.map((s) => dates[s]).filter(Boolean).sort().pop()
-    if (newest && new Date(c.verifiedOn) < new Date(newest)) {
+    // Compare calendar days, not instants: verifiedOn is a date and
+    // published_date is a timestamp, and 2026-12-09 must not be "older than"
+    // 2026-12-09T12:00Z.
+    const newestDay = c.toolSlugs.map((s) => dates[s]).filter(Boolean).map((d) => String(d).slice(0, 10)).sort().pop()
+    if (newestDay && c.verifiedOn < newestDay) {
       c.report(
         `the verdict is dated ${c.verifiedOn} but a tool it compares was last reviewed on ` +
-          `${String(newest).slice(0, 10)}, so the card is older than the page it sits on`
+          `${newestDay}, so the card is older than the page it sits on`
       )
     }
   }

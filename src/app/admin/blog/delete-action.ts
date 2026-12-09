@@ -2,6 +2,7 @@
 
 import { createAdminClient } from '@/lib/supabase'
 import { revalidatePath } from 'next/cache'
+import { requireAdmin } from '@/lib/admin-action-guard'
 
 interface ActionResponse<T = unknown> {
     success: boolean
@@ -13,6 +14,7 @@ interface ActionResponse<T = unknown> {
 export async function deleteBlogPost(
     id: string
 ): Promise<ActionResponse<null>> {
+    await requireAdmin()
     try {
         const supabase = createAdminClient()
 

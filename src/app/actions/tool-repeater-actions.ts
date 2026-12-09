@@ -1,6 +1,7 @@
 'use server'
 
 import { createAdminClient } from '@/lib/supabase'
+import { requireAdmin } from '@/lib/admin-action-guard'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -10,6 +11,7 @@ import { createAdminClient } from '@/lib/supabase'
 // ─────────────────────────────────────────────
 
 export async function addPricingPlan(toolId: string, plan: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_pricing_plans')
@@ -21,6 +23,7 @@ export async function addPricingPlan(toolId: string, plan: any) {
 }
 
 export async function updatePricingPlan(id: string, fields: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_pricing_plans')
@@ -30,6 +33,7 @@ export async function updatePricingPlan(id: string, fields: any) {
 }
 
 export async function deletePricingPlan(id: string) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_pricing_plans')
@@ -39,6 +43,7 @@ export async function deletePricingPlan(id: string) {
 }
 
 export async function reorderPricingPlans(items: { id: string; sort_order: number }[]) {
+    await requireAdmin()
     const supabase = createAdminClient()
     await Promise.all(
         items.map((item) =>
@@ -52,6 +57,7 @@ export async function reorderPricingPlans(items: { id: string; sort_order: numbe
 // ─────────────────────────────────────────────
 
 export async function addFaq(toolId: string, faq: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_faqs')
@@ -63,6 +69,7 @@ export async function addFaq(toolId: string, faq: any) {
 }
 
 export async function updateFaq(id: string, fields: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_faqs')
@@ -72,6 +79,7 @@ export async function updateFaq(id: string, fields: any) {
 }
 
 export async function deleteFaq(id: string) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_faqs')
@@ -81,6 +89,7 @@ export async function deleteFaq(id: string) {
 }
 
 export async function reorderFaqs(items: { id: string; sort_order: number }[]) {
+    await requireAdmin()
     const supabase = createAdminClient()
     await Promise.all(
         items.map((item) =>
@@ -94,6 +103,7 @@ export async function reorderFaqs(items: { id: string; sort_order: number }[]) {
 // ─────────────────────────────────────────────
 
 export async function addAlternative(toolId: string, alt: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_alternatives')
@@ -105,6 +115,7 @@ export async function addAlternative(toolId: string, alt: any) {
 }
 
 export async function updateAlternative(id: string, fields: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_alternatives')
@@ -114,6 +125,7 @@ export async function updateAlternative(id: string, fields: any) {
 }
 
 export async function deleteAlternative(id: string) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_alternatives')
@@ -123,6 +135,7 @@ export async function deleteAlternative(id: string) {
 }
 
 export async function reorderAlternatives(items: { id: string; sort_order: number }[]) {
+    await requireAdmin()
     const supabase = createAdminClient()
     await Promise.all(
         items.map((item) =>
@@ -136,6 +149,7 @@ export async function reorderAlternatives(items: { id: string; sort_order: numbe
 // ─────────────────────────────────────────────
 
 export async function addComparisonRow(toolId: string, row: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_comparisons')
@@ -147,6 +161,7 @@ export async function addComparisonRow(toolId: string, row: any) {
 }
 
 export async function updateComparisonRow(id: string, fields: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_comparisons')
@@ -156,6 +171,7 @@ export async function updateComparisonRow(id: string, fields: any) {
 }
 
 export async function deleteComparisonRow(id: string) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_comparisons')
@@ -165,6 +181,7 @@ export async function deleteComparisonRow(id: string) {
 }
 
 export async function reorderComparisonRows(items: { id: string; sort_order: number }[]) {
+    await requireAdmin()
     const supabase = createAdminClient()
     await Promise.all(
         items.map((item) =>
@@ -178,6 +195,7 @@ export async function reorderComparisonRows(items: { id: string; sort_order: num
 // ─────────────────────────────────────────────
 
 export async function addIntegration(toolId: string, integration: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_integrations')
@@ -189,6 +207,7 @@ export async function addIntegration(toolId: string, integration: any) {
 }
 
 export async function updateIntegration(id: string, fields: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_integrations')
@@ -198,6 +217,7 @@ export async function updateIntegration(id: string, fields: any) {
 }
 
 export async function deleteIntegration(id: string) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_integrations')
@@ -207,6 +227,7 @@ export async function deleteIntegration(id: string) {
 }
 
 export async function reorderIntegrations(items: { id: string; sort_order: number }[]) {
+    await requireAdmin()
     const supabase = createAdminClient()
     await Promise.all(
         items.map((item) =>
@@ -220,6 +241,7 @@ export async function reorderIntegrations(items: { id: string; sort_order: numbe
 // ─────────────────────────────────────────────
 
 export async function addFeature(toolId: string, feature: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_features')
@@ -231,6 +253,7 @@ export async function addFeature(toolId: string, feature: any) {
 }
 
 export async function updateFeature(id: string, fields: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_features')
@@ -240,6 +263,7 @@ export async function updateFeature(id: string, fields: any) {
 }
 
 export async function deleteFeature(id: string) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_features')
@@ -249,6 +273,7 @@ export async function deleteFeature(id: string) {
 }
 
 export async function reorderFeatures(items: { id: string; sort_order: number }[]) {
+    await requireAdmin()
     const supabase = createAdminClient()
     await Promise.all(
         items.map((item) =>
@@ -262,6 +287,7 @@ export async function reorderFeatures(items: { id: string; sort_order: number }[
 // ─────────────────────────────────────────────
 
 export async function addPro(toolId: string, pro: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_pros')
@@ -273,6 +299,7 @@ export async function addPro(toolId: string, pro: any) {
 }
 
 export async function updatePro(id: string, fields: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_pros')
@@ -282,6 +309,7 @@ export async function updatePro(id: string, fields: any) {
 }
 
 export async function deletePro(id: string) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_pros')
@@ -291,6 +319,7 @@ export async function deletePro(id: string) {
 }
 
 export async function reorderPros(items: { id: string; sort_order: number }[]) {
+    await requireAdmin()
     const supabase = createAdminClient()
     await Promise.all(
         items.map((item) =>
@@ -304,6 +333,7 @@ export async function reorderPros(items: { id: string; sort_order: number }[]) {
 // ─────────────────────────────────────────────
 
 export async function addCon(toolId: string, con: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_cons')
@@ -315,6 +345,7 @@ export async function addCon(toolId: string, con: any) {
 }
 
 export async function updateCon(id: string, fields: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_cons')
@@ -324,6 +355,7 @@ export async function updateCon(id: string, fields: any) {
 }
 
 export async function deleteCon(id: string) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_cons')
@@ -333,6 +365,7 @@ export async function deleteCon(id: string) {
 }
 
 export async function reorderCons(items: { id: string; sort_order: number }[]) {
+    await requireAdmin()
     const supabase = createAdminClient()
     await Promise.all(
         items.map((item) =>
@@ -346,6 +379,7 @@ export async function reorderCons(items: { id: string; sort_order: number }[]) {
 // ─────────────────────────────────────────────
 
 export async function ensureToolReview(toolId: string): Promise<string> {
+    await requireAdmin()
     const supabase = createAdminClient()
     // Check if a review already exists
     const { data: existing } = await supabase
@@ -368,6 +402,7 @@ export async function ensureToolReview(toolId: string): Promise<string> {
 }
 
 export async function addReviewSection(reviewId: string, section: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_review_sections')
@@ -379,6 +414,7 @@ export async function addReviewSection(reviewId: string, section: any) {
 }
 
 export async function updateReviewSection(id: string, fields: any) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_review_sections')
@@ -388,6 +424,7 @@ export async function updateReviewSection(id: string, fields: any) {
 }
 
 export async function deleteReviewSection(id: string) {
+    await requireAdmin()
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_review_sections')
@@ -397,6 +434,7 @@ export async function deleteReviewSection(id: string) {
 }
 
 export async function reorderReviewSections(items: { id: string; sort_order: number }[]) {
+    await requireAdmin()
     const supabase = createAdminClient()
     await Promise.all(
         items.map((item) =>

@@ -29,8 +29,11 @@ export async function fetchPublishedTools() {
             .from('ai_tools')
             .select('id, name, slug, logo, tagline, description, category, rating, review_count, pricing_model, starting_price, free_trial, featured, published_date, tags, meta_title, meta_description')
             .eq('published', true)
+            // Newest first, then alphabetical for a stable order. This used to
+            // tie-break on the hand-set rating column, which nothing maintains
+            // any more; the real rating now comes from approved reviews.
             .order('published_date', { ascending: false, nullsFirst: false })
-            .order('rating', { ascending: false }),
+            .order('name', { ascending: true }),
         [] // Fallback
     )
 }

@@ -3,6 +3,7 @@
 import { createAdminClient } from '@/lib/supabase'
 import { revalidatePath } from 'next/cache'
 import { sanitizeHtml } from '@/lib/sanitize'
+import { requireAdmin } from '@/lib/admin-action-guard'
 
 interface BlogPostInsertData {
   slug: string
@@ -79,6 +80,7 @@ function generateExcerpt(content: string, maxLength: number = 160): string {
 export async function createBlogPost(
   formData: FormData
 ): Promise<ActionResponse<BlogPostInsertData>> {
+    await requireAdmin()
   try {
     const supabase = createAdminClient()
 
@@ -211,6 +213,7 @@ export async function updateBlogPost(
   id: string,
   formData: FormData
 ): Promise<ActionResponse<BlogPostUpdateData>> {
+    await requireAdmin()
   try {
     const supabase = createAdminClient()
 

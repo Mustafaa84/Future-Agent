@@ -1,6 +1,7 @@
 'use server'
 
 import { createServerClient } from '@/lib/supabase'
+import { requireAdmin } from '@/lib/admin-action-guard'
 
 interface ComparisonTool {
     slug: string
@@ -39,6 +40,7 @@ export async function generateComparisonData(
     toolASlug: string,
     toolBSlug: string
 ): Promise<{ success: boolean; data?: ComparisonData; error?: string }> {
+    await requireAdmin()
     try {
         const supabase = createServerClient()
 

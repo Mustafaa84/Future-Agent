@@ -6,6 +6,7 @@ import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
 import type { User } from '@supabase/supabase-js'
 import { isAdminUser } from '@/lib/admin-access'
+import { ADMIN_TOKEN_COOKIE } from '@/lib/admin-cookie'
 
 export default function AdminLayout({
   children,
@@ -18,6 +19,17 @@ export default function AdminLayout({
   const [user, setUser] = useState<User | null>(null)
 
   useEffect(() => {
+    // Server actions cannot read local storage, so the owner's access token is
+    // mirrored into a short-lived cookie. The action guard verifies it server
+    // side; it is the same token the browser already holds.
+    const syncTokenCookie = (accessToken: string | undefined) => {
+      if (accessToken) {
+        document.cookie = `${ADMIN_TOKEN_COOKIE}=${accessToken}; path=/; max-age=3600; SameSite=Lax; Secure`
+      } else {
+        document.cookie = `${ADMIN_TOKEN_COOKIE}=; path=/; max-age=0; SameSite=Lax; Secure`
+      }
+    }
+
     // Check if user is logged in
     const checkAuth = async () => {
       const {
@@ -37,6 +49,7 @@ export default function AdminLayout({
         router.replace('/')
       } else {
         setUser(session.user)
+        syncTokenCookie(session.access_token)
       }
       setLoading(false)
     }
@@ -48,6 +61,7 @@ export default function AdminLayout({
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session && isAdminUser(session.user) ? session.user : null)
+      syncTokenCookie(session && isAdminUser(session.user) ? session.access_token : undefined)
       if (!session && pathname !== '/admin/login') {
         router.replace('/admin/login')
       } else if (session && !isAdminUser(session.user) && pathname !== '/admin/login') {
@@ -61,6 +75,7 @@ export default function AdminLayout({
   }, [pathname, router])
 
   const handleLogout = async () => {
+    document.cookie = `${ADMIN_TOKEN_COOKIE}=; path=/; max-age=0; SameSite=Lax; Secure`
     await supabase.auth.signOut()
     router.push('/admin/login')
   }

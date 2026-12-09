@@ -32,11 +32,11 @@ export const metadata: Metadata = {
 const sections = [
   {
     heading: 'What we do',
-    body: "For every tool on this site we read the vendor's own pages: pricing, documentation, plan limits and published policies. Every figure in a review traces back to the vendor page it was read from, and each review carries the date those prices and limits were read, because they change. Where we have also run the tool ourselves, the review says so and links the log, so you can see what we ran and when.",
+    body: "For every tool on this site we read the vendor's own pages: pricing, documentation, plan limits and published policies. Every figure in a review traces back to the vendor page it was read from. Where the vendor dates a price change, the review carries that date, because these numbers move. Where a figure could not be sourced from the vendor's own page or its own announcement, it is not published at all: the review says the number is unverified instead. Where we have run the tool ourselves, the review says so and says what we ran.",
   },
   {
     heading: 'What we do not do',
-    body: 'We do not claim a hands-on trial for every tool. Most reviews here are desk research against the vendor\'s own pages, and they say so. Where we have run a tool ourselves, the review links the log; where there is no log, treat the review as desk research, because that is what it is.',
+    body: 'We do not claim a hands-on trial for every tool. Most reviews here are desk research against the vendor\'s own pages, and they say so. Where there is no note saying we ran it, treat the review as desk research, because that is what it is.',
   },
   {
     heading: 'How rankings work',

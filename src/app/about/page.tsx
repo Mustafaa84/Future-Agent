@@ -91,16 +91,16 @@ export default async function AboutPage() {
                     <div className="space-y-6">
                         <h2 className="text-3xl md:text-4xl font-bold text-white">Filtering the noise. <br /><span className="text-slate-500">Focusing on ROI.</span></h2>
                         <p className="text-lg text-slate-400 leading-relaxed">
-                            Thousands of AI tools are launched every month. Most are wrappers; few are foundational. Most of what we publish is desk research: the vendor's own documentation, pricing pages and release notes, checked against what each plan actually includes. Where we have run a tool ourselves, the review says so and links the notes.
+                            New AI tools launch constantly. Most are wrappers; few are foundational. Most of what we publish is desk research: the vendor's own documentation, pricing pages and release notes, checked against what each plan actually includes. Where we have run a tool ourselves, the review says so and links the notes.
                         </p>
                         <p className="text-lg text-slate-400 leading-relaxed">
-                            We don't just list tools. We curate **Power Pillars** — the five essential disciplines that will be entirely redefined by agentic workflows in the next 24 months.
+                            We don't just list tools. We sort them into the categories where agentic workflows change what the work actually costs, and we judge every tool in a category on the same standard.
                         </p>
                     </div>
                     <div className="grid grid-cols-1 gap-4">
                         <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700/50 shadow-xl">
                             <h3 className="text-white font-bold text-lg mb-2">Data-Backed Research</h3>
-                            <p className="text-slate-400 text-sm">Every tool in our directory undergoes a 12-point evaluation before being published.</p>
+                            <p className="text-slate-400 text-sm">Every tool in the directory goes through the same four steps described on our how-we-review page: read the vendor's own pages, check what each plan actually includes, work the numbers at the volume a reader would use, then give a verdict.</p>
                         </div>
                         <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700/50 shadow-xl">
                             <h3 className="text-white font-bold text-lg mb-2">Market Intelligence</h3>

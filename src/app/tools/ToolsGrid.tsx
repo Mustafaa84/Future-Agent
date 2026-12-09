@@ -8,8 +8,6 @@ interface Tool {
   slug: string
   name: string
   tagline: string
-  rating: number
-  reviewCount: number
   logo: string
   description: string
   category: string
@@ -148,11 +146,6 @@ export default function ToolsGrid({ tools, tags }: ToolsGridProps) {
                   <h3 className="text-lg font-bold text-white group-hover:text-cyan-400 transition truncate">
                     {tool.name}
                   </h3>
-                  <div className="flex items-center gap-2 mt-1">
-                    <span className="text-yellow-400 text-sm">★★★★★</span>
-                    <span className="text-white text-sm font-semibold">{tool.rating}</span>
-                    <span className="text-slate-500 text-xs">({tool.reviewCount})</span>
-                  </div>
                 </div>
               </div>
 

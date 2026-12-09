@@ -434,10 +434,10 @@ export default async function Home() {
             <div className="flex items-end justify-between mb-10">
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
-                  Top Rated This Week
+                  Featured Tools
                 </h2>
                 <p className="text-slate-400 text-lg">
-                  Hand-picked tools crushing it right now
+                  Tools we have reviewed and compared on price and plan limits
                 </p>
               </div>
               <Link
@@ -474,15 +474,6 @@ export default async function Home() {
                         <h3 className="text-lg font-bold text-white group-hover:text-purple-300 transition-colors">
                           {tool.name}
                         </h3>
-                        <div className="flex items-center gap-2 mt-0.5">
-                          <div className="flex items-center gap-1 text-xs font-bold text-yellow-400 bg-yellow-400/10 px-1.5 py-0.5 rounded">
-                            <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                            </svg>
-                            {tool.rating}
-                          </div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Expert Choice</span>
-                        </div>
                       </div>
                     </div>
                   </div>

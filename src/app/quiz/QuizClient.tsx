@@ -11,7 +11,6 @@ export type QuizTool = {
   logo?: string | null
   tagline?: string | null
   category: string | null
-  rating?: number | null
   pricing_model?: string | null
   starting_price?: string | number | null
   free_trial?: boolean | null
@@ -37,7 +36,6 @@ function scoreTools(tools: QuizTool[], answers: Answers) {
       const pricing = (tool.pricing_model || '').toLowerCase()
       const startPrice = String(tool.starting_price || '').toLowerCase()
       const hasFree = tool.free_trial || pricing.includes('free') || startPrice.includes('free') || startPrice === '0'
-      const rating = Number(tool.rating || 0)
       let score = 0
       const reasons: string[] = []
 
@@ -106,9 +104,6 @@ function scoreTools(tools: QuizTool[], answers: Answers) {
         const pLabels: Record<string, string> = { ease: 'ease of use', power: 'power and flexibility', free: 'free access', integrations: 'app integrations' }
         reasons.push(`One of the best for ${pLabels[answers.priority] || answers.priority}`)
       }
-
-      // 5. Rating bonus (up to 10 pts)
-      score += Math.max(0, Math.min(10, Math.round((rating - 4.0) * 20)))
 
       const matchPct = score <= 0 ? 0 : Math.max(55, Math.min(98, 40 + score))
       return { tool, score, matchPct, reasons: reasons.slice(0, 2) }
@@ -335,7 +330,6 @@ export default function QuizClient({ tools }: QuizClientProps) {
                             <div className="flex flex-wrap items-center gap-2 mb-1">
                               <h3 className="text-xl font-bold text-white">{rec.tool.name}</h3>
                               <span className="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold">{rec.matchPct}% Match</span>
-                              {rec.tool.rating && <span className="text-yellow-400 text-xs font-semibold">★ {Number(rec.tool.rating).toFixed(1)}</span>}
                             </div>
                             {rec.tool.tagline && <p className="text-slate-300 text-sm mb-2 line-clamp-1">{rec.tool.tagline}</p>}
                             <div className="flex flex-wrap gap-2 mb-3">

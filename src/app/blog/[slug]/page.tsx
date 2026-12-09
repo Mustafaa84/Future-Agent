@@ -363,7 +363,7 @@ export default async function BlogPostPage({
                         if (hasFilter) {
                           const { data: latestTools } = await supabase
                             .from('ai_tools')
-                            .select('id, name, slug, logo, rating, website_url')
+                            .select('id, name, slug, logo, website_url')
                             .or(`slug.in.(${slugs.join(',')}),name.in.(${names.map(n => `"${n}"`).join(',')})`);
 
                           if (latestTools && latestTools.length > 0) {
@@ -373,7 +373,6 @@ export default async function BlogPostPage({
                               const liveTool = findTool(toolObj.slug, toolObj.name);
                               if (liveTool) {
                                 toolObj.logo = liveTool.logo || toolObj.logo;
-                                toolObj.rating = liveTool.rating || toolObj.rating;
 
                                 // Fetch relations
                                 const [pros, cons, pricing, integrations, affiliateLink] = await Promise.all([

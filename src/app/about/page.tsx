@@ -91,7 +91,7 @@ export default async function AboutPage() {
                     <div className="space-y-6">
                         <h2 className="text-3xl md:text-4xl font-bold text-white">Filtering the noise. <br /><span className="text-slate-500">Focusing on ROI.</span></h2>
                         <p className="text-lg text-slate-400 leading-relaxed">
-                            Thousands of AI tools are launched every month. Most are wrappers; few are foundational. Our research team spends hundreds of hours testing autonomous capabilities, API reliability, and actual business utility.
+                            Thousands of AI tools are launched every month. Most are wrappers; few are foundational. Most of what we publish is desk research: the vendor's own documentation, pricing pages and release notes, checked against what each plan actually includes. Where we have run a tool ourselves, the review says so and links the notes.
                         </p>
                         <p className="text-lg text-slate-400 leading-relaxed">
                             We don't just list tools. We curate **Power Pillars** — the five essential disciplines that will be entirely redefined by agentic workflows in the next 24 months.

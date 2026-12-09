@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ToolsCategoryPageProps): Prom
 
     return {
         title: category.meta_title || `Best ${category.name} AI Tools - Ranked & Reviewed | Future Agent`,
-        description: category.meta_description || `Discover and compare the top-rated ${category.name} AI tools. expert reviews, pricing, and honest recommendations to help you find the perfect solution.`,
+        description: category.meta_description || `Compare ${category.name} AI tools on pricing, plan limits and what each one does, from desk research against the vendor's own pages.`,
     }
 }
 

@@ -99,12 +99,6 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
                             <ComparisonToolLogo tool={toolA} color="cyan" />
                             <div className="space-y-2">
                                 <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight">{toolA.name}</h3>
-                                <div className="flex items-center justify-center gap-1 text-yellow-400 text-sm">
-                                    {[...Array(5)].map((_, i) => (
-                                        <span key={i}>{i < Math.floor(toolA.rating) ? '★' : '☆'}</span>
-                                    ))}
-                                    <span className="ml-2 text-slate-400">{toolA.rating}</span>
-                                </div>
                             </div>
                             <Link
                                 href={toolA.cta}
@@ -132,12 +126,6 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
                             <ComparisonToolLogo tool={toolB} color="purple" />
                             <div className="space-y-2">
                                 <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight">{toolB.name}</h3>
-                                <div className="flex items-center justify-center gap-1 text-yellow-400 text-sm">
-                                    {[...Array(5)].map((_, i) => (
-                                        <span key={i}>{i < Math.floor(toolB.rating) ? '★' : '☆'}</span>
-                                    ))}
-                                    <span className="ml-2 text-slate-400">{toolB.rating}</span>
-                                </div>
                             </div>
                             <Link
                                 href={toolB.cta}
@@ -173,20 +161,6 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-white/5">
-                            {/* Rating */}
-                            <tr className="hover:bg-white/[0.02]">
-                                <td className="px-4 py-3 text-sm font-bold text-slate-300 bg-slate-800/20">Overall Rating</td>
-                                <td className="px-4 py-3 border-l border-white/5">
-                                    <div className="flex items-center gap-1 text-yellow-400 font-bold text-xs">
-                                        <span className="text-base">★</span> {toolA.rating} / 5
-                                    </div>
-                                </td>
-                                <td className="px-4 py-3 border-l border-white/5">
-                                    <div className="flex items-center gap-1 text-yellow-400 font-bold text-xs">
-                                        <span className="text-base">★</span> {toolB.rating} / 5
-                                    </div>
-                                </td>
-                            </tr>
 
                             {/* Pricing */}
                             <tr className="hover:bg-white/[0.02]">

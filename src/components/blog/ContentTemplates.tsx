@@ -315,7 +315,7 @@ helloWorld();
     description: 'Encourage reader action',
     html: `<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px; text-align: center; margin: 20px 0;">
   <h3 style="margin-top: 0; margin-bottom: 10px;">Ready to Get Started?</h3>
-  <p style="margin: 0 0 20px 0; font-size: 16px;">Join thousands of users who are already benefiting from this solution.</p>
+  <p style="margin: 0 0 20px 0; font-size: 16px;">See what it would change in your workflow before you commit.</p>
   <a href="#" style="background-color: white; color: #667eea; padding: 12px 30px; border-radius: 5px; text-decoration: none; font-weight: bold; display: inline-block;">Get Started Now →</a>
 </div>`
   },

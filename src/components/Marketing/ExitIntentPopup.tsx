@@ -135,7 +135,7 @@ export default function ExitIntentPopup() {
                             Wait! Don't Miss Out
                         </h2>
                         <p className="mb-8 text-center text-slate-400">
-                            Get our weekly <strong>"Top 5 AI Agents"</strong> report delivered to your inbox. Join 10,000+ smart workflow builders.
+                            Get our weekly <strong>"Top 5 AI Agents"</strong> report delivered to your inbox.
                         </p>
 
                         <form onSubmit={handleSubmit} className="space-y-4">

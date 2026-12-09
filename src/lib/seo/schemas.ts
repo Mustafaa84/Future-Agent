@@ -178,6 +178,58 @@ export function generateFAQSchema(
   }
 }
 
+// Strip tags and decode the handful of entities the editor produces.
+function stripTags(value: string): string {
+  return value
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&mdash;/g, ' - ')
+    .replace(/&ndash;/g, ' - ')
+    .replace(/&rsquo;/g, "'")
+    .replace(/&lsquo;/g, "'")
+    .replace(/&ldquo;/g, '"')
+    .replace(/&rdquo;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+// Pull question/answer pairs out of a post's own FAQ section.
+// The body HTML is sanitized on save, so schema has to be derived from the
+// stored content at render time instead of being embedded as a script tag.
+export function extractFaqsFromHtml(html: string): { question: string; answer: string }[] {
+  if (!html) return []
+
+  const headings = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)]
+  const faqHeading = headings.find((match) =>
+    /^(frequently asked questions|faqs?)$/i.test(stripTags(match[1]))
+  )
+  if (!faqHeading || faqHeading.index === undefined) return []
+
+  const sectionStart = faqHeading.index + faqHeading[0].length
+  const nextHeading = headings.find(
+    (match) => match.index !== undefined && match.index > sectionStart
+  )
+  const section = html.slice(
+    sectionStart,
+    nextHeading && nextHeading.index !== undefined ? nextHeading.index : html.length
+  )
+
+  const pairs = [...section.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/gi)]
+
+  return pairs
+    .map((match) => ({
+      question: stripTags(match[1]),
+      answer: stripTags(match[2]),
+    }))
+    .filter((faq) => faq.question.length > 3 && faq.answer.length > 20)
+    .slice(0, 15)
+}
+
 // How-To Schema Generator
 export function generateHowToSchema({
   name,

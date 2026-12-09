@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import { notFound } from 'next/navigation'
 import { seoConfig, seoTemplates } from '@/lib/seo/config'
-import { generateArticleSchema, generateBreadcrumbSchema } from '@/lib/seo/schemas'
+import { generateArticleSchema, generateBreadcrumbSchema, generateFAQSchema, extractFaqsFromHtml } from '@/lib/seo/schemas'
 import EmailOptInSidebar from '@/components/blog/EmailOptInSidebar'
 import CommentSection from '@/components/blog/CommentSection'
 import CategoryNavigation from '@/components/blog/CategoryNavigation'
@@ -209,6 +209,12 @@ export default async function BlogPostPage({
   ]
   const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs)
 
+  // FAQPage schema is derived from the post's own FAQ section in content.
+  // Generating it here keeps it in the served HTML; a <script> block inside the
+  // body would be stripped by the content sanitizer.
+  const postFaqs = post.content ? extractFaqsFromHtml(post.content) : []
+  const faqSchema = postFaqs.length > 0 ? generateFAQSchema(postFaqs) : null
+
   const isComparison = post.category_slug === 'comparisons' ||
     post.category === 'Comparisons' ||
     post.category === 'Comparison' ||
@@ -236,6 +242,7 @@ export default async function BlogPostPage({
     <>
       {/* ✅ JSON-LD Schemas */}
       <JsonLd data={articleSchema} />
+      {faqSchema && <JsonLd data={faqSchema} />}
 
       <div className="min-h-screen bg-gradient-to-b from-slate-950 to-slate-900 pt-1">
         {/* Header - Breadcrumb removed on mobile, kept on desktop for SEO */}

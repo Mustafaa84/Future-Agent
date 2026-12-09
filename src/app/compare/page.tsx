@@ -67,7 +67,14 @@ export async function generateMetadata({ searchParams }: ComparePageProps): Prom
     if (slugs.length !== 2) {
         return { title: 'Compare AI agents side by side' }
     }
-    const names = slugs.map((s) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()))
+    // Use the tool's real name, not the slug title-cased: "claude-ai" was
+    // becoming "Claude Ai" in the tab title and search result.
+    const supabase = createAdminClient()
+    const { data } = await supabase.from('ai_tools').select('slug, name').in('slug', slugs)
+    const nameBySlug = new Map((data || []).map((t: { slug: string; name: string }) => [t.slug, t.name]))
+    const names = slugs.map(
+        (s) => nameBySlug.get(s) || s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+    )
     return {
         title: `${names[0]} vs ${names[1]}: side-by-side comparison`,
         description: `How ${names[0]} and ${names[1]} compare on pricing, strengths and weaknesses, taken from each vendor's own published plans.`,

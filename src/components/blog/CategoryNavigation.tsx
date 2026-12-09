@@ -1,6 +1,7 @@
 // src/components/blog/CategoryNavigation.tsx
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
+import { categoriesWithPublishedPosts } from '@/lib/category-visibility'
 
 // Map known category slugs to icons (fallback is 📁)
 const CATEGORY_ICONS: Record<string, string> = {
@@ -16,10 +17,24 @@ const CATEGORY_ICONS: Record<string, string> = {
 
 export default async function CategoryNavigation() {
   // Fetch from official categories table
-  const { data: categories } = await supabase
+  const { data: allCategories } = await supabase
     .from('categories')
     .select('name, slug, icon')
     .order('name', { ascending: true })
+
+  // Only categories that hold a live published post. The category route 404s
+  // for an empty category on purpose, so linking every row here was a dead
+  // link on every blog post: same filter the blog index uses.
+  const { data: livePostCategories } = await supabase
+    .from('blog_posts')
+    .select('category, category_slug')
+    .eq('published', true)
+    .lte('published_date', new Date().toISOString())
+
+  const categories = categoriesWithPublishedPosts(
+    (allCategories || []) as { name: string; slug: string; icon?: string | null }[],
+    livePostCategories || []
+  )
 
   if (!categories || !categories.length) {
     return null
@@ -46,7 +61,7 @@ export default async function CategoryNavigation() {
 
       <div className="space-y-2">
         {categories.map(category => {
-          const icon = getIcon(category.icon)
+          const icon = getIcon(category.icon ?? null)
 
           return (
             <Link

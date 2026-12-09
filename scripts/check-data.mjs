@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 /**
  * Content and pricing data checks.
  *
@@ -11,6 +11,8 @@ import { readFileSync } from 'node:fs'
  *  2. A starting_price that contradicts the tool's own plan rows.
  *  3. A blog post tagged into a category that holds no published post. The
  *     category route 404s for those on purpose, so any link to it is dead.
+ *  4. A published tool whose social preview image is missing from public/,
+ *     which renders every share of that page as a broken card.
  *
  * Usage: node scripts/check-data.mjs
  *   needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the env
@@ -125,9 +127,35 @@ for (const slug of Object.keys(liveSlugs)) {
   }
 }
 
+// 6. Every published tool needs a social preview image that actually exists.
+// The tool page emits /images/tools/<slug>.jpg as its og:image (and as the
+// image in its structured data) when the database has no og_image, and nothing
+// used to check that the file was there: all 15 published tools pointed at a
+// 404 for weeks, so every share rendered without an image.
+const previewTools = await rest('/ai_tools?select=slug,og_image&published=eq.true')
+const publicDir = new URL('../public/', import.meta.url)
+for (const t of previewTools) {
+  const fallback = `images/tools/${t.slug}.jpg`
+  if (!existsSync(new URL(fallback, publicDir))) {
+    failures.push(`tool ${t.slug}: no preview image at public/${fallback}, so its og:image 404s. Run scripts/make-og-images.py`)
+  }
+  const own = (t.og_image || '').trim()
+  if (own && !own.startsWith('http')) {
+    const local = own.replace(/^\//, '')
+    if (!existsSync(new URL(local, publicDir))) {
+      failures.push(`tool ${t.slug}: og_image is set to /${local}, which is not in public/`)
+    }
+  }
+  if (own.startsWith('http') && !own.startsWith('https://')) {
+    failures.push(`tool ${t.slug}: og_image is not https (${own})`)
+  }
+}
+
 if (failures.length) {
   console.error(`${failures.length} data problem(s):`)
   for (const f of failures) console.error(`  ${f}`)
   process.exit(1)
 }
-console.log(`checked ${plans.length} plans, ${tools.length} tools, ${posts.length} posts: no problems`)
+console.log(
+  `checked ${plans.length} plans, ${tools.length} tools, ${posts.length} posts, ${previewTools.length} preview images: no problems`
+)

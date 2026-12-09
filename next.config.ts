@@ -115,6 +115,13 @@ const nextConfig: NextConfig = {
         destination: '/go/customgptai',
         statusCode: 301,
       },
+      // /go/openclaw (no hyphen) has been requested and 404ed: the affiliate
+      // slug is open-claw. Send the old spelling to the real redirect.
+      {
+        source: '/go/openclaw',
+        destination: '/go/open-claw',
+        statusCode: 301,
+      },
       // Dead URL that Search Console has seen impressions for: there is no post
       // with this slug, so send it to the real small-business automation page.
       {

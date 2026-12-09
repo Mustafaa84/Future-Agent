@@ -18,8 +18,11 @@ function clientIp(headers: Headers) {
   return (headers.get('x-forwarded-for') || '').split(',')[0].trim()
 }
 
+// Requests that are not a person opening a page: crawlers, link scanners,
+// command-line clients, and our own end-to-end suite. They still get the
+// redirect, they are just not written into affiliate_clicks as a click.
 const BOT_UA =
-  /bot|crawl|spider|slurp|curl\/|wget|python-|headless|preview|facebookexternalhit|monitor|uptime/i
+  /bot|crawl|spider|slurp|curl\/|wget|python-|headless|preview|facebookexternalhit|monitor|uptime|playwright|futureagent-e2e|serpstat|ahrefs|semrush/i
 
 async function logRedirectFailure(
   supabase: ReturnType<typeof createAdminClient>,
@@ -123,6 +126,14 @@ export async function GET(
   const userIp = clientIp(headers)
   const userAgent = headers.get('user-agent') || ''
   const referrer = headers.get('referer') || ''
+
+  // A crawler or our own test suite is not a click. Redirect them, do not
+  // count them: they were 200+ of the 341 rows in the week this was written.
+  const ua = req.headers.get('user-agent') || ''
+  if (BOT_UA.test(ua)) {
+    logAffiliateEvent('redirect_success', slug, { counted: false, reason: 'non-human user agent' })
+    return NextResponse.redirect(link.target_url, 302)
+  }
 
   // Fire and forget - don't block the redirect
   withRetry(async () => {

@@ -19,8 +19,9 @@ export default defineConfig({
     baseURL: process.env.BASE_URL || 'https://futureagent.net',
     viewport: { width: 390, height: 844 },
     isMobile: false,
+    // Named so the /go/ route does not count the suite's clicks as visitors.
     userAgent:
-      'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+      'futureagent-e2e/1.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
     screenshot: 'only-on-failure',
     trace: 'off',
   },

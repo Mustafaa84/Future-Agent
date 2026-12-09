@@ -32,6 +32,11 @@ if (!URL_BASE || !KEY) {
 const QUOTE_ONLY = /contact|quote|custom|enterprise|talk to|book a demo/i
 const failures = []
 
+// Links inside published posts must point at a tool page that exists. This is
+// how /tools/cursor survived after the tool became /tools/grok-build: the
+// content was in the database and nothing read it.
+
+
 async function rest(path) {
   const res = await fetch(`${URL_BASE}/rest/v1${path}`, {
     headers: { apikey: KEY, authorization: `Bearer ${KEY}` },
@@ -85,6 +90,22 @@ const liveCategories = new Set(
 for (const p of posts) {
   if (p.published && p.category_slug && !liveCategories.has(p.category_slug)) {
     failures.push(`post ${p.slug}: category "${p.category_slug}" has no live published post, so its category link 404s`)
+  }
+}
+
+// 4. Links inside published posts must point at a tool page that exists.
+// This is how /tools/cursor survived after the tool moved to /tools/grok-build:
+// the links live in the database and nothing read them.
+const toolSlugs = new Set((tools || []).map((t) => t.slug))
+const postsWithContent = await rest('/blog_posts?select=slug,content')
+for (const post of postsWithContent) {
+  const found = new Set((post.content || '').match(/\/tools\/[a-z0-9-]+/g) || [])
+  for (const href of found) {
+    const slug = href.replace('/tools/', '')
+    if (slug === 'category') continue
+    if (!toolSlugs.has(slug)) {
+      failures.push(`post ${post.slug}: links to ${href}, which is not a tool page`)
+    }
   }
 }
 

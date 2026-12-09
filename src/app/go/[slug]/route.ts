@@ -36,6 +36,33 @@ export async function GET(
   }
 
   if (!link) {
+    // A tool's page links to /go/<affiliate slug>, and those slugs do not always
+    // match the tool's own slug (Grok Build's affiliate row is still "cursor",
+    // CustomGPT.ai's is "customgpt-ai"). Anyone writing /go/<tool slug> by hand
+    // got a 404, so fall back to the tool's affiliate row, then to its website.
+    const { data: tool } = await supabase
+      .from('ai_tools')
+      .select('id, slug, website_url')
+      .eq('slug', slug)
+      .maybeSingle()
+
+    if (tool) {
+      const { data: byTool } = await supabase
+        .from('affiliate_links')
+        .select('target_url, tool_id')
+        .eq('tool_id', tool.id)
+        .maybeSingle()
+
+      if (byTool) {
+        link = byTool
+      } else if (tool.website_url) {
+        logAffiliateEvent('redirect_success', slug, { via: 'website_url' })
+        return NextResponse.redirect(tool.website_url, 302)
+      }
+    }
+  }
+
+  if (!link) {
     logAffiliateEvent('redirect_failure', slug, { reason: 'link not found' })
     return new NextResponse('Link not found', { status: 404 })
   }

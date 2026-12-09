@@ -101,6 +101,20 @@ const nextConfig: NextConfig = {
         destination: '/tools/grok-build',
         statusCode: 301,
       },
+      // Affiliate slugs now match the tool slugs, so /go/<tool> is the one name
+      // per tool. These keep every link ever published to the old /go/ paths
+      // working; the query string is carried through, so tracking parameters
+      // survive the hop.
+      {
+        source: '/go/cursor',
+        destination: '/go/grok-build',
+        statusCode: 301,
+      },
+      {
+        source: '/go/customgpt-ai',
+        destination: '/go/customgptai',
+        statusCode: 301,
+      },
       // Dead URL that Search Console has seen impressions for: there is no post
       // with this slug, so send it to the real small-business automation page.
       {

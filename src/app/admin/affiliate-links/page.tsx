@@ -1,15 +1,6 @@
 import { createAdminClient } from '@/lib/supabase'
 import { AffiliateLinksTable } from './AffiliateLinksTable'
 
-function generateSlugFromName(name: string) {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .slice(0, 40)
-}
 
 export const dynamic = 'force-dynamic'
 
@@ -113,7 +104,10 @@ export default async function AffiliateLinksPage({ searchParams }: AffiliateLink
 
   const rows = (tools || []).map((tool) => {
     const link = linksByToolId.get(tool.id)
-    const defaultSlug = link?.slug || generateSlugFromName(tool.name)
+    // The tool's own slug is the one public name for it. Deriving the affiliate
+    // slug from the display name is how customgpt-ai drifted away from
+    // customgptai and how /go/<tool> started 404ing.
+    const defaultSlug = link?.slug || tool.slug
     const stats = statsByToolId.get(tool.id) || {
       total: 0,
       last7: 0,

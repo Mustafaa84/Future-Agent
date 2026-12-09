@@ -186,6 +186,7 @@ export function AffiliateLinksTable({ rows }: AffiliateLinksTableProps) {
                       toolId={tool.id}
                       initialTargetUrl={link?.target_url || ''}
                       initialSlug={defaultSlug}
+                      toolSlug={tool.slug.toLowerCase()}
                       existingSlug={link?.slug}
                     />
                   </td>

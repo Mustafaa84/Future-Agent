@@ -38,6 +38,11 @@
         "o3",
         "gpt-4o",
         "gpt-4"
+      ],
+      "prices": [
+        8,
+        20,
+        100
       ]
     },
     "claude-ai": {
@@ -70,6 +75,10 @@
         "claude 2",
         "sonnet 3.5",
         "sonnet 3.7"
+      ],
+      "prices": [
+        17,
+        20
       ]
     },
     "google-gemini": {
@@ -251,6 +260,87 @@
         "claude 3.5 sonnet",
         "gemini 1.5"
       ]
+    },
+    "autogpt": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://agpt.co"
+      ],
+      "context": [],
+      "models": [],
+      "retired": [],
+      "prices": [
+        50
+      ]
+    },
+    "replit": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://replit.com/pricing"
+      ],
+      "context": [],
+      "models": [],
+      "retired": [],
+      "prices": [
+        0,
+        20,
+        100
+      ]
+    },
+    "webflow": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://webflow.com/pricing"
+      ],
+      "context": [],
+      "models": [],
+      "retired": [],
+      "prices": []
+    },
+    "manus-ai": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://manus.im/pricing"
+      ],
+      "context": [],
+      "models": [],
+      "retired": [],
+      "prices": []
+    },
+    "open-claw": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://www.getopenclaw.ai/"
+      ],
+      "context": [],
+      "models": [],
+      "retired": [],
+      "prices": [
+        98
+      ]
+    }
+  },
+  "external": {
+    "activepieces": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://www.activepieces.com/pricing"
+      ],
+      "prices": [
+        0,
+        20,
+        200
+      ]
+    },
+    "pabblyconnect": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://pabbly.com/connect/pricing/"
+      ],
+      "prices": [
+        64
+      ],
+      "note": "$64 is Zapier's 2,000-task price as quoted on Pabbly's own comparison table, not a Pabbly price."
     }
   }
 }

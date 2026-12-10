@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "node scripts/check-routes.mjs && node scripts/check-data.mjs --allow-skip && node scripts/check-comparisons.mjs --allow-skip && node scripts/check-tool-tables.mjs --allow-skip && node scripts/check-vendor-facts.mjs --allow-skip && next build",
+    "build": "node scripts/check-routes.mjs && node scripts/check-data.mjs --allow-skip && node scripts/check-comparisons.mjs --allow-skip && node scripts/check-tool-tables.mjs --allow-skip && node scripts/check-vendor-facts.mjs --allow-skip && node scripts/check-article-facts.mjs --allow-skip && next build",
     "start": "next start",
     "lint": "next lint",
     "migrate": "tsx scripts/migrate-data.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:articles": "node scripts/check-article-facts.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.5.1",

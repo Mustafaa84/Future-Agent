@@ -1,0 +1,210 @@
+{
+  "_note": "What each published blog article claims, and where each hard fact came from. A hard fact is a price, a percentage, a limit figure or a model name: check-article-facts.mjs fails the build when an article contains one of those that no entry here accounts for, and when an entry's quoted text no longer appears in the article (which means the sentence changed and nobody re-read the source). Re-read the source URL, update readOn, and keep `volatile` on anything that moves on its own: prices, limits, model names, survey numbers.",
+  "articles": {
+    "best-ai-automation-tools-small-business": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "Its Core plan is $12/month billed annually for 10,000 credits", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Zapier's Professional plan is $19.99/month for 750 tasks", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Cloud Starter $20/month billed annually", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "survey published 17 March 2026", "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it", "readOn": "2026-12-10", "volatile": false },
+        { "find": "76% of small businesses reported using AI", "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it", "readOn": "2026-12-10", "volatile": true },
+        { "find": "93% of those said it had a positive impact", "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it", "readOn": "2026-12-10", "volatile": true },
+        { "find": "84% named efficiency and productivity as the main benefit", "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it", "readOn": "2026-12-10", "volatile": true },
+        { "find": "87% said AI augments rather than replaces employees", "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Only 14% said AI is fully embedded in their core operations", "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it", "readOn": "2026-12-10", "volatile": true },
+        { "find": "73% said more training and resources would help", "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it", "readOn": "2026-12-10", "volatile": true },
+        { "find": "66% adoption, up from 55% a year earlier", "source": "https://www.thryv.com/blog/ai-for-small-business-2026-report/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "83% saying it saves time every month", "source": "https://www.thryv.com/blog/ai-for-small-business-2026-report/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Free $0 with 100 tasks/month. Professional $19.99/month with 750 tasks. Team $69/month with 2,000 tasks", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Free $0 with 1,000 credits/month. Core $12/month billed annually for 10,000 credits. Pro $21/month billed annually. Teams $38/month billed annually", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Save 25% against monthly billing, at $1.20, $2.10 and $3.80 per 1,000 credits", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Cloud Starter $20/month billed annually with 2,500 executions, Pro $50/month with 10,000, Business $800/month with 40,000", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "annual billing saves 17% against monthly", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Professional $19.99/mo", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Team at $69 covers 2,000", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Core $12/mo billed annually", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Starter $20/mo billed annually", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Pro at $50 covers 10,000", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Pro $25/month with unlimited users and 100 Pro credits a month, Business $50/month", "source": "https://lovable.dev/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Free with 1M tokens a month and a 300K daily limit, Pro $25/month with no daily limit, tokens starting at 10M a month", "source": "https://bolt.new/pricing", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "bolt-new-vs-lovable": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "cost the same to start: $25/month each on the entry paid plan", "source": "https://bolt.new/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "$30 per seat once you need a shared workspace", "source": "https://bolt.new/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Starting price $25/month (yearly billing saves up to 28%)", "source": "https://bolt.new/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "$25/month (yearly billing = 2 months free)", "source": "https://lovable.dev/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "1M tokens/month, 300K daily cap", "source": "https://bolt.new/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "5 build credits/day (up to 30/month) + 20 Cloud credits/month", "source": "https://lovable.dev/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "10M tokens with rollover", "source": "https://bolt.new/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "100 monthly credits + 100 Pro credits", "source": "https://lovable.dev/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "$150/month (5 x $30 Teams seats)", "source": "https://bolt.new/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Teams $30/paid seat", "source": "https://bolt.new/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Business $50/month (team workspace, RBAC, SSO, security centre)", "source": "https://lovable.dev/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "so a five-person team pays the same $25 it would pay alone", "source": "https://lovable.dev/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Five people is $150/month", "source": "https://bolt.new/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Pro at $25 includes unlimited members", "source": "https://lovable.dev/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "It is $25 against $25 for one person, and $150 against $25 for five", "source": "https://bolt.new/pricing", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "chatgpt-vs-claude-3-5-comparison": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "ChatGPT Plus is $20/month", "source": "https://chatgpt.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Claude Pro is $20/month billed monthly, or $17/month if you pay for a year up front, $200 in one go", "source": "https://claude.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "up to 1M tokens", "source": "https://docs.claude.com/en/docs/about-claude/models/overview", "readOn": "2026-12-10", "volatile": true },
+        { "find": "The 1M-token context window", "source": "https://docs.claude.com/en/docs/about-claude/models/overview", "readOn": "2026-12-10", "volatile": true },
+        { "find": "256,000 tokens on Plus, and its faster instant model 54,000", "source": "https://chatgpt.com/pricing", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "github-copilot-vs-cursor-the-ultimate-code-editor-showdown": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "At entry level the price gap is $2 a month", "source": "https://github.com/features/copilot/plans", "readOn": "2026-12-10", "volatile": true },
+        { "find": "the $20/month Cursor Pro plan this page used to quote is not on it", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Copilot Free: $0", "source": "https://github.com/features/copilot/plans", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Copilot Pro: $10/month, $15 of monthly AI credits", "source": "https://github.com/features/copilot/plans", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Copilot Pro+: $39/month, $70 of monthly credits", "source": "https://github.com/features/copilot/plans", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Copilot Max: $100/user/month, $200 of monthly credits", "source": "https://github.com/features/copilot/plans", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Grok Build Free: $0", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Grok Build Plus: $8/month", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Grok Build Premium: $30/month, 4x the Plus usage", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Grok Build Super $100/month and Ultra $200/month: 15x and 50x the Plus usage", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "AI credits at $0.01 each", "source": "https://github.com/features/copilot/plans", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Pro at $10 covers completions, agents and review", "source": "https://github.com/features/copilot/plans", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Pro+ at $39 is for people who burn through the $15 credit allowance", "source": "https://github.com/features/copilot/plans", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Plus at $8 is the cheapest entry here", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Premium at $30 is where cloud agents and hosting start", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "how-to-build-professional-automation-with-n8n": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "uptime commitment of 99.5% in n8n's Cloud Enterprise Terms", "source": "https://n8n.io/legal/cloud-enterprise-terms/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Starter plan at $20/month billed annually, $24 month-to-month, gives 2,500 workflow executions", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "a template that is 70-80% what you need", "kind": "advice", "source": null, "readOn": "2026-12-10", "volatile": false },
+        { "find": "14,000+ templates in the template library", "source": "https://n8n.io/workflows/", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "how-to-use-n8n-to-automate-basic-daily-tasks": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "Starter plan costs $20/month billed annually, $24 month-to-month, for 2,500 workflow executions", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "n8n has 2,000+ integrations", "source": "https://n8n.io/integrations/", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "make-com-pricing-credits": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "The sticker price is easy, $12 a month billed annually", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "the only one of them whose paid plans start at $12", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "at Core’s rate of $1.20 per 1,000, that is about $52 a month", "kind": "arithmetic", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "50,000-credit tier at roughly $60 a month billed annually", "kind": "arithmetic", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "more than the 2,500 included in its $20 Starter plan", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "comfortably inside Core’s 10,000 at $12 a month billed annually", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "which fits Starter at $20", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "8,640 executions, which needs the $50 Pro plan", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Free $0 $0 Not sold separately", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Core $12 $16 $1.20", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Pro $21 $28 $2.10", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Teams $38 $51 $3.80", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Annual billing is 25% cheaper than monthly", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Extra credits cost 25% more than the credits inside your plan", "source": "https://help.make.com/extra-credits", "readOn": "2026-12-10", "volatile": true },
+        { "find": "that is $1.50 per 1,000 instead of $1.20", "kind": "arithmetic", "source": "https://help.make.com/extra-credits", "readOn": "2026-12-10", "volatile": true },
+        { "find": "n8n Cloud starts at $20 for 2,500 executions", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Make’s Teams plan, the one with roles, starts at $38 for 10,000 credits", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Every 10,000 credits a month carries 5 GB of data transfer", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "make-com-vs-zapier": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "Make.com starts at $12/month billed annually and Zapier at $19.99/month", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Starting price $12/mo billed annually, or $16/mo month-to-month $19.99/mo billed annually", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "roughly $1.20 per 1,000 credits", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Pro $21/mo annual ($28 monthly), Teams $38/mo annual ($51 monthly)", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Team $69/mo, 2,000 tasks, 25 users", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "On the headline numbers Make is already 40% cheaper", "kind": "arithmetic", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Zapier's Professional plan is $19.99/month billed annually for 750 tasks", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Team at $69 tops out at 2,000", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "not $12 against $19.99", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "make-vs-zapier-vs-n8n": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "Make, starting on Core at $12 a month billed annually for 10,000 credits, and moving to Teams at $38", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "n8n Cloud Pro at $50 a month for 10,000 executions", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Core, $12/mo ($16 monthly) for 10,000 credits", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Professional, $19.99/mo for 750 tasks, one user", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Cloud Starter, €20/mo (n8n quotes $20 in its own US comparisons)", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Core $12, Pro $21, Teams $38", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Professional from $19.99 (750 tasks), Team from $69 (2,000 tasks)", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Pro $50 (10,000 executions)", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Core costs $12 a month billed annually, or $144 a year", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Teams tier at $38 a month ($456 a year)", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Team, which starts at $69 a month billed annually for 2,000 tasks", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "its published entry prices are $19.99 a month (Professional, 750 tasks) and $69 (Team, 2,000 tasks)", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "at $20 a month billed annually, or $240 a year", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Make Core, 10,000 credits 5,000 credits $12 $144", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Make Teams, 10,000 credits (adds roles and shared templates) 5,000 credits $38 $456", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Zapier Professional (one user) 3,750 tasks from $19.99 for 750 tasks from $240", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Zapier Team (up to 25 users) 3,750 tasks from $69 for 2,000 tasks from $828", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "n8n Cloud Starter 1,250 executions $20 (€20) $240", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "n8n Community Edition 1,250 executions $0 licence", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "inside their published entry tiers, at $144 and $240 a year", "source": "https://www.make.com/en/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "sits above the $240 a year its 750-task tier costs", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "n8n publishes the same tier as $800 a month in its US comparisons", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "EUR 20, EUR 50 and EUR 667 a month", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "n8n-vs-zapier": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "Zapier's Professional plan is $19.99/month for 750 tasks and Team is $69/month for 2,000 tasks", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "n8n Cloud starts at $20/month billed annually, $24 month-to-month", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Team, $69/month for 2,000 tasks", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Cloud plan from $20/month billed annually", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Zapier Free is $0 with 100 tasks a month", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "50% off Business", "source": "https://n8n.io/pricing/", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Zapier Professional at $19.99/month. Move to Team at $69 when you pass 750 tasks", "source": "https://zapier.com/pricing", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "perplexity-ai-vs-chatgpt": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "Perplexity Pro at $17/month billed annually", "source": "https://www.perplexity.ai/pro", "readOn": "2026-12-10", "volatile": true },
+        { "find": "ChatGPT Plus at $20/month", "source": "https://chatgpt.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "together cost $37/month", "kind": "arithmetic", "source": "https://www.perplexity.ai/pro", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Free $0, 3 Pro searches a day", "source": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-plan-is-right-for-you", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Go, $8/month", "source": "https://chatgpt.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Max, $167/month billed annually", "source": "https://www.perplexity.ai/pro", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Plus, $20/month", "source": "https://chatgpt.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Pro, from $100/month with a choice of three usage tiers", "source": "https://chatgpt.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "up to $500 a month in API credits", "source": "https://chatgpt.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "A $20 ceiling for the main plan, against Perplexity's $167 top tier", "source": "https://www.perplexity.ai/pro", "readOn": "2026-12-10", "volatile": true },
+        { "find": "$37/month for the two main plans", "kind": "arithmetic", "source": "https://www.perplexity.ai/pro", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "the-complete-guide-to-ai-assisted-coding-tools-techniques-best-practices": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "Plans start at $8/month for Plus, and Premium at $30/month", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "At $10/month, it is the most affordable professional option", "source": "https://github.com/features/copilot/plans", "readOn": "2026-12-10", "volatile": true }
+      ]
+    },
+    "what-is-cursor-ide": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        { "find": "Free at $0 with limited chat and agent requests, Plus at $8/month", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Premium at $30/month with four times the usage of Plus", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Super at $100/month with fifteen times the Plus usage, and Ultra at $200/month with fifty times", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true },
+        { "find": "Copilot Pro is $10/month", "source": "https://github.com/features/copilot/plans", "readOn": "2026-12-10", "volatile": true },
+        { "find": "paid plans start at $8/month on Plus, and Premium at $30/month", "source": "https://cursor.com/pricing", "readOn": "2026-12-10", "volatile": true }
+      ]
+    }
+  }
+}

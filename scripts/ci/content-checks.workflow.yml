@@ -34,3 +34,8 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: https://aushjmmgcbzemukwxyyq.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node scripts/check-data.mjs
+      - name: Check article facts against their sources
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://aushjmmgcbzemukwxyyq.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/check-article-facts.mjs

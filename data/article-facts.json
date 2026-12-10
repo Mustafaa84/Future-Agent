@@ -444,7 +444,7 @@
           "volatile": true
         },
         {
-          "find": "at Core\u2019s rate of $1.20 per 1,000, that is about $52 a month",
+          "find": "at Core’s rate of $1.20 per 1,000, that is about $52 a month",
           "kind": "arithmetic",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-10",
@@ -464,7 +464,7 @@
           "volatile": true
         },
         {
-          "find": "comfortably inside Core\u2019s 10,000 at $12 a month billed annually",
+          "find": "comfortably inside Core’s 10,000 at $12 a month billed annually",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-10",
           "volatile": true
@@ -531,7 +531,7 @@
           "volatile": true
         },
         {
-          "find": "Make\u2019s Teams plan, the one with roles, starts at $38 for 10,000 credits",
+          "find": "Make’s Teams plan, the one with roles, starts at $38 for 10,000 credits",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-10",
           "volatile": true
@@ -1470,6 +1470,41 @@
           "source": "https://www.activepieces.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
+        },
+        {
+          "find": "750 tasks $19.99 a month",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "task selector at 750, yearly toggle"
+        },
+        {
+          "find": "2,000 tasks $49",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "task selector at 2,000, yearly toggle"
+        },
+        {
+          "find": "5,000 tasks $89",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "task selector at 5,000, yearly toggle"
+        },
+        {
+          "find": "20,000 tasks $189",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "task selector at 20,000, yearly toggle"
+        },
+        {
+          "find": "50,000 tasks $289",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "task selector at 50,000, yearly toggle"
         }
       ]
     }

@@ -1,0 +1,16 @@
+{
+  "figure": "zapier-ladder.svg",
+  "shows": "Zapier Professional, billed yearly, monthly price at each task tier",
+  "source": "https://zapier.com/pricing",
+  "how": "task selector on the pricing page, yearly toggle",
+  "readOn": "2026-12-10",
+  "values": [
+    { "tasks": 750, "perMonth": "$19.99" },
+    { "tasks": 2000, "perMonth": "$49" },
+    { "tasks": 5000, "perMonth": "$89" },
+    { "tasks": 10000, "perMonth": "$129" },
+    { "tasks": 20000, "perMonth": "$189" },
+    { "tasks": 50000, "perMonth": "$289" }
+  ],
+  "monthlyBilling": { "tasks": 750, "perMonth": "$29.99" }
+}

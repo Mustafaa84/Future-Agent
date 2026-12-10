@@ -11,7 +11,7 @@ const HOME_FAQS = [
   },
   {
     question: 'What are the best AI coding tools in 2026?',
-    answer: 'The top AI coding tools in 2026 are Cursor (an AI-first code editor with deep codebase understanding), GitHub Copilot (best for autocomplete and PR review inside existing workflows), Lovable and Bolt.new (for building full apps from a prompt without local setup). Each serves different levels of technical expertise.',
+    answer: 'The top AI coding tools in 2026 are Grok Build (the AI-first code editor that shipped as Cursor with deep codebase understanding), GitHub Copilot (best for autocomplete and PR review inside existing workflows), Lovable and Bolt.new (for building full apps from a prompt without local setup). Each serves different levels of technical expertise.',
   },
   {
     question: 'What is the best automation tool for small businesses?',
@@ -23,7 +23,7 @@ const HOME_FAQS = [
   },
   {
     question: 'How do I choose the right AI tool for my needs?',
-    answer: 'Start by identifying the specific task you want to automate or improve. Match the tool to your technical level — non-technical users should start with Zapier or ChatGPT, while developers get more value from Cursor or n8n. Use our AI Tool Finder Quiz for a personalised recommendation based on your goals, budget, and experience level.',
+    answer: 'Start by identifying the specific task you want to automate or improve. Match the tool to your technical level — non-technical users should start with Zapier or ChatGPT, while developers get more value from Grok Build or n8n. Use our AI Tool Finder Quiz for a personalised recommendation based on your goals, budget, and experience level.',
   },
 ]
 
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     'AI tool directory',
     'compare AI tools',
     'n8n review',
-    'Cursor AI review',
+    'Grok Build review',
     'AI coding tools',
     'workflow automation',
   ],
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Future Agent | Best AI Agents & Automation Tools',
     description:
-      'Expert reviews of AI agents, automation tools, and coding assistants. Compare n8n vs Zapier, Cursor vs Copilot, ChatGPT vs Claude and more.',
+      'Expert reviews of AI agents, automation tools, and coding assistants. Compare n8n vs Zapier, Grok Build vs Copilot, ChatGPT vs Claude and more.',
     images: [`${process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'}/og-image.jpg`],
   },
   alternates: {

@@ -585,7 +585,7 @@
           "volatile": true
         },
         {
-          "find": "Team at $69 tops out at 2,000",
+          "find": "Team at $69 covers 2,000",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
@@ -594,6 +594,24 @@
           "find": "not $12 against $19.99",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "prices Professional at $89 a month and Team at $119",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "$89 at 5,000 tasks and $129 at 10,000",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "$119 at 5,000 tasks and $169 at 10,000",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
           "volatile": true
         }
       ]

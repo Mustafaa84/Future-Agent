@@ -1020,6 +1020,181 @@
           "volatile": true
         }
       ]
+    },
+    "best-ai-chatbot-small-business": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        {
+          "find": "Starter $33 a month billed annually for 50 conversations",
+          "source": "https://www.tidio.com/pricing/",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "$63 for 100",
+          "source": "https://www.tidio.com/pricing/",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "starts at $300 a month plus usage",
+          "source": "https://www.tidio.com/pricing/",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Hobby $40 a month for 700 message credits",
+          "source": "https://www.chatbase.co/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Chatbase Basic is $150 a month for 4,000 message credits",
+          "source": "https://www.chatbase.co/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "40 MB of training content per agent",
+          "source": "https://www.chatbase.co/pricing",
+          "readOn": "2026-12-10",
+          "volatile": false
+        },
+        {
+          "find": "Standard $99 a month for 1,000 queries",
+          "source": "https://customgpt.ai/pricing/",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Premium is $499 a month for 5,000 queries",
+          "source": "https://customgpt.ai/pricing/",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "5,000 documents per agent",
+          "source": "https://customgpt.ai/pricing/",
+          "readOn": "2026-12-10",
+          "volatile": false
+        },
+        {
+          "find": "Essentials $95 a month for around 450 automated conversations",
+          "source": "https://crisp.chat/en/pricing/",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Plus at $295 with around 1,350 and $75",
+          "source": "https://crisp.chat/en/pricing/",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "and $25 of AI credits",
+          "source": "https://crisp.chat/en/pricing/",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "$150 a month billed annually for 250 conversations",
+          "source": "https://botpress.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "packs of 100 for $65",
+          "source": "https://botpress.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "so 300 is $215",
+          "source": "https://botpress.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "our arithmetic: Plus $150 plus one pack of 100 at $65"
+        },
+        {
+          "find": "Team is $750 a month",
+          "source": "https://botpress.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "$50 per 100",
+          "source": "https://botpress.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "includes $0.10 of AI usage",
+          "source": "https://botpress.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Essential $29 a seat a month plus $0.99 per outcome",
+          "source": "https://www.intercom.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Intercom is $326 at this volume",
+          "source": "https://www.intercom.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "our arithmetic: one $29 seat plus 300 outcomes at $0.99"
+        },
+        {
+          "find": "Intercom is $1,514 at 1,500 outcomes",
+          "source": "https://www.intercom.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "our arithmetic: one $29 seat plus 1,500 outcomes at $0.99"
+        },
+        {
+          "find": "Advanced is $85 a seat",
+          "source": "https://www.intercom.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "lands near $190",
+          "source": "https://www.tidio.com/pricing/",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "our arithmetic: between Starter 50 conversations at $33 and 100 at $63, extended to 300"
+        },
+        {
+          "find": "$1,485 for the resolutions",
+          "source": "https://www.intercom.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "our arithmetic: 1,500 outcomes at $0.99"
+        },
+        {
+          "find": "At $0.10 a conversation",
+          "source": "https://www.chatbase.co/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "our arithmetic: $150 divided by 1,500"
+        },
+        {
+          "find": "At $1.01, the same 1,500 questions",
+          "source": "https://www.intercom.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "our arithmetic: $1,514 divided by 1,500"
+        },
+        {
+          "find": "a $40 bill and a $1,500 bill",
+          "source": "https://www.intercom.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "round numbers for the range on this page: $40 Chatbase Hobby, $1,514 Intercom at 1,500 outcomes"
+        }
+      ]
     }
   }
 }

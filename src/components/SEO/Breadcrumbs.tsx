@@ -52,9 +52,8 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
                         return (
                             <li
                                 key={`${item.url}-${index}`}
-                                className={`${hiddenOnPhone ? 'hidden sm:flex' : 'flex'} min-w-0 items-center gap-2`}
+                                className={`${hiddenOnPhone ? 'hidden sm:block' : 'block'} min-w-0 [&:not(:first-child)]:before:mr-2 [&:not(:first-child)]:before:text-slate-600 [&:not(:first-child)]:before:content-['/']`}
                             >
-                                {index > 0 && <span className="opacity-30">/</span>}
                                 {isLast ? (
                                     <span className="min-w-0 break-words text-slate-400" aria-current="page">
                                         {item.name}

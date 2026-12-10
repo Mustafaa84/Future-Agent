@@ -1195,6 +1195,225 @@
           "note": "round numbers for the range on this page: $40 Chatbase Hobby, $1,514 Intercom at 1,500 outcomes"
         }
       ]
+    },
+    "zapier-alternatives-small-business": {
+      "reviewedOn": "2026-12-10",
+      "claims": [
+        {
+          "find": "Core $12 a month billed yearly, $16 billed monthly, for 10,000 credits",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Starter $20 a month billed annually for 2,500 executions",
+          "source": "https://n8n.io/vs/mulesoft/",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "page prints 2.5k workflow executions"
+        },
+        {
+          "find": "Plus $20 a month flat for 10,000 credits a month",
+          "source": "https://www.activepieces.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Professional $129 a month billed yearly for 10,000 tasks",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "task selector at 10,000, yearly toggle"
+        },
+        {
+          "find": "1,000 credits a month",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "1,000 credits a month, free forever",
+          "source": "https://www.activepieces.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "100 tasks a month, two-step Zaps",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "more than ten times less for the same count",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "our arithmetic: $129 divided by $12 is 10.75"
+        },
+        {
+          "find": "Zapier is $129 a month billed yearly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "$29.99 a month for the smallest Professional tier of 750 tasks",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "against $19.99 billed yearly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Make Core is $12 a month billed yearly",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "or $16 billed monthly",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "$129 on Zapier",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "n8n Starter is $20 a month billed annually",
+          "source": "https://n8n.io/vs/mulesoft/",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Activepieces Plus is $20 a month flat",
+          "source": "https://www.activepieces.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "costs $0.007 per credit",
+          "source": "https://www.activepieces.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Team is $200 a month flat with 25 users",
+          "source": "https://www.activepieces.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "starts at $19.99 a month billed yearly for 750 tasks",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "$89 at 5,000 tasks, $129 at 10,000, $289 at 50,000",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "$69 a month billed yearly for 2,000 tasks",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "$103.50 for it billed monthly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Zapier prints 10,000+ apps",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Make prints 3,500+",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "n8n lists 2,000+ integrations",
+          "source": "https://n8n.io/integrations/",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Activepieces lists 770+",
+          "source": "https://www.activepieces.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Zapier's Free plan polls every 15 minutes",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": false
+        },
+        {
+          "find": "$12 billed yearly against $129 billed yearly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Billed monthly, Make Core is $16",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Zapier Professional at 750 tasks is $29.99 monthly and $19.99 yearly, and Make Core is $16 monthly and $12 yearly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Core at $12 a month billed yearly for 10,000 credits",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "$12 a month billed yearly for 10,000 credits",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "$19.99 against $12 a month billed yearly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "Zapier Professional 750 tasks yearly vs Make Core 10,000 credits yearly"
+        },
+        {
+          "find": "$20 a month billed annually for 2,500 executions",
+          "source": "https://n8n.io/vs/mulesoft/",
+          "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "$20 a month flat",
+          "source": "https://www.activepieces.com/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true
+        }
+      ]
     }
   }
 }

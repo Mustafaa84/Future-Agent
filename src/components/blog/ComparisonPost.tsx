@@ -35,6 +35,8 @@ interface ToolComparisonProps {
     verdict: {
         winner: 'toolA' | 'toolB' | 'tie';
         summary: string;
+        verifiedOn?: string;
+        sources?: string[];
     };
     features: {
         name: string;
@@ -54,6 +56,17 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
     };
 
     const winner = verdict.winner === 'toolA' ? toolA : verdict.winner === 'toolB' ? toolB : null;
+
+    // Caption under the verdict card: when the facts were last checked, and the one
+    // method claim a reader is owed. Kept out of the summary, which is opinion.
+    const verifiedLabel = (() => {
+        if (!verdict.verifiedOn) return null;
+        const d = new Date(`${verdict.verifiedOn}T00:00:00Z`);
+        if (Number.isNaN(d.getTime())) return null;
+        const day = d.getUTCDate();
+        const month = d.toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' });
+        return `${day} ${month} ${d.getUTCFullYear()}`;
+    })();
 
     const isValidUrl = (url: string) => {
         if (!url) return false;
@@ -355,10 +368,10 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
                 </div>
             </div>
 
-            {/* Footer Note */}
+            {/* Caption: provenance, deliberately quieter than the verdict */}
             <div className="text-center">
-                <p className="text-xs text-slate-500 italic">
-                    Analysis updated for 2026 • Based on current features and pricing
+                <p className="text-xs text-slate-500">
+                    {verifiedLabel ? `Verified ${verifiedLabel} · ` : ''}No hands-on testing was run for this page
                 </p>
             </div>
         </div>

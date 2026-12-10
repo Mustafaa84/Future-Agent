@@ -620,14 +620,14 @@
           "volatile": true
         },
         {
-          "find": "Professional, $19.99/mo for 750 tasks, one user",
+          "find": "Professional, $19.99/mo billed yearly for 750 tasks, one user",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
         },
         {
-          "find": "Cloud Starter, €20/mo (n8n quotes $20 in its own US comparisons)",
-          "source": "https://n8n.io/pricing/",
+          "find": "Cloud Starter, $20/mo for 2,500 executions",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -638,7 +638,7 @@
           "volatile": true
         },
         {
-          "find": "Professional from $19.99 (750 tasks), Team from $69 (2,000 tasks)",
+          "find": "Professional from $19.99 billed yearly (750 tasks), Team from $69 billed yearly (2,000 tasks)",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
@@ -668,7 +668,7 @@
           "volatile": true
         },
         {
-          "find": "its published entry prices are $19.99 a month (Professional, 750 tasks) and $69 (Team, 2,000 tasks)",
+          "find": "its published entry prices are $19.99 a month billed yearly (Professional, 750 tasks) and $69 billed yearly (Team, 2,000 tasks)",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
@@ -692,19 +692,19 @@
           "volatile": true
         },
         {
-          "find": "Zapier Professional (one user) 3,750 tasks from $19.99 for 750 tasks from $240",
+          "find": "Zapier Professional (one user) 3,750 tasks from $19.99 billed yearly for 750 tasks from $240",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
         },
         {
-          "find": "Zapier Team (up to 25 users) 3,750 tasks from $69 for 2,000 tasks from $828",
+          "find": "Zapier Team (up to 25 users) 3,750 tasks from $69 billed yearly for 2,000 tasks from $828",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
         },
         {
-          "find": "n8n Cloud Starter 1,250 executions $20 (€20) $240",
+          "find": "n8n Cloud Starter 1,250 executions $20 $240",
           "source": "https://n8n.io/pricing/",
           "readOn": "2026-12-10",
           "volatile": true
@@ -728,7 +728,7 @@
           "volatile": true
         },
         {
-          "find": "n8n publishes the same tier as $800 a month in its US comparisons",
+          "find": "$800 a month billed annually",
           "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true

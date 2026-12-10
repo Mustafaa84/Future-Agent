@@ -516,6 +516,25 @@ export default async function ToolPage({ params }: PageProps) {
               </div>
             </div>
           </div>
+
+          {affiliateSlug && (
+            <div className="mx-auto mt-8 max-w-6xl">
+              <p className="border-l-4 border-green-500 bg-slate-900/40 px-4 py-3 text-sm leading-relaxed text-slate-400">
+                <strong className="text-slate-200">Disclosure:</strong> this
+                page contains an affiliate link. The buttons that take you to{' '}
+                {tool.name} use it. If you sign up through it, we may earn a
+                commission at no extra cost to you. It does not change which
+                tools we recommend or what we say about them. See our{' '}
+                <Link
+                  href="/affiliate-disclaimer"
+                  className="text-blue-300 underline hover:text-blue-200"
+                >
+                  affiliate disclaimer
+                </Link>
+                .
+              </p>
+            </div>
+          )}
         </section>
 
 

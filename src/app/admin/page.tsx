@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { createAdminClient, withRetry } from '@/lib/supabase'
+import { countRealClicks, REAL_CLICK_DEFINITION, type RealClickStats } from '@/lib/real-clicks'
 
 export const dynamic = 'force-dynamic'
 
@@ -144,6 +145,47 @@ export default async function AdminDashboard() {
     console.error('Traffic stats error, falling back to raw row counts:', error)
   }
 
+  // Affiliate clicks, counted for what they are.
+  //
+  // affiliate_clicks is every row the /go/ redirect ever wrote: the ten months
+  // when it stored the Cloudflare edge address instead of the visitor's, crawler
+  // hits, our own test suite, and one address that clicked dozens of times in an
+  // afternoon. The raw row count is not a number of people. countRealClicks
+  // applies the rules at read time (edge addresses, crawlers, loopback, five per
+  // address per day) so no stored row is deleted or rewritten. If that read
+  // fails the panel falls back to the plain row counts rather than an error.
+  let realClicks: RealClickStats = {
+    total: totalAffiliateClicks,
+    thisMonth: clicksThisMonth,
+    last7Days: clicksLast7Days,
+    addresses: 0,
+    topToolsThisMonth: [],
+    scannedRows: 0,
+  }
+
+  try {
+    realClicks = await countRealClicks(supabase)
+  } catch (error) {
+    console.error('Affiliate click stats error, falling back to raw row counts:', error)
+    const { data: allClicks } = await supabase
+      .from('affiliate_clicks')
+      .select('tool_slug, created_at')
+      .not('tool_id', 'is', null)
+      .gte('created_at', startOfMonth.toISOString())
+    const clicksByTool: Record<string, number> = {}
+    allClicks?.forEach((click) => {
+      const slug = click.tool_slug || 'unknown'
+      clicksByTool[slug] = (clicksByTool[slug] || 0) + 1
+    })
+    realClicks = {
+      ...realClicks,
+      topToolsThisMonth: Object.entries(clicksByTool)
+        .map(([slug, count]) => ({ slug, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 3),
+    }
+  }
+
   // Combine and sort
   const activityItems = [
     ...(recentPosts || []).map((p) => ({
@@ -188,25 +230,8 @@ export default async function AdminDashboard() {
     return 'Just now'
   }
 
-  // Top Tools by Clicks (Performance)
-  const { data: allClicks } = await supabase
-    .from('affiliate_clicks')
-    .select('tool_slug, created_at')
-    // Failed redirects are stored here too, with a null tool_id; they are not clicks.
-    .not('tool_id', 'is', null)
-    .gte('created_at', startOfMonth.toISOString()) // This month only
-
-  const clicksByTool: Record<string, number> = {}
-  allClicks?.forEach((click) => {
-    const slug = click.tool_slug || 'unknown'
-    clicksByTool[slug] = (clicksByTool[slug] || 0) + 1
-  })
-
-  // Sort by clicks
-  const topTools = Object.entries(clicksByTool)
-    .map(([slug, count]) => ({ slug, count }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 3)
+  // Top Tools by Clicks (Performance), counted the same way as the clicks card.
+  const topTools = realClicks.topToolsThisMonth
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
@@ -312,17 +337,30 @@ export default async function AdminDashboard() {
             <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-orange-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="relative">
               <div className="text-amber-400 text-sm font-semibold mb-2 tracking-wide uppercase">
-                Affiliate Clicks
+                Real Affiliate Clicks
               </div>
               <div className="text-4xl font-black text-white mb-1">
-                {totalAffiliateClicks || 0}
+                {realClicks.total.toLocaleString()}
               </div>
               <div className="text-amber-400 text-sm font-semibold">
-                {clicksThisMonth || 0} this month · {clicksLast7Days || 0} last 7 days
+                {realClicks.thisMonth} this month · {realClicks.last7Days} last 7 days · {realClicks.addresses} addresses
               </div>
+              <p className="mt-2 text-[11px] leading-snug text-slate-400">
+                {REAL_CLICK_DEFINITION}
+              </p>
             </div>
           </div>
         </div>
+
+        {/* What the click number means, in the open rather than behind a question. */}
+        <p className="-mt-8 mb-12 text-xs leading-relaxed text-slate-500">
+          Real affiliate clicks are counted from the /go/ redirect table and filtered at read time. Left out:
+          rows stored against a Cloudflare edge address (every click before the 9 Dec 2026 address fix),
+          crawlers, curl, link previews and our own test suite, loopback addresses, and any clicks beyond five
+          from the same address in one day. No row is deleted, so the history stays and the rule can change.
+          A click is somebody leaving the site for a tool. It is not a signup and not a payment: those happen on
+          the affiliate&apos;s side and are invisible from here.
+        </p>
 
         {/* Quick Actions */}
         <div className="grid gap-6 lg:grid-cols-2">
@@ -467,9 +505,10 @@ export default async function AdminDashboard() {
           {/* Top Tools (Performance) */}
           <div>
             <div className="bg-gradient-to-r from-slate-900/80 to-slate-800/50 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-xl h-full">
-              <h3 className="mb-4 text-lg font-bold text-white">
+              <h3 className="mb-1 text-lg font-bold text-white">
                 Top Tools (This Month)
               </h3>
+              <p className="mb-4 text-xs text-slate-500">Counted the same way as the clicks card.</p>
               <div className="space-y-4 text-sm">
                 {topTools.length === 0 ? (
                   <div className="text-slate-500 py-4 text-center">

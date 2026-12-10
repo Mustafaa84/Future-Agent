@@ -1,0 +1,64 @@
+{
+  "_note": "What each vendor's own pages said on readOn. A comparison cell that names a model or a context window is checked against this file; anything the file cannot check is reported as unverifiable rather than trusted. Re-read the source pages before editing an entry, and move a name from models to retired when the vendor drops it.",
+  "tools": {
+    "chatgpt": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://platform.openai.com/docs/models",
+        "https://chatgpt.com/pricing"
+      ],
+      "context": ["1.05M"],
+      "models": [
+        "gpt", "gpt-6", "gpt-6 astra", "gpt-6 sol", "gpt-6 luna", "gpt-6 cyber",
+        "gpt-6.1", "gpt-6.2", "gpt-6.2 astra", "gpt-6.2 sol",
+        "gpt-5.6", "gpt-5.6 sol", "gpt-5.6 sol pro",
+        "gpt-image-2.5", "gpt-image-2.6", "gpt-live", "gpt-realtime", "gpt-oss"
+      ],
+      "retired": ["dall-e", "dall·e", "dall e", "sora", "o3", "gpt-4o", "gpt-4"]
+    },
+    "claude-ai": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://docs.claude.com/en/docs/about-claude/models/overview",
+        "https://claude.com/pricing"
+      ],
+      "context": ["1M"],
+      "models": [
+        "claude", "claude code", "claude fable 5.2", "claude opus 5.5", "claude sonnet 5.5",
+        "claude haiku 5.5", "claude mythos 5.2", "claude opus 5", "claude sonnet 5",
+        "sonnet", "opus", "haiku", "fable", "mythos"
+      ],
+      "retired": ["claude 3", "claude 2", "sonnet 3.5", "sonnet 3.7"]
+    },
+    "google-gemini": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/models",
+        "https://one.google.com/about/plans",
+        "https://deepmind.google/models/veo/"
+      ],
+      "context": ["1M"],
+      "models": [
+        "gemini", "gemini 4", "gemini 4 carbon", "gemini 4 neon", "gemini 4 hydrogen",
+        "gemini 3.5", "gemini 3.1",
+        "nano banana", "nano banana pro", "nano banana 3", "nano banana 2.1", "nano banana 2",
+        "veo", "veo 3", "veo 3.1"
+      ],
+      "retired": ["imagen", "gemini 2", "gemini 1.5", "bard"]
+    },
+    "meta-ai": {
+      "readOn": "2026-12-10",
+      "sources": ["https://ai.meta.com/meta-ai/assistant/"],
+      "context": [],
+      "models": ["muse", "muse spark"],
+      "retired": []
+    },
+    "github-copilot": {
+      "readOn": "2026-12-10",
+      "sources": ["https://github.com/features/copilot"],
+      "context": [],
+      "models": ["gpt", "gpt-5 mini", "haiku 4.5", "claude", "claude code", "codex", "opus"],
+      "retired": ["dall-e", "o3"]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "_note": "What each vendor's own pages said on readOn. A comparison cell that names a model or a context window is checked against this file; anything the file cannot check is reported as unverifiable rather than trusted. Re-read the source pages before editing an entry, and move a name from models to retired when the vendor drops it.",
+  "_note": "What each vendor's own page said on readOn. The build fails when a page or comparison cell makes a model, context-window or price claim about a tool with no dated record here, or uses a name the record marks retired. A claim with no dated record is removed, never labelled.",
   "tools": {
     "chatgpt": {
       "readOn": "2026-12-10",
@@ -7,14 +7,38 @@
         "https://platform.openai.com/docs/models",
         "https://chatgpt.com/pricing"
       ],
-      "context": ["1.05M"],
-      "models": [
-        "gpt", "gpt-6", "gpt-6 astra", "gpt-6 sol", "gpt-6 luna", "gpt-6 cyber",
-        "gpt-6.1", "gpt-6.2", "gpt-6.2 astra", "gpt-6.2 sol",
-        "gpt-5.6", "gpt-5.6 sol", "gpt-5.6 sol pro",
-        "gpt-image-2.5", "gpt-image-2.6", "gpt-live", "gpt-realtime", "gpt-oss"
+      "context": [
+        "1.05M"
       ],
-      "retired": ["dall-e", "dall·e", "dall e", "sora", "o3", "gpt-4o", "gpt-4"]
+      "models": [
+        "gpt",
+        "gpt-6",
+        "gpt-6 astra",
+        "gpt-6 sol",
+        "gpt-6 luna",
+        "gpt-6 cyber",
+        "gpt-6.1",
+        "gpt-6.2",
+        "gpt-6.2 astra",
+        "gpt-6.2 sol",
+        "gpt-5.6",
+        "gpt-5.6 sol",
+        "gpt-5.6 sol pro",
+        "gpt-image-2.5",
+        "gpt-image-2.6",
+        "gpt-live",
+        "gpt-realtime",
+        "gpt-oss"
+      ],
+      "retired": [
+        "dall-e",
+        "dall·e",
+        "dall e",
+        "sora",
+        "o3",
+        "gpt-4o",
+        "gpt-4"
+      ]
     },
     "claude-ai": {
       "readOn": "2026-12-10",
@@ -22,13 +46,31 @@
         "https://docs.claude.com/en/docs/about-claude/models/overview",
         "https://claude.com/pricing"
       ],
-      "context": ["1M"],
-      "models": [
-        "claude", "claude code", "claude fable 5.2", "claude opus 5.5", "claude sonnet 5.5",
-        "claude haiku 5.5", "claude mythos 5.2", "claude opus 5", "claude sonnet 5",
-        "sonnet", "opus", "haiku", "fable", "mythos"
+      "context": [
+        "1M"
       ],
-      "retired": ["claude 3", "claude 2", "sonnet 3.5", "sonnet 3.7"]
+      "models": [
+        "claude",
+        "claude code",
+        "claude fable 5.2",
+        "claude opus 5.5",
+        "claude sonnet 5.5",
+        "claude haiku 5.5",
+        "claude mythos 5.2",
+        "claude opus 5",
+        "claude sonnet 5",
+        "sonnet",
+        "opus",
+        "haiku",
+        "fable",
+        "mythos"
+      ],
+      "retired": [
+        "claude 3",
+        "claude 2",
+        "sonnet 3.5",
+        "sonnet 3.7"
+      ]
     },
     "google-gemini": {
       "readOn": "2026-12-10",
@@ -37,28 +79,174 @@
         "https://one.google.com/about/plans",
         "https://deepmind.google/models/veo/"
       ],
-      "context": ["1M"],
-      "models": [
-        "gemini", "gemini 4", "gemini 4 carbon", "gemini 4 neon", "gemini 4 hydrogen",
-        "gemini 3.5", "gemini 3.1",
-        "nano banana", "nano banana pro", "nano banana 3", "nano banana 2.1", "nano banana 2",
-        "veo", "veo 3", "veo 3.1"
+      "context": [
+        "1M"
       ],
-      "retired": ["imagen", "gemini 2", "gemini 1.5", "bard"]
+      "models": [
+        "gemini",
+        "gemini 4",
+        "gemini 4 carbon",
+        "gemini 4 neon",
+        "gemini 4 hydrogen",
+        "gemini 3.5",
+        "gemini 3.1",
+        "nano banana",
+        "nano banana pro",
+        "nano banana 3",
+        "nano banana 2.1",
+        "nano banana 2",
+        "veo",
+        "veo 3",
+        "veo 3.1"
+      ],
+      "retired": [
+        "imagen",
+        "gemini 2",
+        "gemini 1.5",
+        "bard"
+      ]
     },
     "meta-ai": {
       "readOn": "2026-12-10",
-      "sources": ["https://ai.meta.com/meta-ai/assistant/"],
+      "sources": [
+        "https://ai.meta.com/meta-ai/assistant/"
+      ],
       "context": [],
-      "models": ["muse", "muse spark"],
+      "models": [
+        "muse",
+        "muse spark"
+      ],
       "retired": []
     },
     "github-copilot": {
       "readOn": "2026-12-10",
-      "sources": ["https://github.com/features/copilot"],
+      "sources": [
+        "https://github.com/features/copilot",
+        "https://github.com/features/copilot/plans"
+      ],
       "context": [],
-      "models": ["gpt", "gpt-5 mini", "haiku 4.5", "claude", "claude code", "codex", "opus"],
-      "retired": ["dall-e", "o3"]
+      "models": [
+        "anthropic claude",
+        "claude",
+        "claude code",
+        "claude fable 5",
+        "claude fable 5.1",
+        "codex",
+        "copilot fusion",
+        "fusion high",
+        "fusion max",
+        "fusion standard",
+        "gpt",
+        "gpt-5 mini",
+        "haiku 4.5",
+        "openai",
+        "opus"
+      ],
+      "retired": [
+        "dall-e",
+        "o3"
+      ]
+    },
+    "grok-build": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://grok.com/pricing"
+      ],
+      "context": [],
+      "models": [
+        "grok",
+        "grok build"
+      ],
+      "menu": [
+        "openai",
+        "claude",
+        "gemini"
+      ],
+      "retired": []
+    },
+    "lovable": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://lovable.dev/pricing"
+      ],
+      "context": [],
+      "models": [],
+      "retired": []
+    },
+    "bolt-new": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://bolt.new/pricing"
+      ],
+      "context": [],
+      "models": [],
+      "retired": []
+    },
+    "make-com": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://www.make.com/en/pricing"
+      ],
+      "context": [],
+      "models": [],
+      "retired": []
+    },
+    "zapier": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://zapier.com/pricing"
+      ],
+      "context": [],
+      "models": [],
+      "retired": []
+    },
+    "n8n": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://n8n.io/pricing"
+      ],
+      "context": [],
+      "models": [],
+      "retired": []
+    },
+    "customgptai": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://customgpt.ai/pricing/"
+      ],
+      "context": [],
+      "models": [],
+      "retired": []
+    },
+    "microsoft-copilot": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://www.microsoft.com/en-us/microsoft-365/enterprise/copilot-for-microsoft-365"
+      ],
+      "context": [],
+      "models": [],
+      "retired": []
+    },
+    "perplexity-ai": {
+      "readOn": "2026-12-10",
+      "sources": [
+        "https://www.perplexity.ai/pro"
+      ],
+      "context": [],
+      "models": [
+        "gpt-6.2 sol",
+        "gemini 4 neon",
+        "gemini 4 hydrogen",
+        "claude sonnet 5.5",
+        "kimi",
+        "glm",
+        "sonar"
+      ],
+      "retired": [
+        "gpt-4o",
+        "claude 3.5 sonnet",
+        "gemini 1.5"
+      ]
     }
   }
 }

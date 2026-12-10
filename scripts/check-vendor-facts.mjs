@@ -17,8 +17,8 @@ import { readFileSync } from 'node:fs'
  *      tool. This is a build failure.
  *   2. A context figure in a context row must be one of that tool's `context`
  *      values. This is a build failure.
- *   3. A model name that the file has no entry for is reported as unverifiable
- *      rather than trusted, so the gap is visible instead of silent.
+ *   3. A cell about a tool with no dated record in the file fails the build, and so does a placeholder such as "Not published": the claim comes off the site instead.
+ *      A model name the record does not list also fails.
  *
  * Usage: node scripts/check-vendor-facts.mjs
  *   node scripts/check-vendor-facts.mjs --from-file dump.json
@@ -115,15 +115,14 @@ if (data) {
   const resolve = (name) => (name ? byName.get(key(name)) || ALIAS[key(name)] || null : null)
 
   const failures = []
-  const unverifiable = new Map()
   let cells = 0
   let modelsVerified = 0
   let contextsVerified = 0
 
-  function noteUnverifiable(tool, feature, column, mention) {
-    const label = `${tool}${column ? ` (${column} column)` : ''}: "${feature}" names ${mention}`
-    unverifiable.set(label, true)
-  }
+  // A cell that names a plan, a limit or a model is a claim. It either carries a
+  // dated vendor record or it comes off the site: no "not published", no
+  // "unverified", no guessing.
+  const PLACEHOLDER_RE = /not published|not documented|not stated|unverified|\bunknown\b|\bTBD\b|\bTBA\b|\bN\/A\b(?!\s*—)/i
 
   function checkCell(page, slug, feature, value, column) {
     const text = String(value || '')
@@ -132,46 +131,44 @@ if (data) {
     const where = `${page} page: row "${feature}"${column === 'own' ? '' : `, ${column} column`}${slug === page ? '' : ` (about /tools/${slug})`}`
     cells++
 
-    let failed = false
-    if (facts) {
-      for (const dead of facts.retired || []) {
-        if (norm(text).includes(norm(dead))) {
-          failures.push(`${where} says "${text}", but ${slug} retired "${dead}" (read ${facts.readOn} from ${facts.sources[0]}).`)
-          failed = true
-        }
-      }
-      if (CONTEXT_ROW.test(feature)) {
-        const figs = contextFigures(text)
-        for (const f of figs) {
-          if (!(facts.context || []).map((c) => norm(c).replace(/\s/g, '')).includes(norm(f))) {
-            failures.push(`${where} says "${text}", but ${slug}'s context window is ${(facts.context || []).join(' / ') || 'not published'} (read ${facts.readOn} from ${facts.sources[0]}).`)
-            failed = true
-          } else {
-            contextsVerified++
-          }
-        }
-      }
-    } else if (MODEL_RE.test(text)) {
-      MODEL_RE.lastIndex = 0
-      const mention = (text.match(MODEL_RE) || [])[0]
-      noteUnverifiable(slug, feature, column, `"${mention}" with no vendor model list on file`)
+    const placeholder = text.match(PLACEHOLDER_RE)
+    if (placeholder) {
+      failures.push(`${where} says "${text}", which is a placeholder ("${placeholder[0]}"). A claim is either read from the vendor's own page on a recorded date, or it is not on the site.`)
       return
     }
-    MODEL_RE.lastIndex = 0
-    if (failed) return
 
-    const mentions = [...new Set((text.match(MODEL_RE) || []).map((m) => norm(m)))]
-    if (!mentions.length) return
-    if (LIST_ROW.test(feature)) {
-      noteUnverifiable(slug, feature, column, `a model menu ("${text}") that no vendor page enumerates`)
+    if (!facts) {
+      failures.push(`${where} makes a claim about /tools/${slug}, but data/vendor-facts.json has no dated record for that tool. Read the vendor's page, record what it says, or remove the cell.`)
       return
     }
-    const allowed = (facts?.models || []).map(norm)
+
+    for (const dead of facts.retired || []) {
+      if (norm(text).includes(norm(dead))) {
+        failures.push(`${where} says "${text}", but ${slug} retired "${dead}" (read ${facts.readOn} from ${facts.sources[0]}).`)
+        return
+      }
+    }
+
+    if (CONTEXT_ROW.test(feature)) {
+      for (const f of contextFigures(text)) {
+        if (!(facts.context || []).map((c) => norm(c).replace(/\s/g, '')).includes(norm(f))) {
+          failures.push(`${where} says "${text}", but ${slug}'s context window is ${(facts.context || []).join(' / ') || 'not published'} (read ${facts.readOn} from ${facts.sources[0]}).`)
+          return
+        }
+        contextsVerified++
+      }
+    }
+
+    MODEL_RE.lastIndex = 0
+    const mentions = [...new Set((text.match(MODEL_RE) || []).map((m) => norm(m)))]
+    MODEL_RE.lastIndex = 0
+    if (!mentions.length) return
+    const allowed = [...(facts.models || []), ...(LIST_ROW.test(feature) ? facts.menu || [] : [])].map(norm)
     for (const m of mentions) {
       if (allowed.some((a) => a === m || a.includes(m) || m.includes(a))) {
         modelsVerified++
       } else {
-        noteUnverifiable(slug, feature, column, `"${m}" with no entry in the vendor record`)
+        failures.push(`${where} says "${text}", but ${slug}'s own page (read ${facts.readOn} from ${facts.sources[0]}) does not list "${m}".`)
       }
     }
   }
@@ -186,11 +183,6 @@ if (data) {
       if (!slug) continue
       checkCell(row.tool, slug, row.feature_name, value, name)
     }
-  }
-
-  if (unverifiable.size) {
-    console.log(`vendor facts check: ${unverifiable.size} model claim(s) cannot be machine-checked, listed for review:`)
-    for (const k of [...unverifiable.keys()].sort()) console.log('  ? ' + k)
   }
 
   if (failures.length) {

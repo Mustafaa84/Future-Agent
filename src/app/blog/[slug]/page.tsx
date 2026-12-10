@@ -16,8 +16,13 @@ import Image from 'next/image'
 import React from 'react'
 import JsonLd from '@/components/SEO/JsonLd'
 import ComparisonPost from '@/components/blog/ComparisonPost'
+import ContentTable, { parseFirstTable } from '@/components/blog/ContentTable'
 import Breadcrumbs from '@/components/SEO/Breadcrumbs'
 
+
+// Article body typography, shared by every HTML fragment the body is split into.
+const proseClass =
+  'text-slate-300 leading-relaxed [&>h2]:text-3xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:mt-8 [&>h2]:mb-4 [&>h2]:leading-tight [&>h3]:text-2xl [&>h3]:font-bold [&>h3]:text-white [&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:leading-tight [&>h4]:text-xl [&>h4]:font-semibold [&>h4]:text-white [&>h4]:mt-4 [&>h4]:mb-2 [&>p]:text-lg [&>p]:mb-6 [&>p]:leading-relaxed [&>p]:text-slate-300 [&>ul]:list-disc [&>ul]:list-inside [&>ul]:mb-6 [&>ul]:space-y-2 [&>li]:text-lg [&>li]:text-slate-300 [&>li]:leading-relaxed [&>ol]:list-decimal [&>ol]:list-inside [&>ol]:mb-6 [&>ol]:space-y-2 [&_a]:text-cyan-400 [&_a]:underline [&_a]:font-medium [&_a]:hover:text-cyan-300 [&_a]:transition-colors [&_a]:decoration-cyan-400/50 [&_a]:hover:decoration-cyan-300 [&>strong]:font-bold [&>strong]:text-white [&>em]:italic [&>em]:text-slate-200 [&>blockquote]:border-l-4 [&>blockquote]:border-cyan-500 [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:my-6 [&>blockquote]:text-slate-300 [&>blockquote]:bg-slate-900/50 [&>blockquote]:py-2 [&>pre]:bg-slate-950 [&>pre]:text-cyan-100 [&>pre]:p-4 [&>pre]:rounded-lg [&>pre]:overflow-auto [&>pre]:mb-6 [&>pre]:border [&>pre]:border-slate-800 [&>code]:font-mono [&>code]:text-sm [&>code]:bg-slate-900 [&>code]:px-2 [&>code]:py-1 [&>code]:rounded [&>code]:text-cyan-300 [&>img]:max-w-full [&>img]:h-auto [&>img]:rounded-lg [&>img]:my-8 [&>img]:shadow-lg [&>hr]:my-8 [&>hr]:border-slate-800 [&>table]:w-full [&>table]:mb-6 [&>table]:border-collapse [&>table]:bg-slate-900/40 [&>table]:rounded-xl [&>table]:overflow-hidden [&>table_thead]:bg-slate-800/80 [&>table_th]:p-4 [&>table_th]:text-xs [&>table_th]:text-left [&>table_th]:font-black [&>table_th]:uppercase [&>table_th]:tracking-widest [&>table_th]:text-slate-400 [&>table_th]:border-b [&>table_th]:border-slate-700 [&>table_td]:p-4 [&>table_td]:text-sm [&>table_td]:text-slate-300 [&>table_td]:border-b [&>table_td]:border-slate-800/50 [&>table_tr:last-child_td]:border-none [&>table_tr:hover]:bg-white/[0.02] [&>table_tr]:transition-colors'
 
 type Params = { slug: string }
 
@@ -413,93 +418,36 @@ export default async function BlogPostPage({
                   })()
                 ) : null}
 
-                {post.content ? (
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: isComparison
+                {post.content
+                  ? (() => {
+                      const stripped = isComparison
                         ? post.content.replace(/<script type="application\/json" id="comparison-data">([\s\S]*?)<\/script>/, '')
                         : post.content
-                    }}
-                    className="
-                      // Base text styling
-                      text-slate-300 leading-relaxed
 
-
-                      // H2 Headings (Section headers)
-                      [&>h2]:text-3xl [&>h2]:font-bold [&>h2]:text-white
-                      [&>h2]:mt-8 [&>h2]:mb-4 [&>h2]:leading-tight
-
-
-                      // H3 Headings (Subsections)
-                      [&>h3]:text-2xl [&>h3]:font-bold [&>h3]:text-white
-                      [&>h3]:mt-6 [&>h3]:mb-3 [&>h3]:leading-tight
-
-
-                      // H4 Headings
-                      [&>h4]:text-xl [&>h4]:font-semibold [&>h4]:text-white
-                      [&>h4]:mt-4 [&>h4]:mb-2
-
-
-                      // Paragraphs
-                      [&>p]:text-lg [&>p]:mb-6 [&>p]:leading-relaxed
-                      [&>p]:text-slate-300
-
-
-                      // Unordered Lists
-                      [&>ul]:list-disc [&>ul]:list-inside [&>ul]:mb-6 [&>ul]:space-y-2
-                      [&>li]:text-lg [&>li]:text-slate-300 [&>li]:leading-relaxed
-
-
-                      // Ordered Lists
-                      [&>ol]:list-decimal [&>ol]:list-inside [&>ol]:mb-6 [&>ol]:space-y-2
-
-
-                      // Links — use [&_a] not [&>a] to target links inside paragraphs
-                      [&_a]:text-cyan-400 [&_a]:underline [&_a]:font-medium
-                      [&_a]:hover:text-cyan-300 [&_a]:transition-colors
-                      [&_a]:decoration-cyan-400/50 [&_a]:hover:decoration-cyan-300
-
-
-                      // Strong text
-                      [&>strong]:font-bold [&>strong]:text-white
-
-
-                      // Emphasis
-                      [&>em]:italic [&>em]:text-slate-200
-
-
-                      // Blockquotes
-                      [&>blockquote]:border-l-4 [&>blockquote]:border-cyan-500
-                      [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:my-6
-                      [&>blockquote]:text-slate-300 [&>blockquote]:bg-slate-900/50 [&>blockquote]:py-2
-
-
-                      // Code blocks
-                      [&>pre]:bg-slate-950 [&>pre]:text-cyan-100 [&>pre]:p-4
-                      [&>pre]:rounded-lg [&>pre]:overflow-auto [&>pre]:mb-6
-                      [&>pre]:border [&>pre]:border-slate-800
-                      [&>code]:font-mono [&>code]:text-sm [&>code]:bg-slate-900
-                      [&>code]:px-2 [&>code]:py-1 [&>code]:rounded [&>code]:text-cyan-300
-
-
-                      // Images
-                      [&>img]:max-w-full [&>img]:h-auto [&>img]:rounded-lg
-                      [&>img]:my-8 [&>img]:shadow-lg
-
-
-                      // Horizontal rule
-                      [&>hr]:my-8 [&>hr]:border-slate-800
-
-
-                      // Tables
-                      [&>table]:w-full [&>table]:mb-6 [&>table]:border-collapse [&>table]:bg-slate-900/40 [&>table]:rounded-xl [&>table]:overflow-hidden
-                      [&>table_thead]:bg-slate-800/80
-                      [&>table_th]:p-4 [&>table_th]:text-xs [&>table_th]:text-left [&>table_th]:font-black [&>table_th]:uppercase [&>table_th]:tracking-widest [&>table_th]:text-slate-400 [&>table_th]:border-b [&>table_th]:border-slate-700
-                      [&>table_td]:p-4 [&>table_td]:text-sm [&>table_td]:text-slate-300 [&>table_td]:border-b [&>table_td]:border-slate-800/50 [&>table_tr:last-child_td]:border-none
-                      [&>table_tr:hover]:bg-white/[0.02] [&>table_tr]:transition-colors
-                    "
-                  />
-                ) : (
+                      // A comparison post may carry its feature matrix inside the
+                      // article HTML. At 390px that table is wider than the column and
+                      // gets clipped, so it is parsed out and rendered by a component
+                      // that stacks into labelled cards on a phone.
+                      const table = isComparison ? parseFirstTable(stripped) : null
+                      if (!table) {
+                        return <div dangerouslySetInnerHTML={{ __html: stripped }} className={proseClass} />
+                      }
+                      const at = stripped.indexOf(table.raw)
+                      const before = at > 0 ? stripped.slice(0, at) : ''
+                      const after = stripped.slice(at + table.raw.length)
+                      return (
+                        <>
+                          {before.trim() ? (
+                            <div dangerouslySetInnerHTML={{ __html: before }} className={proseClass} />
+                          ) : null}
+                          <ContentTable header={table.data.header} body={table.data.body} />
+                          {after.trim() ? (
+                            <div dangerouslySetInnerHTML={{ __html: after }} className={proseClass} />
+                          ) : null}
+                        </>
+                      )
+                    })()
+                  : (
                   <p className="text-slate-400 italic">Content not available yet.</p>
                 )}
               </article>

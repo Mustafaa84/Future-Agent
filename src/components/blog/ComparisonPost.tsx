@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import ToolLogo from '@/components/ToolLogo';
+import { AtAGlance, PriceCompare, PlanLadder, FeatureScore } from '@/components/blog/comparison-figures';
 
 interface ToolComparisonProps {
     toolA: {
@@ -44,6 +45,15 @@ interface ToolComparisonProps {
         toolBValue: string;
     }[];
 }
+
+type MatrixRow = {
+    key: string;
+    label: string;
+    /** Rendering hint for the desktop table cell and the mobile card. */
+    kind: 'price' | 'pros' | 'cons' | 'muted' | 'tags' | 'text';
+    a: ReactNode;
+    b: ReactNode;
+};
 
 export default function ComparisonPost({ toolA, toolB, verdict, features }: ToolComparisonProps) {
     const [copied, setCopied] = useState(false);
@@ -88,8 +98,125 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
         );
     };
 
+    /* ---------------------------------------------------------------- */
+    /* Comparison matrix rows, built once and rendered two ways:         */
+    /* a table from lg up, stacked cards below it. The old table had a   */
+    /* 900px minimum width, which meant a phone scrolled sideways to read */
+    /* a single row.                                                    */
+    /* ---------------------------------------------------------------- */
+
+    const bulletList = (items: string[] | undefined, tone: 'pro' | 'con'): ReactNode => {
+        if (!items?.length) return <span className="text-xs text-slate-500">Not listed</span>;
+        return (
+            <ul className="space-y-1.5">
+                {items.map((item, i) => (
+                    <li key={i} className="flex gap-2 text-xs leading-relaxed text-slate-300">
+                        <span className={`shrink-0 ${tone === 'pro' ? 'text-green-400' : 'text-red-400'}`}>
+                            {tone === 'pro' ? '✓' : '×'}
+                        </span>
+                        <span>{item}</span>
+                    </li>
+                ))}
+            </ul>
+        );
+    };
+
+    const tagList = (items: string[] | undefined, tone: 'use' | 'integration'): ReactNode => {
+        if (!items?.length) {
+            return <span className="text-xs italic text-slate-400">See website for details</span>;
+        }
+        return (
+            <div className="flex flex-wrap gap-1.5">
+                {items.map((tag, i) => (
+                    <span
+                        key={i}
+                        className={`rounded border px-1.5 py-0.5 text-[11px] ${
+                            tone === 'use'
+                                ? 'border-white/10 bg-slate-800 text-slate-300'
+                                : 'border-pink-500/20 bg-pink-500/10 text-pink-300'
+                        }`}
+                    >
+                        {tag}
+                    </span>
+                ))}
+            </div>
+        );
+    };
+
+    const rows: MatrixRow[] = [
+        {
+            key: 'price',
+            label: 'Starting Price',
+            kind: 'price',
+            a: toolA.pricing || 'Contact Sales',
+            b: toolB.pricing || 'Contact Sales',
+        },
+        {
+            key: 'pros',
+            label: 'Pros',
+            kind: 'pros',
+            a: bulletList(toolA.pros, 'pro'),
+            b: bulletList(toolB.pros, 'pro'),
+        },
+        {
+            key: 'cons',
+            label: 'Cons',
+            kind: 'cons',
+            a: bulletList(toolA.cons, 'con'),
+            b: bulletList(toolB.cons, 'con'),
+        },
+        {
+            key: 'subscription',
+            label: 'Subscription',
+            kind: 'muted',
+            a: toolA.subscriptionDetails || toolA.pricing || 'No details available',
+            b: toolB.subscriptionDetails || toolB.pricing || 'No details available',
+        },
+        ...(toolA.useCases?.length || toolB.useCases?.length
+            ? [
+                  {
+                      key: 'use-cases',
+                      label: 'Best Use Cases',
+                      kind: 'tags' as const,
+                      a: tagList(toolA.useCases, 'use'),
+                      b: tagList(toolB.useCases, 'use'),
+                  },
+              ]
+            : []),
+        {
+            key: 'integrations',
+            label: 'Integrations',
+            kind: 'tags',
+            a: tagList(toolA.integrations, 'integration'),
+            b: tagList(toolB.integrations, 'integration'),
+        },
+        ...features.map((feature, idx) => ({
+            key: `feature-${idx}`,
+            label: feature.name,
+            kind: 'text' as const,
+            a: feature.toolAValue,
+            b: feature.toolBValue,
+        })),
+    ];
+
+    const cellClass = (row: MatrixRow, side: 'a' | 'b') => {
+        const border = side === 'b' ? 'border-l border-white/5' : '';
+        switch (row.kind) {
+            case 'price':
+                return `${border} px-4 py-3 font-bold text-base ${side === 'a' ? 'text-cyan-400' : 'text-purple-400'}`;
+            case 'pros':
+                return `${border} px-4 py-3 align-top bg-green-500/[0.02]`;
+            case 'cons':
+                return `${border} px-4 py-3 align-top bg-red-500/[0.02]`;
+            case 'muted':
+                return `${border} px-4 py-3 text-slate-300 text-xs`;
+            default:
+                return `${border} px-4 py-3 text-xs text-slate-300`;
+        }
+    };
+
     return (
-        <div className="mx-auto space-y-8 md:space-y-12 mt-0 mb-8 md:mb-16 px-4">
+        <div className="mx-auto space-y-6 md:space-y-10 mt-0 mb-8 md:mb-16 px-4">
             {/* Hero Battle Header */}
             <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 border border-white/10 shadow-2xl">
                 {/* Animated Background Pattern */}
@@ -98,7 +225,7 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
                     <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
                 </div>
 
-                <div className="relative p-8 md:p-12">
+                <div className="relative p-6 sm:p-8 md:p-12">
                     {/* Title Badge */}
                     <div className="flex justify-center mb-8">
                         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-white/10">
@@ -152,10 +279,25 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
                 </div>
             </div>
 
-            {/* Unified Comparison Matrix */}
+            {/* The answer, and the two prices, before the detail */}
+            <AtAGlance toolA={toolA} toolB={toolB} winner={verdict.winner} />
+
+            <PriceCompare toolA={toolA} toolB={toolB} />
+
+            {/* Unified Comparison Matrix — table from lg, stacked cards below */}
             <div className="rounded-2xl bg-slate-900/80 border border-white/10 overflow-hidden shadow-xl backdrop-blur ring-1 ring-white/5">
-                <div className="overflow-x-auto">
-                    <table className="w-full min-w-[900px] border-collapse">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300">
+                        Side by side
+                    </h2>
+                    <span className="text-[11px] text-slate-500">
+                        {rows.length} rows
+                    </span>
+                </div>
+
+                {/* Desktop / tablet table */}
+                <div className="hidden lg:block">
+                    <table className="w-full table-fixed border-collapse">
                         <thead>
                             <tr className="bg-slate-950/50 border-b border-white/10">
                                 <th className="w-1/4 px-4 py-3 text-left text-xs font-bold text-slate-400 uppercase tracking-wider">Feature</th>
@@ -174,140 +316,96 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-white/5">
-
-                            {/* Pricing */}
-                            <tr className="hover:bg-white/[0.02]">
-                                <td className="px-4 py-3 text-sm font-bold text-slate-300 bg-slate-800/20">Starting Price</td>
-                                <td className="px-4 py-3 border-l border-white/5 text-cyan-400 font-bold text-base">
-                                    {toolA.pricing || 'Contact Sales'}
-                                </td>
-                                <td className="px-4 py-3 border-l border-white/5 text-purple-400 font-bold text-base">
-                                    {toolB.pricing || 'Contact Sales'}
-                                </td>
-                            </tr>
-
-                            {/* Pros */}
-                            <tr className="hover:bg-white/[0.02]">
-                                <td className="px-4 py-3 text-sm font-bold text-slate-300 bg-slate-800/20 align-top">Pros</td>
-                                <td className="px-4 py-3 border-l border-white/5 align-top bg-green-500/[0.02]">
-                                    <ul className="space-y-1.5">
-                                        {toolA.pros?.map((pro, i) => (
-                                            <li key={i} className="flex gap-2 text-xs text-slate-300">
-                                                <span className="text-green-400 shrink-0">✓</span> {pro}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </td>
-                                <td className="px-4 py-3 border-l border-white/5 align-top bg-green-500/[0.02]">
-                                    <ul className="space-y-1.5">
-                                        {toolB.pros?.map((pro, i) => (
-                                            <li key={i} className="flex gap-2 text-xs text-slate-300">
-                                                <span className="text-green-400 shrink-0">✓</span> {pro}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            {/* Cons */}
-                            <tr className="hover:bg-white/[0.02]">
-                                <td className="px-4 py-3 text-sm font-bold text-slate-300 bg-slate-800/20 align-top">Cons</td>
-                                <td className="px-4 py-3 border-l border-white/5 align-top bg-red-500/[0.02]">
-                                    <ul className="space-y-1.5">
-                                        {toolA.cons?.map((con, i) => (
-                                            <li key={i} className="flex gap-2 text-xs text-slate-300">
-                                                <span className="text-red-400 shrink-0">×</span> {con}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </td>
-                                <td className="px-4 py-3 border-l border-white/5 align-top bg-red-500/[0.02]">
-                                    <ul className="space-y-1.5">
-                                        {toolB.cons?.map((con, i) => (
-                                            <li key={i} className="flex gap-2 text-xs text-slate-300">
-                                                <span className="text-red-400 shrink-0">×</span> {con}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </td>
-                            </tr>
-
-                            {/* Subscription Details */}
-                            <tr className="hover:bg-white/[0.02]">
-                                <td className="px-4 py-3 text-sm font-bold text-slate-300 bg-slate-800/20">Subscription</td>
-                                <td className="px-4 py-3 border-l border-white/5 text-slate-300 text-xs">
-                                    {toolA.subscriptionDetails || toolA.pricing || 'No details available'}
-                                </td>
-                                <td className="px-4 py-3 border-l border-white/5 text-slate-300 text-xs">
-                                    {toolB.subscriptionDetails || toolB.pricing || 'No details available'}
-                                </td>
-                            </tr>
-
-                            {/* Use Cases */}
-                            {(toolA.useCases?.length || toolB.useCases?.length) ? (
-                                <tr className="hover:bg-white/[0.02]">
-                                    <td className="px-4 py-3 text-sm font-bold text-slate-300 bg-slate-800/20">Best Use Cases</td>
-                                    <td className="px-4 py-3 border-l border-white/5">
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {toolA.useCases?.map((tag, i) => (
-                                                <span key={i} className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300 border border-white/10">{tag}</span>
-                                            ))}
-                                        </div>
-                                    </td>
-                                    <td className="px-4 py-3 border-l border-white/5">
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {toolB.useCases?.map((tag, i) => (
-                                                <span key={i} className="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300 border border-white/10">{tag}</span>
-                                            ))}
-                                        </div>
-                                    </td>
-                                </tr>
-                            ) : null}
-
-                            {/* Integrations */}
-                            <tr className="hover:bg-white/[0.02]">
-                                <td className="px-4 py-3 text-sm font-bold text-slate-300 bg-slate-800/20">Integrations</td>
-                                <td className="px-4 py-3 border-l border-white/5">
-                                    {(toolA.integrations && toolA.integrations.length > 0) ? (
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {toolA.integrations.map((tag, i) => (
-                                                <span key={i} className="px-1.5 py-0.5 rounded bg-pink-500/10 text-[10px] text-pink-300 border border-pink-500/20">{tag}</span>
-                                            ))}
-                                        </div>
-                                    ) : (
-                                        <span className="text-xs text-slate-400 italic">See website for details</span>
-                                    )}
-                                </td>
-                                <td className="px-4 py-3 border-l border-white/5">
-                                    {(toolB.integrations && toolB.integrations.length > 0) ? (
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {toolB.integrations.map((tag, i) => (
-                                                <span key={i} className="px-1.5 py-0.5 rounded bg-pink-500/10 text-[10px] text-pink-300 border border-pink-500/20">{tag}</span>
-                                            ))}
-                                        </div>
-                                    ) : (
-                                        <span className="text-xs text-slate-400 italic">See website for details</span>
-                                    )}
-                                </td>
-                            </tr>
-
-                            {/* Dynamic Features */}
-                            {features.map((feature, idx) => (
-                                <tr key={idx} className="hover:bg-white/[0.02]">
-                                    <td className="px-4 py-3 text-sm font-bold text-slate-300 bg-slate-800/20">{feature.name}</td>
-                                    <td className="px-4 py-3 border-l border-white/5 text-xs text-slate-300">{feature.toolAValue}</td>
-                                    <td className="px-4 py-3 border-l border-white/5 text-xs text-slate-300">{feature.toolBValue}</td>
+                            {rows.map((row) => (
+                                <tr key={row.key} className="hover:bg-white/[0.02]">
+                                    <td className="px-4 py-3 text-sm font-bold text-slate-300 bg-slate-800/20">{row.label}</td>
+                                    <td className={cellClass(row, 'a')}>{row.a}</td>
+                                    <td className={cellClass(row, 'b')}>{row.b}</td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
+
+                {/* Phone: one card per row, both tools stacked inside it.
+                    Pros and cons are the two long rows, so on a phone they open
+                    on tap instead of pushing the verdict a dozen screens down. */}
+                <div className="lg:hidden divide-y divide-white/5">
+                    {rows.map((row) => {
+                        const counts =
+                            row.kind === 'pros'
+                                ? [toolA.pros?.length || 0, toolB.pros?.length || 0]
+                                : row.kind === 'cons'
+                                  ? [toolA.cons?.length || 0, toolB.cons?.length || 0]
+                                  : null;
+                        if (counts) {
+                            return (
+                                <details key={row.key} className="px-3 py-3">
+                                    <summary className="flex cursor-pointer items-center justify-between gap-2 rounded-lg bg-slate-950/40 px-2.5 py-2">
+                                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                                            {row.label}
+                                        </span>
+                                        <span className="text-[11px] text-slate-500">
+                                            {counts[0] === counts[1]
+                                                ? `${counts[0]} each`
+                                                : `${counts[0]} vs ${counts[1]}`}{' '}
+                                            · tap to open
+                                        </span>
+                                    </summary>
+                                    <div className="mt-2 space-y-2">
+                                        <div className="rounded-lg bg-slate-950/40 p-2.5">
+                                            <div className="mb-1 flex items-center gap-1.5">
+                                                <span className="h-2 w-2 shrink-0 rounded-full bg-cyan-400" aria-hidden="true" />
+                                                <span className="text-[11px] font-semibold text-cyan-300">{toolA.name}</span>
+                                            </div>
+                                            <div className="text-[13px] leading-relaxed text-slate-200">{row.a}</div>
+                                        </div>
+                                        <div className="rounded-lg bg-slate-950/40 p-2.5">
+                                            <div className="mb-1 flex items-center gap-1.5">
+                                                <span className="h-2 w-2 shrink-0 rounded-full bg-purple-400" aria-hidden="true" />
+                                                <span className="text-[11px] font-semibold text-purple-300">{toolB.name}</span>
+                                            </div>
+                                            <div className="text-[13px] leading-relaxed text-slate-200">{row.b}</div>
+                                        </div>
+                                    </div>
+                                </details>
+                            );
+                        }
+                        return (
+                        <div key={row.key} className="px-3 py-3">
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                {row.label}
+                            </div>
+                            <div className="mt-2 space-y-2">
+                                <div className="rounded-lg bg-slate-950/40 p-2.5">
+                                    <div className="mb-1 flex items-center gap-1.5">
+                                        <span className="h-2 w-2 shrink-0 rounded-full bg-cyan-400" aria-hidden="true" />
+                                        <span className="text-[11px] font-semibold text-cyan-300">{toolA.name}</span>
+                                    </div>
+                                    <div className="text-[13px] leading-relaxed text-slate-200">{row.a}</div>
+                                </div>
+                                <div className="rounded-lg bg-slate-950/40 p-2.5">
+                                    <div className="mb-1 flex items-center gap-1.5">
+                                        <span className="h-2 w-2 shrink-0 rounded-full bg-purple-400" aria-hidden="true" />
+                                        <span className="text-[11px] font-semibold text-purple-300">{toolB.name}</span>
+                                    </div>
+                                    <div className="text-[13px] leading-relaxed text-slate-200">{row.b}</div>
+                                </div>
+                            </div>
+                        </div>
+                        );
+                    })}
+                </div>
             </div>
+
+            <PlanLadder toolA={toolA} toolB={toolB} />
+
+            <FeatureScore features={features} toolA={toolA} toolB={toolB} />
 
             {/* Verdict Section */}
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 border border-white/10 shadow-2xl">
                 <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-purple-500/5 to-pink-500/5" />
-                <div className="relative p-8 md:p-10">
+                <div className="relative p-6 sm:p-8 md:p-10">
                     <div className="flex flex-col items-center justify-center mb-6 gap-3">
                         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/30">
                             <span className="text-xs font-bold text-yellow-400 uppercase tracking-wider">🏆 Expert Verdict</span>
@@ -315,7 +413,7 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
 
                         <button
                             onClick={handleShare}
-                            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-cyan-400 hover:border-cyan-500/50 transition-all active:scale-95"
+                            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] font-black uppercase tracking-widest text-slate-400 hover:text-cyan-400 hover:border-cyan-500/50 transition-all active:scale-95"
                         >
                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 {copied ? (

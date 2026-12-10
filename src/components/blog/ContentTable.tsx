@@ -17,9 +17,15 @@ export type ContentTableData = {
   body: string[][];
 };
 
-export function parseFirstTable(html: string): { raw: string; data: ContentTableData } | null {
-  const match = html.match(/<table[\s\S]*?<\/table>/i);
-  if (!match) return null;
+export function parseTables(html: string): { raw: string; data: ContentTableData }[] {
+  const matches = [...html.matchAll(/<table[\s\S]*?<\/table>/gi)];
+  if (!matches.length) return [];
+  return matches.map((m) => parseTable(m[0])).filter((t): t is { raw: string; data: ContentTableData } => t !== null);
+}
+
+function parseTable(raw: string): { raw: string; data: ContentTableData } | null {
+  const match = [raw];
+  if (!match[0]) return null;
 
   const decode = (s: string) =>
     s

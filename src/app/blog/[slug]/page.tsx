@@ -16,7 +16,7 @@ import Image from 'next/image'
 import React from 'react'
 import JsonLd from '@/components/SEO/JsonLd'
 import ComparisonPost from '@/components/blog/ComparisonPost'
-import ContentTable, { parseFirstTable } from '@/components/blog/ContentTable'
+import ContentTable, { parseTables } from '@/components/blog/ContentTable'
 import Breadcrumbs from '@/components/SEO/Breadcrumbs'
 
 
@@ -428,24 +428,33 @@ export default async function BlogPostPage({
                       // article HTML. At 390px that table is wider than the column and
                       // gets clipped, so it is parsed out and rendered by a component
                       // that stacks into labelled cards on a phone.
-                      const table = isComparison ? parseFirstTable(stripped) : null
-                      if (!table) {
+                      const tables = isComparison ? parseTables(stripped) : []
+                      if (!tables.length) {
                         return <div dangerouslySetInnerHTML={{ __html: stripped }} className={proseClass} />
                       }
-                      const at = stripped.indexOf(table.raw)
-                      const before = at > 0 ? stripped.slice(0, at) : ''
-                      const after = stripped.slice(at + table.raw.length)
-                      return (
-                        <>
-                          {before.trim() ? (
-                            <div dangerouslySetInnerHTML={{ __html: before }} className={proseClass} />
-                          ) : null}
-                          <ContentTable header={table.data.header} body={table.data.body} />
-                          {after.trim() ? (
-                            <div dangerouslySetInnerHTML={{ __html: after }} className={proseClass} />
-                          ) : null}
-                        </>
-                      )
+                      const parts: React.ReactNode[] = []
+                      let cursor = 0
+                      tables.forEach((table, i) => {
+                        const at = stripped.indexOf(table.raw, cursor)
+                        if (at < 0) return
+                        const before = stripped.slice(cursor, at)
+                        if (before.trim()) {
+                          parts.push(
+                            <div
+                              key={`before-${i}`}
+                              dangerouslySetInnerHTML={{ __html: before }}
+                              className={proseClass}
+                            />
+                          )
+                        }
+                        parts.push(<ContentTable key={`table-${i}`} header={table.data.header} body={table.data.body} />)
+                        cursor = at + table.raw.length
+                      })
+                      const rest = stripped.slice(cursor)
+                      if (rest.trim()) {
+                        parts.push(<div key="tail" dangerouslySetInnerHTML={{ __html: rest }} className={proseClass} />)
+                      }
+                      return <>{parts}</>
                     })()
                   : (
                   <p className="text-slate-400 italic">Content not available yet.</p>

@@ -122,6 +122,20 @@ const nextConfig: NextConfig = {
         destination: '/go/open-claw',
         statusCode: 301,
       },
+      // The Cursor article was re-slugged when the product became Grok Build.
+      // A permanent 301 keeps every indexed URL and every inbound link alive.
+      {
+        source: '/blog/what-is-cursor-ide',
+        destination: '/blog/what-is-grok-build',
+        statusCode: 301,
+      },
+      // This post is a current-model comparison now, not a 3.5-era one. The slug
+      // still said 3-5, so it moved; the old URL 301s.
+      {
+        source: '/blog/chatgpt-vs-claude-3-5-comparison',
+        destination: '/blog/chatgpt-vs-claude-comparison',
+        statusCode: 301,
+      },
       // Dead URL that Search Console has seen impressions for: there is no post
       // with this slug, so send it to the real small-business automation page.
       {

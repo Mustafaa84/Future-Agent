@@ -518,7 +518,7 @@ export default async function ToolPage({ params }: PageProps) {
           </div>
 
           {affiliateSlug && (
-            <div className="mx-auto mt-8 max-w-6xl">
+            <div className="mx-auto mt-6 max-w-5xl">
               <p className="border-l-4 border-green-500 bg-slate-900/40 px-4 py-3 text-sm leading-relaxed text-slate-400">
                 <strong className="text-slate-200">Disclosure:</strong> this
                 page contains an affiliate link. The buttons that take you to{' '}

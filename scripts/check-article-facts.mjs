@@ -20,6 +20,9 @@ import { readFileSync } from 'node:fs'
  *   4. A ledger entry whose quoted text no longer appears in the article fails,
  *      because that sentence was edited and nobody re-read the source.
  *
+ * The scan covers the title, excerpt, meta title and meta description as well as
+ * the body: those are published sentences too, and they drift the same way.
+ *
  * Anything volatile in the ledger is printed with its source and read date on
  * every build, so the re-check list is the same list the guard uses.
  *
@@ -115,7 +118,7 @@ async function load() {
     console.error('NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required')
     process.exit(1)
   }
-  const res = await fetch(`${URL_BASE}/rest/v1/blog_posts?select=slug,content,published&published=eq.true`, {
+  const res = await fetch(`${URL_BASE}/rest/v1/blog_posts?select=slug,title,excerpt,meta_title,meta_description,content,published&published=eq.true`, {
     headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
   })
   if (!res.ok) throw new Error(`blog_posts: HTTP ${res.status}`)
@@ -132,7 +135,13 @@ if (posts) {
   let ledgerClaims = 0
 
   for (const post of posts) {
-    const text = toText(post.content)
+    // Everything a reader or a search result can see, not just the body: the
+    // excerpt and meta description carried the same stale dates and the same
+    // dead Cursor plan ladder the body did.
+    const text = [post.title, post.excerpt, post.meta_title, post.meta_description, post.content]
+      .map(toText)
+      .filter(Boolean)
+      .join(' ')
     const entry = LEDGER[post.slug]
     if (!entry) {
       failures.push(`${post.slug}: published article has no entry in data/article-facts.json`)

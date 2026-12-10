@@ -29,10 +29,9 @@
 const WARN_ONLY = process.env.CHECK_COMPARISONS === 'warn'
 
 // Pages with a known problem that is being fixed. Each entry needs a reason.
-const PENDING_REWRITE = {
-  'github-copilot-vs-cursor-the-ultimate-code-editor-showdown':
-    'body rewrite awaiting owner approval; the page still describes Cursor, which is now sold as Grok Build',
-}
+// Empty on purpose: the guard is strict everywhere. Add an entry only while a
+// fix is genuinely in flight, and remove it in the same commit that fixes the page.
+const PENDING_REWRITE = {}
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY

@@ -235,11 +235,14 @@ export default async function BlogPostPage({
       year: 'numeric',
       timeZone: 'Africa/Cairo'
     })
-  const publishedDate = formatPostDate(post.created_at)
+  // Prefer the editorial publish date; created_at is only the row insert time
+  // and can be hours or weeks away from when the piece is meant to be dated.
+  const postDate = post.published_date || post.created_at
+  const publishedDate = formatPostDate(postDate)
   const updatedDate = post.updated_at ? formatPostDate(post.updated_at) : ''
   const wasUpdated = Boolean(
-    post.updated_at && post.created_at &&
-    new Date(post.updated_at).getTime() - new Date(post.created_at).getTime() > 24 * 60 * 60 * 1000
+    post.updated_at && postDate &&
+    new Date(post.updated_at).getTime() - new Date(postDate).getTime() > 24 * 60 * 60 * 1000
   )
 
 

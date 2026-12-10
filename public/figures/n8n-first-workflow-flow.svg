@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-label="Diagram of the first n8n workflow: a form webhook triggers a Slack message and a Google Sheets row" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="720" height="430" rx="16" fill="#0f172a"/>
+<rect x="0.5" y="0.5" width="719" height="429" rx="16" fill="none" stroke="#1e293b"/>
+<text x="36" y="56" font-size="34" fill="#f8fafc" font-weight="700" text-anchor="start">Your first workflow, node by node</text>
+<text x="36" y="90" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Trigger, then actions, then activate.</text>
+<rect x="36" y="130" width="648" height="66" rx="12" fill="#0b1220" stroke="#1e293b"/>
+<text x="60" y="160" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start"></text>
+<text x="60" y="160" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Webhook trigger</text>
+<text x="60" y="186" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">A form submission arrives at the n8n URL.</text>
+<line x1="360" y1="196" x2="360" y2="214" stroke="#22d3ee" stroke-width="3"/><path d="M353 212 L360 222 L367 212" fill="#22d3ee"/>
+<rect x="36" y="222" width="648" height="66" rx="12" fill="#0b1220" stroke="#1e293b"/>
+<text x="60" y="252" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start"></text>
+<text x="60" y="252" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Slack node</text>
+<text x="60" y="278" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Post a message built from the form fields.</text>
+<line x1="360" y1="288" x2="360" y2="306" stroke="#22d3ee" stroke-width="3"/><path d="M353 304 L360 314 L367 304" fill="#22d3ee"/>
+<rect x="36" y="314" width="648" height="66" rx="12" fill="#0b1220" stroke="#1e293b"/>
+<text x="60" y="344" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start"></text>
+<text x="60" y="344" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Google Sheets node</text>
+<text x="60" y="370" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Add the same fields as a new row.</text>
+<text x="36" y="406" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Then activate it and watch the run in the execution log.</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-label="The checkout flow broken into five steps: data model, API, UI, validation, tests" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="720" height="440" rx="16" fill="#0f172a"/>
+<rect x="0.5" y="0.5" width="719" height="439" rx="16" fill="none" stroke="#1e293b"/>
+<text x="36" y="56" font-size="34" fill="#f8fafc" font-weight="700" text-anchor="start">Break the big ask into five steps</text>
+<text x="36" y="90" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Instead of one prompt for a whole checkout flow.</text>
+<line x1="56" y1="144" x2="56" y2="352" stroke="#1e293b" stroke-width="3"/>
+<circle cx="56" cy="144" r="10" fill="#22d3ee"/>
+<text x="88" y="152" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Design the data model</text>
+<circle cx="56" cy="196" r="10" fill="#22d3ee"/>
+<text x="88" y="204" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Write the API endpoints</text>
+<circle cx="56" cy="248" r="10" fill="#22d3ee"/>
+<text x="88" y="256" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Build the UI components</text>
+<circle cx="56" cy="300" r="10" fill="#22d3ee"/>
+<text x="88" y="308" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Add validation</text>
+<circle cx="56" cy="352" r="10" fill="#22d3ee"/>
+<text x="88" y="360" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Write tests</text>
+<text x="36" y="416" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Each step gives the model one focused job.</text>
+</svg>

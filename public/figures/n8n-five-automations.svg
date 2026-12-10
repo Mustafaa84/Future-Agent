@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" role="img" aria-label="Five n8n automations from the article, each shown as a trigger and its chain of nodes" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="720" height="560" rx="16" fill="#0f172a"/>
+<rect x="0.5" y="0.5" width="719" height="559" rx="16" fill="none" stroke="#1e293b"/>
+<text x="36" y="56" font-size="34" fill="#f8fafc" font-weight="700" text-anchor="start">Five automations you can build</text>
+<text x="36" y="90" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Each row is a trigger and the nodes it runs.</text>
+<rect x="24" y="110" width="672" height="76" rx="12" fill="#0b1220" stroke="#1e293b"/>
+<text x="44" y="140" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Lead pipeline</text>
+<text x="44" y="168" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Form → Clearbit → CRM → Slack → welcome email</text>
+<rect x="24" y="194" width="672" height="76" rx="12" fill="#0b1220" stroke="#1e293b"/>
+<text x="44" y="224" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Daily briefing</text>
+<text x="44" y="252" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">8am schedule → RSS → OpenAI summary → email</text>
+<rect x="24" y="278" width="672" height="76" rx="12" fill="#0b1220" stroke="#1e293b"/>
+<text x="44" y="308" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Ticket routing</text>
+<text x="44" y="336" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Intercom → AI intent → Slack channel → Jira ticket</text>
+<rect x="24" y="362" width="672" height="76" rx="12" fill="#0b1220" stroke="#1e293b"/>
+<text x="44" y="392" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Invoice processing</text>
+<text x="44" y="420" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Email → PDF extract → AI parse → accounting</text>
+<rect x="24" y="446" width="672" height="76" rx="12" fill="#0b1220" stroke="#1e293b"/>
+<text x="44" y="476" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Social monitoring</text>
+<text x="44" y="504" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Mentions → sentiment filter → Notion task → reply</text>
+<text x="36" y="538" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">All five are listed in the article above.</text>
+</svg>

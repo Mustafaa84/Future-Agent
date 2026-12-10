@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" role="img" aria-label="Bar chart of the five Grok Build plan prices per month" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="720" height="500" rx="16" fill="#0f172a"/>
+<rect x="0.5" y="0.5" width="719" height="499" rx="16" fill="none" stroke="#1e293b"/>
+<text x="36" y="56" font-size="34" fill="#f8fafc" font-weight="700" text-anchor="start">Grok Build plans, per month</text>
+<text x="36" y="90" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Before tax. × is usage against Plus.</text>
+<rect x="58.8" y="350.0" width="84" height="4.0" rx="6" fill="#22d3ee" opacity="0.4"/>
+<text x="100.8" y="334" font-size="28" fill="#f8fafc" font-weight="700" text-anchor="middle">$0</text>
+<text x="100.8" y="384" font-size="24" fill="#f8fafc" font-weight="600" text-anchor="middle">Free</text>
+<text x="100.8" y="412" font-size="22" fill="#94a3b8" font-weight="400" text-anchor="middle">limited</text>
+<rect x="188.4" y="342.0" width="84" height="8.0" rx="6" fill="#22d3ee" opacity="0.92"/>
+<text x="230.39999999999998" y="326.0" font-size="28" fill="#f8fafc" font-weight="700" text-anchor="middle">$8</text>
+<text x="230.39999999999998" y="384" font-size="24" fill="#f8fafc" font-weight="600" text-anchor="middle">Plus</text>
+<text x="230.39999999999998" y="412" font-size="22" fill="#94a3b8" font-weight="400" text-anchor="middle">1×</text>
+<rect x="318.0" y="320.0" width="84" height="30.0" rx="6" fill="#22d3ee" opacity="0.92"/>
+<text x="360.0" y="304.0" font-size="28" fill="#f8fafc" font-weight="700" text-anchor="middle">$30</text>
+<text x="360.0" y="384" font-size="24" fill="#f8fafc" font-weight="600" text-anchor="middle">Premium</text>
+<text x="360.0" y="412" font-size="22" fill="#94a3b8" font-weight="400" text-anchor="middle">4× Plus</text>
+<rect x="447.6" y="250.0" width="84" height="100.0" rx="6" fill="#a78bfa" opacity="0.92"/>
+<text x="489.59999999999997" y="234.0" font-size="28" fill="#f8fafc" font-weight="700" text-anchor="middle">$100</text>
+<text x="489.59999999999997" y="384" font-size="24" fill="#f8fafc" font-weight="600" text-anchor="middle">Super</text>
+<text x="489.59999999999997" y="412" font-size="22" fill="#94a3b8" font-weight="400" text-anchor="middle">15× Plus</text>
+<rect x="577.2" y="150.0" width="84" height="200.0" rx="6" fill="#fbbf24" opacity="0.92"/>
+<text x="619.1999999999999" y="134.0" font-size="28" fill="#f8fafc" font-weight="700" text-anchor="middle">$200</text>
+<text x="619.1999999999999" y="384" font-size="24" fill="#f8fafc" font-weight="600" text-anchor="middle">Ultra</text>
+<text x="619.1999999999999" y="412" font-size="22" fill="#94a3b8" font-weight="400" text-anchor="middle">50× Plus</text>
+<line x1="36" y1="350" x2="684" y2="350" stroke="#1e293b" stroke-width="2"/>
+<text x="36" y="478" font-size="22" fill="#94a3b8" font-weight="400" text-anchor="start">Source: grok.com, checked 10 Dec 2026.</text>
+</svg>

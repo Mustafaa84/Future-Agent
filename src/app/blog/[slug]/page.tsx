@@ -424,11 +424,11 @@ export default async function BlogPostPage({
                         ? post.content.replace(/<script type="application\/json" id="comparison-data">([\s\S]*?)<\/script>/, '')
                         : post.content
 
-                      // A comparison post may carry its feature matrix inside the
-                      // article HTML. At 390px that table is wider than the column and
-                      // gets clipped, so it is parsed out and rendered by a component
-                      // that stacks into labelled cards on a phone.
-                      const tables = isComparison ? parseTables(stripped) : []
+                      // Any post may carry a table inside the article HTML. At 390px a
+                      // multi-column table is wider than the column and gets clipped by
+                      // the article's overflow:hidden, so tables are parsed out and
+                      // rendered by a component that stacks into labelled cards on a phone.
+                      const tables = parseTables(stripped)
                       if (!tables.length) {
                         return <div dangerouslySetInnerHTML={{ __html: stripped }} className={proseClass} />
                       }

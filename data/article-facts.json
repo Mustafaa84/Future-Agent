@@ -18,7 +18,7 @@
         },
         {
           "find": "Cloud Starter $20/month billed annually",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -96,7 +96,7 @@
         },
         {
           "find": "Cloud Starter $20/month billed annually with 2,500 executions, Pro $50/month with 10,000, Business $800/month with 40,000",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -126,13 +126,13 @@
         },
         {
           "find": "Starter $20/mo billed annually",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
         {
           "find": "Pro at $50 covers 10,000",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -386,7 +386,7 @@
         },
         {
           "find": "Starter plan at $20/month billed annually, $24 month-to-month, gives 2,500 workflow executions",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -410,7 +410,7 @@
       "claims": [
         {
           "find": "Starter plan costs $20/month billed annually, $24 month-to-month, for 2,500 workflow executions",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -453,7 +453,7 @@
         },
         {
           "find": "more than the 2,500 included in its $20 Starter plan",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -465,13 +465,13 @@
         },
         {
           "find": "which fits Starter at $20",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
         {
           "find": "8,640 executions, which needs the $50 Pro plan",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -520,7 +520,7 @@
         },
         {
           "find": "n8n Cloud starts at $20 for 2,500 executions",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -609,7 +609,7 @@
         },
         {
           "find": "n8n Cloud Pro at $50 a month for 10,000 executions",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -645,7 +645,7 @@
         },
         {
           "find": "Pro $50 (10,000 executions)",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -675,7 +675,7 @@
         },
         {
           "find": "at $20 a month billed annually, or $240 a year",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -711,7 +711,7 @@
         },
         {
           "find": "n8n Community Edition 1,250 executions $0 licence",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -729,7 +729,7 @@
         },
         {
           "find": "n8n publishes the same tier as $800 a month in its US comparisons",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -752,7 +752,7 @@
         },
         {
           "find": "n8n Cloud starts at $20/month billed annually, $24 month-to-month",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -764,7 +764,7 @@
         },
         {
           "find": "Cloud plan from $20/month billed annually",
-          "source": "https://n8n.io/pricing/",
+          "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
@@ -973,7 +973,7 @@
         },
         {
           "find": "Teams are priced per seat from $30, with Enterprise quoted custom",
-          "source": "https://docs.cursor.com/en/get-started/concepts",
+          "source": "https://grok.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
         },

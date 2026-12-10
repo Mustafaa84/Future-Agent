@@ -109,7 +109,8 @@
     "meta-ai": {
       "readOn": "2026-12-10",
       "sources": [
-        "https://ai.meta.com/meta-ai/assistant/"
+        "https://ai.meta.com/meta-ai/assistant/",
+        "https://www.meta.com/meta-one-plans/"
       ],
       "context": [],
       "models": [
@@ -203,7 +204,8 @@
     "n8n": {
       "readOn": "2026-12-10",
       "sources": [
-        "https://n8n.io/pricing"
+        "https://n8n.io/pricing",
+        "https://n8n.io/vs/mulesoft/"
       ],
       "context": [],
       "models": [],
@@ -221,7 +223,9 @@
     "microsoft-copilot": {
       "readOn": "2026-12-10",
       "sources": [
-        "https://www.microsoft.com/en-us/microsoft-365/enterprise/copilot-for-microsoft-365"
+        "https://www.microsoft.com/en-us/microsoft-365/enterprise/copilot-for-microsoft-365",
+        "https://www.microsoft.com/en-us/copilot/pricing/enterprise",
+        "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing"
       ],
       "context": [],
       "models": [],

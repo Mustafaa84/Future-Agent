@@ -545,6 +545,17 @@ export default async function Home() {
                 />
               ))}
             </div>
+
+            {/* The way into the blog from the articles section, on every screen. */}
+            <div className="mt-12 flex justify-center">
+              <Link
+                href="/blog"
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-8 text-base font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:from-cyan-400 hover:to-indigo-400 hover:shadow-cyan-500/40"
+              >
+                Read more
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </section>
 

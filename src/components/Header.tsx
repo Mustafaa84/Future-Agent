@@ -1,10 +1,19 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const pathname = usePathname()
+
+  // A tap that only closes the menu leaves the reader staring at the same page,
+  // which reads as a dead link. Close on the route change itself as well, so the
+  // menu is gone only once the new page is actually there.
+  useEffect(() => {
+    setMobileMenuOpen(false)
+  }, [pathname])
 
   return (
     <header className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-sm border-b border-slate-900">
@@ -109,9 +118,12 @@ export default function Header() {
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-slate-300 hover:text-white transition"
+            className="md:hidden -mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-slate-300 transition hover:text-white active:bg-slate-900"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileMenuOpen ? (
@@ -125,44 +137,48 @@ export default function Header() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-slate-800 pt-4 animate-fadeIn">
-            <div className="flex flex-col gap-4">
+          <div id="mobile-menu" className="md:hidden mt-4 pb-4 border-t border-slate-800 pt-4 animate-fadeIn">
+            {/* Every row is a full-width, 52px-tall target. The old rows were
+                20px tall text boxes with 16px of dead space between them, so a
+                thumb that landed between two items hit nothing at all and the
+                menu just sat there. */}
+            <div className="flex flex-col divide-y divide-slate-800/60">
               <Link
                 href="/"
-                className="text-sm text-slate-300 hover:text-cyan-400 transition font-medium"
+                className="flex min-h-[52px] touch-manipulation items-center text-base font-medium text-slate-300 transition hover:text-cyan-400 active:bg-slate-900/70"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Home
               </Link>
               <Link
                 href="/tools"
-                className="text-sm text-slate-300 hover:text-cyan-400 transition font-medium"
+                className="flex min-h-[52px] touch-manipulation items-center text-base font-medium text-slate-300 transition hover:text-cyan-400 active:bg-slate-900/70"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Directory
               </Link>
               <Link
                 href="/quiz"
-                className="text-sm text-slate-300 hover:text-cyan-400 transition font-medium"
+                className="flex min-h-[52px] touch-manipulation items-center text-base font-medium text-slate-300 transition hover:text-cyan-400 active:bg-slate-900/70"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Tool Finder
               </Link>
               <Link
                 href="/blog"
-                className="text-sm text-slate-300 hover:text-cyan-400 transition font-medium"
+                className="flex min-h-[52px] touch-manipulation items-center text-base font-medium text-slate-300 transition hover:text-cyan-400 active:bg-slate-900/70"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Blog
               </Link>
-              <Link
-                href="/quiz"
-                className="mt-2 px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-indigo-500 text-sm font-semibold text-white rounded-lg text-center shadow-lg shadow-cyan-500/20"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Find My Tool
-              </Link>
             </div>
+            <Link
+              href="/quiz"
+              className="mt-4 flex min-h-[52px] touch-manipulation items-center justify-center rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-5 text-base font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:from-cyan-400 hover:to-indigo-400"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Find My Tool
+            </Link>
           </div>
         )}
       </nav>

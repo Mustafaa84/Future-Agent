@@ -504,7 +504,7 @@ export default async function Home() {
             <div className="mt-10 flex justify-center">
               <Link
                 href="/how-we-review"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-8 text-base font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:from-cyan-400 hover:to-indigo-400 hover:shadow-cyan-500/40"
+                className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/5 px-5 py-2 text-sm font-bold text-cyan-400 transition-colors hover:border-cyan-400/60 hover:bg-cyan-500/10 hover:text-cyan-300"
               >
                 How we review
                 <span aria-hidden="true">→</span>
@@ -550,7 +550,7 @@ export default async function Home() {
             <div className="mt-12 flex justify-center">
               <Link
                 href="/blog"
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-8 text-base font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:from-cyan-400 hover:to-indigo-400 hover:shadow-cyan-500/40"
+                className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/5 px-5 py-2 text-sm font-bold text-cyan-400 transition-colors hover:border-cyan-400/60 hover:bg-cyan-500/10 hover:text-cyan-300"
               >
                 Read more
                 <span aria-hidden="true">→</span>

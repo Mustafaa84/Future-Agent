@@ -3,6 +3,41 @@ import { createAdminClient, withRetry } from '@/lib/supabase'
 
 export const dynamic = 'force-dynamic'
 
+const VISITOR_PAGE_SIZE = 1000
+const VISITOR_MAX_ROWS = 20000
+
+/**
+ * Distinct hashed IPs since a point in time, ignoring admin pages and headless
+ * browsers. PostgREST has no COUNT(DISTINCT), so this pages through the
+ * ip_hash column only and counts in memory. Bounded so a heavy week cannot
+ * stall the dashboard.
+ */
+async function countDistinctVisitors(
+  client: ReturnType<typeof createAdminClient>,
+  since: Date
+): Promise<number> {
+  const seen = new Set<string>()
+
+  for (let from = 0; from < VISITOR_MAX_ROWS; from += VISITOR_PAGE_SIZE) {
+    const { data, error } = await client
+      .from('page_views')
+      .select('ip_hash')
+      .not('path', 'like', '/admin*')
+      .not('user_agent', 'ilike', '*headless*')
+      .gte('created_at', since.toISOString())
+      .order('created_at', { ascending: true })
+      .range(from, from + VISITOR_PAGE_SIZE - 1)
+
+    if (error) throw error
+
+    const rows = (data ?? []) as { ip_hash: string | null }[]
+    for (const row of rows) seen.add(row.ip_hash ?? 'unknown')
+    if (rows.length < VISITOR_PAGE_SIZE) break
+  }
+
+  return seen.size
+}
+
 export default async function AdminDashboard() {
   const supabase = createAdminClient()
 
@@ -67,8 +102,47 @@ export default async function AdminDashboard() {
   const recentPosts = recentPostsRes.data
   const recentTools = recentToolsRes.data
   const recentComments = recentCommentsRes.data
-  const totalVisitors = totalVisitorsRes.count ?? 0
-  const visitorsThisWeek = visitorsThisWeekRes.count ?? 0
+  // Site traffic, counted for what it is.
+  //
+  // page_views is written by the first-party tracker (AnalyticsTracker): one row
+  // per page view, carrying the path, referrer, user agent and a hashed IP. This
+  // panel used to show that raw row count as "visitors", which counted our own
+  // admin browsing and headless browsers as readers. The figures below exclude
+  // /admin paths and headless user agents, and the visitor figure is the number
+  // of distinct hashed IPs over the same window.
+  //
+  // If the filtered queries fail the panel falls back to the plain row counts so
+  // it never renders an error in front of the person reading it.
+  let totalPageviews = totalVisitorsRes.count ?? 0
+  let pageviewsThisWeek = visitorsThisWeekRes.count ?? 0
+  let visitorsThisWeek = 0
+
+  try {
+    const [totalViewsRes, weekViewsRes, weekVisitors] = await Promise.all([
+      withRetry(async () =>
+        await supabase
+          .from('page_views')
+          .select('*', { count: 'exact', head: true })
+          .not('path', 'like', '/admin*')
+          .not('user_agent', 'ilike', '*headless*')
+      ),
+      withRetry(async () =>
+        await supabase
+          .from('page_views')
+          .select('*', { count: 'exact', head: true })
+          .not('path', 'like', '/admin*')
+          .not('user_agent', 'ilike', '*headless*')
+          .gte('created_at', sevenDaysAgo.toISOString())
+      ),
+      withRetry(async () => await countDistinctVisitors(supabase, sevenDaysAgo)),
+    ])
+
+    if (totalViewsRes.count !== null) totalPageviews = totalViewsRes.count
+    if (weekViewsRes.count !== null) pageviewsThisWeek = weekViewsRes.count
+    visitorsThisWeek = weekVisitors
+  } catch (error) {
+    console.error('Traffic stats error, falling back to raw row counts:', error)
+  }
 
   // Combine and sort
   const activityItems = [
@@ -223,13 +297,13 @@ export default async function AdminDashboard() {
             <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-teal-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="relative">
               <div className="text-emerald-400 text-sm font-semibold mb-2 tracking-wide uppercase">
-                Site Traffic
+                Site Pageviews
               </div>
               <div className="text-4xl font-black text-white mb-1">
-                {totalVisitors?.toLocaleString() || 0}
+                {totalPageviews?.toLocaleString() || 0}
               </div>
               <div className="text-emerald-400 text-sm font-semibold">
-                {visitorsThisWeek || 0} visitors this week
+                {pageviewsThisWeek || 0} pageviews this week · {visitorsThisWeek || 0} visitors
               </div>
             </div>
           </div>

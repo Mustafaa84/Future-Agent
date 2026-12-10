@@ -11,7 +11,7 @@ const HOME_FAQS = [
   },
   {
     question: 'What are the best AI coding tools in 2026?',
-    answer: 'The top AI coding tools in 2026 are Grok Build (the AI-first code editor that shipped as Cursor with deep codebase understanding), GitHub Copilot (best for autocomplete and PR review inside existing workflows), Lovable and Bolt.new (for building full apps from a prompt without local setup). Each serves different levels of technical expertise.',
+    answer: 'The top AI coding tools in 2026 are Grok Build (the AI-first code editor that shipped as Cursor, with deep codebase understanding), GitHub Copilot (best for autocomplete and PR review inside existing workflows), Lovable and Bolt.new (for building full apps from a prompt without local setup). Each serves different levels of technical expertise.',
   },
   {
     question: 'What is the best automation tool for small businesses?',

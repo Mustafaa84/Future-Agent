@@ -38,16 +38,25 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <nav aria-label="Breadcrumb" className="mb-8 overflow-x-auto whitespace-nowrap pb-2">
-                <ol className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+            {/* The trail wraps instead of scrolling sideways: on a phone the
+                long post title used to run off the right edge, which read as a
+                broken page. Crumbs between Home and the last two are dropped
+                below the sm breakpoint so the trail stays two or three short
+                segments, and nothing is ever clipped. */}
+            <nav aria-label="Breadcrumb" className="mb-8 min-w-0">
+                <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
                     {trail.map((item, index) => {
                         const isLast = index === trail.length - 1
                         const href = index === 0 && isHomeCrumb(item) ? '/' : item.url
+                        const hiddenOnPhone = index > 0 && index < trail.length - 2
                         return (
-                            <li key={`${item.url}-${index}`} className="flex items-center gap-2">
+                            <li
+                                key={`${item.url}-${index}`}
+                                className={`${hiddenOnPhone ? 'hidden sm:flex' : 'flex'} min-w-0 items-center gap-2`}
+                            >
                                 {index > 0 && <span className="opacity-30">/</span>}
                                 {isLast ? (
-                                    <span className="text-slate-400" aria-current="page">
+                                    <span className="min-w-0 break-words text-slate-400" aria-current="page">
                                         {item.name}
                                     </span>
                                 ) : (

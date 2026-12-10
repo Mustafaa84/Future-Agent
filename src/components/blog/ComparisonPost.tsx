@@ -16,6 +16,7 @@ interface ToolComparisonProps {
         pros?: string[];
         cons?: string[];
         pricing?: string;
+        priceAnchor?: { label: string; plan?: string };
         useCases?: string[];
         integrations?: string[];
         subscriptionDetails?: string;
@@ -29,6 +30,7 @@ interface ToolComparisonProps {
         pros?: string[];
         cons?: string[];
         pricing?: string;
+        priceAnchor?: { label: string; plan?: string };
         useCases?: string[];
         integrations?: string[];
         subscriptionDetails?: string;

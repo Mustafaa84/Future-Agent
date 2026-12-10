@@ -14,6 +14,11 @@
 export type ComparisonTool = {
   name: string;
   pricing?: string;
+  /** The plan this page's verdict argues about, when that is not the cheapest
+   *  paid plan ("Plus" on a page arguing Plus against Pro). Set per page in the
+   *  comparison data, so the price figure shows the tiers under discussion and
+   *  never inherits whichever plan the directory happens to highlight. */
+  priceAnchor?: { label: string; plan?: string };
   subscriptionDetails?: string;
   pros?: string[];
   cons?: string[];
@@ -64,11 +69,15 @@ export function parsePrice(label?: string): Price | null {
 
 /** Price from the entry-plan label, falling back to the plan line when the
  *  entry-plan cell is prose ("Per month — shared across unlimited users"). */
-export function priceFor(tool: ComparisonTool): { price: Price; fromFallback: boolean } | null {
+export function priceFor(
+  tool: ComparisonTool
+): { price: Price; fromFallback: boolean; anchored: boolean } | null {
+  const anchor = parsePrice(tool.priceAnchor?.label);
+  if (anchor) return { price: anchor, fromFallback: false, anchored: true };
   const direct = parsePrice(tool.pricing);
-  if (direct) return { price: direct, fromFallback: false };
+  if (direct) return { price: direct, fromFallback: false, anchored: false };
   const fallback = parsePrice(tool.subscriptionDetails);
-  if (fallback) return { price: fallback, fromFallback: true };
+  if (fallback) return { price: fallback, fromFallback: true, anchored: false };
   return null;
 }
 
@@ -113,6 +122,9 @@ export function AtAGlance({
           {formatMoney(price.amount)}
           <span className="text-xs font-medium text-slate-400">/mo</span>
         </span>
+        {p.anchored && tool.priceAnchor?.plan && (
+          <span className="ml-1 text-[11px] font-semibold text-slate-400">{tool.priceAnchor.plan}</span>
+        )}
         {price.monthlyAlt !== null && (
           <span className="ml-1 text-[11px] text-slate-500">
             or {formatMoney(price.monthlyAlt)} monthly
@@ -210,6 +222,13 @@ export function PriceCompare({ toolA, toolB }: { toolA: ComparisonTool; toolB: C
     );
   }
 
+  const anchored = a.anchored || b.anchored;
+  const withPlan = (tool: ComparisonTool) =>
+    tool.priceAnchor?.plan ? `${tool.name} ${tool.priceAnchor.plan}` : tool.name;
+  const caption = anchored
+    ? `${withPlan(toolA)} against ${withPlan(toolB)}, per month, in US dollars. The line under each bar is the price wording on the page.`
+    : 'Cheapest paid plan on each side, per month, in US dollars. The line under each bar is the price wording on the page.';
+
   const max = Math.max(a.price.amount, b.price.amount);
   const min = Math.min(a.price.amount, b.price.amount);
   const cheaper = a.price.amount === b.price.amount ? null : a.price.amount < b.price.amount ? toolA : toolB;
@@ -263,13 +282,10 @@ export function PriceCompare({ toolA, toolB }: { toolA: ComparisonTool; toolB: C
       <h2 id="price-compare-heading" className="text-lg font-bold text-white">
         What each one costs
       </h2>
-      <p className="mt-1 text-[12px] leading-relaxed text-slate-400">
-        Cheapest paid plan on each side, per month, in US dollars. The line under each bar is the
-        price wording on the page.
-      </p>
+      <p className="mt-1 text-[12px] leading-relaxed text-slate-400">{caption}</p>
       <div
         role="img"
-        aria-label={`Bar chart of monthly entry prices. ${toolA.name} ${formatMoney(a.price.amount)} a month, ${toolB.name} ${formatMoney(b.price.amount)} a month. ${summary}`}
+        aria-label={`Bar chart of monthly ${anchored ? 'prices for the plans this comparison argues about' : 'entry prices'}. ${toolA.name} ${formatMoney(a.price.amount)} a month, ${toolB.name} ${formatMoney(b.price.amount)} a month. ${summary}`}
         className="mt-4 space-y-4"
       >
         {bar(toolA, a, 'a')}

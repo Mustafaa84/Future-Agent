@@ -4,6 +4,19 @@ import { createHash } from 'crypto';
 import { checkRateLimit, RateLimitPresets, tooManyRequests, withRateLimitHeaders, getClientIp } from '@/lib/rate-limit';
 
 /**
+ * The visitor's address, not the proxy's.
+ *
+ * The site sits behind Cloudflare, so x-real-ip is the Cloudflare edge and every
+ * hashed visitor collapsed into a handful of edge addresses. CF-Connecting-IP is
+ * the client. Same fix the /go/ route got.
+ */
+function visitorIp(request: NextRequest): string {
+    const cf = request.headers.get('cf-connecting-ip')?.trim();
+    if (cf) return cf;
+    return getClientIp(request);
+}
+
+/**
  * Hash IP address for privacy compliance (GDPR)
  * Uses SHA-256 to create a consistent but non-reversible hash
  */
@@ -24,7 +37,7 @@ export async function POST(request: NextRequest) {
         const userAgent = request.headers.get('user-agent');
 
         // ✅ GDPR Compliant: Hash IP address instead of storing raw IP
-        const rawIP = getClientIp(request);
+        const rawIP = visitorIp(request);
         const hashedIP = hashIP(rawIP);
 
         const { error } = await supabase.from('page_views').insert({

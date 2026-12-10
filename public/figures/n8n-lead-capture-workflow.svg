@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" role="img" aria-label="The lead capture workflow in five nodes: webhook, set, CRM contact, Slack message, activate" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="720" height="560" rx="16" fill="#0f172a"/>
+<rect x="0.5" y="0.5" width="719" height="559" rx="16" fill="none" stroke="#1e293b"/>
+<text x="36" y="56" font-size="34" fill="#f8fafc" font-weight="700" text-anchor="start">Lead capture to CRM, in five nodes</text>
+<text x="36" y="90" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">The workflow this article builds, step by step.</text>
+<line x1="58" y1="146" x2="58" y2="442" stroke="#1e293b" stroke-width="3"/>
+<circle cx="58" cy="147" r="11" fill="#22d3ee"/>
+<text x="58" y="154" font-size="17" fill="#0b1220" font-weight="700" text-anchor="middle">1</text>
+<text x="96" y="156" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Webhook</text>
+<text x="96" y="184" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">POST to /lead-capture; your form posts here</text>
+<circle cx="58" cy="221" r="11" fill="#22d3ee"/>
+<text x="58" y="228" font-size="17" fill="#0b1220" font-weight="700" text-anchor="middle">2</text>
+<text x="96" y="230" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Set</text>
+<text x="96" y="258" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Rename raw fields to firstName, email, company</text>
+<circle cx="58" cy="295" r="11" fill="#22d3ee"/>
+<text x="58" y="302" font-size="17" fill="#0b1220" font-weight="700" text-anchor="middle">3</text>
+<text x="96" y="304" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">HubSpot, Salesforce or Pipedrive</text>
+<text x="96" y="332" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Create Contact with the clean fields</text>
+<circle cx="58" cy="369" r="11" fill="#22d3ee"/>
+<text x="58" y="376" font-size="17" fill="#0b1220" font-weight="700" text-anchor="middle">4</text>
+<text x="96" y="378" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Slack</text>
+<text x="96" y="406" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Name, company and email to the sales channel</text>
+<circle cx="58" cy="443" r="11" fill="#22d3ee"/>
+<text x="58" y="450" font-size="17" fill="#0b1220" font-weight="700" text-anchor="middle">5</text>
+<text x="96" y="452" font-size="26" fill="#f8fafc" font-weight="600" text-anchor="start">Activate</text>
+<text x="96" y="480" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Every submission runs; watch the Executions tab</text>
+<text x="36" y="538" font-size="24" fill="#94a3b8" font-weight="400" text-anchor="start">Every step is described in the section above.</text>
+</svg>

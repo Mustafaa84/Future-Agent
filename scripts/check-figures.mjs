@@ -1,35 +1,40 @@
 #!/usr/bin/env node
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync } from 'node:fs'
 /**
  * Every dollar value drawn in an article chart must still be backed by the
  * article that shows it, or by a dated vendor read.
  *
  * The charts in public/figures are static SVGs: nothing recomputes them when a
  * post body or a vendor page changes, so a price can drift out of a chart and
- * the chart keeps looking authoritative. This guard reads each chart, pulls the
- * money out of it, and checks it against a declared source:
+ * the chart keeps looking authoritative.
  *
- *   body      every $ value must appear in that post's own content
- *   vendor    every $ value must appear in the post content AND in the dated
- *             vendor read under public/figures/sources/<figure>.json
- *   computed  the values are ratios, so they cannot appear verbatim; each one
- *             must be a division of two numbers the post states
- *   diagram   no money in the drawing, nothing to check
+ * This guard reads no database on purpose. Its sources are files in the repo:
  *
- * A chart that is the only home for a price is the failure this exists for: the
- * reader cannot check it and nothing on the page disagrees with it.
+ *   data/article-facts.json      the ledger: the sentences that carry each
+ *                                article's numbers, with the URL and read date.
+ *                                Guarded in turn by check-article-facts.mjs.
+ *   public/figures/sources/*.json  dated vendor reads for a chart whose values
+ *                                came from a vendor page rather than the prose.
  *
- * Usage: node scripts/check-figures.mjs
- *   --from-file dump.json   [{ slug, content }] or { posts: [...] }  (offline)
- *   --allow-skip            no-op when the build has no database credentials
+ * Rules, each a build failure:
+ *
+ *   1. A chart that is not declared here fails. An undeclared chart is an
+ *      unchecked chart, which is how a typed-in price reaches a page.
+ *   2. A chart drawn for an article with no ledger entry fails.
+ *   3. A money value in a chart that no ledger sentence backs fails.
+ *   4. A `vendor` chart must also match its dated vendor record.
+ *   5. A `computed` chart (ratios) must be a division of two numbers the ledger
+ *      backs, so the reader can redo the arithmetic.
+ *
+ * Usage: node scripts/check-figures.mjs [--ledger path]
  */
 
-const FROM_FILE = (() => {
-  const i = process.argv.indexOf('--from-file')
-  return i > -1 ? process.argv[i + 1] : null
+const LEDGER = (() => {
+  const i = process.argv.indexOf('--ledger')
+  return new URL(i > -1 ? process.argv[i + 1] : '../data/article-facts.json', import.meta.url)
 })()
-
 const FIG = new URL('../public/figures/', import.meta.url)
+
 const CHARTS = [
   { slug: 'what-is-grok-build', file: 'grok-build-plan-prices-per-month.svg', from: 'body' },
   { slug: 'what-is-grok-build', file: 'grok-build-plan-picker-by-user-type.svg', from: 'body' },
@@ -58,54 +63,27 @@ const variants = (v) => {
 }
 const states = (text, v) =>
   variants(v).some((f) => new RegExp(`(?<![\\d.])${f.replace('.', '\\.')}(?![\\d])`).test(text))
-
-const textOf = (html) =>
-  String(html || '')
-    .replace(/&#36;/g, '$')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&#\d+;|&[a-z]+;/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-
 const numbersIn = (text) => {
   const out = []
   for (const m of text.matchAll(/(?<![\d.,])(\d[\d,]*(?:\.\d+)?)(?![\d])/g)) out.push(toNum(m[1]))
   return out
 }
 
-async function loadPosts() {
-  if (FROM_FILE) {
-    const raw = JSON.parse(readFileSync(FROM_FILE, 'utf8'))
-    const rows = Array.isArray(raw) ? raw : raw.posts || []
-    return new Map(rows.map((r) => [r.slug, textOf(r.content)]))
-  }
-  const URL_BASE = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL
-  const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
-  if (!URL_BASE || !KEY) {
-    if (process.argv.includes('--allow-skip')) {
-      console.warn('figure check skipped: no NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY in this environment')
-      process.exit(0)
-    }
-    console.error('NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required (or pass --from-file)')
-    process.exit(1)
-  }
-  const res = await fetch(`${URL_BASE}/rest/v1/blog_posts?select=slug,content`, {
-    headers: { apikey: KEY, authorization: `Bearer ${KEY}` },
-  })
-  if (!res.ok) {
-    console.error(`blog_posts -> ${res.status} ${await res.text()}`)
-    process.exit(1)
-  }
-  const rows = await res.json()
-  return new Map(rows.map((r) => [r.slug, textOf(r.content)]))
-}
-
-const posts = await loadPosts()
+const ledger = JSON.parse(readFileSync(LEDGER, 'utf8')).articles
 let failures = 0
+
+// 1. Every chart on disk is accounted for.
+const declared = new Set(CHARTS.map((c) => c.file))
+for (const file of readdirSync(FIG).filter((f) => f.endsWith('.svg'))) {
+  if (declared.has(file)) continue
+  console.log(`UNDECLARED     ${file}  add it to CHARTS in scripts/check-figures.mjs`)
+  failures++
+}
 
 for (const chart of CHARTS) {
   const path = new URL(chart.file, FIG)
   if (!existsSync(path)) {
-    console.log(`MISSING FILE  ${chart.file}`)
+    console.log(`MISSING FILE   ${chart.file}`)
     failures++
     continue
   }
@@ -115,39 +93,37 @@ for (const chart of CHARTS) {
     continue
   }
 
-  const body = posts.get(chart.slug)
-  if (body == null) {
-    console.log(`NO POST        ${chart.file}  (${chart.slug} is not in the database)`)
+  const entry = ledger[chart.slug]
+  if (!entry || !Array.isArray(entry.claims)) {
+    console.log(`NO LEDGER      ${chart.file}  ${chart.slug} is not in data/article-facts.json`)
     failures++
     continue
   }
-
+  const claimsText = entry.claims.map((c) => c.find || '').join(' | ')
   const problems = []
 
   if (chart.from === 'computed') {
-    const nums = numbersIn(body)
+    const nums = numbersIn(claimsText)
     for (const v of values) {
       const target = toNum(v)
-      let found = states(body, v)
+      let found = states(claimsText, v)
       if (!found) {
-        for (const a of nums) {
+        outer: for (const a of nums) {
           for (const b of nums) {
-            if (b > 0 && Math.abs(a / b - target) <= 0.0051) { found = true; break }
+            if (b > 0 && Math.abs(a / b - target) <= 0.0051) { found = true; break outer }
           }
-          if (found) break
         }
       }
-      if (!found) problems.push(`${v} is not stated or divisible from the post's numbers`)
+      if (!found) problems.push(`${v} is neither stated in the ledger nor a division of two numbers it backs`)
     }
   } else {
-    for (const v of values) if (!states(body, v)) problems.push(`${v} is not in the post body`)
+    for (const v of values) if (!states(claimsText, v)) problems.push(`${v} has no sentence in the ledger backing it`)
     if (chart.from === 'vendor') {
       const snap = new URL(`sources/${chart.file.replace(/\.svg$/, '.json')}`, FIG)
       if (!existsSync(snap)) {
-        problems.push(`no vendor record at ${snap.pathname.replace(process.cwd() + '/', '')}`)
+        problems.push(`no vendor record at public/figures/sources/${chart.file.replace(/\.svg$/, '.json')}`)
       } else {
-        const record = JSON.parse(readFileSync(snap, 'utf8'))
-        const flat = JSON.stringify(record)
+        const flat = JSON.stringify(JSON.parse(readFileSync(snap, 'utf8')))
         for (const v of values) if (!states(flat, v)) problems.push(`${v} is not in the vendor record`)
       }
     }
@@ -164,7 +140,7 @@ for (const chart of CHARTS) {
 
 console.log(
   failures
-    ? `\n${failures} chart(s) carry a value nothing on the page backs. A number that lives only in a picture is unverifiable and goes stale silently.`
-    : '\nEvery chart matches the post that shows it.'
+    ? `\n${failures} problem(s). A number that lives only in a picture is unverifiable and goes stale silently.`
+    : '\nEvery chart matches the ledger that backs it.'
 )
 process.exit(failures ? 1 : 0)

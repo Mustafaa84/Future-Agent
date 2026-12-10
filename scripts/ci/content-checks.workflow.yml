@@ -39,3 +39,5 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: https://aushjmmgcbzemukwxyyq.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node scripts/check-article-facts.mjs
+      - name: Check the money in the article charts against the ledger
+        run: node scripts/check-figures.mjs

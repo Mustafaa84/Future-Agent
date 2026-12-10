@@ -114,7 +114,7 @@ async function getComparisonData() {
   const fallbackPosts = [
     { a: "ChatGPT", b: "Claude", s: "chatgpt-vs-claude-comparison", color: colors[0] },
     { a: "n8n", b: "Zapier", s: "n8n-vs-zapier", color: colors[1] },
-    { a: "Cursor", b: "Copilot", s: "github-copilot-vs-cursor-the-ultimate-code-editor-showdown", color: colors[2] },
+    { a: "Grok Build", b: "Copilot", s: "github-copilot-vs-grok-build", color: colors[2] },
     { a: "Bolt.new", b: "Lovable", s: "bolt-new-vs-lovable", color: colors[3] },
   ]
 

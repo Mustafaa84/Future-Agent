@@ -136,6 +136,13 @@ const nextConfig: NextConfig = {
         destination: '/blog/chatgpt-vs-claude-comparison',
         statusCode: 301,
       },
+      // Last URL on the site still naming the old product. The post itself is
+      // already about Grok Build, so only the path moves; the old one 301s.
+      {
+        source: '/blog/github-copilot-vs-cursor-the-ultimate-code-editor-showdown',
+        destination: '/blog/github-copilot-vs-grok-build',
+        statusCode: 301,
+      },
       // Dead URL that Search Console has seen impressions for: there is no post
       // with this slug, so send it to the real small-business automation page.
       {

@@ -351,10 +351,12 @@ export function PlanLadder({ toolA, toolB }: { toolA: ComparisonTool; toolB: Com
               </span>
             </div>
             <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-              {tier.price !== null && (
+              {/* A free tier draws no bar: an empty track reads as zero, while a
+                  1% hairline reads as a rendering bug on a phone. */}
+              {tier.price !== null && tier.price > 0 && (
                 <div
                   className={`h-full rounded-full bg-gradient-to-r ${accent[tone].bar}`}
-                  style={{ width: `${Math.max((tier.price / max) * 100, tier.price === 0 ? 1 : 2)}%` }}
+                  style={{ width: `${Math.max((tier.price / max) * 100, 2)}%` }}
                 />
               )}
             </div>

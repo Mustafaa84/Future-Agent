@@ -11310,8 +11310,8 @@
    ],
    "source": {
     "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11323,8 +11323,9 @@
      "page": "/blog/n8n-vs-zapier"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:n8n-vs-zapier:415",
@@ -11348,8 +11349,9 @@
      "page": "/blog/n8n-vs-zapier"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "advice about self-hosting effort, not a vendor claim"
   },
   {
    "id": "artneg:n8n-vs-zapier:416",
@@ -11374,8 +11376,9 @@
      "page": "/blog/n8n-vs-zapier"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "advice, nothing to check on a vendor page"
   },
   {
    "id": "artneg:github-copilot-vs-grok-build:417",
@@ -11386,8 +11389,8 @@
    ],
    "source": {
     "url": "https://github.com/features/copilot/plans",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11399,8 +11402,9 @@
      "page": "/blog/github-copilot-vs-grok-build"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:github-copilot-vs-grok-build:418",
@@ -11411,8 +11415,8 @@
    ],
    "source": {
     "url": "https://grok.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11424,8 +11428,9 @@
      "page": "/blog/github-copilot-vs-grok-build"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:github-copilot-vs-grok-build:419",
@@ -11436,8 +11441,8 @@
    ],
    "source": {
     "url": "https://github.com/features/copilot/plans",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11449,8 +11454,9 @@
      "page": "/blog/github-copilot-vs-grok-build"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:how-to-use-n8n-to-automate-basic-daily-tasks:420",
@@ -11474,8 +11480,9 @@
      "page": "/blog/how-to-use-n8n-to-automate-basic-daily-tasks"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "a mechanism statement; the vendor page lists nodes but does not describe the HTTP Request fallback"
   },
   {
    "id": "artneg:make-vs-zapier-vs-n8n:421",
@@ -11486,8 +11493,8 @@
    ],
    "source": {
     "url": "https://www.make.com/en/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11499,8 +11506,9 @@
      "page": "/blog/make-vs-zapier-vs-n8n"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:make-vs-zapier-vs-n8n:422",
@@ -11511,8 +11519,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11524,8 +11532,9 @@
      "page": "/blog/make-vs-zapier-vs-n8n"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:make-vs-zapier-vs-n8n:423",
@@ -11536,8 +11545,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11549,8 +11558,9 @@
      "page": "/blog/make-vs-zapier-vs-n8n"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:make-vs-zapier-vs-n8n:424",
@@ -11574,8 +11584,9 @@
      "page": "/blog/make-vs-zapier-vs-n8n"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "a heading joined to prose; nothing on the vendor page to check"
   },
   {
    "id": "artneg:make-vs-zapier-vs-n8n:425",
@@ -11599,8 +11610,9 @@
      "page": "/blog/make-vs-zapier-vs-n8n"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "n8n's support pages I could read cover resets and adding executions, not what happens to a run at the limit"
   },
   {
    "id": "artneg:make-vs-zapier-vs-n8n:426",
@@ -11624,8 +11636,9 @@
      "page": "/blog/make-vs-zapier-vs-n8n"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "an opinion, not a vendor claim"
   },
   {
    "id": "artneg:make-vs-zapier-vs-n8n:427",
@@ -11636,8 +11649,8 @@
    ],
    "source": {
     "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11649,8 +11662,9 @@
      "page": "/blog/make-vs-zapier-vs-n8n"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:make-com-vs-zapier:428",
@@ -11661,8 +11675,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11674,8 +11688,9 @@
      "page": "/blog/make-com-vs-zapier"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:make-com-vs-zapier:429",
@@ -11687,8 +11702,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11700,8 +11715,9 @@
      "page": "/blog/make-com-vs-zapier"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:chatgpt-vs-claude-comparison:430",
@@ -11726,8 +11742,9 @@
      "page": "/blog/chatgpt-vs-claude-comparison"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "chatgpt.com/pricing no longer states unlimited text chats for Free and does not state a cap either; it says nothing that settles it"
   },
   {
    "id": "artneg:chatgpt-vs-claude-comparison:431",
@@ -11751,8 +11768,9 @@
      "page": "/blog/chatgpt-vs-claude-comparison"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "advice, not a vendor claim"
   },
   {
    "id": "artneg:make-com-pricing-credits:432",
@@ -11764,8 +11782,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11777,8 +11795,9 @@
      "page": "/blog/make-com-pricing-credits"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:make-com-pricing-credits:433",
@@ -11802,8 +11821,9 @@
      "page": "/blog/make-com-pricing-credits"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "a heading joined to prose"
   },
   {
    "id": "artneg:make-com-pricing-credits:434",
@@ -11814,8 +11834,8 @@
    ],
    "source": {
     "url": "https://www.make.com/en/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11827,8 +11847,9 @@
      "page": "/blog/make-com-pricing-credits"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:make-com-pricing-credits:435",
@@ -11839,8 +11860,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11852,8 +11873,9 @@
      "page": "/blog/make-com-pricing-credits"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:make-com-pricing-credits:436",
@@ -11864,8 +11886,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11877,8 +11899,9 @@
      "page": "/blog/make-com-pricing-credits"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:make-com-pricing-credits:437",
@@ -11889,8 +11912,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11902,8 +11925,9 @@
      "page": "/blog/make-com-pricing-credits"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:make-com-pricing-credits:438",
@@ -11927,8 +11951,9 @@
      "page": "/blog/make-com-pricing-credits"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "auto-purchase in 10,000-credit blocks is confirmed; the plan cap and the eight-purchase limit are not stated on help.make.com/extra-credits"
   },
   {
    "id": "artneg:make-com-pricing-credits:439",
@@ -11952,8 +11977,9 @@
      "page": "/blog/make-com-pricing-credits"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "a heading joined to prose"
   },
   {
    "id": "artneg:make-com-pricing-credits:440",
@@ -11965,8 +11991,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -11978,8 +12004,9 @@
      "page": "/blog/make-com-pricing-credits"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:make-com-pricing-credits:441",
@@ -11990,8 +12017,8 @@
    ],
    "source": {
     "url": "https://www.make.com/en/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12003,8 +12030,9 @@
      "page": "/blog/make-com-pricing-credits"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:how-to-build-professional-automation-with-n8n:442",
@@ -12030,8 +12058,9 @@
      "page": "/blog/how-to-build-professional-automation-with-n8n"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "a heading joined to prose"
   },
   {
    "id": "artneg:how-to-build-professional-automation-with-n8n:443",
@@ -12042,8 +12071,8 @@
    ],
    "source": {
     "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12055,8 +12084,9 @@
      "page": "/blog/how-to-build-professional-automation-with-n8n"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:how-to-build-professional-automation-with-n8n:444",
@@ -12080,8 +12110,9 @@
      "page": "/blog/how-to-build-professional-automation-with-n8n"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "a heading joined to prose"
   },
   {
    "id": "artneg:bolt-new-vs-lovable:445",
@@ -12092,8 +12123,8 @@
    ],
    "source": {
     "url": "https://lovable.dev/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12105,8 +12136,9 @@
      "page": "/blog/bolt-new-vs-lovable"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:bolt-new-vs-lovable:446",
@@ -12117,8 +12149,8 @@
    ],
    "source": {
     "url": "https://lovable.dev/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12130,8 +12162,9 @@
      "page": "/blog/bolt-new-vs-lovable"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:bolt-new-vs-lovable:447",
@@ -12143,8 +12176,8 @@
    ],
    "source": {
     "url": "https://lovable.dev/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12156,8 +12189,9 @@
      "page": "/blog/bolt-new-vs-lovable"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:best-ai-automation-tools-small-business:448",
@@ -12168,8 +12202,8 @@
    ],
    "source": {
     "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12181,8 +12215,9 @@
      "page": "/blog/best-ai-automation-tools-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:best-ai-automation-tools-small-business:449",
@@ -12193,8 +12228,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12206,8 +12241,9 @@
      "page": "/blog/best-ai-automation-tools-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:best-ai-automation-tools-small-business:450",
@@ -12218,8 +12254,8 @@
    ],
    "source": {
     "url": "https://www.make.com/en/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12231,8 +12267,9 @@
      "page": "/blog/best-ai-automation-tools-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:best-ai-automation-tools-small-business:451",
@@ -12243,8 +12280,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12256,8 +12293,9 @@
      "page": "/blog/best-ai-automation-tools-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:best-ai-automation-tools-small-business:452",
@@ -12268,8 +12306,8 @@
    ],
    "source": {
     "url": "https://www.make.com/en/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12281,8 +12319,9 @@
      "page": "/blog/best-ai-automation-tools-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:best-ai-automation-tools-small-business:453",
@@ -12293,8 +12332,8 @@
    ],
    "source": {
     "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12306,8 +12345,9 @@
      "page": "/blog/best-ai-automation-tools-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:best-ai-automation-tools-small-business:454",
@@ -12331,8 +12371,9 @@
      "page": "/blog/best-ai-automation-tools-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "advice about who should switch, not a vendor claim"
   },
   {
    "id": "artneg:perplexity-ai-vs-chatgpt:455",
@@ -12356,8 +12397,9 @@
      "page": "/blog/perplexity-ai-vs-chatgpt"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "an opinion about what the product is for"
   },
   {
    "id": "artneg:perplexity-ai-vs-chatgpt:456",
@@ -12368,8 +12410,8 @@
    ],
    "source": {
     "url": "https://www.perplexity.ai/pro",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12381,8 +12423,9 @@
      "page": "/blog/perplexity-ai-vs-chatgpt"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:perplexity-ai-vs-chatgpt:457",
@@ -12406,8 +12449,9 @@
      "page": "/blog/perplexity-ai-vs-chatgpt"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "an opinion, not a vendor claim"
   },
   {
    "id": "artneg:best-ai-chatbot-small-business:458",
@@ -12418,8 +12462,8 @@
    ],
    "source": {
     "url": "https://customgpt.ai/pricing/",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12431,8 +12475,9 @@
      "page": "/blog/best-ai-chatbot-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:zapier-alternatives-small-business:459",
@@ -12457,8 +12502,9 @@
      "page": "/blog/zapier-alternatives-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "unsettled",
+   "checkMode": "judgement",
+   "note": "a note about our own arithmetic"
   },
   {
    "id": "artneg:zapier-alternatives-small-business:460",
@@ -12469,8 +12515,8 @@
    ],
    "source": {
     "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12482,8 +12528,9 @@
      "page": "/blog/zapier-alternatives-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:zapier-alternatives-small-business:461",
@@ -12494,8 +12541,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12507,8 +12554,9 @@
      "page": "/blog/zapier-alternatives-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:zapier-alternatives-small-business:462",
@@ -12519,8 +12567,8 @@
    ],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12532,8 +12580,9 @@
      "page": "/blog/zapier-alternatives-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:zapier-alternatives-small-business:463",
@@ -12544,8 +12593,8 @@
    ],
    "source": {
     "url": "https://www.make.com/en/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12557,8 +12606,9 @@
      "page": "/blog/zapier-alternatives-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:zapier-alternatives-small-business:464",
@@ -12569,8 +12619,8 @@
    ],
    "source": {
     "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12582,8 +12632,9 @@
      "page": "/blog/zapier-alternatives-small-business"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:what-is-grok-build:465",
@@ -12594,8 +12645,8 @@
    ],
    "source": {
     "url": "https://grok.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12607,8 +12658,9 @@
      "page": "/blog/what-is-grok-build"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:what-is-grok-build:466",
@@ -12619,8 +12671,8 @@
    ],
    "source": {
     "url": "https://grok.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12632,8 +12684,9 @@
      "page": "/blog/what-is-grok-build"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:what-is-grok-build:467",
@@ -12645,8 +12698,8 @@
    ],
    "source": {
     "url": "https://grok.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12658,8 +12711,9 @@
      "page": "/blog/what-is-grok-build"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
    "id": "artneg:the-complete-guide-to-ai-assisted-coding-tools-techniques-best-practices:468",
@@ -12671,8 +12725,8 @@
    ],
    "source": {
     "url": "https://chatgpt.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12684,8 +12738,71 @@
      "page": "/blog/the-complete-guide-to-ai-assisted-coding-tools-techniques-best-practices"
     }
    ],
-   "status": "needs-verification",
-   "checkMode": "judgement"
+   "status": "verified",
+   "checkMode": "judgement",
+   "note": "checked against the vendor page on 2026-12-11; the claim holds"
+  },
+  {
+   "id": "artfix:make-com-pricing-credits:zapier-ladder",
+   "kind": "negative-claim",
+   "claim": "Zapier's pricing page quotes Professional at $19.99 a month for 750 tasks, $49 for 2,000 and $89 for 5,000, all billed yearly, so 3,000 tasks lands on the 5,000 tier at $89.",
+   "relatedTools": [
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor pricing page read in a browser session; the task selector publishes the whole ladder"
+   },
+   "expect": {
+    "contains": [
+     "19.99",
+     "49",
+     "89"
+    ],
+    "absent": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "make-com-pricing-credits",
+     "page": "/blog/make-com-pricing-credits"
+    }
+   ],
+   "status": "fixed",
+   "checkMode": "judgement",
+   "note": "Replaced a sentence saying Zapier's plans stop at 750 tasks on Professional and 2,000 on Team and that the price above that is unpublished. Corrected 2026-12-11."
+  },
+  {
+   "id": "artfix:make-vs-zapier-vs-n8n:zapier-team-5000",
+   "kind": "negative-claim",
+   "claim": "Zapier does not: 3,750 tasks is five times its Professional entry allowance, and the tier that covers it for two users, Team at 5,000 tasks, is $119 a month billed yearly, $1,428 a year.",
+   "relatedTools": [
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor pricing page read in a browser session; Team 5,000 tasks at $119 billed yearly"
+   },
+   "expect": {
+    "contains": [
+     "119"
+    ],
+    "absent": [
+     "plan builder"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "make-vs-zapier-vs-n8n",
+     "page": "/blog/make-vs-zapier-vs-n8n"
+    }
+   ],
+   "status": "fixed",
+   "checkMode": "judgement",
+   "note": "Replaced a sentence saying only Zapier's plan builder knows the bill at 3,750 tasks, and the one before it saying the 3,750 price is unpublished. Corrected 2026-12-11."
   }
  ]
 }

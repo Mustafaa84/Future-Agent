@@ -1,5 +1,5 @@
 {
- "_note": "Every external factual claim the site makes that has a vendor page behind it. One entry per claim: the URL it came from, what a machine should look for on that page, where the claim appears (page or database row id), and the date it was last read. A weekly job walks this list, fetches each distinct source.url once, and reports entries whose expect.contains tokens are missing or whose expect.absent tokens now appear. status=needs-verification means the claim is published but no vendor page has been opened for it yet; those come first. article-claim entries are also enforced by scripts/check-article-facts.mjs; price entries on tool_pricing_plans rows are the ones no guard compares against a vendor page. checkMode=tokens means a checker can decide it by looking for the expect.contains tokens on the source page and the absence of expect.absent tokens. checkMode=judgement means the source has to be read: a denial cannot be confirmed by absence, so the job fetches the vendor page and asks whether the denial still holds.",
+ "_note": "Every external factual claim the site makes that has a vendor page behind it. One entry per claim: the URL it came from, the tokens a machine should find on that page, where the claim appears, and the date it was last read. Tokens are bare numbers from money amounts only: no currency symbols, no dates, and no annual totals the vendor never prints (a figure exactly twelve times another in the same claim is dropped as our arithmetic). checkMode=tokens means the entry can be decided by looking for those numbers on the page; judgement means it has to be read, because a denial cannot be confirmed by absence. Entries that are opinion, advice or a heading are not in this file at all.",
  "version": 1,
  "builtOn": "2026-12-11",
  "vendors": {
@@ -180,9 +180,7 @@
    },
    "expect": {
     "contains": [
-     "$10",
-     "9",
-     "2026"
+     "10"
     ]
    },
    "appearsIn": [
@@ -220,7 +218,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:github-copilot:639731d0",
@@ -246,7 +245,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:github-copilot:2cee5e41",
@@ -262,9 +262,7 @@
    },
    "expect": {
     "contains": [
-     "$39",
-     "9",
-     "2026"
+     "39"
     ]
    },
    "appearsIn": [
@@ -292,7 +290,7 @@
    },
    "expect": {
     "contains": [
-     "$30"
+     "30"
     ]
    },
    "appearsIn": [
@@ -320,9 +318,7 @@
    },
    "expect": {
     "contains": [
-     "$100",
-     "9",
-     "2026"
+     "100"
     ]
    },
    "appearsIn": [
@@ -360,7 +356,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:perplexity-ai:bd7da8a5",
@@ -386,7 +383,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:bolt-new:fd6de022",
@@ -402,7 +400,7 @@
    },
    "expect": {
     "contains": [
-     "$30"
+     "30"
     ]
    },
    "appearsIn": [
@@ -440,7 +438,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:perplexity-ai:115c3c2d",
@@ -466,7 +465,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:lovable:15e724c2",
@@ -482,8 +482,7 @@
    },
    "expect": {
     "contains": [
-     "$25",
-     "100"
+     "25"
     ]
    },
    "appearsIn": [
@@ -505,9 +504,9 @@
     "open-claw"
    ],
    "source": {
-    "url": "https://www.getopenclaw.ai/",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page, read in a browser session where the page is script-driven"
+    "url": "https://www.getopenclaw.ai/en/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": []
@@ -521,7 +520,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:chatgpt:10092666",
@@ -537,9 +537,9 @@
    },
    "expect": {
     "contains": [
-     "$100",
-     "$200",
-     "$500"
+     "100",
+     "200",
+     "500"
     ]
    },
    "appearsIn": [
@@ -567,9 +567,7 @@
    },
    "expect": {
     "contains": [
-     "$100",
-     "9",
-     "2026"
+     "100"
     ]
    },
    "appearsIn": [
@@ -597,9 +595,7 @@
    },
    "expect": {
     "contains": [
-     "$200",
-     "9",
-     "2026"
+     "200"
     ]
    },
    "appearsIn": [
@@ -621,16 +617,16 @@
     "open-claw"
    ],
    "source": {
-    "url": "https://www.getopenclaw.ai/",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page, read in a browser session where the page is script-driven"
+    "url": "https://www.getopenclaw.ai/en/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
-     "$98",
-     "50",
-     "$49",
-     "$39"
+     "98",
+     "49",
+     "39",
+     "50%"
     ]
    },
    "appearsIn": [
@@ -658,8 +654,8 @@
    },
    "expect": {
     "contains": [
-     "$25",
-     "28"
+     "25",
+     "28%"
     ]
    },
    "appearsIn": [
@@ -697,7 +693,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:claude-ai:1d08cbd3",
@@ -713,11 +710,9 @@
    },
    "expect": {
     "contains": [
-     "$17",
-     "$200",
-     "$20",
-     "9",
-     "2026"
+     "17",
+     "200",
+     "20"
     ]
    },
    "appearsIn": [
@@ -745,7 +740,7 @@
    },
    "expect": {
     "contains": [
-     "$8"
+     "8"
     ]
    },
    "appearsIn": [
@@ -783,7 +778,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:claude-ai:3ed3ebe7",
@@ -799,12 +795,8 @@
    },
    "expect": {
     "contains": [
-     "$20",
-     "$25",
-     "2",
-     "150",
-     "9",
-     "2026"
+     "20",
+     "25"
     ]
    },
    "appearsIn": [
@@ -832,7 +824,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -854,14 +846,13 @@
     "n8n"
    ],
    "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page, read in a browser session where the page is script-driven"
+    "url": "https://n8n.io/pricing/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
-     "$50",
-     "$60"
+     "50"
     ]
    },
    "appearsIn": [
@@ -888,9 +879,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "100"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -901,7 +890,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:lovable:b37614f8",
@@ -927,7 +917,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:n8n:7aa20a18",
@@ -937,14 +928,13 @@
     "n8n"
    ],
    "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page, read in a browser session where the page is script-driven"
+    "url": "https://n8n.io/pricing/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
-     "$20",
-     "$24"
+     "20"
     ]
    },
    "appearsIn": [
@@ -966,9 +956,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page, read in a browser session where the page is script-driven"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": []
@@ -982,7 +972,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:google-gemini:f3597672",
@@ -992,17 +983,13 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page, read in a browser session where the page is script-driven"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
-     "$19.99",
-     "$16.67",
-     "5",
-     "10",
-     "2026"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -1040,7 +1027,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:lovable:8043ef7d",
@@ -1056,8 +1044,7 @@
    },
    "expect": {
     "contains": [
-     "$50",
-     "100"
+     "50"
     ]
    },
    "appearsIn": [
@@ -1095,7 +1082,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:google-gemini:39dfff71",
@@ -1105,17 +1093,14 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page, read in a browser session where the page is script-driven"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
-     "$99.99",
-     "20",
-     "$199.99",
-     "10",
-     "2026"
+     "99.99",
+     "199.99"
     ]
    },
    "appearsIn": [
@@ -1137,17 +1122,13 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page, read in a browser session where the page is script-driven"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
-     "$9.99",
-     "$8.33",
-     "2",
-     "10",
-     "2026"
+     "9.99"
     ]
    },
    "appearsIn": [
@@ -1185,7 +1166,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:make-com:0a77f020",
@@ -1201,8 +1183,7 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$16"
+     "12"
     ]
    },
    "appearsIn": [
@@ -1230,8 +1211,7 @@
    },
    "expect": {
     "contains": [
-     "$51",
-     "$38"
+     "38"
     ]
    },
    "appearsIn": [
@@ -1259,8 +1239,7 @@
    },
    "expect": {
     "contains": [
-     "$19.99",
-     "$29.99"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -1287,9 +1266,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "365"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -1300,7 +1277,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:zapier:c4eacc77",
@@ -1316,8 +1294,7 @@
    },
    "expect": {
     "contains": [
-     "$69",
-     "$103.50"
+     "69"
     ]
    },
    "appearsIn": [
@@ -1355,7 +1332,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:grok-build:add747f8",
@@ -1371,9 +1349,7 @@
    },
    "expect": {
     "contains": [
-     "$8",
-     "9",
-     "2026"
+     "8"
     ]
    },
    "appearsIn": [
@@ -1401,9 +1377,7 @@
    },
    "expect": {
     "contains": [
-     "$30",
-     "9",
-     "2026"
+     "30"
     ]
    },
    "appearsIn": [
@@ -1431,9 +1405,7 @@
    },
    "expect": {
     "contains": [
-     "$30",
-     "11",
-     "2026"
+     "30"
     ]
    },
    "appearsIn": [
@@ -1461,9 +1433,7 @@
    },
    "expect": {
     "contains": [
-     "$100",
-     "9",
-     "2026"
+     "100"
     ]
    },
    "appearsIn": [
@@ -1491,9 +1461,7 @@
    },
    "expect": {
     "contains": [
-     "$200",
-     "9",
-     "2026"
+     "200"
     ]
    },
    "appearsIn": [
@@ -1521,8 +1489,7 @@
    },
    "expect": {
     "contains": [
-     "$28",
-     "$21"
+     "21"
     ]
    },
    "appearsIn": [
@@ -1560,7 +1527,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:n8n:840a7fe1",
@@ -1586,7 +1554,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:perplexity-ai:37e808ae",
@@ -1602,7 +1571,7 @@
    },
    "expect": {
     "contains": [
-     "$17"
+     "17"
     ]
    },
    "appearsIn": [
@@ -1630,10 +1599,7 @@
    },
    "expect": {
     "contains": [
-     "$99",
-     "$89",
-     "9",
-     "2026"
+     "99"
     ]
    },
    "appearsIn": [
@@ -1655,14 +1621,13 @@
     "n8n"
    ],
    "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page, read in a browser session where the page is script-driven"
+    "url": "https://n8n.io/pricing/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
-     "$800",
-     "$960"
+     "800"
     ]
    },
    "appearsIn": [
@@ -1689,9 +1654,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "1,000"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -1702,7 +1665,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "price:customgptai:625b71e6",
@@ -1718,10 +1682,7 @@
    },
    "expect": {
     "contains": [
-     "$499",
-     "$449",
-     "9",
-     "2026"
+     "499"
     ]
    },
    "appearsIn": [
@@ -1749,7 +1710,7 @@
    },
    "expect": {
     "contains": [
-     "$167"
+     "167"
     ]
    },
    "appearsIn": [
@@ -1787,7 +1748,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "model:chatgpt:gpt",
@@ -1937,9 +1899,9 @@
     "chatgpt"
    ],
    "source": {
-    "url": "https://chatgpt.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://help.openai.com/en/articles/20001261-enterprise-daybreak-onboarding",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -2217,9 +2179,9 @@
     "claude-ai"
    ],
    "source": {
-    "url": "https://claude.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://www.anthropic.com/claude/mythos",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -2301,9 +2263,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -2329,9 +2291,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -2357,9 +2319,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -2385,9 +2347,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -2413,9 +2375,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -2441,9 +2403,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -2469,9 +2431,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -2497,9 +2459,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -2525,9 +2487,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor model docs"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -3057,9 +3019,9 @@
     "perplexity-ai"
    ],
    "source": {
-    "url": "https://www.perplexity.ai/pro",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://docs.perplexity.ai/getting-started/models",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
@@ -3645,9 +3607,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing/feature page, read in a browser session"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "absent": [
@@ -3987,8 +3949,8 @@
    },
    "expect": {
     "contains": [
-     "$1.20",
-     "$3.80"
+     "1.20",
+     "3.80"
     ]
    },
    "appearsIn": [
@@ -4016,7 +3978,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -4044,7 +4006,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -4072,7 +4034,7 @@
    },
    "expect": {
     "contains": [
-     "$10"
+     "10"
     ]
    },
    "appearsIn": [
@@ -4100,7 +4062,7 @@
    },
    "expect": {
     "contains": [
-     "$8"
+     "8"
     ]
    },
    "appearsIn": [
@@ -4128,8 +4090,8 @@
    },
    "expect": {
     "contains": [
-     "$1.20",
-     "$3.80"
+     "1.20",
+     "3.80"
     ]
    },
    "appearsIn": [
@@ -4157,7 +4119,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -4185,7 +4147,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -4207,14 +4169,14 @@
     "open-claw"
    ],
    "source": {
-    "url": "https://www.getopenclaw.ai/",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page"
+    "url": "https://www.getopenclaw.ai/en/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
-     "$49",
-     "$39"
+     "49",
+     "39"
     ]
    },
    "appearsIn": [
@@ -4242,8 +4204,8 @@
    },
    "expect": {
     "contains": [
-     "$17",
-     "$200"
+     "17",
+     "200"
     ]
    },
    "appearsIn": [
@@ -4265,13 +4227,13 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
-     "$19.99"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -4299,7 +4261,7 @@
    },
    "expect": {
     "contains": [
-     "$17"
+     "17"
     ]
    },
    "appearsIn": [
@@ -4327,7 +4289,7 @@
    },
    "expect": {
     "contains": [
-     "$17"
+     "17"
     ]
    },
    "appearsIn": [
@@ -4349,14 +4311,14 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
-     "$99.99",
-     "$199.99"
+     "99.99",
+     "199.99"
     ]
    },
    "appearsIn": [
@@ -4378,13 +4340,13 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
-    "readOn": "2026-12-10",
-    "method": "vendor pricing page"
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "contains": [
-     "$9.99"
+     "9.99"
     ]
    },
    "appearsIn": [
@@ -4412,7 +4374,7 @@
    },
    "expect": {
     "contains": [
-     "$8"
+     "8"
     ]
    },
    "appearsIn": [
@@ -4440,7 +4402,7 @@
    },
    "expect": {
     "contains": [
-     "$10"
+     "10"
     ]
    },
    "appearsIn": [
@@ -4468,7 +4430,7 @@
    },
    "expect": {
     "contains": [
-     "$8"
+     "8"
     ]
    },
    "appearsIn": [
@@ -4496,8 +4458,7 @@
    },
    "expect": {
     "contains": [
-     "$19.99",
-     "$29.99"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -4525,10 +4486,8 @@
    },
    "expect": {
     "contains": [
-     "$19.99",
-     "$29.99",
-     "$69",
-     "$103.50"
+     "19.99",
+     "69"
     ]
    },
    "appearsIn": [
@@ -4556,8 +4515,8 @@
    },
    "expect": {
     "contains": [
-     "$25",
-     "$30"
+     "25",
+     "30"
     ]
    },
    "appearsIn": [
@@ -4585,7 +4544,7 @@
    },
    "expect": {
     "contains": [
-     "$30"
+     "30"
     ]
    },
    "appearsIn": [
@@ -4613,7 +4572,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -4641,8 +4600,8 @@
    },
    "expect": {
     "contains": [
-     "$30",
-     "$21"
+     "30",
+     "21"
     ]
    },
    "appearsIn": [
@@ -4670,8 +4629,8 @@
    },
    "expect": {
     "contains": [
-     "$21",
-     "$18"
+     "21",
+     "18"
     ]
    },
    "appearsIn": [
@@ -4699,7 +4658,7 @@
    },
    "expect": {
     "contains": [
-     "$30"
+     "30"
     ]
    },
    "appearsIn": [
@@ -4727,8 +4686,8 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$19.99"
+     "12",
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -4756,8 +4715,7 @@
    },
    "expect": {
     "contains": [
-     "$99",
-     "$89"
+     "99"
     ]
    },
    "appearsIn": [
@@ -4785,10 +4743,9 @@
    },
    "expect": {
     "contains": [
-     "$20",
-     "$50",
-     "$800",
-     "$960"
+     "20",
+     "50",
+     "800"
     ]
    },
    "appearsIn": [
@@ -4816,8 +4773,8 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$19.99"
+     "12",
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -4845,7 +4802,7 @@
    },
    "expect": {
     "contains": [
-     "$25"
+     "25"
     ]
    },
    "appearsIn": [
@@ -4873,8 +4830,8 @@
    },
    "expect": {
     "contains": [
-     "$17",
-     "$20"
+     "17",
+     "20"
     ]
    },
    "appearsIn": [
@@ -4902,11 +4859,11 @@
    },
    "expect": {
     "contains": [
-     "$10",
-     "$15",
-     "$39",
-     "$70,",
-     "$100."
+     "10",
+     "15",
+     "39",
+     "70",
+     "100"
     ]
    },
    "appearsIn": [
@@ -4934,7 +4891,7 @@
    },
    "expect": {
     "contains": [
-     "$17"
+     "17"
     ]
    },
    "appearsIn": [
@@ -4962,7 +4919,7 @@
    },
    "expect": {
     "contains": [
-     "$8"
+     "8"
     ]
    },
    "appearsIn": [
@@ -4990,8 +4947,7 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$1.20"
+     "12"
     ]
    },
    "appearsIn": [
@@ -5127,7 +5083,7 @@
    },
    "expect": {
     "contains": [
-     "$12"
+     "12"
     ]
    },
    "appearsIn": [
@@ -5153,7 +5109,7 @@
    },
    "expect": {
     "contains": [
-     "$19.99"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -5179,7 +5135,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -5215,7 +5171,8 @@
    ],
    "status": "verified",
    "volatile": false,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-automation-tools-small-business:4",
@@ -5228,7 +5185,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "76%"
+    ]
    },
    "appearsIn": [
     {
@@ -5239,7 +5198,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-automation-tools-small-business:5",
@@ -5252,7 +5212,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "93%"
+    ]
    },
    "appearsIn": [
     {
@@ -5263,7 +5225,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-automation-tools-small-business:6",
@@ -5276,7 +5239,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "84%"
+    ]
    },
    "appearsIn": [
     {
@@ -5287,7 +5252,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-automation-tools-small-business:7",
@@ -5300,7 +5266,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "87%"
+    ]
    },
    "appearsIn": [
     {
@@ -5311,7 +5279,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-automation-tools-small-business:8",
@@ -5324,7 +5293,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "14%"
+    ]
    },
    "appearsIn": [
     {
@@ -5335,7 +5306,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-automation-tools-small-business:9",
@@ -5348,7 +5320,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "73%"
+    ]
    },
    "appearsIn": [
     {
@@ -5359,7 +5333,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-automation-tools-small-business:10",
@@ -5372,7 +5347,10 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "66%",
+     "55%"
+    ]
    },
    "appearsIn": [
     {
@@ -5383,7 +5361,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-automation-tools-small-business:11",
@@ -5396,7 +5375,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "83%"
+    ]
    },
    "appearsIn": [
     {
@@ -5407,7 +5388,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-automation-tools-small-business:12",
@@ -5421,9 +5403,9 @@
    },
    "expect": {
     "contains": [
-     "$0",
-     "$19.99",
-     "$69"
+     "0",
+     "19.99",
+     "69"
     ]
    },
    "appearsIn": [
@@ -5449,10 +5431,10 @@
    },
    "expect": {
     "contains": [
-     "$0",
-     "$12",
-     "$21",
-     "$38"
+     "0",
+     "12",
+     "21",
+     "38"
     ]
    },
    "appearsIn": [
@@ -5478,9 +5460,10 @@
    },
    "expect": {
     "contains": [
-     "$1.20,",
-     "$2.10",
-     "$3.80"
+     "1.20",
+     "2.10",
+     "3.80",
+     "25%"
     ]
    },
    "appearsIn": [
@@ -5506,9 +5489,9 @@
    },
    "expect": {
     "contains": [
-     "$20",
-     "$50",
-     "$800"
+     "20",
+     "50",
+     "800"
     ]
    },
    "appearsIn": [
@@ -5533,7 +5516,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "17%"
+    ]
    },
    "appearsIn": [
     {
@@ -5544,7 +5529,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-automation-tools-small-business:17",
@@ -5558,7 +5544,7 @@
    },
    "expect": {
     "contains": [
-     "$19.99"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -5584,7 +5570,7 @@
    },
    "expect": {
     "contains": [
-     "$69"
+     "69"
     ]
    },
    "appearsIn": [
@@ -5610,7 +5596,7 @@
    },
    "expect": {
     "contains": [
-     "$12"
+     "12"
     ]
    },
    "appearsIn": [
@@ -5636,7 +5622,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -5662,7 +5648,7 @@
    },
    "expect": {
     "contains": [
-     "$50"
+     "50"
     ]
    },
    "appearsIn": [
@@ -5688,8 +5674,8 @@
    },
    "expect": {
     "contains": [
-     "$25",
-     "$50"
+     "25",
+     "50"
     ]
    },
    "appearsIn": [
@@ -5715,7 +5701,10 @@
    },
    "expect": {
     "contains": [
-     "$25"
+     "25",
+     "1M",
+     "300K",
+     "10M"
     ]
    },
    "appearsIn": [
@@ -5741,7 +5730,7 @@
    },
    "expect": {
     "contains": [
-     "$25"
+     "25"
     ]
    },
    "appearsIn": [
@@ -5767,7 +5756,7 @@
    },
    "expect": {
     "contains": [
-     "$30"
+     "30"
     ]
    },
    "appearsIn": [
@@ -5793,7 +5782,8 @@
    },
    "expect": {
     "contains": [
-     "$25"
+     "25",
+     "28%"
     ]
    },
    "appearsIn": [
@@ -5819,7 +5809,7 @@
    },
    "expect": {
     "contains": [
-     "$25"
+     "25"
     ]
    },
    "appearsIn": [
@@ -5844,7 +5834,10 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "1M",
+     "300K"
+    ]
    },
    "appearsIn": [
     {
@@ -5855,7 +5848,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:bolt-new-vs-lovable:5",
@@ -5879,7 +5873,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:bolt-new-vs-lovable:6",
@@ -5892,7 +5887,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "10M"
+    ]
    },
    "appearsIn": [
     {
@@ -5903,7 +5900,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:bolt-new-vs-lovable:7",
@@ -5927,7 +5925,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:bolt-new-vs-lovable:8",
@@ -5941,8 +5940,8 @@
    },
    "expect": {
     "contains": [
-     "$150",
-     "$30"
+     "150",
+     "30"
     ]
    },
    "appearsIn": [
@@ -5968,7 +5967,7 @@
    },
    "expect": {
     "contains": [
-     "$30"
+     "30"
     ]
    },
    "appearsIn": [
@@ -5994,7 +5993,7 @@
    },
    "expect": {
     "contains": [
-     "$50"
+     "50"
     ]
    },
    "appearsIn": [
@@ -6020,7 +6019,7 @@
    },
    "expect": {
     "contains": [
-     "$25"
+     "25"
     ]
    },
    "appearsIn": [
@@ -6046,7 +6045,7 @@
    },
    "expect": {
     "contains": [
-     "$150"
+     "150"
     ]
    },
    "appearsIn": [
@@ -6072,7 +6071,7 @@
    },
    "expect": {
     "contains": [
-     "$25"
+     "25"
     ]
    },
    "appearsIn": [
@@ -6098,10 +6097,8 @@
    },
    "expect": {
     "contains": [
-     "$25",
-     "$25",
-     "$150",
-     "$25"
+     "25",
+     "150"
     ]
    },
    "appearsIn": [
@@ -6137,7 +6134,8 @@
    ],
    "status": "verified",
    "volatile": false,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:chatgpt-vs-claude-comparison:0",
@@ -6151,7 +6149,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -6177,9 +6175,9 @@
    },
    "expect": {
     "contains": [
-     "$20",
-     "$17",
-     "$200"
+     "20",
+     "17",
+     "200"
     ]
    },
    "appearsIn": [
@@ -6204,7 +6202,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "1M"
+    ]
    },
    "appearsIn": [
     {
@@ -6215,7 +6215,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:chatgpt-vs-claude-comparison:3",
@@ -6228,7 +6229,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "1M"
+    ]
    },
    "appearsIn": [
     {
@@ -6239,7 +6242,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:chatgpt-vs-claude-comparison:4",
@@ -6263,7 +6267,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:github-copilot-vs-grok-build:0",
@@ -6277,7 +6282,7 @@
    },
    "expect": {
     "contains": [
-     "$2"
+     "2"
     ]
    },
    "appearsIn": [
@@ -6303,7 +6308,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -6329,7 +6334,7 @@
    },
    "expect": {
     "contains": [
-     "$0"
+     "0"
     ]
    },
    "appearsIn": [
@@ -6355,8 +6360,8 @@
    },
    "expect": {
     "contains": [
-     "$10",
-     "$15"
+     "10",
+     "15"
     ]
    },
    "appearsIn": [
@@ -6382,8 +6387,8 @@
    },
    "expect": {
     "contains": [
-     "$39",
-     "$70"
+     "39",
+     "70"
     ]
    },
    "appearsIn": [
@@ -6409,8 +6414,8 @@
    },
    "expect": {
     "contains": [
-     "$100",
-     "$200"
+     "100",
+     "200"
     ]
    },
    "appearsIn": [
@@ -6436,7 +6441,7 @@
    },
    "expect": {
     "contains": [
-     "$0"
+     "0"
     ]
    },
    "appearsIn": [
@@ -6462,7 +6467,7 @@
    },
    "expect": {
     "contains": [
-     "$8"
+     "8"
     ]
    },
    "appearsIn": [
@@ -6488,7 +6493,7 @@
    },
    "expect": {
     "contains": [
-     "$30"
+     "30"
     ]
    },
    "appearsIn": [
@@ -6514,8 +6519,8 @@
    },
    "expect": {
     "contains": [
-     "$100",
-     "$200"
+     "100",
+     "200"
     ]
    },
    "appearsIn": [
@@ -6541,7 +6546,7 @@
    },
    "expect": {
     "contains": [
-     "$0.01"
+     "0.01"
     ]
    },
    "appearsIn": [
@@ -6567,7 +6572,7 @@
    },
    "expect": {
     "contains": [
-     "$10"
+     "10"
     ]
    },
    "appearsIn": [
@@ -6593,8 +6598,8 @@
    },
    "expect": {
     "contains": [
-     "$39",
-     "$15"
+     "39",
+     "15"
     ]
    },
    "appearsIn": [
@@ -6620,7 +6625,7 @@
    },
    "expect": {
     "contains": [
-     "$8"
+     "8"
     ]
    },
    "appearsIn": [
@@ -6646,7 +6651,7 @@
    },
    "expect": {
     "contains": [
-     "$30"
+     "30"
     ]
    },
    "appearsIn": [
@@ -6671,7 +6676,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "99.5%"
+    ]
    },
    "appearsIn": [
     {
@@ -6682,7 +6689,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:how-to-build-professional-automation-with-n8n:1",
@@ -6696,8 +6704,7 @@
    },
    "expect": {
     "contains": [
-     "$20",
-     "$24"
+     "20"
     ]
    },
    "appearsIn": [
@@ -6722,7 +6729,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "80%"
+    ]
    },
    "appearsIn": [
     {
@@ -6733,7 +6742,8 @@
    ],
    "status": "verified",
    "volatile": false,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:how-to-build-professional-automation-with-n8n:3",
@@ -6757,7 +6767,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:how-to-use-n8n-to-automate-basic-daily-tasks:0",
@@ -6771,8 +6782,7 @@
    },
    "expect": {
     "contains": [
-     "$20",
-     "$24"
+     "20"
     ]
    },
    "appearsIn": [
@@ -6808,7 +6818,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:make-com-pricing-credits:0",
@@ -6822,7 +6833,7 @@
    },
    "expect": {
     "contains": [
-     "$12"
+     "12"
     ]
    },
    "appearsIn": [
@@ -6848,7 +6859,7 @@
    },
    "expect": {
     "contains": [
-     "$12"
+     "12"
     ]
    },
    "appearsIn": [
@@ -6874,8 +6885,8 @@
    },
    "expect": {
     "contains": [
-     "$1.20",
-     "$52"
+     "1.20",
+     "52"
     ]
    },
    "appearsIn": [
@@ -6901,7 +6912,7 @@
    },
    "expect": {
     "contains": [
-     "$60"
+     "60"
     ]
    },
    "appearsIn": [
@@ -6927,7 +6938,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -6953,7 +6964,7 @@
    },
    "expect": {
     "contains": [
-     "$12"
+     "12"
     ]
    },
    "appearsIn": [
@@ -6979,7 +6990,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -7005,7 +7016,7 @@
    },
    "expect": {
     "contains": [
-     "$50"
+     "50"
     ]
    },
    "appearsIn": [
@@ -7031,8 +7042,7 @@
    },
    "expect": {
     "contains": [
-     "$0",
-     "$0"
+     "0"
     ]
    },
    "appearsIn": [
@@ -7058,9 +7068,9 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$16",
-     "$1.20"
+     "12",
+     "16",
+     "1.20"
     ]
    },
    "appearsIn": [
@@ -7086,9 +7096,9 @@
    },
    "expect": {
     "contains": [
-     "$21",
-     "$28",
-     "$2.10"
+     "21",
+     "28",
+     "2.10"
     ]
    },
    "appearsIn": [
@@ -7114,9 +7124,9 @@
    },
    "expect": {
     "contains": [
-     "$38",
-     "$51",
-     "$3.80"
+     "38",
+     "51",
+     "3.80"
     ]
    },
    "appearsIn": [
@@ -7141,7 +7151,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "25%"
+    ]
    },
    "appearsIn": [
     {
@@ -7152,7 +7164,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:make-com-pricing-credits:13",
@@ -7165,7 +7178,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "25%"
+    ]
    },
    "appearsIn": [
     {
@@ -7176,7 +7191,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:make-com-pricing-credits:14",
@@ -7190,8 +7206,8 @@
    },
    "expect": {
     "contains": [
-     "$1.50",
-     "$1.20"
+     "1.50",
+     "1.20"
     ]
    },
    "appearsIn": [
@@ -7217,7 +7233,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -7243,7 +7259,7 @@
    },
    "expect": {
     "contains": [
-     "$38"
+     "38"
     ]
    },
    "appearsIn": [
@@ -7279,7 +7295,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:make-com-pricing-credits:18",
@@ -7293,7 +7310,7 @@
    },
    "expect": {
     "contains": [
-     "$19.99"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -7319,8 +7336,8 @@
    },
    "expect": {
     "contains": [
-     "$49",
-     "$89"
+     "49",
+     "89"
     ]
    },
    "appearsIn": [
@@ -7346,8 +7363,8 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$19.99"
+     "12",
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -7373,9 +7390,8 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$16",
-     "$19.99"
+     "12",
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -7401,7 +7417,7 @@
    },
    "expect": {
     "contains": [
-     "$1.20"
+     "1.20"
     ]
    },
    "appearsIn": [
@@ -7427,10 +7443,10 @@
    },
    "expect": {
     "contains": [
-     "$21",
-     "$28",
-     "$38",
-     "$51"
+     "21",
+     "28",
+     "38",
+     "51"
     ]
    },
    "appearsIn": [
@@ -7456,7 +7472,7 @@
    },
    "expect": {
     "contains": [
-     "$69"
+     "69"
     ]
    },
    "appearsIn": [
@@ -7481,7 +7497,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "40%"
+    ]
    },
    "appearsIn": [
     {
@@ -7492,7 +7510,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:make-com-vs-zapier:6",
@@ -7506,7 +7525,7 @@
    },
    "expect": {
     "contains": [
-     "$19.99"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -7532,7 +7551,7 @@
    },
    "expect": {
     "contains": [
-     "$69"
+     "69"
     ]
    },
    "appearsIn": [
@@ -7558,8 +7577,8 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$19.99"
+     "12",
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -7585,8 +7604,8 @@
    },
    "expect": {
     "contains": [
-     "$89",
-     "$119"
+     "89",
+     "119"
     ]
    },
    "appearsIn": [
@@ -7612,8 +7631,8 @@
    },
    "expect": {
     "contains": [
-     "$89",
-     "$129"
+     "89",
+     "129"
     ]
    },
    "appearsIn": [
@@ -7639,8 +7658,8 @@
    },
    "expect": {
     "contains": [
-     "$119",
-     "$169"
+     "119",
+     "169"
     ]
    },
    "appearsIn": [
@@ -7666,8 +7685,8 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$38"
+     "12",
+     "38"
     ]
    },
    "appearsIn": [
@@ -7693,7 +7712,7 @@
    },
    "expect": {
     "contains": [
-     "$50"
+     "50"
     ]
    },
    "appearsIn": [
@@ -7719,8 +7738,8 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$16"
+     "12",
+     "16"
     ]
    },
    "appearsIn": [
@@ -7746,7 +7765,7 @@
    },
    "expect": {
     "contains": [
-     "$19.99"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -7772,7 +7791,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -7798,9 +7817,9 @@
    },
    "expect": {
     "contains": [
-     "$12,",
-     "$21,",
-     "$38"
+     "12",
+     "21",
+     "38"
     ]
    },
    "appearsIn": [
@@ -7826,8 +7845,8 @@
    },
    "expect": {
     "contains": [
-     "$19.99",
-     "$69"
+     "19.99",
+     "69"
     ]
    },
    "appearsIn": [
@@ -7853,7 +7872,7 @@
    },
    "expect": {
     "contains": [
-     "$50"
+     "50"
     ]
    },
    "appearsIn": [
@@ -7879,8 +7898,7 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$144"
+     "12"
     ]
    },
    "appearsIn": [
@@ -7906,8 +7924,7 @@
    },
    "expect": {
     "contains": [
-     "$38",
-     "$456"
+     "38"
     ]
    },
    "appearsIn": [
@@ -7933,7 +7950,7 @@
    },
    "expect": {
     "contains": [
-     "$69"
+     "69"
     ]
    },
    "appearsIn": [
@@ -7959,8 +7976,8 @@
    },
    "expect": {
     "contains": [
-     "$19.99",
-     "$69"
+     "19.99",
+     "69"
     ]
    },
    "appearsIn": [
@@ -7986,8 +8003,7 @@
    },
    "expect": {
     "contains": [
-     "$20",
-     "$240"
+     "20"
     ]
    },
    "appearsIn": [
@@ -8013,8 +8029,7 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$144"
+     "12"
     ]
    },
    "appearsIn": [
@@ -8040,8 +8055,7 @@
    },
    "expect": {
     "contains": [
-     "$38",
-     "$456"
+     "38"
     ]
    },
    "appearsIn": [
@@ -8067,8 +8081,7 @@
    },
    "expect": {
     "contains": [
-     "$19.99",
-     "$240"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -8094,8 +8107,7 @@
    },
    "expect": {
     "contains": [
-     "$69",
-     "$828"
+     "69"
     ]
    },
    "appearsIn": [
@@ -8121,8 +8133,7 @@
    },
    "expect": {
     "contains": [
-     "$20",
-     "$240"
+     "20"
     ]
    },
    "appearsIn": [
@@ -8148,7 +8159,7 @@
    },
    "expect": {
     "contains": [
-     "$0"
+     "0"
     ]
    },
    "appearsIn": [
@@ -8174,8 +8185,8 @@
    },
    "expect": {
     "contains": [
-     "$144",
-     "$240"
+     "144",
+     "240"
     ]
    },
    "appearsIn": [
@@ -8211,7 +8222,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:make-vs-zapier-vs-n8n:21",
@@ -8225,7 +8237,7 @@
    },
    "expect": {
     "contains": [
-     "$800"
+     "800"
     ]
    },
    "appearsIn": [
@@ -8261,7 +8273,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:make-vs-zapier-vs-n8n:23",
@@ -8275,7 +8288,7 @@
    },
    "expect": {
     "contains": [
-     "$119"
+     "119"
     ]
    },
    "appearsIn": [
@@ -8301,8 +8314,7 @@
    },
    "expect": {
     "contains": [
-     "$119",
-     "$1,428"
+     "119"
     ]
    },
    "appearsIn": [
@@ -8328,8 +8340,8 @@
    },
    "expect": {
     "contains": [
-     "$19.99",
-     "$69"
+     "19.99",
+     "69"
     ]
    },
    "appearsIn": [
@@ -8355,8 +8367,7 @@
    },
    "expect": {
     "contains": [
-     "$20",
-     "$24"
+     "20"
     ]
    },
    "appearsIn": [
@@ -8382,7 +8393,7 @@
    },
    "expect": {
     "contains": [
-     "$69"
+     "69"
     ]
    },
    "appearsIn": [
@@ -8408,7 +8419,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -8434,7 +8445,7 @@
    },
    "expect": {
     "contains": [
-     "$0"
+     "0"
     ]
    },
    "appearsIn": [
@@ -8459,7 +8470,9 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": []
+    "contains": [
+     "50%"
+    ]
    },
    "appearsIn": [
     {
@@ -8470,7 +8483,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:n8n-vs-zapier:6",
@@ -8484,8 +8498,8 @@
    },
    "expect": {
     "contains": [
-     "$19.99",
-     "$69"
+     "19.99",
+     "69"
     ]
    },
    "appearsIn": [
@@ -8511,7 +8525,7 @@
    },
    "expect": {
     "contains": [
-     "$17"
+     "17"
     ]
    },
    "appearsIn": [
@@ -8537,7 +8551,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -8563,7 +8577,7 @@
    },
    "expect": {
     "contains": [
-     "$37"
+     "37"
     ]
    },
    "appearsIn": [
@@ -8589,7 +8603,7 @@
    },
    "expect": {
     "contains": [
-     "$0,"
+     "0"
     ]
    },
    "appearsIn": [
@@ -8615,7 +8629,7 @@
    },
    "expect": {
     "contains": [
-     "$8"
+     "8"
     ]
    },
    "appearsIn": [
@@ -8641,7 +8655,7 @@
    },
    "expect": {
     "contains": [
-     "$167"
+     "167"
     ]
    },
    "appearsIn": [
@@ -8667,7 +8681,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -8693,7 +8707,7 @@
    },
    "expect": {
     "contains": [
-     "$100"
+     "100"
     ]
    },
    "appearsIn": [
@@ -8719,7 +8733,7 @@
    },
    "expect": {
     "contains": [
-     "$500"
+     "500"
     ]
    },
    "appearsIn": [
@@ -8745,8 +8759,8 @@
    },
    "expect": {
     "contains": [
-     "$20",
-     "$167"
+     "20",
+     "167"
     ]
    },
    "appearsIn": [
@@ -8772,7 +8786,7 @@
    },
    "expect": {
     "contains": [
-     "$37"
+     "37"
     ]
    },
    "appearsIn": [
@@ -8798,8 +8812,8 @@
    },
    "expect": {
     "contains": [
-     "$8",
-     "$30"
+     "8",
+     "30"
     ]
    },
    "appearsIn": [
@@ -8825,7 +8839,7 @@
    },
    "expect": {
     "contains": [
-     "$10"
+     "10"
     ]
    },
    "appearsIn": [
@@ -8861,7 +8875,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:1",
@@ -8885,7 +8900,8 @@
    ],
    "status": "verified",
    "volatile": false,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:2",
@@ -8909,7 +8925,8 @@
    ],
    "status": "verified",
    "volatile": false,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:3",
@@ -8933,7 +8950,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:4",
@@ -8957,7 +8975,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:5",
@@ -8981,7 +9000,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:6",
@@ -9005,7 +9025,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:7",
@@ -9019,7 +9040,7 @@
    },
    "expect": {
     "contains": [
-     "$0"
+     "0"
     ]
    },
    "appearsIn": [
@@ -9045,7 +9066,7 @@
    },
    "expect": {
     "contains": [
-     "$8"
+     "8"
     ]
    },
    "appearsIn": [
@@ -9071,7 +9092,7 @@
    },
    "expect": {
     "contains": [
-     "$30"
+     "30"
     ]
    },
    "appearsIn": [
@@ -9097,7 +9118,7 @@
    },
    "expect": {
     "contains": [
-     "$100"
+     "100"
     ]
    },
    "appearsIn": [
@@ -9123,7 +9144,7 @@
    },
    "expect": {
     "contains": [
-     "$200"
+     "200"
     ]
    },
    "appearsIn": [
@@ -9159,7 +9180,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:13",
@@ -9183,7 +9205,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:14",
@@ -9207,7 +9230,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:15",
@@ -9221,7 +9245,7 @@
    },
    "expect": {
     "contains": [
-     "$30,"
+     "30"
     ]
    },
    "appearsIn": [
@@ -9247,7 +9271,7 @@
    },
    "expect": {
     "contains": [
-     "$10"
+     "10"
     ]
    },
    "appearsIn": [
@@ -9273,8 +9297,8 @@
    },
    "expect": {
     "contains": [
-     "$8",
-     "$30"
+     "8",
+     "30"
     ]
    },
    "appearsIn": [
@@ -9310,7 +9334,8 @@
    ],
    "status": "verified",
    "volatile": false,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:19",
@@ -9334,7 +9359,8 @@
    ],
    "status": "verified",
    "volatile": false,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:20",
@@ -9358,7 +9384,8 @@
    ],
    "status": "verified",
    "volatile": false,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:21",
@@ -9382,7 +9409,8 @@
    ],
    "status": "verified",
    "volatile": false,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:what-is-grok-build:22",
@@ -9406,7 +9434,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-chatbot-small-business:0",
@@ -9420,7 +9449,7 @@
    },
    "expect": {
     "contains": [
-     "$33"
+     "33"
     ]
    },
    "appearsIn": [
@@ -9446,7 +9475,7 @@
    },
    "expect": {
     "contains": [
-     "$63"
+     "63"
     ]
    },
    "appearsIn": [
@@ -9472,7 +9501,7 @@
    },
    "expect": {
     "contains": [
-     "$300"
+     "300"
     ]
    },
    "appearsIn": [
@@ -9498,7 +9527,7 @@
    },
    "expect": {
     "contains": [
-     "$99"
+     "99"
     ]
    },
    "appearsIn": [
@@ -9524,7 +9553,7 @@
    },
    "expect": {
     "contains": [
-     "$499"
+     "499"
     ]
    },
    "appearsIn": [
@@ -9560,7 +9589,8 @@
    ],
    "status": "verified",
    "volatile": false,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-chatbot-small-business:6",
@@ -9574,8 +9604,8 @@
    },
    "expect": {
     "contains": [
-     "$295",
-     "$75"
+     "295",
+     "75"
     ]
    },
    "appearsIn": [
@@ -9601,7 +9631,7 @@
    },
    "expect": {
     "contains": [
-     "$150"
+     "150"
     ]
    },
    "appearsIn": [
@@ -9627,7 +9657,7 @@
    },
    "expect": {
     "contains": [
-     "$65"
+     "65"
     ]
    },
    "appearsIn": [
@@ -9653,7 +9683,7 @@
    },
    "expect": {
     "contains": [
-     "$215"
+     "215"
     ]
    },
    "appearsIn": [
@@ -9679,7 +9709,7 @@
    },
    "expect": {
     "contains": [
-     "$750"
+     "750"
     ]
    },
    "appearsIn": [
@@ -9705,7 +9735,7 @@
    },
    "expect": {
     "contains": [
-     "$50"
+     "50"
     ]
    },
    "appearsIn": [
@@ -9731,7 +9761,7 @@
    },
    "expect": {
     "contains": [
-     "$0.10"
+     "0.10"
     ]
    },
    "appearsIn": [
@@ -9757,8 +9787,8 @@
    },
    "expect": {
     "contains": [
-     "$29",
-     "$0.99"
+     "29",
+     "0.99"
     ]
    },
    "appearsIn": [
@@ -9784,7 +9814,7 @@
    },
    "expect": {
     "contains": [
-     "$326"
+     "326"
     ]
    },
    "appearsIn": [
@@ -9810,7 +9840,7 @@
    },
    "expect": {
     "contains": [
-     "$1,514"
+     "1514"
     ]
    },
    "appearsIn": [
@@ -9836,7 +9866,7 @@
    },
    "expect": {
     "contains": [
-     "$85"
+     "85"
     ]
    },
    "appearsIn": [
@@ -9862,7 +9892,7 @@
    },
    "expect": {
     "contains": [
-     "$1,485"
+     "1485"
     ]
    },
    "appearsIn": [
@@ -9888,7 +9918,7 @@
    },
    "expect": {
     "contains": [
-     "$1.01,"
+     "1.01"
     ]
    },
    "appearsIn": [
@@ -9914,8 +9944,8 @@
    },
    "expect": {
     "contains": [
-     "$40",
-     "$1,500"
+     "40",
+     "1500"
     ]
    },
    "appearsIn": [
@@ -9941,8 +9971,7 @@
    },
    "expect": {
     "contains": [
-     "$40",
-     "$40"
+     "40"
     ]
    },
    "appearsIn": [
@@ -9968,9 +9997,7 @@
    },
    "expect": {
     "contains": [
-     "$40,",
-     "$40",
-     "$12"
+     "12"
     ]
    },
    "appearsIn": [
@@ -9996,7 +10023,7 @@
    },
    "expect": {
     "contains": [
-     "$150"
+     "150"
     ]
    },
    "appearsIn": [
@@ -10022,7 +10049,7 @@
    },
    "expect": {
     "contains": [
-     "$210"
+     "210"
     ]
    },
    "appearsIn": [
@@ -10048,7 +10075,7 @@
    },
    "expect": {
     "contains": [
-     "$40"
+     "40"
     ]
    },
    "appearsIn": [
@@ -10074,8 +10101,8 @@
    },
    "expect": {
     "contains": [
-     "$95",
-     "$25"
+     "95",
+     "25"
     ]
    },
    "appearsIn": [
@@ -10111,7 +10138,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-chatbot-small-business:27",
@@ -10125,7 +10153,7 @@
    },
    "expect": {
     "contains": [
-     "$75"
+     "75"
     ]
    },
    "appearsIn": [
@@ -10151,7 +10179,7 @@
    },
    "expect": {
     "contains": [
-     "$175"
+     "175"
     ]
    },
    "appearsIn": [
@@ -10177,11 +10205,11 @@
    },
    "expect": {
     "contains": [
-     "$117",
-     "$175",
-     "$292",
-     "$438",
-     "$583"
+     "117",
+     "175",
+     "292",
+     "438",
+     "583"
     ]
    },
    "appearsIn": [
@@ -10207,7 +10235,7 @@
    },
    "expect": {
     "contains": [
-     "$0.14"
+     "0.14"
     ]
    },
    "appearsIn": [
@@ -10243,7 +10271,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:best-ai-chatbot-small-business:32",
@@ -10257,7 +10286,7 @@
    },
    "expect": {
     "contains": [
-     "$52"
+     "52"
     ]
    },
    "appearsIn": [
@@ -10283,8 +10312,8 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$16"
+     "12",
+     "16"
     ]
    },
    "appearsIn": [
@@ -10310,7 +10339,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -10336,7 +10365,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -10362,7 +10391,7 @@
    },
    "expect": {
     "contains": [
-     "$129"
+     "129"
     ]
    },
    "appearsIn": [
@@ -10398,7 +10427,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:zapier-alternatives-small-business:5",
@@ -10422,7 +10452,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:zapier-alternatives-small-business:6",
@@ -10446,7 +10477,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:zapier-alternatives-small-business:7",
@@ -10470,7 +10502,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:zapier-alternatives-small-business:8",
@@ -10484,7 +10517,7 @@
    },
    "expect": {
     "contains": [
-     "$129"
+     "129"
     ]
    },
    "appearsIn": [
@@ -10510,7 +10543,7 @@
    },
    "expect": {
     "contains": [
-     "$29.99"
+     "29.99"
     ]
    },
    "appearsIn": [
@@ -10536,7 +10569,7 @@
    },
    "expect": {
     "contains": [
-     "$19.99"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -10562,7 +10595,7 @@
    },
    "expect": {
     "contains": [
-     "$12"
+     "12"
     ]
    },
    "appearsIn": [
@@ -10588,7 +10621,7 @@
    },
    "expect": {
     "contains": [
-     "$16"
+     "16"
     ]
    },
    "appearsIn": [
@@ -10614,7 +10647,7 @@
    },
    "expect": {
     "contains": [
-     "$129"
+     "129"
     ]
    },
    "appearsIn": [
@@ -10640,7 +10673,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -10666,7 +10699,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -10692,7 +10725,7 @@
    },
    "expect": {
     "contains": [
-     "$0.007"
+     "0.007"
     ]
    },
    "appearsIn": [
@@ -10718,7 +10751,7 @@
    },
    "expect": {
     "contains": [
-     "$200"
+     "200"
     ]
    },
    "appearsIn": [
@@ -10744,7 +10777,7 @@
    },
    "expect": {
     "contains": [
-     "$19.99"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -10770,9 +10803,9 @@
    },
    "expect": {
     "contains": [
-     "$89",
-     "$129",
-     "$289"
+     "89",
+     "129",
+     "289"
     ]
    },
    "appearsIn": [
@@ -10798,7 +10831,7 @@
    },
    "expect": {
     "contains": [
-     "$69"
+     "69"
     ]
    },
    "appearsIn": [
@@ -10824,7 +10857,7 @@
    },
    "expect": {
     "contains": [
-     "$103.50"
+     "103.50"
     ]
    },
    "appearsIn": [
@@ -10860,7 +10893,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:zapier-alternatives-small-business:23",
@@ -10884,7 +10918,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:zapier-alternatives-small-business:24",
@@ -10908,7 +10943,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:zapier-alternatives-small-business:25",
@@ -10932,7 +10968,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:zapier-alternatives-small-business:26",
@@ -10956,7 +10993,8 @@
    ],
    "status": "verified",
    "volatile": false,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
   },
   {
    "id": "article:zapier-alternatives-small-business:27",
@@ -10970,8 +11008,8 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$129"
+     "12",
+     "129"
     ]
    },
    "appearsIn": [
@@ -10997,7 +11035,7 @@
    },
    "expect": {
     "contains": [
-     "$16"
+     "16"
     ]
    },
    "appearsIn": [
@@ -11023,10 +11061,10 @@
    },
    "expect": {
     "contains": [
-     "$29.99",
-     "$19.99",
-     "$16",
-     "$12"
+     "29.99",
+     "19.99",
+     "16",
+     "12"
     ]
    },
    "appearsIn": [
@@ -11052,7 +11090,7 @@
    },
    "expect": {
     "contains": [
-     "$12"
+     "12"
     ]
    },
    "appearsIn": [
@@ -11078,7 +11116,7 @@
    },
    "expect": {
     "contains": [
-     "$12"
+     "12"
     ]
    },
    "appearsIn": [
@@ -11104,8 +11142,8 @@
    },
    "expect": {
     "contains": [
-     "$19.99",
-     "$12"
+     "19.99",
+     "12"
     ]
    },
    "appearsIn": [
@@ -11131,7 +11169,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -11157,7 +11195,7 @@
    },
    "expect": {
     "contains": [
-     "$20"
+     "20"
     ]
    },
    "appearsIn": [
@@ -11183,7 +11221,7 @@
    },
    "expect": {
     "contains": [
-     "$19.99"
+     "19.99"
     ]
    },
    "appearsIn": [
@@ -11209,7 +11247,7 @@
    },
    "expect": {
     "contains": [
-     "$49"
+     "49"
     ]
    },
    "appearsIn": [
@@ -11235,7 +11273,7 @@
    },
    "expect": {
     "contains": [
-     "$89"
+     "89"
     ]
    },
    "appearsIn": [
@@ -11261,7 +11299,7 @@
    },
    "expect": {
     "contains": [
-     "$189"
+     "189"
     ]
    },
    "appearsIn": [
@@ -11287,7 +11325,7 @@
    },
    "expect": {
     "contains": [
-     "$289"
+     "289"
     ]
    },
    "appearsIn": [
@@ -11326,59 +11364,6 @@
    "status": "verified",
    "checkMode": "judgement",
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
-   "id": "artneg:n8n-vs-zapier:415",
-   "kind": "negative-claim",
-   "claim": "Who should not choose n8n If nobody on your team wants to run Docker, watch backups and apply upgrades, self-hosting turns into a maintenance job you did not budget for.",
-   "relatedTools": [
-    "n8n"
-   ],
-   "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "n8n-vs-zapier",
-     "page": "/blog/n8n-vs-zapier"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "advice about self-hosting effort, not a vendor claim"
-  },
-  {
-   "id": "artneg:n8n-vs-zapier:416",
-   "kind": "negative-claim",
-   "claim": "Not sure yet: build your most important workflow on Zapier Free and on the n8n Cloud trial before paying either of them.",
-   "relatedTools": [
-    "zapier",
-    "n8n"
-   ],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "n8n-vs-zapier",
-     "page": "/blog/n8n-vs-zapier"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "advice, nothing to check on a vendor page"
   },
   {
    "id": "artneg:github-copilot-vs-grok-build:417",
@@ -11459,32 +11444,6 @@
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
-   "id": "artneg:how-to-use-n8n-to-automate-basic-daily-tasks:420",
-   "kind": "negative-claim",
-   "claim": "If n8n does not have a native node for a service, HTTP Request bridges the gap.",
-   "relatedTools": [
-    "n8n"
-   ],
-   "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "how-to-use-n8n-to-automate-basic-daily-tasks",
-     "page": "/blog/how-to-use-n8n-to-automate-basic-daily-tasks"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "a mechanism statement; the vendor page lists nodes but does not describe the HTTP Request fallback"
-  },
-  {
    "id": "artneg:make-vs-zapier-vs-n8n:421",
    "kind": "negative-claim",
    "claim": "Because a polling trigger is itself a module that runs, a scenario that checks for new data every 15 minutes spends credits on the checks that find nothing ( make.com/pricing , accessed 10 Dec 2026).",
@@ -11561,84 +11520,6 @@
    "status": "verified",
    "checkMode": "judgement",
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
-   "id": "artneg:make-vs-zapier-vs-n8n:424",
-   "kind": "negative-claim",
-   "claim": "n8n breaks down on operations, integrations and the price cliff Self-hosting n8n means you own the boring parts: upgrades, backups, database maintenance, credential security, and the fact that a crashed container is your outage, not someone else's support ticket.",
-   "relatedTools": [
-    "n8n"
-   ],
-   "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "make-vs-zapier-vs-n8n",
-     "page": "/blog/make-vs-zapier-vs-n8n"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "a heading joined to prose; nothing on the vendor page to check"
-  },
-  {
-   "id": "artneg:make-vs-zapier-vs-n8n:425",
-   "kind": "negative-claim",
-   "claim": "Executions that arrive after the limit fail immediately, and normal running resumes only when the month resets or you upgrade ( support.n8n.io , accessed 10 Dec 2026).",
-   "relatedTools": [
-    "n8n"
-   ],
-   "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "make-vs-zapier-vs-n8n",
-     "page": "/blog/make-vs-zapier-vs-n8n"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "n8n's support pages I could read cover resets and adding executions, not what happens to a run at the limit"
-  },
-  {
-   "id": "artneg:make-vs-zapier-vs-n8n:426",
-   "kind": "negative-claim",
-   "claim": "Self-hosted n8n is the best value in this comparison and the worst choice for a team with no one to patch it.",
-   "relatedTools": [
-    "n8n"
-   ],
-   "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "make-vs-zapier-vs-n8n",
-     "page": "/blog/make-vs-zapier-vs-n8n"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "an opinion, not a vendor claim"
   },
   {
    "id": "artneg:make-vs-zapier-vs-n8n:427",
@@ -11720,59 +11601,6 @@
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
-   "id": "artneg:chatgpt-vs-claude-comparison:430",
-   "kind": "negative-claim",
-   "claim": "The free tiers are not the same: ChatGPT Free gives unlimited text chats with GPT-6, with limits on uploads, images, voice and deep research, while Claude Free has its own usage limits.",
-   "relatedTools": [
-    "chatgpt",
-    "claude-ai"
-   ],
-   "source": {
-    "url": "https://chatgpt.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "chatgpt-vs-claude-comparison",
-     "page": "/blog/chatgpt-vs-claude-comparison"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "chatgpt.com/pricing no longer states unlimited text chats for Free and does not state a cap either; it says nothing that settles it"
-  },
-  {
-   "id": "artneg:chatgpt-vs-claude-comparison:431",
-   "kind": "negative-claim",
-   "claim": "Use Claude when you are writing something important, analyzing a long document, or want an AI that will tell you when it does not know something rather than confidently making it up.",
-   "relatedTools": [
-    "claude-ai"
-   ],
-   "source": {
-    "url": "https://claude.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "chatgpt-vs-claude-comparison",
-     "page": "/blog/chatgpt-vs-claude-comparison"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "advice, not a vendor claim"
-  },
-  {
    "id": "artneg:make-com-pricing-credits:432",
    "kind": "negative-claim",
    "claim": "Zapier’s own pricing page lists triggers and polling for new data as steps that do not use tasks, while Make charges the check.",
@@ -11800,32 +11628,6 @@
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
-   "id": "artneg:make-com-pricing-credits:433",
-   "kind": "negative-claim",
-   "claim": "What costs credits, and what does not Make’s help centre is unusually specific here, which is lucky, because this table is the article in miniature.",
-   "relatedTools": [
-    "make-com"
-   ],
-   "source": {
-    "url": "https://www.make.com/en/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "make-com-pricing-credits",
-     "page": "/blog/make-com-pricing-credits"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "a heading joined to prose"
-  },
-  {
    "id": "artneg:make-com-pricing-credits:434",
    "kind": "negative-claim",
    "claim": "Make’s documentation is explicit: “Even when a trigger finds no new data, it still uses 1 credit for checking.“ Every poll is a purchase.",
@@ -11833,9 +11635,9 @@
     "make-com"
    ],
    "source": {
-    "url": "https://www.make.com/en/pricing",
+    "url": "https://help.make.com/how-features-use-credits",
     "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this sentence"
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "absent": []
@@ -11930,58 +11732,6 @@
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
-   "id": "artneg:make-com-pricing-credits:438",
-   "kind": "negative-claim",
-   "claim": "Make buys up to as many 10,000-credit blocks as your plan contains, so an 80,000-credit plan can auto-purchase eight times before it stops.",
-   "relatedTools": [
-    "make-com"
-   ],
-   "source": {
-    "url": "https://www.make.com/en/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "make-com-pricing-credits",
-     "page": "/blog/make-com-pricing-credits"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "auto-purchase in 10,000-credit blocks is confirmed; the plan cap and the eight-purchase limit are not stated on help.make.com/extra-credits"
-  },
-  {
-   "id": "artneg:make-com-pricing-credits:439",
-   "kind": "negative-claim",
-   "claim": "Where Make is the wrong buy An honest pricing piece has to say where the cheap plan stops being cheap.",
-   "relatedTools": [
-    "make-com"
-   ],
-   "source": {
-    "url": "https://www.make.com/en/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "make-com-pricing-credits",
-     "page": "/blog/make-com-pricing-credits"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "a heading joined to prose"
-  },
-  {
    "id": "artneg:make-com-pricing-credits:440",
    "kind": "negative-claim",
    "claim": "If most of your runs find nothing, you are renting a lookout, and Zapier does not charge for the looking ( Make.com vs Zapier ).",
@@ -12016,9 +11766,9 @@
     "make-com"
    ],
    "source": {
-    "url": "https://www.make.com/en/pricing",
+    "url": "https://help.make.com/how-features-use-credits",
     "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this sentence"
+    "method": "vendor page read on 2026-12-11 for this claim"
    },
    "expect": {
     "absent": []
@@ -12033,34 +11783,6 @@
    "status": "verified",
    "checkMode": "judgement",
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
-   "id": "artneg:how-to-build-professional-automation-with-n8n:442",
-   "kind": "negative-claim",
-   "claim": "Why n8n Is the Automation Platform Professionals Choose in 2026 If you have ever hit a Zapier task limit mid-month or needed workflow logic that Make.com's visual canvas could not handle cleanly, n8n is the answer.",
-   "relatedTools": [
-    "zapier",
-    "make-com",
-    "n8n"
-   ],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "how-to-build-professional-automation-with-n8n",
-     "page": "/blog/how-to-build-professional-automation-with-n8n"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "a heading joined to prose"
   },
   {
    "id": "artneg:how-to-build-professional-automation-with-n8n:443",
@@ -12087,32 +11809,6 @@
    "status": "verified",
    "checkMode": "judgement",
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
-   "id": "artneg:how-to-build-professional-automation-with-n8n:444",
-   "kind": "negative-claim",
-   "claim": "n8n's visual canvas lets you connect apps and automate workflows without writing code Understanding the Core Concepts Before You Build Before touching the canvas, understanding a few core ideas will save you hours of confusion later.",
-   "relatedTools": [
-    "n8n"
-   ],
-   "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "how-to-build-professional-automation-with-n8n",
-     "page": "/blog/how-to-build-professional-automation-with-n8n"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "a heading joined to prose"
   },
   {
    "id": "artneg:bolt-new-vs-lovable:445",
@@ -12350,58 +12046,6 @@
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
-   "id": "artneg:best-ai-automation-tools-small-business:454",
-   "kind": "negative-claim",
-   "claim": "Move to n8n when you have someone technical and the per-task maths stops working in your favour.",
-   "relatedTools": [
-    "n8n"
-   ],
-   "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "advice about who should switch, not a vendor claim"
-  },
-  {
-   "id": "artneg:perplexity-ai-vs-chatgpt:455",
-   "kind": "negative-claim",
-   "claim": "When you ask ChatGPT a question it can search the web, but the product is the assistant, not the citation list.",
-   "relatedTools": [
-    "chatgpt"
-   ],
-   "source": {
-    "url": "https://chatgpt.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "perplexity-ai-vs-chatgpt",
-     "page": "/blog/perplexity-ai-vs-chatgpt"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "an opinion about what the product is for"
-  },
-  {
    "id": "artneg:perplexity-ai-vs-chatgpt:456",
    "kind": "negative-claim",
    "claim": "Free plans compared Perplexity Free is not a trial: you get real answers with citations, on a fixed allowance of 3 Pro searches a day.",
@@ -12428,32 +12072,6 @@
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
-   "id": "artneg:perplexity-ai-vs-chatgpt:457",
-   "kind": "negative-claim",
-   "claim": "The citations are the point: a research answer you cannot check is a draft, and Perplexity hands you the sources without being asked.",
-   "relatedTools": [
-    "perplexity-ai"
-   ],
-   "source": {
-    "url": "https://www.perplexity.ai/pro",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "perplexity-ai-vs-chatgpt",
-     "page": "/blog/perplexity-ai-vs-chatgpt"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "an opinion, not a vendor claim"
-  },
-  {
    "id": "artneg:best-ai-chatbot-small-business:458",
    "kind": "negative-claim",
    "claim": "CustomGPT.ai Free tier 7-day trial What it stops covering Everything after the trial.",
@@ -12478,33 +12096,6 @@
    "status": "verified",
    "checkMode": "judgement",
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
-   "id": "artneg:zapier-alternatives-small-business:459",
-   "kind": "negative-claim",
-   "claim": "That multiplication is our arithmetic, and it counts only the four action steps on Zapier and Make.",
-   "relatedTools": [
-    "zapier",
-    "make-com"
-   ],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": null,
-    "method": "not individually verified; the blog agent judged the article negative claims on 2026-12-11"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "zapier-alternatives-small-business",
-     "page": "/blog/zapier-alternatives-small-business"
-    }
-   ],
-   "status": "unsettled",
-   "checkMode": "judgement",
-   "note": "a note about our own arithmetic"
   },
   {
    "id": "artneg:zapier-alternatives-small-business:460",

@@ -2,13 +2,17 @@
   "_note": "What each vendor's own page said on readOn. The build fails when a page or comparison cell makes a model, context-window or price claim about a tool with no dated record here, or uses a name the record marks retired. A claim with no dated record is removed, never labelled.",
   "tools": {
     "chatgpt": {
-      "readOn": "2026-12-10",
+      "readOn": "2026-12-11",
       "sources": [
         "https://platform.openai.com/docs/models",
-        "https://chatgpt.com/pricing"
+        "https://chatgpt.com/pricing",
+        "https://help.openai.com/en/articles/20001261-enterprise-daybreak-onboarding",
+        "https://developers.openai.com/api/docs/models/gpt-6-astra"
       ],
       "context": [
-        "1.05M"
+        "1.05M",
+        "256K",
+        "400K"
       ],
       "models": [
         "gpt",
@@ -46,10 +50,11 @@
       ]
     },
     "claude-ai": {
-      "readOn": "2026-12-10",
+      "readOn": "2026-12-11",
       "sources": [
         "https://docs.claude.com/en/docs/about-claude/models/overview",
-        "https://claude.com/pricing"
+        "https://claude.com/pricing",
+        "https://www.anthropic.com/claude/mythos"
       ],
       "context": [
         "1M"
@@ -308,9 +313,9 @@
       "prices": []
     },
     "open-claw": {
-      "readOn": "2026-12-10",
+      "readOn": "2026-12-11",
       "sources": [
-        "https://www.getopenclaw.ai/"
+        "https://www.getopenclaw.ai/en/pricing"
       ],
       "context": [],
       "models": [],

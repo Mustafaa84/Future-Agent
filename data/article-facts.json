@@ -541,6 +541,18 @@
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-10",
           "volatile": true
+        },
+        {
+          "find": "Zapier's pricing page quotes Professional at $19.99 a month for 750 tasks",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "$49 for 2,000 and $89 for 5,000, all billed yearly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
         }
       ]
     },
@@ -692,7 +704,7 @@
           "volatile": true
         },
         {
-          "find": "its published entry prices are $19.99 a month billed yearly (Professional, 750 tasks) and $69 billed yearly (Team, 2,000 tasks)",
+          "find": "the entry prices are $19.99 a month billed yearly (Professional, 750 tasks) and $69 billed yearly (Team, 2,000 tasks)",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
@@ -746,7 +758,7 @@
           "volatile": true
         },
         {
-          "find": "sits above the $240 a year its 750-task tier costs",
+          "find": "3,750 tasks is five times its Professional entry allowance",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
@@ -761,6 +773,18 @@
           "find": "EUR 20, EUR 50 and EUR 667 a month",
           "source": "https://n8n.io/pricing/",
           "readOn": "2026-12-10",
+          "volatile": true
+        },
+        {
+          "find": "Team at 5,000 tasks for $119 a month billed yearly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Team at 5,000 tasks, is $119 a month billed yearly, $1,428 a year",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
           "volatile": true
         }
       ]

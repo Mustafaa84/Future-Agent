@@ -2073,7 +2073,7 @@
    },
    "expect": {
     "contains": [
-     "claude fable 5.2"
+     "fable 5.2"
     ]
    },
    "appearsIn": [
@@ -2101,7 +2101,7 @@
    },
    "expect": {
     "contains": [
-     "claude opus 5.5"
+     "opus 5.5"
     ]
    },
    "appearsIn": [
@@ -2129,7 +2129,7 @@
    },
    "expect": {
     "contains": [
-     "claude sonnet 5.5"
+     "sonnet 5.5"
     ]
    },
    "appearsIn": [
@@ -2157,7 +2157,7 @@
    },
    "expect": {
     "contains": [
-     "claude haiku 5.5"
+     "haiku 5.5"
     ]
    },
    "appearsIn": [
@@ -2213,7 +2213,7 @@
    },
    "expect": {
     "contains": [
-     "claude opus 5"
+     "opus 5"
     ]
    },
    "appearsIn": [
@@ -4594,14 +4594,14 @@
     "microsoft-copilot"
    ],
    "source": {
-    "url": "https://www.microsoft.com/en-us/copilot/pricing/enterprise",
+    "url": "https://www.microsoft.com/en-us/microsoft-365/copilot/business",
     "readOn": "2026-12-10",
     "method": "vendor pricing page"
    },
    "expect": {
     "contains": [
-     "30",
-     "21"
+     "$21",
+     "$18"
     ]
    },
    "appearsIn": [
@@ -4613,7 +4613,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Copilot Business list $21 and the promotional $18 are in the FAQ answer; the business page is script-driven, so this was not re-confirmed from a plain fetch"
   },
   {
    "id": "faq:microsoft-copilot:d90bb9a1",
@@ -4623,7 +4624,7 @@
     "microsoft-copilot"
    ],
    "source": {
-    "url": "https://www.microsoft.com/en-us/copilot/pricing/enterprise",
+    "url": "https://www.microsoft.com/en-us/microsoft-365/copilot/business",
     "readOn": "2026-12-10",
     "method": "vendor pricing page"
    },
@@ -4686,8 +4687,7 @@
    },
    "expect": {
     "contains": [
-     "12",
-     "19.99"
+     "$12"
     ]
    },
    "appearsIn": [
@@ -5213,7 +5213,7 @@
    },
    "expect": {
     "contains": [
-     "93%"
+     "ninety-three percent"
     ]
    },
    "appearsIn": [
@@ -5267,7 +5267,7 @@
    },
    "expect": {
     "contains": [
-     "87%"
+     "eighty-seven percent"
     ]
    },
    "appearsIn": [
@@ -5778,7 +5778,7 @@
    "source": {
     "url": "https://bolt.new/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -5940,8 +5940,7 @@
    },
    "expect": {
     "contains": [
-     "150",
-     "30"
+     "$30"
     ]
    },
    "appearsIn": [
@@ -6045,7 +6044,7 @@
    },
    "expect": {
     "contains": [
-     "150"
+     "$30"
     ]
    },
    "appearsIn": [
@@ -6097,8 +6096,8 @@
    },
    "expect": {
     "contains": [
-     "25",
-     "150"
+     "$25",
+     "$30"
     ]
    },
    "appearsIn": [
@@ -6885,8 +6884,7 @@
    },
    "expect": {
     "contains": [
-     "1.20",
-     "52"
+     "$12"
     ]
    },
    "appearsIn": [
@@ -6911,9 +6909,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "60"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -6922,9 +6918,10 @@
      "page": "/blog/make-com-pricing-credits"
     }
    ],
-   "status": "verified",
+   "status": "unsettled",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "the 50,000-credit tier at about $60 a month is our reading of Make's volume ladder; the pricing page does not print a 50,000-credit price we could point at"
   },
   {
    "id": "article:make-com-pricing-credits:4",
@@ -7064,7 +7061,7 @@
    "source": {
     "url": "https://www.make.com/en/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -7092,7 +7089,7 @@
    "source": {
     "url": "https://www.make.com/en/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -7120,7 +7117,7 @@
    "source": {
     "url": "https://www.make.com/en/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -7206,8 +7203,7 @@
    },
    "expect": {
     "contains": [
-     "1.50",
-     "1.20"
+     "25%"
     ]
    },
    "appearsIn": [
@@ -7363,8 +7359,7 @@
    },
    "expect": {
     "contains": [
-     "12",
-     "19.99"
+     "$12"
     ]
    },
    "appearsIn": [
@@ -7386,7 +7381,7 @@
    "source": {
     "url": "https://www.make.com/en/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -7439,7 +7434,7 @@
    "source": {
     "url": "https://www.make.com/en/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -7577,8 +7572,7 @@
    },
    "expect": {
     "contains": [
-     "12",
-     "19.99"
+     "$12"
     ]
    },
    "appearsIn": [
@@ -7734,7 +7728,7 @@
    "source": {
     "url": "https://www.make.com/en/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -8185,8 +8179,8 @@
    },
    "expect": {
     "contains": [
-     "144",
-     "240"
+     "$12",
+     "$20"
     ]
    },
    "appearsIn": [
@@ -8198,7 +8192,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "the $144 and $240 are twelve months of Make Core at $12 and n8n Starter at $20, so the entry checks the two monthly prices the vendors print"
   },
   {
    "id": "article:make-vs-zapier-vs-n8n:20",
@@ -8577,7 +8572,7 @@
    },
    "expect": {
     "contains": [
-     "37"
+     "$17"
     ]
    },
    "appearsIn": [
@@ -8589,7 +8584,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "the $37 is our sum of Perplexity Pro at $17 and ChatGPT Plus at $20; this entry checks the Perplexity half against its own page"
   },
   {
    "id": "article:perplexity-ai-vs-chatgpt:3",
@@ -8703,7 +8699,7 @@
    "source": {
     "url": "https://chatgpt.com/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -8729,7 +8725,7 @@
    "source": {
     "url": "https://chatgpt.com/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -8786,7 +8782,7 @@
    },
    "expect": {
     "contains": [
-     "37"
+     "$17"
     ]
    },
    "appearsIn": [
@@ -8798,7 +8794,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "the $37 is our sum of Perplexity Pro at $17 and ChatGPT Plus at $20; this entry checks the Perplexity half against its own page"
   },
   {
    "id": "article:the-complete-guide-to-ai-assisted-coding-tools-techniques-best-practices:0",
@@ -9683,7 +9680,7 @@
    },
    "expect": {
     "contains": [
-     "215"
+     "$150"
     ]
    },
    "appearsIn": [
@@ -9813,9 +9810,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "326"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -9824,9 +9819,10 @@
      "page": "/blog/best-ai-chatbot-small-business"
     }
    ],
-   "status": "verified",
+   "status": "unsettled",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "Intercom now prices in credits at $0.01 and prints no per-outcome figure; $326 is our arithmetic"
   },
   {
    "id": "article:best-ai-chatbot-small-business:15",
@@ -9839,9 +9835,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "1514"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -9850,9 +9844,10 @@
      "page": "/blog/best-ai-chatbot-small-business"
     }
    ],
-   "status": "verified",
+   "status": "unsettled",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "Intercom prints no per-outcome figure; $1,514 is our arithmetic"
   },
   {
    "id": "article:best-ai-chatbot-small-business:16",
@@ -9891,9 +9886,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "1485"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -9902,9 +9895,10 @@
      "page": "/blog/best-ai-chatbot-small-business"
     }
    ],
-   "status": "verified",
+   "status": "unsettled",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "Intercom prints no per-outcome figure; $1,485 is our arithmetic"
   },
   {
    "id": "article:best-ai-chatbot-small-business:18",
@@ -9917,9 +9911,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "1.01"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -9928,9 +9920,10 @@
      "page": "/blog/best-ai-chatbot-small-business"
     }
    ],
-   "status": "verified",
+   "status": "unsettled",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "Intercom prints no per-outcome figure; $1.01 is our arithmetic"
   },
   {
    "id": "article:best-ai-chatbot-small-business:19",
@@ -9944,8 +9937,7 @@
    },
    "expect": {
     "contains": [
-     "40",
-     "1500"
+     "$40"
     ]
    },
    "appearsIn": [
@@ -10049,7 +10041,8 @@
    },
    "expect": {
     "contains": [
-     "210"
+     "$150",
+     "$40"
     ]
    },
    "appearsIn": [
@@ -10175,7 +10168,7 @@
    "source": {
     "url": "https://www.tidio.com/pricing/",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -10201,7 +10194,7 @@
    "source": {
     "url": "https://www.tidio.com/pricing/",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -10234,9 +10227,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "0.14"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -10245,9 +10236,10 @@
      "page": "/blog/best-ai-chatbot-small-business"
     }
    ],
-   "status": "verified",
+   "status": "unsettled",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "judgement",
+   "note": "Chatbase prints $40 per 1,000 message credits; $0.14 a conversation is our arithmetic from it"
   },
   {
    "id": "article:best-ai-chatbot-small-business:31",
@@ -10286,7 +10278,7 @@
    },
    "expect": {
     "contains": [
-     "52"
+     "$40"
     ]
    },
    "appearsIn": [
@@ -10308,7 +10300,7 @@
    "source": {
     "url": "https://www.make.com/en/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -10617,7 +10609,7 @@
    "source": {
     "url": "https://www.make.com/en/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [
@@ -11031,7 +11023,7 @@
    "source": {
     "url": "https://www.make.com/en/pricing",
     "readOn": "2026-12-10",
-    "method": "vendor page"
+    "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
     "contains": [

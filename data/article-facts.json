@@ -557,80 +557,201 @@
       ]
     },
     "make-com-vs-zapier": {
-      "reviewedOn": "2026-12-10",
+      "reviewedOn": "2026-12-11",
       "claims": [
         {
-          "find": "Make.com starts at $12/month billed annually and Zapier at $19.99/month",
-          "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Starting price $12/mo billed annually, or $16/mo month-to-month $19.99/mo billed annually",
-          "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "roughly $1.20 per 1,000 credits",
-          "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Pro $21/mo annual ($28 monthly), Teams $38/mo annual ($51 monthly)",
-          "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Team $69/mo, 2,000 tasks, 25 users",
+          "find": "Professional, $39 a month",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "1,500 task tier, yearly toggle"
         },
         {
-          "find": "On the headline numbers Make is already 40% cheaper",
-          "kind": "arithmetic",
+          "find": "Professional, $129 a month",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "10,000 task tier, yearly toggle"
         },
         {
-          "find": "Zapier's Professional plan is $19.99/month billed annually for 750 tasks",
+          "find": "Professional at 50,000 tasks, $289 a month",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "50,000 task tier, yearly toggle"
         },
         {
-          "find": "Team at $69 covers 2,000",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "not $12 against $19.99",
+          "find": "Core at 10,000 credits, $12 a month",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "credit selector at 10,000, annual billing (25% saving badge)"
+        },
+        {
+          "find": "Core at about 19,800 credits, $21 a month",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
           "volatile": true
         },
         {
-          "find": "prices Professional at $89 a month and Team at $119",
+          "find": "Core at about 79,000 credits, $71 a month",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "A task is used each time Zapier successfully completes an action",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-11",
           "volatile": true
         },
         {
-          "find": "$89 at 5,000 tasks and $129 at 10,000",
+          "find": "Triggers do not count, and neither does checking for new data",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-11",
           "volatile": true
         },
         {
-          "find": "$119 at 5,000 tasks and $169 at 10,000",
+          "find": "Filter, Formatter, Delay, Looping and Sub-Zap steps do not count either",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-11",
           "volatile": true
+        },
+        {
+          "find": "one operation is one credit",
+          "source": "https://help.make.com/how-features-use-credits",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "a trigger module uses 1 credit per run, even when it finds no new data",
+          "source": "https://help.make.com/how-features-use-credits",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Routers and error handler modules use no credits",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "15-minute minimum interval between runs and 1,000 credits a month",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "2,880 credits in a 30 day month",
+          "source": "https://help.make.com/how-features-use-credits",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "our arithmetic: 4 runs an hour x 24 x 30 = 2,880, one credit per trigger run"
+        },
+        {
+          "find": "Zapier lists integrations for more than 10,000 apps",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Make lists 3,500+",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Premium apps are included on every paid Zapier plan",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Professional every 2 minutes and Team every minute",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "The Free plan gives 100 tasks a month",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Core and above can run scenarios on a schedule down to the minute",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "unlimited active scenarios",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "scenarios stop until you add more, but incoming webhooks are queued",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "bundles of 1,000 or 10,000",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "auto-purchase of 10,000 credits on Core, Pro and Teams",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "$19.99 a month billed yearly for 750 tasks to $489 for 100,000 tasks",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Team starts at $69 billed yearly for 2,000 tasks",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Zapier Professional at $19.99 a month billed yearly, for 750 tasks",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Make Core. At 10,000 credits it is $12 a month on annual billing",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "about four times",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "our arithmetic: $289 divided by $71 is 4.07, about four times"
+        },
+        {
+          "find": "by about 3 to 6 times",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "our arithmetic: $39/$12 = 3.3, $129/$21 = 6.1, $289/$72 = 4.0"
+        },
+        {
+          "find": "prints Core at $12 a month for 10,000 credits, $21 for about 19,800, $38 for about 39,600, $71 for about 79,000, $128 for about 148,500 and $234 for about 296,000",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "credit selector, annual billing: 10,000/$12, 19,780/$21, 39,598/$38, 79,066/$71, 148,527/$128, 296,446/$234"
         }
       ]
     },

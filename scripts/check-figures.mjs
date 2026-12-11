@@ -46,6 +46,8 @@ const CHARTS = [
   { slug: 'zapier-alternatives-small-business', file: 'zapier-ladder.svg', from: 'vendor' },
   { slug: 'zapier-alternatives-small-business', file: 'billing-units.svg', from: 'diagram' },
   { slug: 'zapier-alternatives-small-business', file: 'app-counts.svg', from: 'diagram' },
+  { slug: 'make-com-vs-zapier', file: 'make-zapier-three-workloads.svg', from: 'body' },
+  { slug: 'make-com-vs-zapier', file: 'make-zapier-make-ladder.svg', from: 'body' },
   { slug: 'the-complete-guide-to-ai-assisted-coding-tools-techniques-best-practices', file: 'ai-coding-prompt-anatomy.svg', from: 'diagram' },
   { slug: 'the-complete-guide-to-ai-assisted-coding-tools-techniques-best-practices', file: 'ai-coding-task-breakdown.svg', from: 'diagram' },
   { slug: 'the-complete-guide-to-ai-assisted-coding-tools-techniques-best-practices', file: 'ai-coding-agentic-vs-judgment.svg', from: 'diagram' },

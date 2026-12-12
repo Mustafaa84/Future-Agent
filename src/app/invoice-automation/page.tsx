@@ -3,7 +3,7 @@ import Image from 'next/image'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 
-const title = 'Invoice PDFs to a checked Google Sheet | Future Agent'
+const title = 'Invoice PDFs to Google Sheets, with totals checked | Future Agent'
 const description =
   'Get a Google Sheet with your invoice totals checked. Start with a free check on two or three invoices. Paid batches start at $20.'
 
@@ -114,7 +114,7 @@ export default function InvoiceAutomationPage() {
             Your invoices are in your inbox. Your spreadsheet is still empty.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-200 sm:text-xl">
-            Send your PDFs and get back a Google Sheet with every row checked. I’ll check your first two or three invoices for free.
+            Send PDF invoices. Get back a Google Sheet with every total checked. I’ll check your first two or three invoices for free.
           </p>
           <div className="mt-6"><FreeCheckButton /></div>
           <p className="mt-3 text-sm text-slate-400">No obligation. Paid batches start at $20.</p>

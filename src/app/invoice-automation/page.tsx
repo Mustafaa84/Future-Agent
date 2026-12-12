@@ -5,7 +5,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 
 const title = 'Invoice PDFs to a checked Google Sheet | Future Agent'
 const description =
-  'Send born-digital PDF invoices and get back a Google Sheet with one row per invoice, arithmetic checked. From $20, back in one to three days.'
+  'Get a Google Sheet with your invoice totals checked. Start with a free check on two or three invoices. Paid batches start at $20.'
 
 export const metadata: Metadata = {
   title,
@@ -31,63 +31,6 @@ export const metadata: Metadata = {
   },
 }
 
-const fields = [
-  'vendor',
-  'invoice number',
-  'date',
-  'currency',
-  'line items',
-  'subtotal',
-  'discount',
-  'tax',
-  'total',
-]
-
-const steps = [
-  {
-    title: 'You send the PDFs',
-    body: 'Attach them to one email. Two or three is a fine way to start.',
-  },
-  {
-    title: 'I pull each invoice into a row and check its arithmetic',
-    body: 'The line items against the subtotal, and subtotal plus tax minus discount against the total.',
-  },
-  {
-    title: 'Rows that pass go into the sheet',
-    body: 'Rows that fail are held back, with the figures that did not match written next to them.',
-  },
-]
-
-const tiers = [
-  {
-    name: 'Up to 50 invoices',
-    price: '$20',
-    turnaround: 'one day',
-    note: 'The smallest batch, for a month of bills from a handful of vendors.',
-  },
-  {
-    name: 'Up to 250 invoices',
-    price: '$50',
-    turnaround: 'two days',
-    note: 'The held-back list is worked by hand, so a run of bad totals does not stall the sheet.',
-  },
-  {
-    name: 'Up to 100, scans included',
-    price: '$95',
-    turnaround: 'three days',
-    note: 'Scanned pages are typed in and checked by hand. That is the work behind the smaller volume.',
-  },
-]
-
-const notIncluded = [
-  'Scanned or photographed invoices, outside the $95 tier',
-  'European number formats, where 1.234,56 means one thousand two hundred and thirty four',
-  'Credit notes',
-  'Languages other than English',
-  'Vendors that are not software, hosting or service companies',
-  'More than one currency in a batch',
-]
-
 const figures = [
   {
     src: '/invoice-automation/01-pdf-in-row-out.png',
@@ -109,206 +52,183 @@ const figures = [
   },
 ]
 
-const mailto =
-  'mailto:info@futureagent.net?subject=Invoice%20batch&body=Here%20are%20two%20or%20three%20of%20my%20invoices.%20Please%20tell%20me%20whether%20they%20are%20in%20scope%20and%20which%20tier%20fits.'
+const cta = 'Email invoices for a free check'
+const mailto = `mailto:info@futureagent.net?subject=${encodeURIComponent('Free invoice check')}&body=${encodeURIComponent('Hi, I’d like a free invoice check. I’ve attached two or three sample invoices from my batch. Please let me know whether they’re in scope and which tier fits.')}`
+
+const steps = [
+  ['Send the PDFs', 'Start with two or three invoices from your batch.'],
+  ['I check the numbers', 'I compare the line items with the subtotal, then check subtotal plus tax minus discount against the total.'],
+  ['Get a Google Sheet', 'Invoices that pass go in, one per row. You get a separate list of invoices held back and the figures that disagreed.'],
+]
+
+const limits = [
+  'Scans and photos outside the $95 tier',
+  'European number formats',
+  'Credit notes',
+  'Invoices in languages other than English',
+  'Vendors outside software, hosting and services',
+  'Batches with more than one currency',
+]
+
+const situations = [
+  ['Closing the month', 'You need the invoice rows ready before you can reconcile the books.'],
+  ['Keeping up with suppliers', 'Bills arrive from twenty different vendors and you want them in one sheet.'],
+  ['Doing the books after hours', 'You want to spend less of your evening copying totals out of PDFs.'],
+]
+
+const tiers = [
+  { name: 'Up to 50 invoices', price: '$20', time: 'One day', detail: 'Born-digital PDFs.' },
+  { name: 'Up to 250 invoices', price: '$50', time: 'Two days', detail: 'Born-digital PDFs, with the held-back list reviewed by hand.' },
+  { name: 'Up to 100 invoices', price: '$95', time: 'Three days', detail: 'Scans included. I type in scanned pages and check them by hand.' },
+]
+
+const questions = [
+  ['What if my invoices are scans?', 'The $95 tier includes scans and photos. Scanned pages are typed in and checked by hand. The other tiers are for PDFs created digitally.'],
+  ['What if the invoice total is wrong?', 'I hold the invoice back and show you the total it states and what the numbers add up to. I don’t change the invoice or guess.'],
+  ['Will it work with my vendor’s format?', 'Send a sample from that vendor. I’ll tell you if it fits. I take English invoices from software, hosting and service vendors, with one currency per batch.'],
+  ['What do I get back?', 'A Google Sheet with one row per accepted invoice: vendor, invoice number, date, currency, line items, subtotal, discount, tax and total. I list any invoices I hold back and why.'],
+  ['Can I send a test first?', 'Yes. Attach two or three invoices. I’ll run the same checks on samples that fit and tell you which tier would cover the rest. No charge, no obligation.'],
+]
+
+const heading = 'text-2xl font-bold tracking-tight text-white sm:text-4xl'
+const body = 'text-base leading-relaxed text-slate-300 sm:text-lg'
+const rule = 'border-t border-slate-800 py-12 sm:py-16'
+
+function FreeCheckButton() {
+  return (
+    <a
+      href={mailto}
+      className="inline-flex min-h-12 w-fit max-w-full items-center justify-center rounded-lg bg-cyan-400 px-5 py-3 text-center text-base font-bold text-slate-950 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+    >
+      {cta}
+    </a>
+  )
+}
 
 export default function InvoiceAutomationPage() {
   return (
     <main className="min-h-screen bg-slate-950">
-      <div className="mx-auto max-w-3xl px-5 sm:px-6 py-16 sm:py-20 md:py-28">
-        {/* Headline */}
-        <header className="mb-16 sm:mb-20">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
-            Send PDF invoices. Get back a Google Sheet with every row checked
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <section className="py-12 sm:py-20 lg:py-24">
+          <h1 className="max-w-4xl text-4xl font-bold leading-[1.09] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Your invoices are in your inbox. Your spreadsheet is still empty.
           </h1>
-          <p className="mt-5 text-lg sm:text-xl text-cyan-400">
-            From $20, back in one to three days
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-200 sm:text-xl">
+            Send your PDFs and get back a Google Sheet with every row checked. I’ll check your first two or three invoices for free.
           </p>
-        </header>
+          <div className="mt-6"><FreeCheckButton /></div>
+          <p className="mt-3 text-sm text-slate-400">No obligation. Paid batches start at $20.</p>
+        </section>
 
-        {/* The problem */}
-        <section className="mb-16 sm:mb-20">
-          <p className="text-lg sm:text-xl text-slate-300 leading-relaxed">
-            Copying invoices into a spreadsheet is slow. A wrong total can sit
-            there for months before anyone notices.
+        <section className={rule} aria-labelledby="manual-work">
+          <h2 id="manual-work" className={heading}>Typing it all in takes time</h2>
+          <p className={`mt-4 max-w-2xl ${body}`}>
+            A month of invoices can take most of a day to type into a spreadsheet. A mistyped total can sit there for months before someone catches it during reconciliation.
           </p>
         </section>
 
-        {/* What you get */}
-        <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
-            What you get
-          </h2>
-          <p className="text-lg text-slate-300 leading-relaxed mb-6">
-            One row per invoice, with these fields:
+        <section className="mb-12 rounded-2xl border border-cyan-900 bg-slate-900 p-5 sm:mb-16 sm:p-9" aria-labelledby="free-check">
+          <h2 id="free-check" className={heading}>See what I find before you pay</h2>
+          <p className={`my-4 max-w-2xl ${body}`}>
+            Attach two or three of your own invoices. I’ll check whether they fit, run the same checks I use on a paid batch on the ones in scope, and tell you which tier fits the rest. No charge, no obligation.
           </p>
-          <ul className="flex flex-wrap gap-x-2 gap-y-2 mb-8">
-            {fields.map((field) => (
-              <li
-                key={field}
-                className="rounded-md border border-slate-800 px-3 py-1.5 text-sm text-slate-300"
-              >
-                {field}
-              </li>
-            ))}
-          </ul>
-          <p className="text-lg text-slate-300 leading-relaxed">
-            A Google Sheet, not a folder of files. In scope: born-digital PDFs,
-            English, one currency per batch, from software, hosting and service
-            vendors.
-          </p>
+          <FreeCheckButton />
         </section>
 
-        {/* How it works */}
-        <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8">
-            How it works
-          </h2>
-          <ol className="space-y-8">
-            {steps.map((step, i) => (
-              <li key={step.title} className="flex gap-5">
-                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-800 text-sm font-bold text-cyan-400">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="text-lg font-bold text-white mb-1.5">
-                    {step.title}
-                  </h3>
-                  <p className="text-slate-400 leading-relaxed">{step.body}</p>
-                </div>
+        <section className={rule} aria-labelledby="how-it-works">
+          <h2 id="how-it-works" className={heading}>How it works</h2>
+          <ol className="mt-6 grid gap-3 md:grid-cols-3">
+            {steps.map(([title, text], i) => (
+              <li key={title} className="rounded-xl border border-slate-800 px-5 py-4">
+                <span className="text-sm font-bold text-cyan-300">Step {i + 1}</span>
+                <h3 className="my-2 text-lg font-bold text-white">{title}</h3>
+                <p className={body}>{text}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        {/* When the numbers do not add up */}
-        <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
-            When an invoice&apos;s own numbers do not add up
-          </h2>
-          <p className="text-lg text-slate-300 leading-relaxed">
-            It is held back. Not corrected, and not guessed at. You get the
-            invoice, the figure it states and the figure its own lines come to,
-            and you decide what happens to it.
+        <section className={rule} aria-labelledby="what-gets-checked">
+          <h2 id="what-gets-checked" className={heading}>If the numbers don’t add up, the row stays out</h2>
+          <p className={`mt-4 max-w-2xl ${body}`}>
+            Reading the PDF is the easy part. When a total doesn’t match, I show you the stated figure and what the numbers add up to, so you know exactly what to check. I leave the invoice as it is. If the same invoice is already in the sheet, I don’t add it again.
           </p>
+          <div className="mt-7 max-w-2xl rounded-xl border border-slate-800 p-5 sm:p-6">
+            <h3 className="text-lg font-bold text-white">What I’ll turn down</h3>
+            <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
+              {limits.map((limit) => <li key={limit}>{limit}</li>)}
+            </ul>
+          </div>
         </section>
 
-        {/* Duplicates */}
-        <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
-            Duplicates
-          </h2>
-          <p className="text-lg text-slate-300 leading-relaxed">
-            A copy of an invoice already in the sheet is refused. The row is not
-            added a second time, so a vendor who bills you twice by mistake does
-            not double in your totals.
-          </p>
-        </section>
-
-        {/* Evidence figures */}
-        <section className="mb-16 sm:mb-20 space-y-12">
-          {figures.map((figure, i) => (
-            <figure key={figure.src}>
-              <a
-                href={figure.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block overflow-hidden rounded-lg border border-slate-800"
-                aria-label="Open this figure at full size"
-              >
-                <Image
-                  src={figure.src}
-                  alt={figure.alt}
-                  width={1280}
-                  height={769}
-                  className="w-full h-auto"
-                  sizes="(max-width: 768px) 100vw, 768px"
-                  priority={i === 0}
-                />
-              </a>
-              <figcaption className="mt-3 text-sm text-slate-400 leading-relaxed">
-                {figure.caption}{' '}
-                <span className="text-slate-500">
-                  Sample invoices, generated for this demo.
-                </span>{' '}
-                <a
-                  href={figure.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-cyan-400 hover:text-cyan-300 transition-colors"
-                >
-                  Open full size
+        <section className={rule} aria-labelledby="samples">
+          <h2 id="samples" className={heading}>See what goes in and what stays out</h2>
+          <div className="mt-7 grid gap-8 md:grid-cols-3 md:gap-5">
+            {figures.map((figure, i) => (
+              <figure key={figure.src}>
+                <a href={figure.src} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-lg border border-slate-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400">
+                  <Image src={figure.src} alt={figure.alt} width={1280} height={769} className="h-auto w-full" sizes="(max-width: 767px) 95vw, 320px" />
+                  <span className="sr-only">Open sample {i + 1} full size (opens in a new tab)</span>
                 </a>
-              </figcaption>
-            </figure>
-          ))}
-        </section>
-
-        {/* Prices */}
-        <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8">
-            Prices
-          </h2>
-          <div className="space-y-4">
-            {tiers.map((tier) => (
-              <div
-                key={tier.name}
-                className="rounded-lg border border-slate-800 p-5 sm:p-6"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                  <h3 className="text-lg font-bold text-white">{tier.name}</h3>
-                  <p className="text-2xl font-bold text-white">{tier.price}</p>
-                </div>
-                <p className="text-sm text-cyan-400 mb-3">
-                  Back in {tier.turnaround}
-                </p>
-                <p className="text-slate-400 leading-relaxed">{tier.note}</p>
-              </div>
+                <figcaption className="mt-3 text-sm leading-relaxed text-slate-300">
+                  {figure.caption}{' '}Sample invoices, generated for this demo.{' '}
+                  <a href={figure.src} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-cyan-300 underline underline-offset-2" aria-label={`Open sample ${i + 1} full size (opens in a new tab)`}>Open full size</a>
+                </figcaption>
+              </figure>
             ))}
           </div>
-          <p className="mt-6 text-sm text-slate-400 leading-relaxed">
-            US dollars, one batch. A batch is one set of invoices sent in one go.
-          </p>
         </section>
 
-        {/* What it does not do */}
-        <section className="mb-16 sm:mb-20">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">
-            What it does not do
-          </h2>
-          <ul className="space-y-3">
-            {notIncluded.map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 text-lg text-slate-300 leading-relaxed"
-              >
-                <span aria-hidden="true" className="text-slate-600">
-                  &ndash;
-                </span>
-                <span>{item}</span>
+        <section className={rule} aria-labelledby="who-it-is-for">
+          <h2 id="who-it-is-for" className={heading}>Who it’s for</h2>
+          <ul className="mt-6 grid gap-5 md:grid-cols-3">
+            {situations.map(([title, text]) => (
+              <li key={title} className="border-l border-cyan-900 pl-4">
+                <h3 className="mb-1 text-lg font-bold text-white">{title}</h3>
+                <p className={body}>{text}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        {/* Close */}
-        <section className="border-t border-slate-800 pt-12 sm:pt-16">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-5">
-            Start with two or three of your own
-          </h2>
-          <p className="text-lg text-slate-300 leading-relaxed mb-8">
-            Send two or three of your own invoices first and I will tell you
-            whether they are in scope and which tier fits.
+        <section className={rule} aria-labelledby="prices">
+          <h2 id="prices" className={heading}>From $20 per batch</h2>
+          <p className={`mt-4 max-w-2xl ${body}`}>If keying in a batch takes most of a workday, the cost is someone’s time. Here’s what it costs to hand off a batch instead.</p>
+          <ul className="mt-6 grid gap-3 md:grid-cols-3">
+            {tiers.map((tier) => (
+              <li key={tier.name} className="rounded-xl border border-slate-800 bg-slate-900 p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <h3 className="text-base font-bold text-white">{tier.name}</h3>
+                  <span className="text-3xl font-bold text-white">{tier.price}</span>
+                </div>
+                <p className="my-2 font-semibold text-cyan-300">{tier.time}</p>
+                <p className={body}>{tier.detail}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-slate-400">Prices in US dollars, for one batch.</p>
+          <div className="mt-6"><FreeCheckButton /></div>
+        </section>
+
+        <section className={rule} aria-labelledby="questions">
+          <h2 id="questions" className={heading}>Before you send a batch</h2>
+          <dl className="mt-6 max-w-2xl divide-y divide-slate-800">
+            {questions.map(([question, answer]) => (
+              <div key={question} className="py-4 first:pt-0">
+                <dt className="text-lg font-bold text-white">{question}</dt>
+                <dd className={`mt-1 ${body}`}>{answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="mb-12 rounded-2xl border border-cyan-900 bg-slate-900 p-5 sm:mb-20 sm:p-9" aria-labelledby="start">
+          <h2 id="start" className={heading}>Start with two or three invoices</h2>
+          <p className={`my-4 max-w-2xl ${body}`}>
+            Attach them to an email and I’ll check them, tell you what fits, and suggest a tier for the rest. You don’t have to buy anything.
           </p>
-          <a
-            href={mailto}
-            className="inline-flex items-center rounded-md bg-cyan-500 px-6 py-3.5 text-base font-bold text-slate-950 hover:bg-cyan-400 transition-colors"
-          >
-            Email two or three invoices
-          </a>
-          <p className="mt-5 text-slate-400">
-            info@futureagent.net, with the invoices attached.
-          </p>
+          <FreeCheckButton />
+          <p className="mt-3 break-words text-sm text-slate-400">info@futureagent.net</p>
         </section>
       </div>
     </main>

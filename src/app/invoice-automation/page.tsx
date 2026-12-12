@@ -62,7 +62,7 @@ const steps = [
 ]
 
 const limits = [
-  'Scans and photos outside the $95 tier',
+  'Scans and photos outside the $95 tier, or more than 50 scanned or photographed pages in a batch',
   'European number formats',
   'Credit notes',
   'Invoices in languages other than English',
@@ -79,11 +79,11 @@ const situations = [
 const tiers = [
   { name: 'Up to 50 invoices', price: '$20', time: 'One day', detail: 'Born-digital PDFs.' },
   { name: 'Up to 250 invoices', price: '$50', time: 'Two days', detail: 'Born-digital PDFs, with the held-back list reviewed by hand.' },
-  { name: 'Up to 100 invoices', price: '$95', time: 'Three days', detail: 'Scans included. I type in scanned pages and check them by hand.' },
+  { name: 'Up to 250 invoices', price: '$95', time: 'Three days', detail: 'Includes up to 50 scanned or photographed pages, typed in and checked by hand.' },
 ]
 
 const questions = [
-  ['What if my invoices are scans?', 'The $95 tier includes scans and photos. Scanned pages are typed in and checked by hand. The other tiers are for PDFs created digitally.'],
+  ['What if my invoices are scans?', 'Only the $95 tier takes scans and photos: up to 50 such pages within the 250-invoice batch. I type in and check those pages by hand. The other tiers are for PDFs created digitally.'],
   ['What if the invoice total is wrong?', 'I hold the invoice back and show you the total it states and what the numbers add up to. I don’t change the invoice or guess.'],
   ['Will it work with my vendor’s format?', 'Send a sample from that vendor. I’ll tell you if it fits. I take English invoices from software, hosting and service vendors, with one currency per batch.'],
   ['What do I get back?', 'A Google Sheet with one row per accepted invoice: vendor, invoice number, date, currency, line items, subtotal, discount, tax and total. I list any invoices I hold back and why.'],
@@ -196,7 +196,7 @@ export default function InvoiceAutomationPage() {
           <p className={`mt-4 max-w-2xl ${body}`}>If keying in a batch takes most of a workday, the cost is someone’s time. Here’s what it costs to hand off a batch instead.</p>
           <ul className="mt-6 grid gap-3 md:grid-cols-3">
             {tiers.map((tier) => (
-              <li key={tier.name} className="rounded-xl border border-slate-800 bg-slate-900 p-5">
+              <li key={tier.price} className="rounded-xl border border-slate-800 bg-slate-900 p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <h3 className="text-base font-bold text-white">{tier.name}</h3>
                   <span className="text-3xl font-bold text-white">{tier.price}</span>

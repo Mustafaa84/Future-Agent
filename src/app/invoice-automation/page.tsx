@@ -132,6 +132,9 @@ export default function InvoiceAutomationPage() {
           <p className={`my-4 max-w-2xl ${body}`}>
             Attach two or three of your own invoices. I’ll check whether they fit, run the same checks I use on a paid batch on the ones in scope, and tell you which tier fits the rest. No charge, no obligation.
           </p>
+          <p className={`mb-4 max-w-2xl ${body}`}>
+            If you&apos;d rather not send your clients&apos; names, blank them out first. The amounts, dates and invoice numbers are all I need.
+          </p>
           <FreeCheckButton />
         </section>
 

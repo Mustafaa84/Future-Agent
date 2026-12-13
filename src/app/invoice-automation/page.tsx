@@ -5,7 +5,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 
 const title = 'Invoice PDFs to Google Sheets, with totals checked | Future Agent'
 const description =
-  'Get a Google Sheet with your invoice totals checked. Start with a free check on two or three invoices. Paid batches start at $20.'
+  'Get a Google Sheet with your invoice totals checked. Start with a free check on two or three invoices. Paid batches start at $10.'
 
 export const metadata: Metadata = {
   title,
@@ -62,7 +62,7 @@ const steps = [
 ]
 
 const limits = [
-  'Scans and photos outside the $95 tier, or more than 50 scanned or photographed pages in a batch',
+  'Scanned or photographed invoices are not part of either PDF plan.',
   'European number formats',
   'Credit notes',
   'Invoices in languages other than English',
@@ -77,13 +77,12 @@ const situations = [
 ]
 
 const tiers = [
-  { name: 'Up to 50 invoices', price: '$20', time: 'One day', detail: 'Born-digital PDFs.' },
-  { name: 'Up to 250 invoices', price: '$50', time: 'Two days', detail: 'Born-digital PDFs, with the held-back list reviewed by hand.' },
-  { name: 'Up to 250 invoices', price: '$95', time: 'Three days', detail: 'Includes up to 50 scanned or photographed pages, typed in and checked by hand.' },
+  { name: 'Total check', price: '$10', time: 'Up to 50 invoices · One day', detail: 'For born-digital PDFs. I check every total and list any invoices I held back, with the reason.' },
+  { name: 'Total check + hand review', price: '$15', time: 'Up to 50 invoices · One day', detail: 'The same total checks and held-back list. I also read each held invoice myself and tell you what needs fixing.' },
 ]
 
 const questions = [
-  ['What if my invoices are scans?', 'Only the $95 tier takes scans and photos: up to 50 such pages within the 250-invoice batch. I type in and check those pages by hand. The other tiers are for PDFs created digitally.'],
+  ['What if my invoices are scans?', 'The $10 and $15 options are for PDFs created digitally. Scans and photos are $1 per page on top, and I type in and check each page by hand. Send a sample and I\'ll confirm it\'s readable before you order.'],
   ['What if the invoice total is wrong?', 'I hold the invoice back and show you the total it states and what the numbers add up to. I don’t change the invoice or guess.'],
   ['Will it work with my vendor’s format?', 'Send a sample from that vendor. I’ll tell you if it fits. I take English invoices from software, hosting and service vendors, with one currency per batch.'],
   ['What do I get back?', 'A Google Sheet with one row per accepted invoice: vendor, invoice number, date, currency, line items, subtotal, discount, tax and total. I list any invoices I hold back and why.'],
@@ -117,7 +116,7 @@ export default function InvoiceAutomationPage() {
             Send PDF invoices. Get back a Google Sheet with every total checked. I’ll check your first two or three invoices for free.
           </p>
           <div className="mt-6"><FreeCheckButton /></div>
-          <p className="mt-3 text-sm text-slate-400">No obligation. Paid batches start at $20.</p>
+          <p className="mt-3 text-sm text-slate-400">No obligation. Paid batches start at $10.</p>
         </section>
 
         <section className={rule} aria-labelledby="manual-work">
@@ -195,9 +194,9 @@ export default function InvoiceAutomationPage() {
         </section>
 
         <section className={rule} aria-labelledby="prices">
-          <h2 id="prices" className={heading}>From $20 per batch</h2>
-          <p className={`mt-4 max-w-2xl ${body}`}>If keying in a batch takes most of a workday, the cost is someone’s time. Here’s what it costs to hand off a batch instead.</p>
-          <ul className="mt-6 grid gap-3 md:grid-cols-3">
+          <h2 id="prices" className={heading}>From $10 per 50 invoices</h2>
+          <p className={`mt-4 max-w-2xl ${body}`}>If typing a batch into a spreadsheet takes most of a workday, that’s time you can get back. Both options check the math on every invoice and show you what was held back and why.</p>
+          <ul className="mt-6 grid gap-3 md:grid-cols-2">
             {tiers.map((tier) => (
               <li key={tier.price} className="rounded-xl border border-slate-800 bg-slate-900 p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -209,7 +208,7 @@ export default function InvoiceAutomationPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-slate-400">Prices in US dollars, for one batch.</p>
+          <p className="mt-4 text-sm text-slate-400">Prices are in US dollars per 50 invoices. A batch of 250 takes two days: $50 for the total check or $75 with hand review.</p>
           <div className="mt-6"><FreeCheckButton /></div>
         </section>
 

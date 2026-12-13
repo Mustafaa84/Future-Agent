@@ -148,6 +148,12 @@ const nextConfig: NextConfig = {
         destination: '/blog/how-to-build-professional-automation-with-n8n',
         statusCode: 301,
       },
+      // Old comparison URL found in Search Console.
+      {
+        source: '/blog/n8n-vs-zapier-automation-comparison',
+        destination: '/blog/n8n-vs-zapier',
+        statusCode: 301,
+      },
       // Dead URL that Search Console has seen impressions for: there is no post
       // with this slug, so send it to the real small-business automation page.
       {

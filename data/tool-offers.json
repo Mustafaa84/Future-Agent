@@ -1,0 +1,20 @@
+{
+  "checkedOn": "2026-12-14",
+  "offers": {
+    "bolt-new": {"text": "Free plan available.", "source": "https://bolt.new/pricing"},
+    "chatgpt": {"text": "Free plan available.", "source": "https://chatgpt.com/pricing/"},
+    "claude-ai": {"text": "Free plan available.", "source": "https://claude.com/pricing"},
+    "customgptai": {"text": "7-day free trial on Standard or Premium. Credit card required.", "source": "https://customgpt.ai/pricing/"},
+    "github-copilot": {"text": "Free plan available.", "source": "https://github.com/features/copilot/plans"},
+    "google-gemini": {"text": "Free tier available.", "source": "https://one.google.com/about/google-ai-plans/"},
+    "grok-build": {"text": "Free plan available with limited usage.", "source": "https://grok.com/help/account-and-billing/pricing"},
+    "lovable": {"text": "Free plan available.", "source": "https://lovable.dev/pricing"},
+    "make-com": {"text": "Free plan available.", "source": "https://www.make.com/pricing"},
+    "meta-ai": {"text": "Free for everyday use.", "source": "https://ai.meta.com/meta-ai/assistant/"},
+    "microsoft-copilot": {"text": "Free version available.", "source": "https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365"},
+    "n8n": {"text": "Free n8n Cloud trial. No credit card required for Cloud.", "source": "https://n8n.io/pricing/"},
+    "open-claw": {"text": "Self-hosted software is free; hosting and model usage may cost extra.", "source": "https://www.getopenclaw.ai/en/pricing"},
+    "perplexity-ai": {"text": "Free plan available.", "source": "https://www.perplexity.ai/hub/pricing"},
+    "zapier": {"text": "Free plan available. New accounts get a 14-day Professional trial with no credit card required.", "source": "https://zapier.com/pricing"}
+  }
+}

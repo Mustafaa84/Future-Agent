@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import ToolAvatar from '@/components/ToolAvatar'
 import { getTagBySlug, getTagFromDb } from '@/lib/tags'
+import { toolTagSlugs } from '@/lib/tool-tags'
 import { supabase } from '@/lib/supabase'
 
 interface Tool {
@@ -14,7 +15,7 @@ interface Tool {
   logo: string | null
   description: string | null
   category: string | null
-  tags: string[]
+  tags: string | string[] | null
 }
 
 interface TagMetadataParams {
@@ -38,7 +39,7 @@ export async function generateMetadata({
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 
   return {
-    title: `${tag.name} AI Tools 2025 | Future Agent`,
+    title: `${tag.name} AI Tools | Future Agent`,
     description: `${tag.description}. Browse our curated collection of ${tag.name.toLowerCase()} AI tools and find the perfect solution for your needs.`,
     alternates: {
       canonical: `${siteUrl}/tag/${slug}`,
@@ -62,20 +63,19 @@ export default async function TagPage({
     notFound()
   }
 
-  // Fetch tools from Supabase that have this tag
+  // Fetch the published directory and match normalized tags in application code.
   const { data: toolsData, error } = await supabase
     .from('ai_tools')
     .select('id, name, slug, tagline, rating, logo, description, category, tags')
     .eq('published', true)
-    .contains('tags', [slug]) // PostgreSQL array contains operator
     .order('published_date', { ascending: false })
     .order('name', { ascending: true })
 
   if (error) {
-    console.error('Error fetching tools by tag:', error)
+    throw new Error(`Could not load tools for tag ${slug}: ${error.message}`)
   }
 
-  const filteredTools: Tool[] = (toolsData as Tool[]) || []
+  const filteredTools = ((toolsData ?? []) as Tool[]).filter(tool => toolTagSlugs(tool.tags).includes(slug))
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 to-slate-900">

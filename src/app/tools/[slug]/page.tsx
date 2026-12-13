@@ -1,3 +1,5 @@
+import { toolTagSlugs } from '@/lib/tool-tags'
+import toolOffers from '../../../../data/tool-offers.json'
 import type { Metadata } from 'next'
 import { cache } from 'react'
 import { supabase } from '@/lib/supabase'
@@ -270,20 +272,9 @@ export default async function ToolPage({ params }: PageProps) {
 
   const primaryCtaHref = affiliateSlug ? `/go/${affiliateSlug}` : tool.website_url || '#'
 
-  let tagSlugs: string[] = []
-  try {
-    if (tool.tags) {
-      tagSlugs = Array.isArray(tool.tags)
-        ? tool.tags
-        : (JSON.parse(tool.tags) as string[])
-    }
-  } catch {
-    tagSlugs = []
-  }
-
-  const normalizedTagSlugs = tagSlugs.map((tag) =>
-    tag.toLowerCase().replace(/\s+/g, '-'),
-  )
+  const normalizedTagSlugs = toolTagSlugs(tool.tags)
+  const offers: Partial<Record<string, { text: string; source: string }>> = toolOffers.offers
+  const offer = offers[tool.slug]
 
   const { data: allTags } = await supabase
     .from('tags')
@@ -1169,11 +1160,17 @@ export default async function ToolPage({ params }: PageProps) {
               rel="noopener noreferrer"
               className="inline-block rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-500 px-10 py-4 text-lg font-semibold text-white shadow-lg shadow-cyan-500/30 transition hover:from-cyan-400 hover:to-indigo-400"
             >
-              Start Your Free Trial Today →
+              Visit {tool.name} →
             </a>
-            <p className="mt-4 text-sm text-slate-500">
-              No credit card required • 7-day free trial
-            </p>
+            {offer && (
+              <p className="mt-4 text-sm text-slate-400">
+                {offer.text}{' '}
+                <a href={offer.source} className="underline" target="_blank" rel="noopener noreferrer">
+                  Vendor source
+                </a>{' '}
+                (checked <time dateTime={toolOffers.checkedOn}>{toolOffers.checkedOn}</time>).
+              </p>
+            )}
           </div>
         </section>
 

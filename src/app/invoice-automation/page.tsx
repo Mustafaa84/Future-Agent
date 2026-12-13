@@ -208,6 +208,9 @@ export default function InvoiceAutomationPage() {
               </li>
             ))}
           </ul>
+          <p className={`mt-4 ${body}`}>
+            <strong className="text-white">Scans and photos:</strong> $1 per page on top of either price, typed in and checked by hand.
+          </p>
           <p className="mt-4 text-sm text-slate-400">Prices are in US dollars per 50 invoices. A batch of 250 takes two days: $50 for the total check or $75 with hand review.</p>
           <div className="mt-6"><FreeCheckButton /></div>
         </section>

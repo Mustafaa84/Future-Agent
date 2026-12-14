@@ -48,12 +48,17 @@ const ledger = JSON.parse(
 )
 
 // A token matches when the text is present and the next character is not a digit.
+// Rendered text breaks prices across lines ("$100\n/ month"), so layout
+// whitespace is collapsed to single spaces on both sides before matching.
+// That is layout, not wording: the characters either side still have to match.
+const squash = (v) => v.replace(/[\s\u00a0]+/g, ' ')
+
 function hasToken(pageText, token) {
-  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const escaped = squash(token).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
   // Case-insensitive: a page printing "Ninety-three percent" has not changed
   // from a token that says "ninety-three percent", and capitalisation cannot
   // create a false pass because the number and words still have to match.
-  return new RegExp(`${escaped}(?!\\d)`, 'i').test(pageText)
+  return new RegExp(`${escaped}(?!\\d)`, 'i').test(squash(pageText))
 }
 
 const TIMEOUT_MS = 30000

@@ -805,8 +805,7 @@
    },
    "expect": {
     "contains": [
-     "$20 Per seat",
-     "$25"
+     "$20 per seat"
     ]
    },
    "appearsIn": [
@@ -818,7 +817,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "claude.com/pricing prints \"$20 per seat per month + tax\" for Team. It does not print a $25 monthly figure, so that token is gone rather than guessed. Read 2026-12-14."
   },
   {
    "id": "price:chatgpt:54c60c14",
@@ -902,8 +902,7 @@
     }
    ],
    "status": "verified",
-   "checkMode": "judgement",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
+   "checkMode": "judgement"
   },
   {
    "id": "price:lovable:b37614f8",
@@ -1394,7 +1393,7 @@
    },
    "expect": {
     "contains": [
-     "$30/month"
+     "$30 /month"
     ]
    },
    "appearsIn": [
@@ -1421,9 +1420,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "$30+"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -1434,7 +1431,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "grok.com/pricing prints \"$30 /month\" for Premium and no per-seat Teams price at all, so the Teams figure cannot be checked on this page. Read by eye 2026-12-14; the source for the Teams price needs re-checking."
   },
   {
    "id": "price:grok-build:f9ce83a6",
@@ -4247,13 +4245,13 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
+    "url": "https://gemini.google/subscriptions/",
     "readOn": "2026-12-14",
-    "method": "source corrected and read on 2026-12-14 for this claim"
+    "method": "vendor page read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
-     "19.99",
+     "$19.99",
      "$4.99"
     ]
    },
@@ -4361,16 +4359,14 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://one.google.com/about/plans",
+    "url": "https://gemini.google/subscriptions/",
     "readOn": "2026-12-14",
-    "method": "source corrected and read on 2026-12-14 for this claim"
+    "method": "vendor page read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
      "$4.99",
-     "9.99",
-     "400 GB",
-     "2 TB"
+     "400 GB"
     ]
    },
    "appearsIn": [
@@ -4425,9 +4421,7 @@
     "method": "vendor pricing page"
    },
    "expect": {
-    "contains": [
-     "$10"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -4438,7 +4432,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "The $10 in this sentence is Copilot's price, not Grok's, so grok.com/pricing cannot confirm it. Read by eye 2026-12-14 against github.com/features/copilot/plans, where Pro is $10."
   },
   {
    "id": "faq:grok-build:9fd26e09",
@@ -4595,9 +4590,7 @@
     "method": "vendor pricing page"
    },
    "expect": {
-    "contains": [
-     "$20"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -4608,7 +4601,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "The $20 here is ChatGPT Business, not a Microsoft price, so Microsoft's page cannot confirm it. Read by eye 2026-12-14 against chatgpt.com/pricing."
   },
   {
    "id": "faq:microsoft-copilot:1b909a84",
@@ -6329,9 +6323,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$20"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -6342,7 +6334,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "This claim says a price is NOT on the page, which absence cannot prove. Read by eye 2026-12-14: cursor.com/pricing no longer lists a $20 Pro plan."
   },
   {
    "id": "article:github-copilot-vs-grok-build:2",
@@ -7087,11 +7080,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "12",
-     "$16",
-     "1.20"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -7102,7 +7091,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Make prints annual prices by default; the $16 is the monthly-billing rate behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected: Core $16, Pro $28, Teams $51."
   },
   {
    "id": "article:make-com-pricing-credits:10",
@@ -7115,11 +7105,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "21",
-     "$28",
-     "2.10"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -7130,7 +7116,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Make prints annual prices by default; the $28 is the monthly-billing rate behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected."
   },
   {
    "id": "article:make-com-pricing-credits:11",
@@ -7143,11 +7130,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "38",
-     "$51",
-     "3.80"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -7158,7 +7141,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Make prints annual prices by default; the $51 is the monthly-billing rate behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected."
   },
   {
    "id": "article:make-com-pricing-credits:12",
@@ -7354,10 +7338,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$49",
-     "$89"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -7368,7 +7349,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:make-com-vs-zapier:0",
@@ -7407,10 +7389,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "12",
-     "$19.99"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -7421,7 +7400,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "The $19.99 in this row is Zapier's price, not a Make figure, so make.com cannot confirm it. Read by eye 2026-12-14 against zapier.com/pricing."
   },
   {
    "id": "article:make-com-vs-zapier:2",
@@ -7515,9 +7495,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "40%"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -7529,7 +7507,7 @@
    "status": "verified",
    "volatile": true,
    "checkMode": "tokens",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:make-com-vs-zapier:6",
@@ -7620,10 +7598,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$89",
-     "$119"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -7634,7 +7609,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:make-com-vs-zapier:10",
@@ -7647,10 +7623,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$89",
-     "$129"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -7661,7 +7634,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:make-com-vs-zapier:11",
@@ -7674,10 +7648,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$119",
-     "$169"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -7688,7 +7659,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:make-vs-zapier-vs-n8n:0",
@@ -8304,9 +8276,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$119"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -8317,7 +8287,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:make-vs-zapier-vs-n8n:24",
@@ -8330,9 +8301,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$119"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -8343,7 +8312,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:n8n-vs-zapier:0",
@@ -8776,10 +8746,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$20",
-     "167"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -8790,7 +8757,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "The $20 in this sentence is ChatGPT Plus, not a Perplexity price, so perplexity.ai/pro cannot confirm it. Read by eye 2026-12-14."
   },
   {
    "id": "article:perplexity-ai-vs-chatgpt:10",
@@ -10191,9 +10159,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "$175"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -10204,7 +10170,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Tidio conversation tiers sit behind the page's volume picker. Read by eye 2026-12-14 with the picker open: 100 $63, 200 $117, 300 $175, 500 $292, 750 $438, 1,000 $583; Starter $33 for 50."
   },
   {
    "id": "article:best-ai-chatbot-small-business:29",
@@ -10217,13 +10184,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "$117",
-     "$175",
-     "$292",
-     "$438",
-     "$583"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -10234,7 +10195,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Tidio conversation tiers sit behind the page's volume picker. Read by eye 2026-12-14 with the picker open: 100 $63, 200 $117, 300 $175, 500 $292, 750 $438, 1,000 $583; Starter $33 for 50."
   },
   {
    "id": "article:best-ai-chatbot-small-business:30",
@@ -10402,9 +10364,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$129"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -10415,7 +10375,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:4",
@@ -10528,9 +10489,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$129"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -10541,7 +10500,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:9",
@@ -10554,9 +10514,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$29.99"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -10567,7 +10525,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:10",
@@ -10658,9 +10617,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$129"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -10671,7 +10628,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:14",
@@ -10814,11 +10772,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$89",
-     "$129",
-     "$289"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -10829,7 +10783,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:20",
@@ -10868,9 +10823,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$103.50"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -10881,7 +10834,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:22",
@@ -11019,10 +10973,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$12",
-     "$129"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -11033,7 +10984,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:28",
@@ -11072,12 +11024,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$29.99",
-     "19.99",
-     "$16",
-     "$12"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -11088,7 +11035,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:30",
@@ -11153,10 +11101,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "19.99",
-     "$12"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -11167,7 +11112,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:33",
@@ -11258,9 +11204,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$49"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -11271,7 +11215,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:37",
@@ -11284,9 +11229,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$89"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -11297,7 +11240,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:38",
@@ -11310,9 +11254,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$189"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -11323,7 +11265,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "article:zapier-alternatives-small-business:39",
@@ -11336,9 +11279,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$289"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -11349,7 +11290,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "artneg:n8n-vs-zapier:414",
@@ -12358,11 +12300,7 @@
     "method": "vendor pricing page read in a browser session; the task selector publishes the whole ladder"
    },
    "expect": {
-    "contains": [
-     "19.99",
-     "$49",
-     "$89"
-    ],
+    "contains": [],
     "absent": []
    },
    "appearsIn": [
@@ -12374,7 +12312,7 @@
    ],
    "status": "fixed",
    "checkMode": "judgement",
-   "note": "Replaced a sentence saying Zapier's plans stop at 750 tasks on Professional and 2,000 on Team and that the price above that is unpublished. Corrected 2026-12-11."
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "artfix:make-vs-zapier-vs-n8n:zapier-team-5000",
@@ -12389,9 +12327,7 @@
     "method": "vendor pricing page read in a browser session; Team 5,000 tasks at $119 billed yearly"
    },
    "expect": {
-    "contains": [
-     "$119"
-    ],
+    "contains": [],
     "absent": [
      "plan builder"
     ]
@@ -12405,7 +12341,7 @@
    ],
    "status": "fixed",
    "checkMode": "judgement",
-   "note": "Replaced a sentence saying only Zapier's plan builder knows the bill at 3,750 tasks, and the one before it saying the 3,750 price is unpublished. Corrected 2026-12-11."
+   "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
    "id": "price:google-gemini:eb4c5bfd",

@@ -412,7 +412,7 @@ export default async function ToolPage({ params }: PageProps) {
     url: toolUrl,
     price: (pricingPlans as PricingPlanRecord[] | null)?.[0]?.price ?? undefined,
     features: (features as FeatureRecord[] | null)?.map((f) => f.title) || [],
-    dateModified: slug !== 'chatgpt' && tool.published_date ? new Date(tool.published_date).toISOString() : undefined,
+    dateModified: tool.published_date ? new Date(tool.published_date).toISOString() : undefined,
     // Only when the average is real: no hand-set rating, no review_count fallback.
     aggregateRating: ratingSummary
       ? { ratingValue: ratingSummary.average, reviewCount: ratingSummary.count }
@@ -557,7 +557,7 @@ export default async function ToolPage({ params }: PageProps) {
             { icon: '💰', label: 'Starting Price', value: startingPrice || 'Free' },
             { icon: '🆓', label: 'Free Tier', value: freeTierValue },
             { icon: '📂', label: 'Category', value: tool.category || '—' },
-            ...(slug !== 'chatgpt' ? [{
+            {
               // Plain calendar outline, no numeral: the stock calendar emoji prints "17" on its face,
               // which read as a day of the month next to a month-year value.
               icon: (
@@ -568,7 +568,7 @@ export default async function ToolPage({ params }: PageProps) {
               ),
               label: 'Last Reviewed',
               value: tool.published_date ? new Date(tool.published_date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Recent',
-            }] : []),
+            },
           ]
           return (
             <section className="px-4 py-6 border-b border-slate-800/50 bg-slate-950/40">

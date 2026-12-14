@@ -6752,8 +6752,8 @@
    "relatedTools": [],
    "source": {
     "url": "https://n8n.io/workflows/",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": []

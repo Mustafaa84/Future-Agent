@@ -618,8 +618,8 @@
    ],
    "source": {
     "url": "https://www.getopenclaw.ai/en/pricing",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this claim"
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -638,7 +638,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "read again on 14 December 2026: the page now shows only the promotional price, Cloud at $49/month or $39/month billed yearly, with the $98 list price no longer printed. The $49 is a 50% promotion, so the next sweep must re-check whether it is still running rather than assume $49 is the standing price."
   },
   {
    "id": "price:bolt-new:16bc20d6",

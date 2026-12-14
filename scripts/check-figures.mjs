@@ -56,6 +56,7 @@ const CHARTS = [
   { slug: 'the-complete-guide-to-ai-assisted-coding-tools-techniques-best-practices', file: 'ai-coding-agentic-vs-judgment.svg', from: 'diagram' },
   { slug: 'how-to-use-n8n-to-automate-basic-daily-tasks', file: 'n8n-first-workflow-flow.svg', from: 'diagram' },
   { slug: 'how-to-use-n8n-to-automate-basic-daily-tasks', file: 'n8n-five-automations.svg', from: 'diagram' },
+  { slug: 'how-to-use-n8n-to-automate-basic-daily-tasks', file: 'n8n-beginner-month.svg', from: 'body' },
   { slug: 'how-to-build-professional-automation-with-n8n', file: 'n8n-lead-capture-workflow.svg', from: 'diagram' },
 ]
 

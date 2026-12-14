@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 /**
  * Every hard fact in a published article must be one we read from a primary
  * source, and the sentence that carries it must still say what was read.
@@ -29,11 +29,6 @@ import { readFileSync, existsSync } from 'node:fs'
  * content_blocks), the comparison-data blob the page turns into its side-by-side
  * cards, and the pros, cons, features and plans of the tools a comparison page
  * names.
- *
- * Figures already uncovered when that scan was widened are carried in
- * data/article-facts-baseline.json, so the build fails on a new one while the
- * backlog is printed as a count until it is burned down. Adding to the baseline
- * is not a fix.
  *
  * Before this widening, a figure that lived only in a cons row, a plan row or a
  * comparison card could not be claimed at all: the claim's find string had to appear in
@@ -212,8 +207,6 @@ async function load() {
 
 const posts = await load()
 const TOOL_TEXT = posts ? await loadToolText() : new Map()
-const BASELINE_PATH = new URL('../data/article-facts-baseline.json', import.meta.url)
-const BASELINE = existsSync(BASELINE_PATH) ? JSON.parse(readFileSync(BASELINE_PATH, 'utf8')) : {}
 
 if (posts) {
   const failures = []
@@ -294,30 +287,11 @@ if (posts) {
     }
   }
 
-  // Split what the widened scan found into the backlog we inherited and anything
-  // new. The backlog is carried in data/article-facts-baseline.json so a build can
-  // go green while it is burned down; a new uncovered figure is still a failure.
-  const carried = []
-  const fresh = []
-  for (const u of unrecorded) {
-    const known = (BASELINE[u.slug] || []).includes(u.token)
-    ;(known ? carried : fresh).push(u)
+  if (unrecorded.length) {
+    console.error(`\n${unrecorded.length} fact(s) with no source in data/article-facts.json:\n`)
+    for (const u of unrecorded) console.error('  ' + u.text)
   }
 
-  if (fresh.length) {
-    console.error(`\n${fresh.length} fact(s) with no source in data/article-facts.json:\n`)
-    for (const u of fresh) console.error('  ' + u.text)
-  }
-  if (carried.length) {
-    console.log(
-      `\ncarried backlog: ${carried.length} uncovered figure(s) in data/article-facts-baseline.json, ` +
-        `across ${new Set(carried.map((c) => c.slug)).size} article(s). Each one is a figure a reader can see ` +
-        'with no ledger entry behind it. Run with --list-backlog to print them.'
-    )
-    if (process.argv.includes('--list-backlog')) {
-      for (const u of carried) console.log('  ' + u.text)
-    }
-  }
   if (failures.length) {
     console.error(`\n${failures.length} article fact failure(s):\n`)
     for (const f of failures) console.error('  ' + f)
@@ -346,7 +320,7 @@ if (posts) {
     for (const r of show) console.log(`  ${r.slug}  ${r.readOn}  ${r.source || 'no source'}\n    ${r.find.slice(0, 110)}`)
   }
 
-  if (failures.length || fresh.length) {
+  if (failures.length || unrecorded.length) {
     console.error(`\narticle facts: FAILED (${facts} figures checked, ${ledgerClaims} ledger claims)`)
     process.exit(1)
   }

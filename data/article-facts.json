@@ -480,6 +480,27 @@
           "source": "https://docs.github.com/en/copilot/get-started/plans",
           "readOn": "2026-12-14",
           "volatile": true
+        },
+        {
+          "find": "$15 monthly AI credits ($10 base + $5 flex)",
+          "source": "https://docs.github.com/en/copilot/get-started/plans",
+          "readOn": "2026-12-14",
+          "volatile": true,
+          "note": "GitHub states Pro at $10 a month with 1,500 monthly AI credits, 1,000 base and 500 flex; at $0.01 a credit that is the $10 and $5 split, our arithmetic on the vendor’s own numbers"
+        },
+        {
+          "find": "$70 monthly AI credits ($39 base + $31 flex)",
+          "source": "https://docs.github.com/en/copilot/get-started/plans",
+          "readOn": "2026-12-14",
+          "volatile": true,
+          "note": "GitHub states Pro+ at $39 a month with 7,000 monthly AI credits, 3,900 base and 3,100 flex; at $0.01 a credit that is the $39 and $31 split, our arithmetic on the vendor’s own numbers"
+        },
+        {
+          "find": "for a $22 step",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true,
+          "note": "our arithmetic: Grok Build Premium at $30 a month against Plus at $8, both read on 14 December 2026"
         }
       ]
     },
@@ -937,6 +958,43 @@
           "readOn": "2026-12-11",
           "volatile": true,
           "note": "credit selector, annual billing: 10,000/$12, 19,780/$21, 39,598/$38, 79,066/$71, 148,527/$128, 296,446/$234"
+        },
+        {
+          "find": "Core $12/mo billed annually — or $16/mo month-to-month",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Teams $51/mo month-to-month — or $38/mo billed annually",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Annual billing is 33% cheaper than monthly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Professional $19.99/mo billed annually ($29.99/mo monthly)",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Team $69/mo billed annually ($103.50/mo monthly)",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "10,000–8M+ credits/month",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "the 10,000 is printed on make.com/pricing and was re-read on 14 December 2026; the 8M+ is the top of that page’s credit selector, which would not open for a read on 14 December, so the range keeps its 10 December date rather than pretending to a clean read today"
         }
       ]
     },
@@ -1330,6 +1388,48 @@
           "readOn": "2026-12-11",
           "volatile": true,
           "note": "the monthly-billing toggle on zapier.com/pricing, read by eye on 11 December 2026"
+        },
+        {
+          "find": "Professional $19.99/mo billed yearly (750 tasks) · Team $69/mo billed yearly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Pro $50/month billed annually ($60 month-to-month)",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Starter $20/month billed annually ($24 month-to-month)",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Business $800/month billed annually ($960 month-to-month)",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Startup plan: 50% off for companies under 20 employees",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Annual billing is 33% cheaper than monthly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Team $69/mo billed annually ($103.50/mo monthly)",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
         }
       ]
     },
@@ -1410,6 +1510,24 @@
           "readOn": "2026-12-10",
           "volatile": true,
           "note": "sold through sales; Perplexity publishes no public Enterprise list price, checked 14 December 2026"
+        },
+        {
+          "find": "Pro starts at $100/month and the $200 and $500 tiers",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Business Premium seats at $100 ($125 monthly)",
+          "source": "https://claude.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "ChatGPT Pro $100/month; usage tiers at $200 and $500",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
         }
       ]
     },

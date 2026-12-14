@@ -1087,14 +1087,14 @@
   {
    "id": "price:google-gemini:39dfff71",
    "kind": "price",
-   "claim": "Google Gemini Google AI Ultra: $99.99/month; 20x tier $199.99/month - one.google.com/about/plans, 10 Dec 2026 (price 99.99, period month)",
+   "claim": "Google Gemini Google AI Ultra (5x): $99.99/month, 5x the Pro usage; the 20x tier is $199.99/month - gemini.google/subscriptions, 14 Dec 2026 (price 99.99, period month)",
    "relatedTools": [
     "google-gemini"
    ],
    "source": {
     "url": "https://gemini.google/subscriptions/",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this claim"
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -1116,7 +1116,7 @@
   {
    "id": "price:google-gemini:006adac0",
    "kind": "price",
-   "claim": "Google Gemini Google AI Plus: $9.99/month billed monthly, $8.33/month billed annually (2 TB of Google One storage); pricing varies by country - one.google.com/about/plans, 10 Dec 2026 (price 9.99, period month)",
+   "claim": "Google Gemini Google AI Plus (Google One, 2 TB): $9.99/month for the Google One bundle with 2 TB of storage; pricing varies by country - one.google.com/about/plans, 14 Dec 2026 (price 9.99, period month)",
    "relatedTools": [
     "google-gemini"
    ],
@@ -1127,7 +1127,8 @@
    },
    "expect": {
     "contains": [
-     "9.99"
+     "9.99",
+     "2 TB"
     ]
    },
    "appearsIn": [
@@ -4221,7 +4222,7 @@
   {
    "id": "faq:google-gemini:ac9596a2",
    "kind": "price",
-   "claim": "What it does not include is the thing most people want: Gemini inside Gmail, Docs and Sheets starts at AI Pro, $19.99 a month.",
+   "claim": "Gemini inside Docs, Sheets, Meet and Drive starts at AI Pro, $19.99 a month, and Gemini in Gmail arrives a tier below that on AI Plus at $4.99.",
    "relatedTools": [
     "google-gemini"
    ],
@@ -4232,7 +4233,8 @@
    },
    "expect": {
     "contains": [
-     "19.99"
+     "19.99",
+     "4.99"
     ]
    },
    "appearsIn": [
@@ -4334,7 +4336,7 @@
   {
    "id": "faq:google-gemini:92e8b8c2",
    "kind": "price",
-   "claim": "AI Plus at $9.99 buys more usage and image generation in the app, and it is one of the cheaper premium tiers in this category.",
+   "claim": "AI Plus comes in two bundles: $4.99 a month for more Gemini access, Gemini in Gmail and 400 GB of storage, or $9.99 a month as the Google One bundle with 2 TB.",
    "relatedTools": [
     "google-gemini"
    ],
@@ -4345,7 +4347,10 @@
    },
    "expect": {
     "contains": [
-     "9.99"
+     "4.99",
+     "9.99",
+     "400 GB",
+     "2 TB"
     ]
    },
    "appearsIn": [
@@ -12381,6 +12386,66 @@
    "status": "fixed",
    "checkMode": "judgement",
    "note": "Replaced a sentence saying only Zapier's plan builder knows the bill at 3,750 tasks, and the one before it saying the 3,750 price is unpublished. Corrected 2026-12-11."
+  },
+  {
+   "id": "price:google-gemini:eb4c5bfd",
+   "kind": "price",
+   "claim": "Google Gemini Google AI Plus: $4.99/month for the AI plan with 400 GB of storage - gemini.google/subscriptions, 14 Dec 2026 (price 4.99, period month)",
+   "relatedTools": [
+    "google-gemini"
+   ],
+   "source": {
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "4.99",
+     "400 GB"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "tool_pricing_plans",
+     "id": "eb4c5bfd-780c-4c02-9e22-789e648e7d71",
+     "field": "price_label",
+     "page": "/tools/google-gemini"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
+  },
+  {
+   "id": "price:google-gemini:435e2cc7",
+   "kind": "price",
+   "claim": "Google Gemini Google AI Ultra (20x): $199.99/month, 20x the Pro usage - gemini.google/subscriptions, 14 Dec 2026 (price 199.99, period month)",
+   "relatedTools": [
+    "google-gemini"
+   ],
+   "source": {
+    "url": "https://gemini.google/subscriptions/",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "199.99",
+     "20x"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "tool_pricing_plans",
+     "id": "435e2cc7-7483-4c6b-bc7a-771af8759280",
+     "field": "price_label",
+     "page": "/tools/google-gemini"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
   }
  ]
 }

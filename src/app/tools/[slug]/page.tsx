@@ -915,7 +915,7 @@ export default async function ToolPage({ params }: PageProps) {
 
                 {ROUNDUP_FOR_TOOL[slug] && (
                   <p className="mt-10 text-center text-sm text-slate-400">
-                    Comparing platforms rather than reading one review? See our{' '}
+                    Comparing platforms rather than reading one review? See our guide to{' '}
                     <Link
                       href={`/blog/${ROUNDUP_FOR_TOOL[slug]}`}
                       className="text-cyan-400 underline decoration-cyan-400/50 hover:text-cyan-300"

@@ -1491,6 +1491,72 @@
           "source": "https://docs.cursor.com/en/get-started/concepts",
           "readOn": "2026-12-10",
           "volatile": true
+        },
+        {
+          "find": "$80 a year for Plus, $300 for Premium, $1,000 for Super and $2,000 for Ultra",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Teams is the same four tiers sold per seat at $30, $100 or $200 a seat a month",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "every paid plan shares one weekly usage pool between Grok Build and Grok",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Hobby is free and matches Free",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Pro at $20 a month matches Premium",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Pro+ at $60 matches Super",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Ultra at $200 matches Ultra",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Teams Standard at $40 a user a month matches a Teams Premium seat",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Teams Premium at $120 a user a month matches a Teams Super seat",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Start plan at ₹649 a month, tax inclusive, sold in India only",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Legacy plans keep two monthly pools",
+          "source": "https://grok.com/help/account-and-billing/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
         }
       ]
     },

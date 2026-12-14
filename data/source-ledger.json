@@ -13257,6 +13257,327 @@
    "checkMode": "judgement",
    "volatile": true,
    "note": "no token on the rendered page decides this one; read by eye on 2026-12-14. the $0 is our label for the free Community Edition, not a price n8n prints; read 14 December 2026"
+  },
+  {
+   "id": "article:what-is-grok-build:patch0",
+   "kind": "article-claim",
+   "claim": "$80 a year for Plus, $300 for Premium, $1,000 for Super and $2,000 for Ultra",
+   "relatedTools": [
+    "grok-build"
+   ],
+   "source": {
+    "url": "https://grok.com/help/account-and-billing/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$80",
+     "$300",
+     "$1,000",
+     "$2,000"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "0160009b-32af-4200-ab07-5ca669797d40",
+     "field": "content",
+     "page": "/blog/what-is-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:what-is-grok-build:patch1",
+   "kind": "article-claim",
+   "claim": "Teams is the same four tiers sold per seat at $30, $100 or $200 a seat a month",
+   "relatedTools": [
+    "grok-build"
+   ],
+   "source": {
+    "url": "https://grok.com/help/account-and-billing/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$30",
+     "$100",
+     "$200"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "0160009b-32af-4200-ab07-5ca669797d40",
+     "field": "content",
+     "page": "/blog/what-is-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:what-is-grok-build:patch2",
+   "kind": "article-claim",
+   "claim": "every paid plan shares one weekly usage pool between Grok Build and Grok",
+   "relatedTools": [
+    "grok-build"
+   ],
+   "source": {
+    "url": "https://grok.com/help/account-and-billing/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "0160009b-32af-4200-ab07-5ca669797d40",
+     "field": "content",
+     "page": "/blog/what-is-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "no token on the page decides this one; read by eye on 14 December 2026"
+  },
+  {
+   "id": "article:what-is-grok-build:patch3",
+   "kind": "article-claim",
+   "claim": "Hobby is free and matches Free",
+   "relatedTools": [
+    "grok-build"
+   ],
+   "source": {
+    "url": "https://grok.com/help/account-and-billing/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "0160009b-32af-4200-ab07-5ca669797d40",
+     "field": "content",
+     "page": "/blog/what-is-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "no token on the page decides this one; read by eye on 14 December 2026"
+  },
+  {
+   "id": "article:what-is-grok-build:patch4",
+   "kind": "article-claim",
+   "claim": "Pro at $20 a month matches Premium",
+   "relatedTools": [
+    "grok-build"
+   ],
+   "source": {
+    "url": "https://grok.com/help/account-and-billing/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$20"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "0160009b-32af-4200-ab07-5ca669797d40",
+     "field": "content",
+     "page": "/blog/what-is-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:what-is-grok-build:patch5",
+   "kind": "article-claim",
+   "claim": "Pro+ at $60 matches Super",
+   "relatedTools": [
+    "grok-build"
+   ],
+   "source": {
+    "url": "https://grok.com/help/account-and-billing/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$60"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "0160009b-32af-4200-ab07-5ca669797d40",
+     "field": "content",
+     "page": "/blog/what-is-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:what-is-grok-build:patch6",
+   "kind": "article-claim",
+   "claim": "Ultra at $200 matches Ultra",
+   "relatedTools": [
+    "grok-build"
+   ],
+   "source": {
+    "url": "https://grok.com/help/account-and-billing/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$200"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "0160009b-32af-4200-ab07-5ca669797d40",
+     "field": "content",
+     "page": "/blog/what-is-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:what-is-grok-build:patch7",
+   "kind": "article-claim",
+   "claim": "Teams Standard at $40 a user a month matches a Teams Premium seat",
+   "relatedTools": [
+    "grok-build"
+   ],
+   "source": {
+    "url": "https://grok.com/help/account-and-billing/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$40"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "0160009b-32af-4200-ab07-5ca669797d40",
+     "field": "content",
+     "page": "/blog/what-is-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:what-is-grok-build:patch8",
+   "kind": "article-claim",
+   "claim": "Teams Premium at $120 a user a month matches a Teams Super seat",
+   "relatedTools": [
+    "grok-build"
+   ],
+   "source": {
+    "url": "https://grok.com/help/account-and-billing/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$120"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "0160009b-32af-4200-ab07-5ca669797d40",
+     "field": "content",
+     "page": "/blog/what-is-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:what-is-grok-build:patch9",
+   "kind": "article-claim",
+   "claim": "Start plan at ₹649 a month, tax inclusive, sold in India only",
+   "relatedTools": [
+    "grok-build"
+   ],
+   "source": {
+    "url": "https://grok.com/help/account-and-billing/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "₹649"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "0160009b-32af-4200-ab07-5ca669797d40",
+     "field": "content",
+     "page": "/blog/what-is-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:what-is-grok-build:patch10",
+   "kind": "article-claim",
+   "claim": "Legacy plans keep two monthly pools",
+   "relatedTools": [
+    "grok-build"
+   ],
+   "source": {
+    "url": "https://grok.com/help/account-and-billing/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "0160009b-32af-4200-ab07-5ca669797d40",
+     "field": "content",
+     "page": "/blog/what-is-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "no token on the page decides this one; read by eye on 14 December 2026"
   }
  ]
 }

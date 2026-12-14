@@ -1,9 +1,32 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
+
 export const metadata: Metadata = {
   title: 'Terms of Service | Future Agent',
-  description: 'Read the terms and conditions for using Future Agent website.',
+  description:
+    'Read the terms and conditions for using Future Agent website.',
+  alternates: {
+    canonical: `${siteUrl}/terms`,
+  },
+  openGraph: {
+    title: 'Terms of Service | Future Agent',
+    description:
+      'Read the terms and conditions for using Future Agent website.',
+    url: `${siteUrl}/terms`,
+    siteName: 'Future Agent',
+    images: [
+      {
+        url: `${siteUrl}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        alt: 'Future Agent terms of service',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
 }
 
 export default function TermsPage() {

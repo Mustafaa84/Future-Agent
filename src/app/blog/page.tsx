@@ -36,6 +36,21 @@ export const metadata: Metadata = {
       'In-depth reviews, comparisons and pricing breakdowns for AI tools and automation platforms, written from the vendors\' own documentation.',
     url: 'https://futureagent.net/blog',
     siteName: 'Future Agent',
+    images: [
+      {
+        url: 'https://futureagent.net/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Future Agent blog: AI tool reviews and comparisons',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AI Tool Reviews and Comparisons | Future Agent Blog',
+    description:
+      'In-depth reviews, comparisons and pricing breakdowns for AI tools and automation platforms, written from the vendors\' own documentation.',
+    images: ['https://futureagent.net/og-image.jpg'],
   },
 }
 

@@ -1170,7 +1170,7 @@
           "note": "slider tier: the price is behind the task slider on zapier.com/pricing rather than on the rendered page, so no token on the page can decide it; read by eye on 11 December 2026"
         },
         {
-          "find": "Billed monthly instead, 750 tasks is $29.99",
+          "find": "the 750-task tier is $29.99",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-11",
           "volatile": true,

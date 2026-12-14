@@ -20,6 +20,12 @@
  * page as wrong when it is only client-rendered. What gets checked is the text
  * a reader sees.
  *
+ * A token is either a string, checked against the entry's own source URL, or an
+ * object { token, url } for a figure the vendor prints on a different page of
+ * its own site: a list price can sit on the marketing page while the pricing
+ * page prints only the promotional price. Without that per-token page the
+ * second figure could go stale while the entry still passed on its first.
+ *
  * Three outcomes, and they are not the same fact:
  *   FOUND      the token is on the page
  *   MISSING    the page was read and does not contain the token
@@ -128,25 +134,41 @@ let skipped = 0
 
 for (const entry of ledger.entries || []) {
   if (ONLY && entry.id !== ONLY) continue
-  const tokens = entry?.expect?.contains ?? []
+  const declared = entry?.expect?.contains ?? []
   const url = entry?.source?.url
+  const tokens = declared
+    .map((t) =>
+      typeof t === 'string'
+        ? { token: t, url }
+        : { token: t?.token, url: t?.url || url }
+    )
+    .filter((t) => t.token)
   if (!tokens.length) {
     skipped++
     results.push({ id: entry.id, status: 'skip', url, detail: 'no tokens: read by eye' })
     continue
   }
-  if (!url) {
+  const perToken = []
+  let blocked = null
+  for (const t of tokens) {
+    if (!t.url) {
+      blocked = blocked || { url: null, reason: 'entry has tokens but no source URL' }
+      perToken.push({ token: t.token, url: null, found: false, unreadable: true })
+      continue
+    }
+    const page = await getPage(t.url)
+    if (!page.ok) {
+      blocked = blocked || { url: t.url, reason: page.reason }
+      perToken.push({ token: t.token, url: t.url, found: false, unreadable: true })
+      continue
+    }
+    perToken.push({ token: t.token, url: t.url, found: hasToken(page.body, t.token) })
+  }
+  if (blocked) {
     unreadable++
-    results.push({ id: entry.id, status: 'unreadable', url: null, detail: 'entry has tokens but no source URL' })
+    results.push({ id: entry.id, status: 'unreadable', url: blocked.url, detail: blocked.reason })
     continue
   }
-  const page = await getPage(url)
-  if (!page.ok) {
-    unreadable++
-    results.push({ id: entry.id, status: 'unreadable', url, detail: page.reason })
-    continue
-  }
-  const perToken = tokens.map((token) => ({ token, found: hasToken(page.body, token) }))
   const missed = perToken.filter((t) => !t.found)
   if (missed.length) {
     missing += missed.length
@@ -175,7 +197,9 @@ if (JSON_OUT) {
     } else if (r.status === 'unreadable') {
       console.log(`UNREADABLE ${r.id}\n           ${r.url}\n           ${r.detail}`)
     } else if (r.status === 'missing') {
-      const bad = r.tokens.filter((t) => !t.found).map((t) => t.token)
+      const bad = r.tokens
+        .filter((t) => !t.found)
+        .map((t) => (t.url && t.url !== r.url ? `${t.token} (on ${t.url})` : t.token))
       console.log(`MISSING    ${r.id}\n           ${r.url}\n           not found: ${bad.join(', ')}`)
     } else {
       console.log(`FOUND      ${r.id}  ${r.tokens.map((t) => t.token).join(' ')}`)

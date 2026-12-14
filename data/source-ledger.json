@@ -632,7 +632,12 @@
    },
    "expect": {
     "contains": [
-     "$49"
+     "$49",
+     "$39",
+     {
+      "token": "$98",
+      "url": "https://www.getopenclaw.ai/"
+     }
     ]
    },
    "appearsIn": [
@@ -645,7 +650,7 @@
    ],
    "status": "verified",
    "checkMode": "tokens",
-   "note": "read again on 14 December 2026: the page now shows only the promotional price, Cloud at $49/month or $39/month billed yearly, with the $98 list price no longer printed. The $49 is a 50% promotion, so the next sweep must re-check whether it is still running rather than assume $49 is the standing price."
+   "note": "read again on 14 December 2026: the pricing page prints only the promotional price, Cloud at $49/month or $39/month billed yearly ($468 a year). The $98 list price is printed on the vendor home page (50% off, just $49/mo, normally $98), so that figure is checked there and the two prices on the pricing page are checked here. The $49 is a promotion, so the next sweep must re-check whether it is still running rather than assume $49 is the standing price."
   },
   {
    "id": "price:bolt-new:16bc20d6",

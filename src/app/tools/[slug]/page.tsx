@@ -519,7 +519,7 @@ export default async function ToolPage({ params }: PageProps) {
             <div className="mx-auto mt-6 max-w-5xl">
               <p className="border-l-4 border-green-500 bg-slate-900/40 px-4 py-3 text-sm leading-relaxed text-slate-400">
                 <strong className="text-slate-200">Disclosure:</strong> This
-                article contains affiliate links. If you sign up through one, we
+                page contains affiliate links. If you sign up through one, we
                 may earn a commission at no extra cost to you, and it does not
                 change what we recommend. See our{' '}
                 <Link

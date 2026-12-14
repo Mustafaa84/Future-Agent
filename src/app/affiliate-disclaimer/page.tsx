@@ -103,8 +103,9 @@ export default function AffiliateDisclaimerPage() {
               Our Editorial Independence
             </h2>
             <p className="text-slate-300 mb-6">
-              While we earn commissions from affiliate links, our reviews are
-              built from each vendor&apos;s own pages: pricing, documentation,
+              While we may earn a commission from some of the links on this
+              site, our reviews are built from each vendor&apos;s own pages:
+              pricing, documentation,
               plan limits and published policies, read and dated on the page
               they support. Where we have run a tool ourselves, the review says
               so and says what we ran. We are committed to providing honest,

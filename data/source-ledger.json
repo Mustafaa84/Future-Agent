@@ -13606,6 +13606,34 @@
    "checkMode": "judgement",
    "volatile": true,
    "note": "a credit allowance, not a price; the rendered pricing page prints \"100 monthly credits\"; read by eye on 14 December 2026"
+  },
+  {
+   "id": "article:perplexity-ai-vs-chatgpt:enterprise40",
+   "kind": "article-claim",
+   "claim": "the $40 seat figure is from 10 December 2026",
+   "relatedTools": [
+    "perplexity-ai"
+   ],
+   "source": {
+    "url": "https://www.perplexity.ai/pro",
+    "readOn": "2026-12-10",
+    "method": "vendor page read on 2026-12-10 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "b7c6c7e0-690b-4130-b1ad-9a2d5db79802",
+     "field": "content",
+     "page": "/blog/perplexity-ai-vs-chatgpt"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "sold through sales; Perplexity publishes no public Enterprise list price, checked 14 December 2026 (no dollar figure on /pro, /enterprise or /pricing)"
   }
  ]
 }

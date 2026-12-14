@@ -1337,6 +1337,13 @@
           "source": "https://www.perplexity.ai/pro",
           "readOn": "2026-12-10",
           "volatile": true
+        },
+        {
+          "find": "the $40 seat figure is from 10 December 2026",
+          "source": "https://www.perplexity.ai/pro",
+          "readOn": "2026-12-10",
+          "volatile": true,
+          "note": "sold through sales; Perplexity publishes no public Enterprise list price, checked 14 December 2026"
         }
       ]
     },

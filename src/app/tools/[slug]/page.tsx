@@ -404,8 +404,7 @@ export default async function ToolPage({ params }: PageProps) {
     url: toolUrl,
     price: (pricingPlans as PricingPlanRecord[] | null)?.[0]?.price ?? undefined,
     features: (features as FeatureRecord[] | null)?.map((f) => f.title) || [],
-    // Same field the "Last Reviewed" tile reads, so the two cannot disagree.
-    dateModified: tool.published_date ? new Date(tool.published_date).toISOString() : undefined,
+    dateModified: slug !== 'chatgpt' && tool.published_date ? new Date(tool.published_date).toISOString() : undefined,
     // Only when the average is real: no hand-set rating, no review_count fallback.
     aggregateRating: ratingSummary
       ? { ratingValue: ratingSummary.average, reviewCount: ratingSummary.count }
@@ -551,7 +550,7 @@ export default async function ToolPage({ params }: PageProps) {
             { icon: '💰', label: 'Starting Price', value: startingPrice || 'Free' },
             { icon: '🆓', label: 'Free Tier', value: freeTierValue },
             { icon: '📂', label: 'Category', value: tool.category || '—' },
-            {
+            ...(slug !== 'chatgpt' ? [{
               // Plain calendar outline, no numeral: the stock calendar emoji prints "17" on its face,
               // which read as a day of the month next to a month-year value.
               icon: (
@@ -562,7 +561,7 @@ export default async function ToolPage({ params }: PageProps) {
               ),
               label: 'Last Reviewed',
               value: tool.published_date ? new Date(tool.published_date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Recent',
-            },
+            }] : []),
           ]
           return (
             <section className="px-4 py-6 border-b border-slate-800/50 bg-slate-950/40">
@@ -754,6 +753,9 @@ export default async function ToolPage({ params }: PageProps) {
                       </h3>
                       <p className="text-sm leading-relaxed text-slate-400">
                         {feature.description}
+                        {slug === 'chatgpt' && feature.title === 'Cloud browser in ChatGPT Work' && (
+                          <>{' '}<a href="https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt?silentLogin=done" className="underline" target="_blank" rel="noopener noreferrer">OpenAI Help</a> (checked <time dateTime="2026-12-14">14 December 2026</time>).</>
+                        )}
                       </p>
                     </div>
                   ))}

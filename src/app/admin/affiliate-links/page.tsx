@@ -171,7 +171,7 @@ export default async function AffiliateLinksPage({ searchParams }: AffiliateLink
               Tools &amp; Affiliate Links
             </h2>
             <p className="text-xs text-slate-500">
-              Slugs will be used for URLs like <code className="text-cyan-400">/go/jasper-ai</code>.
+              Slugs will be used for URLs like <code className="text-cyan-400">/go/n8n</code>.
             </p>
           </div>
 

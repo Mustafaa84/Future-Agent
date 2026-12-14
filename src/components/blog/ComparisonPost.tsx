@@ -125,7 +125,7 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
 
     const tagList = (items: string[] | undefined, tone: 'use' | 'integration'): ReactNode => {
         if (!items?.length) {
-            return <span className="text-xs italic text-slate-400">See website for details</span>;
+            return <span className="text-xs text-slate-500">Not listed</span>;
         }
         return (
             <div className="flex flex-wrap gap-1.5">
@@ -185,13 +185,13 @@ export default function ComparisonPost({ toolA, toolB, verdict, features }: Tool
                   },
               ]
             : []),
-        {
+        ...(toolA.integrations?.length || toolB.integrations?.length ? [{
             key: 'integrations',
             label: 'Integrations',
-            kind: 'tags',
+            kind: 'tags' as const,
             a: tagList(toolA.integrations, 'integration'),
             b: tagList(toolB.integrations, 'integration'),
-        },
+        }] : []),
         ...features.map((feature, idx) => ({
             key: `feature-${idx}`,
             label: feature.name,

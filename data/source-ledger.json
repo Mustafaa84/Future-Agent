@@ -8590,11 +8590,11 @@
   {
    "id": "article:perplexity-ai-vs-chatgpt:3",
    "kind": "article-claim",
-   "claim": "Free $0, 3 Pro searches a day",
+   "claim": "Free $0, basic search with citations and limited Pro Search",
    "relatedTools": [],
    "source": {
-    "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-plan-is-right-for-you",
-    "readOn": "2026-12-10",
+    "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+    "readOn": "2026-12-14",
     "method": "vendor page"
    },
    "expect": {
@@ -12040,14 +12040,14 @@
   {
    "id": "artneg:perplexity-ai-vs-chatgpt:456",
    "kind": "negative-claim",
-   "claim": "Free plans compared Perplexity Free is not a trial: you get real answers with citations, on a fixed allowance of 3 Pro searches a day.",
+   "claim": "Free plans compared Perplexity Free is not a trial: you get basic search with citations and limited Pro Search.",
    "relatedTools": [
     "perplexity-ai"
    ],
    "source": {
-    "url": "https://www.perplexity.ai/pro",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this sentence"
+    "url": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this sentence"
    },
    "expect": {
     "absent": []
@@ -12061,7 +12061,7 @@
    ],
    "status": "verified",
    "checkMode": "judgement",
-   "note": "checked against the vendor page on 2026-12-11; the claim holds"
+   "note": "checked against the vendor page on 2026-12-14; the claim holds"
   },
   {
    "id": "artneg:best-ai-chatbot-small-business:458",

@@ -980,9 +980,9 @@
           "volatile": true
         },
         {
-          "find": "Free $0, 3 Pro searches a day",
-          "source": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-plan-is-right-for-you",
-          "readOn": "2026-12-10",
+          "find": "Free $0, basic search with citations and limited Pro Search",
+          "source": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+          "readOn": "2026-12-14",
           "volatile": true
         },
         {

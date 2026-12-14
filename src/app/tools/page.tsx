@@ -1,10 +1,23 @@
+import type { Metadata } from 'next'
 import { fetchPublishedTools, fetchCategories, fetchRatingSummaries } from '@/lib/data-fetching'
 import { categoriesWithPublishedTools } from '@/lib/category-visibility'
 import ToolsClient from './ToolsClient'
 
-export const metadata = {
-  title: 'Best AI Agents & Autonomous Software Directory | Future Agent',
-  description: 'Browse and compare the world\'s most powerful autonomous AI agents. Expert reviews, feature comparisons, and implementation guides for agentic workflows.',
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
+const url = `${siteUrl}/tools`
+const title = 'AI Tools Directory: Reviews, Pricing and Comparisons | Future Agent'
+const description = 'Browse reviews of AI assistants, automation platforms and coding tools. Filter by category or pricing and compare tools side by side.'
+const image = `${siteUrl}/og-image.jpg`
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    title, description, url, type: 'website', siteName: 'Future Agent',
+    images: [{ url: image, alt: 'Future Agent' }],
+  },
+  twitter: { card: 'summary_large_image', title, description, images: [image] },
 }
 
 interface ToolsDirectoryPageProps {

@@ -11,6 +11,7 @@ interface Tool {
   category: string
   logo: string
   pricing_model?: string
+  starting_price?: string | null
   free_trial?: boolean
   published_date?: string
 }
@@ -350,9 +351,9 @@ function ToolsContent({
               {/* Bottom: Status */}
               <div className="relative z-10 mt-auto flex items-center justify-between gap-3 pointer-events-none pt-4 border-t border-slate-800/50">
                 <div className="flex flex-col gap-1">
-                  {tool.pricing_model && (
+                  {(tool.pricing_model || tool.starting_price) && (
                     <span className="text-[10px] font-black uppercase tracking-widest text-cyan-400/80 italic">
-                      {tool.pricing_model}
+                      {tool.pricing_model || tool.starting_price}
                     </span>
                   )}
                 </div>

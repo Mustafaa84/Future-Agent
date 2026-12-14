@@ -110,36 +110,21 @@ async function getComparisonData() {
     "from-amber-500 to-yellow-500"
   ]
 
-  // Fallback data if no dynamic posts match
-  const fallbackPosts = [
-    { a: "ChatGPT", b: "Claude", s: "chatgpt-vs-claude-comparison", color: colors[0] },
-    { a: "n8n", b: "Zapier", s: "n8n-vs-zapier", color: colors[1] },
-    { a: "Grok Build", b: "Copilot", s: "github-copilot-vs-grok-build", color: colors[2] },
-    { a: "Bolt.new", b: "Lovable", s: "bolt-new-vs-lovable", color: colors[3] },
-  ]
-
-  if (!data || data.length === 0) return fallbackPosts
-
-  try {
-    return data.map((post, idx) => {
-      // Extract A and B from title "A vs B: Full Comparison" or slug "a-vs-b"
-      const slugParts = post.slug.split('-vs-')
-      if (slugParts.length < 2) return fallbackPosts[idx % fallbackPosts.length] // Safety fallback
-
-      const a = slugParts[0].charAt(0).toUpperCase() + slugParts[0].slice(1)
-      const b = (slugParts[1] || '').split('-')[0].charAt(0).toUpperCase() + (slugParts[1] || '').split('-')[0].slice(1)
-
-      return {
-        a,
-        b: b || 'Alternative',
-        s: post.slug,
-        color: colors[idx % colors.length]
-      }
-    })
-  } catch (err) {
-    console.error("Error parsing comparison data:", err)
-    return fallbackPosts
+  // Product names are editorial labels, not guesses from URL slugs. Keep the
+  // two-product Make/Zapier comparison here rather than showing it twice.
+  const names: Record<string, [string, string]> = {
+    'chatgpt-vs-claude-comparison': ['ChatGPT', 'Claude'],
+    'n8n-vs-zapier': ['n8n', 'Zapier'],
+    'github-copilot-vs-grok-build': ['GitHub Copilot', 'Grok Build'],
+    'bolt-new-vs-lovable': ['Bolt.new', 'Lovable'],
+    'perplexity-ai-vs-chatgpt': ['Perplexity', 'ChatGPT'],
+    'make-com-vs-zapier': ['Make', 'Zapier'],
   }
+
+  return (data ?? []).flatMap((post, idx) => {
+    const pair = names[post.slug]
+    return pair ? [{ a: pair[0], b: pair[1], s: post.slug, color: colors[idx % colors.length] }] : []
+  })
 }
 
 export default async function Home() {
@@ -181,7 +166,7 @@ export default async function Home() {
 
               {/* Headline */}
               <h1 className="mb-6 text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] text-white max-w-5xl">
-                Discover AI Agents That
+                Discover AI Agents That{' '}
                 <span className="block mt-2 bg-gradient-to-r from-cyan-400 via-white to-fuchsia-400 bg-clip-text text-transparent">
                   Work Autonomously
                 </span>
@@ -254,6 +239,9 @@ export default async function Home() {
                   {[...comparisonPosts, ...comparisonPosts].map((comp, idx) => (
                     <Link
                       key={`${comp.s}-${idx}`}
+                      aria-label={`${comp.a} vs ${comp.b}`}
+                      aria-hidden={idx >= comparisonPosts.length || undefined}
+                      tabIndex={idx >= comparisonPosts.length ? -1 : undefined}
                       href={`/blog/${comp.s}`}
                       className="group flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-all"
                     >
@@ -264,10 +252,11 @@ export default async function Home() {
                   ))}
                 </div>
                 {/* Second track for seamless loop */}
-                <div className="flex absolute top-0 animate-marquee2 whitespace-nowrap gap-4 py-1">
+                <div aria-hidden="true" className="flex absolute top-0 animate-marquee2 whitespace-nowrap gap-4 py-1">
                   {[...comparisonPosts, ...comparisonPosts].map((comp, idx) => (
                     <Link
                       key={`${comp.s}-loop-${idx}`}
+                      tabIndex={-1}
                       href={`/blog/${comp.s}`}
                       className="group flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-all"
                     >

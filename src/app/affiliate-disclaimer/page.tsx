@@ -46,9 +46,10 @@ export default function AffiliateDisclaimerPage() {
               the merchant know you were referred by Future Agent.
             </p>
             <p className="text-slate-300 mb-6">
-              When you see buttons or links on our site like &quot;Try
-              ChatGPT,&quot; &quot;Get Started,&quot; or &quot;Visit Perplexity
-              AI,&quot; these are often affiliate links.
+              Some of the buttons and links on our site, such as &quot;Try
+              ChatGPT&quot; or &quot;Get Started,&quot; are affiliate links.
+              Others are not: a link is only an affiliate link if it carries our
+              tracking identifier.
             </p>
           </section>
 
@@ -62,36 +63,38 @@ export default function AffiliateDisclaimerPage() {
             <ul className="list-disc list-inside text-slate-300 space-y-2 mb-6">
               <li>You click an affiliate link on our website</li>
               <li>
-                You make a purchase or sign up for a service within a specified
-                time period (usually 30-90 days)
+                You make a purchase or sign up within the window the merchant
+                sets after your click
               </li>
               <li>The merchant tracks and confirms the transaction</li>
             </ul>
             <p className="text-slate-300 mb-6">
               <strong className="text-white">Important:</strong> Using our
               affiliate links costs you nothing extra. You pay the same price as
-              going directly to the merchant&apos;s website. In some cases, you
-              may even get exclusive discounts through our links.
+              going directly to the merchant&apos;s website.
             </p>
           </section>
 
           <section className="mb-8">
             <h2 className="text-2xl font-bold text-white mb-4">
-              Our Affiliate Partners
+              Which Links Are Affiliate Links
             </h2>
-            <p className="text-slate-300 mb-4">
-              We participate in affiliate programs with these AI tools. This is
-              the current list, not a sample:
-            </p>
-            <ul className="list-disc list-inside text-slate-300 space-y-2 mb-6">
-              <li>ChatGPT, Claude, Gemini, Perplexity and Meta AI</li>
-              <li>GitHub Copilot, Microsoft Copilot and Grok Build</li>
-              <li>Zapier and Make</li>
-              <li>Lovable, Bolt.new and CustomGPT.ai</li>
-            </ul>
             <p className="text-slate-300 mb-6">
-              The specific affiliate relationships may change over time as we
-              add new partnerships.
+              Some of the links on this site are affiliate links. If you buy or
+              sign up through one, the merchant may pay us a commission, and it
+              costs you nothing extra: you pay the price the merchant shows,
+              whether you arrived from here or went there directly.
+            </p>
+            <p className="text-slate-300 mb-6">
+              A commission does not change what we recommend. No tool pays for a
+              place on this site, a score or a verdict, and where a tool is the
+              wrong buy for a reader we say so even when it pays us.
+            </p>
+            <p className="text-slate-300 mb-6">
+              Which links carry a commission changes as programmes come and go,
+              so we do not keep a list of them here. If you want to know whether
+              a specific link is an affiliate link before you click it, ask us
+              and we will tell you.
             </p>
           </section>
 
@@ -173,8 +176,9 @@ export default function AffiliateDisclaimerPage() {
               Supporting Future Agent
             </h2>
             <p className="text-slate-300 mb-6">
-              By using our affiliate links, you help support Future Agent at no
-              extra cost to you. These commissions help us:
+              If you use one of our affiliate links, you help support Future
+              Agent at no extra cost to you. Any commission we earn goes back
+              into the site:
             </p>
             <ul className="list-disc list-inside text-slate-300 space-y-2 mb-6">
               <li>Maintain and improve our website</li>

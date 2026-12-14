@@ -1,0 +1,171 @@
+#!/usr/bin/env node
+/**
+ * Does the source-ledger's "verified" mean anything?
+ *
+ * data/source-ledger.json records, for each claim, the page it came from and the
+ * tokens a machine should find on that page. Nothing in this repo ever read
+ * those tokens, so an entry could say "verified" while the page had moved on.
+ * This script is the check: it fetches every entry's source and looks for the
+ * tokens.
+ *
+ * The matching rule, which is what makes a money token meaningful: a token
+ * matches only when the matched text is not immediately followed by another
+ * digit. So "$20" does not match inside "$200", and "$9.99" does not match
+ * inside "$19.99". Without that rule a short token passes on the strength of a
+ * longer number that means something else.
+ *
+ * Pages are rendered in a headless browser, not fetched as HTML: several
+ * pricing pages (chatgpt.com, n8n.io, zapier.com) build their prices in the
+ * browser, so raw HTML contains no price at all and a raw fetch would report a
+ * page as wrong when it is only client-rendered. What gets checked is the text
+ * a reader sees.
+ *
+ * Three outcomes, and they are not the same fact:
+ *   FOUND      the token is on the page
+ *   MISSING    the page was read and does not contain the token
+ *   UNREADABLE the page could not be loaded (blocked, timed out), so nothing was checked
+ * An entry with no tokens is SKIPped: it was read by eye, and the note says what
+ * the page says. A denial cannot be confirmed by absence, so those are not
+ * machine-decidable.
+ *
+ * Not in the build chain on purpose: a network hiccup must never fail a deploy.
+ *
+ * Usage: node scripts/check-source-ledger.mjs [--json] [--only <entry-id>]
+ * Exit:  0 every token found; 1 at least one MISSING; 2 nothing missing but at
+ *        least one page UNREADABLE.
+ */
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { chromium } from 'playwright'
+
+const args = process.argv.slice(2)
+const JSON_OUT = args.includes('--json')
+const onlyIdx = args.indexOf('--only')
+const ONLY = onlyIdx > -1 ? args[onlyIdx + 1] : null
+
+const ledger = JSON.parse(
+  readFileSync(new URL('../data/source-ledger.json', import.meta.url), 'utf8')
+)
+
+// A token matches when the text is present and the next character is not a digit.
+function hasToken(pageText, token) {
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`${escaped}(?!\\d)`).test(pageText)
+}
+
+const TIMEOUT_MS = 30000
+const cache = new Map()
+let browser = null
+let context = null
+
+// Rendered pages are cached on disk: a full pass renders sixty-odd pricing
+// pages, which takes longer than one command, and re-rendering them on a second
+// run would make the check tedious to repeat.
+const CACHE_DIR = '/tmp/sl-page-cache'
+mkdirSync(CACHE_DIR, { recursive: true })
+const cachePath = (url) => `${CACHE_DIR}/${createHash('sha1').update(url).digest('hex')}.txt`
+
+// Render the page and return the text a reader would see. A page that blocks
+// the browser (Cloudflare, a login wall) is unreadable, not wrong.
+async function getPage(url) {
+  if (cache.has(url)) return cache.get(url)
+  const promise = (async () => {
+    const cached = cachePath(url)
+    if (existsSync(cached)) return { ok: true, body: readFileSync(cached, 'utf8') }
+    try {
+      if (!browser) browser = await chromium.launch()
+      if (!context) context = await browser.newContext({
+        userAgent:
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
+        locale: 'en-US',
+        viewport: { width: 1280, height: 900 },
+      })
+      const page = await context.newPage()
+      const res = await page.goto(url, { waitUntil: 'load', timeout: TIMEOUT_MS })
+      if (res && res.status() >= 400) return { ok: false, reason: `HTTP ${res.status()}` }
+      await page.waitForTimeout(1200)
+      const text = await page.evaluate(() => document.body?.innerText || '')
+      const title = await page.title()
+      if (/just a moment|attention required|access denied|verify you are human/i.test(title)) {
+        return { ok: false, reason: `blocked by the site (${title})` }
+      }
+      if (text.trim().length < 40) return { ok: false, reason: 'page rendered no readable text' }
+      writeFileSync(cached, text)
+      return { ok: true, body: text }
+    } catch (err) {
+      const reason = err?.name === 'TimeoutError' ? `timed out after ${TIMEOUT_MS / 1000}s` : String(err?.message || err).split('\n')[0]
+      return { ok: false, reason }
+    } finally {
+      if (context) {
+        try {
+          for (const pg of context.pages()) await pg.close().catch(() => {})
+        } catch {}
+      }
+    }
+  })()
+  cache.set(url, promise)
+  return promise
+}
+
+const results = []
+let missing = 0
+let unreadable = 0
+let found = 0
+let skipped = 0
+
+for (const entry of ledger.entries || []) {
+  if (ONLY && entry.id !== ONLY) continue
+  const tokens = entry?.expect?.contains ?? []
+  const url = entry?.source?.url
+  if (!tokens.length) {
+    skipped++
+    results.push({ id: entry.id, status: 'skip', url, detail: 'no tokens: read by eye' })
+    continue
+  }
+  if (!url) {
+    unreadable++
+    results.push({ id: entry.id, status: 'unreadable', url: null, detail: 'entry has tokens but no source URL' })
+    continue
+  }
+  const page = await getPage(url)
+  if (!page.ok) {
+    unreadable++
+    results.push({ id: entry.id, status: 'unreadable', url, detail: page.reason })
+    continue
+  }
+  const perToken = tokens.map((token) => ({ token, found: hasToken(page.body, token) }))
+  const missed = perToken.filter((t) => !t.found)
+  if (missed.length) {
+    missing += missed.length
+    results.push({ id: entry.id, status: 'missing', url, tokens: perToken })
+  } else {
+    found++
+    results.push({ id: entry.id, status: 'found', url, tokens: perToken })
+  }
+}
+
+if (JSON_OUT) {
+  console.log(JSON.stringify({ results, found, skipped, missing, unreadable }, null, 1))
+} else {
+  for (const r of results) {
+    if (r.status === 'skip') {
+      console.log(`SKIP       ${r.id}\n           ${r.detail}`)
+    } else if (r.status === 'unreadable') {
+      console.log(`UNREADABLE ${r.id}\n           ${r.url}\n           ${r.detail}`)
+    } else if (r.status === 'missing') {
+      const bad = r.tokens.filter((t) => !t.found).map((t) => t.token)
+      console.log(`MISSING    ${r.id}\n           ${r.url}\n           not found: ${bad.join(', ')}`)
+    } else {
+      console.log(`FOUND      ${r.id}  ${r.tokens.map((t) => t.token).join(' ')}`)
+    }
+  }
+  console.log(
+    `\nsource ledger: ${found} entr${found === 1 ? 'y' : 'ies'} with every token present, ` +
+      `${missing} missing token${missing === 1 ? '' : 's'}, ` +
+      `${unreadable} page${unreadable === 1 ? '' : 's'} unreadable, ` +
+      `${skipped} skipped (no tokens, read by eye)`
+  )
+}
+
+if (browser) await browser.close().catch(() => {})
+process.exit(missing > 0 ? 1 : unreadable > 0 ? 2 : 0)

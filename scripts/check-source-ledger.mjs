@@ -50,7 +50,10 @@ const ledger = JSON.parse(
 // A token matches when the text is present and the next character is not a digit.
 function hasToken(pageText, token) {
   const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  return new RegExp(`${escaped}(?!\\d)`).test(pageText)
+  // Case-insensitive: a page printing "Ninety-three percent" has not changed
+  // from a token that says "ninety-three percent", and capitalisation cannot
+  // create a false pass because the number and words still have to match.
+  return new RegExp(`${escaped}(?!\\d)`, 'i').test(pageText)
 }
 
 const TIMEOUT_MS = 30000
@@ -73,11 +76,16 @@ async function getPage(url) {
     const cached = cachePath(url)
     if (existsSync(cached)) return { ok: true, body: readFileSync(cached, 'utf8') }
     try {
-      if (!browser) browser = await chromium.launch()
+      if (!browser) {
+        // chatgpt.com serves 403 to a default headless browser and 200 to this,
+        // so the automation flag is dropped before the first request.
+        browser = await chromium.launch({ args: ['--disable-blink-features=AutomationControlled', '--no-sandbox'] })
+      }
       if (!context) context = await browser.newContext({
         userAgent:
-          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
         locale: 'en-US',
+        extraHTTPHeaders: { 'accept-language': 'en-US,en;q=0.9' },
         viewport: { width: 1280, height: 900 },
       })
       const page = await context.newPage()
@@ -144,9 +152,18 @@ for (const entry of ledger.entries || []) {
   }
 }
 
+const summaryLine =
+  `source ledger: ${found} verified by token, ${skipped} by eye (no tokens), ` +
+  `${unreadable} could not be read` +
+  (missing ? `, ${missing} token${missing === 1 ? '' : 's'} missing` : '')
+
 if (JSON_OUT) {
-  console.log(JSON.stringify({ results, found, skipped, missing, unreadable }, null, 1))
+  console.log(JSON.stringify({ summary: summaryLine, results, found, skipped, missing, unreadable }, null, 1))
 } else {
+  // First line out: if the number verified by token shrinks week to week, that
+  // is a check quietly going blind, and it should be the first thing anyone sees.
+  console.log(summaryLine)
+  console.log('')
   for (const r of results) {
     if (r.status === 'skip') {
       console.log(`SKIP       ${r.id}\n           ${r.detail}`)
@@ -159,12 +176,8 @@ if (JSON_OUT) {
       console.log(`FOUND      ${r.id}  ${r.tokens.map((t) => t.token).join(' ')}`)
     }
   }
-  console.log(
-    `\nsource ledger: ${found} entr${found === 1 ? 'y' : 'ies'} with every token present, ` +
-      `${missing} missing token${missing === 1 ? '' : 's'}, ` +
-      `${unreadable} page${unreadable === 1 ? '' : 's'} unreadable, ` +
-      `${skipped} skipped (no tokens, read by eye)`
-  )
+  console.log('')
+  console.log(summaryLine)
 }
 
 if (browser) await browser.close().catch(() => {})

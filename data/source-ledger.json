@@ -13610,7 +13610,7 @@
   {
    "id": "article:perplexity-ai-vs-chatgpt:enterprise40",
    "kind": "article-claim",
-   "claim": "the $40 seat figure is from 10 December 2026",
+   "claim": "Enterprise Pro is priced through sales rather than a public list; it was $40 a seat when we read it on 10 December 2026",
    "relatedTools": [
     "perplexity-ai"
    ],
@@ -13634,6 +13634,62 @@
    "checkMode": "judgement",
    "volatile": true,
    "note": "sold through sales; Perplexity publishes no public Enterprise list price, checked 14 December 2026 (no dollar figure on /pro, /enterprise or /pricing)"
+  },
+  {
+   "id": "article:github-copilot-vs-grok-build:seat0",
+   "kind": "article-claim",
+   "claim": "Copilot Business at $19 a seat a month",
+   "relatedTools": [
+    "github-copilot"
+   ],
+   "source": {
+    "url": "https://docs.github.com/en/copilot/get-started/plans",
+    "readOn": "2026-12-14",
+    "method": "vendor docs read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "ab758935-6bd5-4a75-99a9-7f18501d4286",
+     "field": "content",
+     "page": "/blog/github-copilot-vs-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "the docs page prints \"$19 USD per granted seat per month\" and \"$39 USD per granted seat per month\"; the rendered features page prints the same figures on its Businesses tab; read in the browser on 14 December 2026"
+  },
+  {
+   "id": "article:github-copilot-vs-grok-build:seat1",
+   "kind": "article-claim",
+   "claim": "Copilot Enterprise at $39 a seat a month",
+   "relatedTools": [
+    "github-copilot"
+   ],
+   "source": {
+    "url": "https://docs.github.com/en/copilot/get-started/plans",
+    "readOn": "2026-12-14",
+    "method": "vendor docs read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "ab758935-6bd5-4a75-99a9-7f18501d4286",
+     "field": "content",
+     "page": "/blog/github-copilot-vs-grok-build"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "the docs page prints \"$19 USD per granted seat per month\" and \"$39 USD per granted seat per month\"; the rendered features page prints the same figures on its Businesses tab; read in the browser on 14 December 2026"
   }
  ]
 }

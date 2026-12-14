@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 /**
  * Every hard fact in a published article must be one we read from a primary
  * source, and the sentence that carries it must still say what was read.
@@ -22,6 +22,25 @@ import { readFileSync } from 'node:fs'
  *
  * The scan covers the title, excerpt, meta title and meta description as well as
  * the body: those are published sentences too, and they drift the same way.
+ *
+ * It also covers everything else the page renders to a reader, because a price in
+ * a table cell is as visible as one in a sentence and used to be invisible here:
+ * the page's own structured fields (content_sections, faqs, cta_blocks,
+ * content_blocks), the comparison-data blob the page turns into its side-by-side
+ * cards, and the pros, cons, features and plans of the tools a comparison page
+ * names.
+ *
+ * Figures already uncovered when that scan was widened are carried in
+ * data/article-facts-baseline.json, so the build fails on a new one while the
+ * backlog is printed as a count until it is burned down. Adding to the baseline
+ * is not a fix.
+ *
+ * Before this widening, a figure that lived only in a cons row, a plan row or a
+ * comparison card could not be claimed at all: the claim's find string had to appear in
+ * the article text, and that text did not include those rows. The workaround was a claim
+ * pointing at whatever body sentence carried the figure, such as a source line. With
+ * those fields scanned, a claim can quote the row itself, which is what it should have
+ * been doing.
  *
  * Anything volatile in the ledger is printed with its source and read date on
  * every build, so the re-check list is the same list the guard uses.
@@ -59,6 +78,72 @@ function toText(html) {
       .replace(/[ \t]+/g, ' ')
       .trim()
   )
+}
+
+// Every string inside a stored JSON field is text the page may render: the
+// comparison-data blob becomes the side-by-side cards, content_sections and faqs
+// become sections and accordions. Collect them so a figure in a card counts the
+// same as a figure in a sentence.
+function stringsOf(value, out = []) {
+  if (typeof value === 'string') out.push(value)
+  else if (Array.isArray(value)) for (const v of value) stringsOf(v, out)
+  else if (value && typeof value === 'object') for (const v of Object.values(value)) stringsOf(v, out)
+  return out
+}
+
+function comparisonBlob(content) {
+  const raw = String(content || '')
+  const i = raw.indexOf('id="comparison-data"')
+  if (i < 0) return null
+  const start = raw.indexOf('>', i) + 1
+  const end = raw.indexOf('</script>', start)
+  if (end < 0) return null
+  try {
+    return JSON.parse(raw.slice(start, end))
+  } catch {
+    return null
+  }
+}
+
+// The comparison table on a blog page is built from the compared tools' own rows,
+// so those rows are text the reader sees. Keyed by tool slug.
+async function loadToolText() {
+  if (FROM_FILE) return new Map()
+  const URL_BASE = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL
+  const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!URL_BASE || !KEY) return new Map()
+  const get = async (path) => {
+    const res = await fetch(`${URL_BASE}/rest/v1/${path}`, { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` } })
+    if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`)
+    return res.json()
+  }
+  const [tools, cons, pros, features, plans] = await Promise.all([
+    get('ai_tools?select=id,slug'),
+    get('tool_cons?select=tool_id,text'),
+    get('tool_pros?select=tool_id,text'),
+    get('tool_features?select=tool_id,title,description'),
+    get('tool_pricing_plans?select=tool_id,plan_name,price_label,features'),
+  ])
+  const slugById = new Map(tools.map((t) => [t.id, t.slug]))
+  const bySlug = new Map()
+  const add = (toolId, value) => {
+    const slug = slugById.get(toolId)
+    if (!slug) return
+    if (!bySlug.has(slug)) bySlug.set(slug, [])
+    for (const s of stringsOf(value)) bySlug.get(slug).push(s)
+  }
+  for (const r of cons) add(r.tool_id, r.text)
+  for (const r of pros) add(r.tool_id, r.text)
+  for (const r of features) {
+    add(r.tool_id, r.title)
+    add(r.tool_id, r.description)
+  }
+  for (const r of plans) {
+    add(r.tool_id, r.plan_name)
+    add(r.tool_id, r.price_label)
+    add(r.tool_id, r.features)
+  }
+  return bySlug
 }
 
 // A hard fact is a price, a percentage, or a figure with a K/M magnitude.
@@ -118,7 +203,7 @@ async function load() {
     console.error('NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required')
     process.exit(1)
   }
-  const res = await fetch(`${URL_BASE}/rest/v1/blog_posts?select=slug,title,excerpt,meta_title,meta_description,content,published&published=eq.true`, {
+  const res = await fetch(`${URL_BASE}/rest/v1/blog_posts?select=slug,title,excerpt,meta_title,meta_description,content,published,content_sections,faqs,cta_blocks,content_blocks&published=eq.true`, {
     headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
   })
   if (!res.ok) throw new Error(`blog_posts: HTTP ${res.status}`)
@@ -126,6 +211,9 @@ async function load() {
 }
 
 const posts = await load()
+const TOOL_TEXT = posts ? await loadToolText() : new Map()
+const BASELINE_PATH = new URL('../data/article-facts-baseline.json', import.meta.url)
+const BASELINE = existsSync(BASELINE_PATH) ? JSON.parse(readFileSync(BASELINE_PATH, 'utf8')) : {}
 
 if (posts) {
   const failures = []
@@ -138,9 +226,24 @@ if (posts) {
     // Everything a reader or a search result can see, not just the body: the
     // excerpt and meta description carried the same stale dates and the same
     // dead Cursor plan ladder the body did.
+    const blob = comparisonBlob(post.content)
+    const compared = blob
+      ? [blob.toolA && blob.toolA.slug, blob.toolB && blob.toolB.slug]
+          .filter(Boolean)
+          .flatMap((slug) => TOOL_TEXT.get(slug) || [])
+      : []
+    const rendered = [
+      ...stringsOf(post.content_sections),
+      ...stringsOf(post.faqs),
+      ...stringsOf(post.cta_blocks),
+      ...stringsOf(post.content_blocks),
+      ...stringsOf(blob),
+      ...compared,
+    ]
     const text = [post.title, post.excerpt, post.meta_title, post.meta_description, post.content]
       .map(toText)
       .filter(Boolean)
+      .concat(rendered.map(norm).filter(Boolean))
       .join(' ')
     const entry = LEDGER[post.slug]
     if (!entry) {
@@ -178,7 +281,7 @@ if (posts) {
       // a longer verified name that contains this one still counts ("gpt-6" in "gpt-6.2 sol")
       if ([...VERIFIED_MODELS].some((v) => v.includes(name) || name.includes(v))) continue
       if (covered(m[0])) continue
-      unrecorded.push(`${post.slug}: model name "${m[0]}" is not in any vendor record and no ledger entry covers it`)
+      unrecorded.push({ slug: post.slug, text: `${post.slug}: model name "${m[0]}" is not in any vendor record and no ledger entry covers it`, token: m[0] })
     }
 
     // Rule 3: every price, percentage and K/M figure needs a ledger entry.
@@ -187,13 +290,33 @@ if (posts) {
       const token = trimToken(m[0])
       if (covered(token) || covered(m[0])) continue
       const at = Math.max(0, m.index - 70)
-      unrecorded.push(`${post.slug}: ${token} — no ledger entry covers it. Context: "…${text.slice(at, m.index + m[0].length + 40)}…"`)
+      unrecorded.push({ slug: post.slug, text: `${post.slug}: ${token} — no ledger entry covers it. Context: "…${text.slice(at, m.index + m[0].length + 40)}…"`, token })
     }
   }
 
-  if (unrecorded.length) {
-    console.error(`\n${unrecorded.length} fact(s) with no source in data/article-facts.json:\n`)
-    for (const u of unrecorded) console.error('  ' + u)
+  // Split what the widened scan found into the backlog we inherited and anything
+  // new. The backlog is carried in data/article-facts-baseline.json so a build can
+  // go green while it is burned down; a new uncovered figure is still a failure.
+  const carried = []
+  const fresh = []
+  for (const u of unrecorded) {
+    const known = (BASELINE[u.slug] || []).includes(u.token)
+    ;(known ? carried : fresh).push(u)
+  }
+
+  if (fresh.length) {
+    console.error(`\n${fresh.length} fact(s) with no source in data/article-facts.json:\n`)
+    for (const u of fresh) console.error('  ' + u.text)
+  }
+  if (carried.length) {
+    console.log(
+      `\ncarried backlog: ${carried.length} uncovered figure(s) in data/article-facts-baseline.json, ` +
+        `across ${new Set(carried.map((c) => c.slug)).size} article(s). Each one is a figure a reader can see ` +
+        'with no ledger entry behind it. Run with --list-backlog to print them.'
+    )
+    if (process.argv.includes('--list-backlog')) {
+      for (const u of carried) console.log('  ' + u.text)
+    }
   }
   if (failures.length) {
     console.error(`\n${failures.length} article fact failure(s):\n`)
@@ -223,7 +346,7 @@ if (posts) {
     for (const r of show) console.log(`  ${r.slug}  ${r.readOn}  ${r.source || 'no source'}\n    ${r.find.slice(0, 110)}`)
   }
 
-  if (failures.length || unrecorded.length) {
+  if (failures.length || fresh.length) {
     console.error(`\narticle facts: FAILED (${facts} figures checked, ${ledgerClaims} ledger claims)`)
     process.exit(1)
   }

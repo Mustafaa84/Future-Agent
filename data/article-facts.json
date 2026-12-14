@@ -414,6 +414,18 @@
           "source": "https://cursor.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
+        },
+        {
+          "find": "Copilot Business at $19 a seat a month",
+          "source": "https://docs.github.com/en/copilot/get-started/plans",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Copilot Enterprise at $39 a seat a month",
+          "source": "https://docs.github.com/en/copilot/get-started/plans",
+          "readOn": "2026-12-14",
+          "volatile": true
         }
       ]
     },
@@ -1339,7 +1351,7 @@
           "volatile": true
         },
         {
-          "find": "the $40 seat figure is from 10 December 2026",
+          "find": "Enterprise Pro is priced through sales rather than a public list; it was $40 a seat when we read it on 10 December 2026",
           "source": "https://www.perplexity.ai/pro",
           "readOn": "2026-12-10",
           "volatile": true,

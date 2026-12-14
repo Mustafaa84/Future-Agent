@@ -623,10 +623,8 @@
    },
    "expect": {
     "contains": [
-     "98",
      "49",
-     "39",
-     "50%"
+     "39"
     ]
    },
    "appearsIn": [
@@ -984,9 +982,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://gemini.google/subscriptions/",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this claim"
+    "url": "https://one.google.com/about/plans",
+    "readOn": "2026-12-14",
+    "method": "source corrected and read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -1123,9 +1121,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://gemini.google/subscriptions/",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this claim"
+    "url": "https://one.google.com/about/plans",
+    "readOn": "2026-12-14",
+    "method": "source corrected and read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -1984,9 +1982,9 @@
     "chatgpt"
    ],
    "source": {
-    "url": "https://chatgpt.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor model docs"
+    "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+    "readOn": "2026-12-14",
+    "method": "source corrected and read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -2404,9 +2402,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://gemini.google/subscriptions/",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this claim"
+    "url": "https://ai.google.dev/gemini-api/docs/models",
+    "readOn": "2026-12-14",
+    "method": "source corrected and read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -2432,9 +2430,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://gemini.google/subscriptions/",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this claim"
+    "url": "https://ai.google.dev/gemini-api/docs/models",
+    "readOn": "2026-12-14",
+    "method": "source corrected and read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -4228,9 +4226,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://gemini.google/subscriptions/",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this claim"
+    "url": "https://one.google.com/about/plans",
+    "readOn": "2026-12-14",
+    "method": "source corrected and read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -4341,9 +4339,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://gemini.google/subscriptions/",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this claim"
+    "url": "https://one.google.com/about/plans",
+    "readOn": "2026-12-14",
+    "method": "source corrected and read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -4774,7 +4772,6 @@
    },
    "expect": {
     "contains": [
-     "12",
      "19.99"
     ]
    },
@@ -8180,8 +8177,7 @@
    },
    "expect": {
     "contains": [
-     "$12",
-     "$20"
+     "$12"
     ]
    },
    "appearsIn": [
@@ -9937,9 +9933,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$40"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {

@@ -13578,6 +13578,34 @@
    "checkMode": "judgement",
    "volatile": true,
    "note": "no token on the page decides this one; read by eye on 14 December 2026"
+  },
+  {
+   "id": "article:bolt-new-vs-lovable:100credits",
+   "kind": "article-claim",
+   "claim": "with unlimited members sharing 100 credits a month",
+   "relatedTools": [
+    "lovable"
+   ],
+   "source": {
+    "url": "https://lovable.dev/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "55244d01-4c92-4238-9db4-0bed9a418a66",
+     "field": "content",
+     "page": "/blog/bolt-new-vs-lovable"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "a credit allowance, not a price; the rendered pricing page prints \"100 monthly credits\"; read by eye on 14 December 2026"
   }
  ]
 }

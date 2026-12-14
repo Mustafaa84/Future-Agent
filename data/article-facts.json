@@ -278,6 +278,12 @@
           "source": "https://support.bolt.new/integrations/github",
           "readOn": "2026-12-11",
           "volatile": false
+        },
+        {
+          "find": "with unlimited members sharing 100 credits a month",
+          "source": "https://lovable.dev/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
         }
       ]
     },

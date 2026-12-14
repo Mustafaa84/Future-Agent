@@ -243,9 +243,27 @@ export default async function BlogPostPage({
         )
         return hit?.slug as string | undefined
       }
+      // A tool we review links to its /tools page. One we do not review has no
+      // such page, so it takes the vendor link the article itself already uses
+      // rather than a path that would 404.
+      const vendorUrlFor = (label: string) => {
+        const key = normalise(label)
+        const links = [...(post.content || '').matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1])
+        return links.find((u) => {
+          try {
+            const host = normalise(new URL(u).hostname)
+            return host.includes(key) || key.includes(host.split('.')[0])
+          } catch {
+            return false
+          }
+        })
+      }
       const entries = labels
-        .map((label) => ({ label, slug: slugFor(label) }))
-        .filter((e): e is { label: string; slug: string } => Boolean(e.slug))
+        .map((label) => {
+          const slug = slugFor(label)
+          return { label, url: slug ? `${seoConfig.siteUrl}/tools/${slug}` : vendorUrlFor(label) }
+        })
+        .filter((e): e is { label: string; url: string } => Boolean(e.url))
       if (entries.length > 0) {
         toolListSchema = {
           '@context': 'https://schema.org',
@@ -255,7 +273,7 @@ export default async function BlogPostPage({
             '@type': 'ListItem',
             position: i + 1,
             name: e.label,
-            url: `${seoConfig.siteUrl}/tools/${e.slug}`,
+            url: e.url,
           })),
         }
       }

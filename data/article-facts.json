@@ -2,175 +2,181 @@
   "_note": "What each published blog article claims, and where each hard fact came from. A hard fact is a price, a percentage, a limit figure or a model name: check-article-facts.mjs fails the build when an article contains one of those that no entry here accounts for, and when an entry's quoted text no longer appears in the article (which means the sentence changed and nobody re-read the source). Re-read the source URL, update readOn, and keep `volatile` on anything that moves on its own: prices, limits, model names, survey numbers.",
   "articles": {
     "best-ai-automation-tools-small-business": {
-      "reviewedOn": "2026-12-10",
+      "reviewedOn": "2026-12-14",
       "claims": [
         {
-          "find": "Core $12/month billed annually for 10,000 credits",
+          "find": "$12 a month billed annually for 10,000 credits",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true,
+          "note": "Core 10,000 credits, annual billing"
+        },
+        {
+          "find": "one operation is one credit",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-14",
           "volatile": true
         },
         {
-          "find": "Professional $19.99/month billed yearly with 750 tasks",
+          "find": "Routers and error handler modules cost nothing",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Free at $0 with 1,000 credits and a 15-minute minimum interval",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "$1.20 per 1,000",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "$21 for 20,000 and $38 for 40,000",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "3,500+ integrations",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "More than 10,000 apps",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-14",
           "volatile": true
         },
         {
-          "find": "Cloud Starter $20/month billed annually",
-          "source": "https://n8n.io/vs/mulesoft/",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "survey published 17 March 2026",
-          "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-          "readOn": "2026-12-10",
-          "volatile": false
-        },
-        {
-          "find": "76% of small businesses reported using AI",
-          "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "93% of those said it had a positive impact",
-          "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "84% named efficiency and productivity as the main benefit",
-          "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "87% said AI augments rather than replaces employees",
-          "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Only 14% said AI is fully embedded in their core operations",
-          "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "73% said more training and resources would help",
-          "source": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "66% adoption, up from 55% a year earlier",
-          "source": "https://www.thryv.com/blog/ai-for-small-business-2026-report/",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "83% saying it saves time every month",
-          "source": "https://www.thryv.com/blog/ai-for-small-business-2026-report/",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Free $0 with 100 tasks/month. Professional $19.99/month billed yearly with 750 tasks. Team $69/month billed yearly with 2,000 tasks",
+          "find": "one per successfully completed action",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-14",
           "volatile": true
         },
         {
-          "find": "Free $0 with 1,000 credits/month. Core $12/month billed annually for 10,000 credits. Pro $21/month billed annually. Teams $38/month billed annually",
-          "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-10",
+          "find": "Triggers are free, checking for new data is free",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
           "volatile": true
         },
         {
-          "find": "Save 25% against monthly billing, at $1.20, $2.10 and $3.80 per 1,000 credits",
-          "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-10",
+          "find": "Filter, Paths, Formatter, Delay, Looping, Sub-Zap, Digest, Storage and the Zapier Manager steps are free",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
           "volatile": true
         },
         {
-          "find": "Cloud Starter $20/month billed annually with 2,500 executions, Pro $50/month with 10,000, Business $800/month with 40,000",
-          "source": "https://n8n.io/vs/mulesoft/",
-          "readOn": "2026-12-10",
+          "find": "Free at $0 with 100 tasks and two-step Zaps",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
           "volatile": true
         },
         {
-          "find": "annual billing saves 17% against monthly",
+          "find": "$19.99 a month for 750 tasks, $49 for 2,000, $129 for 10,000",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Team at $69 a month for 2,000 tasks, $169 for 10,000",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Professional is $29.99 at 750 tasks",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "one execution is a whole workflow run however many steps it contains",
           "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Professional $19.99/mo billed yearly",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Team $69/month billed yearly with 2,000 tasks",
-          "source": "https://zapier.com/pricing",
           "readOn": "2026-12-14",
           "volatile": true
         },
         {
-          "find": "Core $12/mo billed annually",
+          "find": "Community Edition free to self-host, with no execution limit",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Cloud Starter $20 a month billed annually for 2,500 executions, Pro $50 for 10,000, Business $800 for 40,000",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "the managed Cloud plan is $49 a month, or $39 a month billed yearly",
+          "source": "https://www.getopenclaw.ai/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "a 7-day trial, Standard at $99 a month or $89 a month billed annually, Premium at $499 or $449 billed annually",
+          "source": "https://customgpt.ai/pricing/",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "a free trial, Premium at $15 a user a month paid yearly, and Process at $150 a bot a month",
+          "source": "https://powerautomate.microsoft.com/en-us/pricing/",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Free with 100 automation runs a month, Team at $20 a seat a month billed yearly with 25,000 runs, Business at $45 a seat with 100,000",
+          "source": "https://www.airtable.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "free for two users, Starter from $7 a seat a month billed yearly, and the marketing automation tier at $800 a month billed yearly for three core seats",
+          "source": "https://www.hubspot.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "$129/mo billed yearly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true,
+          "note": "Professional 10,000 task tier"
+        },
+        {
+          "find": "2,196 credits",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
+          "readOn": "2026-12-14",
+          "volatile": true,
+          "note": "our arithmetic: 300x4 + 150x4 + 120x3 + 4x9"
         },
         {
-          "find": "Starter $20/mo billed annually",
-          "source": "https://n8n.io/vs/mulesoft/",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Pro at $50 covers 10,000",
-          "source": "https://n8n.io/vs/mulesoft/",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Pro $25/month with unlimited users and 100 Pro credits a month, Business $50/month",
-          "source": "https://lovable.dev/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Free with 1M tokens a month and a 300K daily limit, Pro $25/month with no daily limit, tokens starting at 10M a month",
-          "source": "https://bolt.new/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "1,500 tasks on Zapier, its $39/month tier billed yearly",
+          "find": "1,622 tasks",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-14",
-          "volatile": true
+          "volatile": true,
+          "note": "our arithmetic: 300x3 + 150x3 + 120x2 + 4x8"
         },
         {
-          "find": "2,000 credits on Make, inside its $12/month Core plan on annual billing",
-          "source": "https://www.make.com/en/pricing",
+          "find": "574 executions",
+          "source": "https://n8n.io/pricing/",
           "readOn": "2026-12-14",
-          "volatile": true
+          "volatile": true,
+          "note": "our arithmetic: 300+150+120+4 runs"
         },
         {
-          "find": "The 10,000-task tier on Professional is $129/month billed yearly, and Team covers 10,000 at $169/month",
+          "find": "$12 on Make and $49 on Zapier",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "task tiers up to 100,000 tasks",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "volatile": true,
+          "note": "our arithmetic from the four-workflow case"
         }
       ]
     },

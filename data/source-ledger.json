@@ -5088,653 +5088,6 @@
    "checkMode": "judgement"
   },
   {
-   "id": "article:best-ai-automation-tools-small-business:0",
-   "kind": "article-claim",
-   "claim": "Core $12/month billed annually for 10,000 credits",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.make.com/en/pricing",
-    "readOn": "2026-12-14",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "12"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:1",
-   "kind": "article-claim",
-   "claim": "Professional $19.99/month billed yearly with 750 tasks",
-   "relatedTools": [],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-14",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "19.99"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:2",
-   "kind": "article-claim",
-   "claim": "Cloud Starter $20/month billed annually",
-   "relatedTools": [],
-   "source": {
-    "url": "https://n8n.io/vs/mulesoft/",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "20"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:3",
-   "kind": "article-claim",
-   "claim": "survey published 17 March 2026",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": false,
-   "checkMode": "judgement",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:4",
-   "kind": "article-claim",
-   "claim": "76% of small businesses reported using AI",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "76%"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:5",
-   "kind": "article-claim",
-   "claim": "93% of those said it had a positive impact",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "ninety-three percent"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:6",
-   "kind": "article-claim",
-   "claim": "84% named efficiency and productivity as the main benefit",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "84%"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:7",
-   "kind": "article-claim",
-   "claim": "87% said AI augments rather than replaces employees",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "eighty-seven percent"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:8",
-   "kind": "article-claim",
-   "claim": "Only 14% said AI is fully embedded in their core operations",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "14%"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:9",
-   "kind": "article-claim",
-   "claim": "73% said more training and resources would help",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.goldmansachs.com/pressroom/press-releases/2026/small-businesses-embrace-ai-but-need-training-and-support-to-fully-harness-it",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "73%"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:10",
-   "kind": "article-claim",
-   "claim": "66% adoption, up from 55% a year earlier",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.thryv.com/blog/ai-for-small-business-2026-report/",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "66%",
-     "55%"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:11",
-   "kind": "article-claim",
-   "claim": "83% saying it saves time every month",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.thryv.com/blog/ai-for-small-business-2026-report/",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "83%"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:12",
-   "kind": "article-claim",
-   "claim": "Free $0 with 100 tasks/month. Professional $19.99/month billed yearly with 750 tasks. Team $69/month billed yearly with 2,000 tasks",
-   "relatedTools": [],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "0",
-     "19.99",
-     "69"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:13",
-   "kind": "article-claim",
-   "claim": "Free $0 with 1,000 credits/month. Core $12/month billed annually for 10,000 credits. Pro $21/month billed annually. Teams $38/month billed annually",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.make.com/en/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "0",
-     "12",
-     "21",
-     "38"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:14",
-   "kind": "article-claim",
-   "claim": "Save 25% against monthly billing, at $1.20, $2.10 and $3.80 per 1,000 credits",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.make.com/en/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "1.20",
-     "2.10",
-     "3.80",
-     "25%"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:15",
-   "kind": "article-claim",
-   "claim": "Cloud Starter $20/month billed annually with 2,500 executions, Pro $50/month with 10,000, Business $800/month with 40,000",
-   "relatedTools": [],
-   "source": {
-    "url": "https://n8n.io/vs/mulesoft/",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "20",
-     "50",
-     "800"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:16",
-   "kind": "article-claim",
-   "claim": "annual billing saves 17% against monthly",
-   "relatedTools": [],
-   "source": {
-    "url": "https://n8n.io/pricing/",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "17%"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:17",
-   "kind": "article-claim",
-   "claim": "Professional $19.99/mo billed yearly",
-   "relatedTools": [],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "19.99"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:18",
-   "kind": "article-claim",
-   "claim": "Team $69/month billed yearly with 2,000 tasks",
-   "relatedTools": [],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-14",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "69"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:19",
-   "kind": "article-claim",
-   "claim": "Core $12/mo billed annually",
-   "relatedTools": [],
-   "source": {
-    "url": "https://www.make.com/en/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "12"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:20",
-   "kind": "article-claim",
-   "claim": "Starter $20/mo billed annually",
-   "relatedTools": [],
-   "source": {
-    "url": "https://n8n.io/vs/mulesoft/",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "20"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:21",
-   "kind": "article-claim",
-   "claim": "Pro at $50 covers 10,000",
-   "relatedTools": [],
-   "source": {
-    "url": "https://n8n.io/vs/mulesoft/",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "50"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:22",
-   "kind": "article-claim",
-   "claim": "Pro $25/month with unlimited users and 100 Pro credits a month, Business $50/month",
-   "relatedTools": [],
-   "source": {
-    "url": "https://lovable.dev/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "25",
-     "50"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:best-ai-automation-tools-small-business:23",
-   "kind": "article-claim",
-   "claim": "Free with 1M tokens a month and a 300K daily limit, Pro $25/month with no daily limit, tokens starting at 10M a month",
-   "relatedTools": [],
-   "source": {
-    "url": "https://bolt.new/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "25",
-     "1M",
-     "300K",
-     "10M"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
    "id": "article:bolt-new-vs-lovable:0",
    "kind": "article-claim",
    "claim": "cost the same to start: $25/month each on the entry paid plan",
@@ -11837,162 +11190,6 @@
    "note": "checked against the vendor page on 2026-12-11; the claim holds"
   },
   {
-   "id": "artneg:best-ai-automation-tools-small-business:448",
-   "kind": "negative-claim",
-   "claim": "n8n answers with self-hosting, where its Community Edition is free and carries no execution limit, if you have someone who can run Docker.",
-   "relatedTools": [
-    "n8n"
-   ],
-   "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this sentence"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "checkMode": "judgement",
-   "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
-   "id": "artneg:best-ai-automation-tools-small-business:449",
-   "kind": "negative-claim",
-   "claim": "Zapier's own documentation puts it plainly: a task is used each time Zapier successfully completes an action, and it never charges a task to check for new data.",
-   "relatedTools": [
-    "zapier"
-   ],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this sentence"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "checkMode": "judgement",
-   "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
-   "id": "artneg:best-ai-automation-tools-small-business:450",
-   "kind": "negative-claim",
-   "claim": "Credits are counted per module that runs, and Make states that router modules and error handler modules (Rollback, Break, Resume, Commit, Ignore) do not consume credits.",
-   "relatedTools": [
-    "make-com"
-   ],
-   "source": {
-    "url": "https://www.make.com/en/pricing",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this sentence"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "checkMode": "judgement",
-   "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
-   "id": "artneg:best-ai-automation-tools-small-business:451",
-   "kind": "negative-claim",
-   "claim": "AI automation software compared: what 10,000 actions a month costs Platform Plan Price Included in that plan What it means at 10,000 actions Zapier Professional $19.99/mo billed yearly 750 tasks Not enough.",
-   "relatedTools": [
-    "zapier"
-   ],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this sentence"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "checkMode": "judgement",
-   "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
-   "id": "artneg:best-ai-automation-tools-small-business:452",
-   "kind": "negative-claim",
-   "claim": "Make Core $12/mo billed annually 10,000 credits Covers the month with nothing left over.",
-   "relatedTools": [
-    "make-com"
-   ],
-   "source": {
-    "url": "https://www.make.com/en/pricing",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this sentence"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "checkMode": "judgement",
-   "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
-   "id": "artneg:best-ai-automation-tools-small-business:453",
-   "kind": "negative-claim",
-   "claim": "n8n self-hosted Community Edition Server cost only Unlimited executions Covers it, if you run the server.",
-   "relatedTools": [
-    "n8n"
-   ],
-   "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this sentence"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "best-ai-automation-tools-small-business",
-     "page": "/blog/best-ai-automation-tools-small-business"
-    }
-   ],
-   "status": "verified",
-   "checkMode": "judgement",
-   "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
    "id": "artneg:perplexity-ai-vs-chatgpt:456",
    "kind": "negative-claim",
    "claim": "Free plans compared Perplexity Free is not a trial: you get basic search with citations and limited Pro Search.",
@@ -12395,6 +11592,426 @@
    "status": "verified",
    "volatile": true,
    "checkMode": "tokens"
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:0",
+   "kind": "article-claim",
+   "claim": "$12 a month billed annually for 10,000 credits",
+   "relatedTools": [],
+   "source": {
+    "url": "https://www.make.com/en/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$12"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:3",
+   "kind": "article-claim",
+   "claim": "Free at $0 with 1,000 credits and a 15-minute minimum interval",
+   "relatedTools": [],
+   "source": {
+    "url": "https://www.make.com/en/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$0"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:4",
+   "kind": "article-claim",
+   "claim": "$1.20 per 1,000",
+   "relatedTools": [],
+   "source": {
+    "url": "https://www.make.com/en/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$1.20"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:5",
+   "kind": "article-claim",
+   "claim": "$21 for 20,000 and $38 for 40,000",
+   "relatedTools": [],
+   "source": {
+    "url": "https://www.make.com/en/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$21",
+     "$38"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:11",
+   "kind": "article-claim",
+   "claim": "Free at $0 with 100 tasks and two-step Zaps",
+   "relatedTools": [],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens",
+   "note": "Zapier's tier prices sit behind the page's task slider and the monthly/yearly toggle, so a page load shows only the 750-task annual tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99 ($29.99 monthly), 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129; Team 2,000 $69, 5,000 $119, 10,000 $169."
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:12",
+   "kind": "article-claim",
+   "claim": "$19.99 a month for 750 tasks, $49 for 2,000, $129 for 10,000",
+   "relatedTools": [],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens",
+   "note": "Zapier's tier prices sit behind the page's task slider and the monthly/yearly toggle, so a page load shows only the 750-task annual tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99 ($29.99 monthly), 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129; Team 2,000 $69, 5,000 $119, 10,000 $169."
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:13",
+   "kind": "article-claim",
+   "claim": "Team at $69 a month for 2,000 tasks, $169 for 10,000",
+   "relatedTools": [],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens",
+   "note": "Zapier's tier prices sit behind the page's task slider and the monthly/yearly toggle, so a page load shows only the 750-task annual tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99 ($29.99 monthly), 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129; Team 2,000 $69, 5,000 $119, 10,000 $169."
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:14",
+   "kind": "article-claim",
+   "claim": "Professional is $29.99 at 750 tasks",
+   "relatedTools": [],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens",
+   "note": "Zapier's tier prices sit behind the page's task slider and the monthly/yearly toggle, so a page load shows only the 750-task annual tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99 ($29.99 monthly), 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129; Team 2,000 $69, 5,000 $119, 10,000 $169."
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:17",
+   "kind": "article-claim",
+   "claim": "Cloud Starter $20 a month billed annually for 2,500 executions, Pro $50 for 10,000, Business $800 for 40,000",
+   "relatedTools": [],
+   "source": {
+    "url": "https://n8n.io/pricing/",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$20",
+     "$50",
+     "$800"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:18",
+   "kind": "article-claim",
+   "claim": "the managed Cloud plan is $49 a month, or $39 a month billed yearly",
+   "relatedTools": [],
+   "source": {
+    "url": "https://www.getopenclaw.ai/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$49",
+     "$39"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:19",
+   "kind": "article-claim",
+   "claim": "a 7-day trial, Standard at $99 a month or $89 a month billed annually, Premium at $499 or $449 billed annually",
+   "relatedTools": [],
+   "source": {
+    "url": "https://customgpt.ai/pricing/",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$99",
+     "$89",
+     "$499",
+     "$449"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:20",
+   "kind": "article-claim",
+   "claim": "a free trial, Premium at $15 a user a month paid yearly, and Process at $150 a bot a month",
+   "relatedTools": [],
+   "source": {
+    "url": "https://powerautomate.microsoft.com/en-us/pricing/",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$15",
+     "$150"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:21",
+   "kind": "article-claim",
+   "claim": "Free with 100 automation runs a month, Team at $20 a seat a month billed yearly with 25,000 runs, Business at $45 a seat with 100,000",
+   "relatedTools": [],
+   "source": {
+    "url": "https://www.airtable.com/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$20",
+     "$45"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:22",
+   "kind": "article-claim",
+   "claim": "free for two users, Starter from $7 a seat a month billed yearly, and the marketing automation tier at $800 a month billed yearly for three core seats",
+   "relatedTools": [],
+   "source": {
+    "url": "https://www.hubspot.com/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$7",
+     "$800"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens"
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:23",
+   "kind": "article-claim",
+   "claim": "$129/mo billed yearly",
+   "relatedTools": [],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens",
+   "note": "Zapier's tier prices sit behind the page's task slider and the monthly/yearly toggle, so a page load shows only the 750-task annual tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99 ($29.99 monthly), 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129; Team 2,000 $69, 5,000 $119, 10,000 $169."
+  },
+  {
+   "id": "article:best-ai-automation-tools-small-business:27",
+   "kind": "article-claim",
+   "claim": "$12 on Make and $49 on Zapier",
+   "relatedTools": [],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_posts",
+     "slug": "best-ai-automation-tools-small-business",
+     "page": "/blog/best-ai-automation-tools-small-business"
+    }
+   ],
+   "status": "verified",
+   "volatile": true,
+   "checkMode": "tokens",
+   "note": "Zapier's tier prices sit behind the page's task slider and the monthly/yearly toggle, so a page load shows only the 750-task annual tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99 ($29.99 monthly), 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129; Team 2,000 $69, 5,000 $119, 10,000 $169."
   }
  ]
 }

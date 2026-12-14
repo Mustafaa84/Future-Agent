@@ -42,6 +42,7 @@ const CHARTS = [
   { slug: 'best-ai-chatbot-small-business', file: 'chatbot-cost-300.svg', from: 'body' },
   { slug: 'best-ai-chatbot-small-business', file: 'chatbot-cost-1500.svg', from: 'body' },
   { slug: 'best-ai-chatbot-small-business', file: 'chatbot-cost-per-conversation.svg', from: 'computed' },
+  { slug: 'best-ai-automation-tools-small-business', file: 'hub-jobs-cost.svg', from: 'body' },
   { slug: 'zapier-alternatives-small-business', file: 'cost-2500-runs.svg', from: 'body' },
   { slug: 'zapier-alternatives-small-business', file: 'zapier-ladder.svg', from: 'vendor' },
   { slug: 'zapier-alternatives-small-business', file: 'billing-units.svg', from: 'diagram' },

@@ -941,49 +941,240 @@
       ]
     },
     "n8n-vs-zapier": {
-      "reviewedOn": "2026-12-10",
+      "reviewedOn": "2026-12-11",
       "claims": [
         {
-          "find": "Zapier's Professional plan is $19.99/month billed yearly for 750 tasks and Team is $69/month billed yearly for 2,000 tasks",
+          "find": "Professional, $39 a month",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "1,500 task tier, yearly toggle"
+        },
+        {
+          "find": "Professional, $129 a month",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "10,000 task tier, yearly toggle"
+        },
+        {
+          "find": "Professional at 50,000 tasks, $289 a month",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "50,000 task tier, yearly toggle"
+        },
+        {
+          "find": "Starter, $20 a month",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-11",
           "volatile": true
         },
         {
-          "find": "n8n Cloud starts at $20/month billed annually, $24 month-to-month",
+          "find": "Pro, $50 a month",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Starter covers 2,500 executions, Pro covers 10,000 and Business covers 40,000",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "page prints 2.5k, 10k and 40k"
+        },
+        {
+          "find": "Business is self-hosted only",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "unlimited users, unlimited workflows and every integration",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Zapier Professional at $19.99 a month billed yearly, for 750 tasks",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "$19.99 a month billed yearly",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "A task is used each time Zapier successfully completes an action",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Triggers do not count, and neither does checking for new data",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Filter, Formatter, Delay, Looping and Sub-Zap steps do not count either",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Zapier lists integrations for more than 10,000 apps",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "n8n lists 2,000+",
+          "source": "https://n8n.io/integrations/",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Premium apps are included on every paid Zapier plan",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "100 tasks a month and checks for new data every 15 minutes",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Professional checks every 2 minutes and Team every minute",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "An execution is one run of the entire workflow",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "n8n counts a run from a Schedule Trigger every time it fires",
+          "source": "https://docs.n8n.io/build/understand-workflows/understand-executions",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "a poll counts as an execution only when it finds new data",
+          "source": "https://docs.n8n.io/build/understand-workflows/understand-executions",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "A webhook request counts every time, including one with an empty body",
+          "source": "https://docs.n8n.io/build/understand-workflows/understand-executions",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Executions you start by hand while building do not count",
+          "source": "https://docs.n8n.io/build/understand-workflows/understand-executions",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Starter allows 5 concurrent executions, Pro up to 50, and Enterprise 200+",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "SSO, LDAP, version control with Git and multiple environments start at Business",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "Self-hosting the free Community Edition",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true
+        },
+        {
+          "find": "n8n's own comparison says Zapier has no self-hosting option",
+          "source": "https://n8n.io/vs/zapier/",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "competitor statement, labelled as n8n's in the sentence"
+        },
+        {
+          "find": "$20, $50 and $800 a month billed annually",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "read in the browser after the page settled; first paint printed 20€, 50€, 667€"
+        },
+        {
+          "find": "Its comparison page for MuleSoft prints $20, $50 and $800",
           "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
         },
         {
-          "find": "Team, $69/month billed yearly for 2,000 tasks",
+          "find": "Zapier Professional at $19.99 a month billed yearly",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-11",
           "volatile": true
         },
         {
-          "find": "Cloud plan from $20/month billed annually",
-          "source": "https://n8n.io/vs/mulesoft/",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Zapier Free is $0 with 100 tasks a month",
+          "find": "pay-per-task billing can keep your workflows running at a higher per-task rate",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-11",
           "volatile": true
         },
         {
-          "find": "50% off Business",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-10",
+          "find": "2,500 executions",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-11",
           "volatile": true
         },
         {
-          "find": "Zapier Professional at $19.99/month billed yearly. Move to Team at $69 billed yearly when you pass 750 tasks",
+          "find": "8,640 executions in a 30 day month",
+          "source": "https://docs.n8n.io/build/understand-workflows/understand-executions",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "our arithmetic: 12 runs an hour x 24 x 30 = 8,640"
+        },
+        {
+          "find": "about six times",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "our arithmetic: $289 divided by $50 is 5.8"
+        },
+        {
+          "find": "2,000 tasks $49",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "slider tier: the price is behind the task slider on zapier.com/pricing rather than on the rendered page, so no token on the page can decide it; read by eye on 11 December 2026"
+        },
+        {
+          "find": "100,000 tasks $489",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "slider tier: the price is behind the task slider on zapier.com/pricing rather than on the rendered page, so no token on the page can decide it; read by eye on 11 December 2026"
+        },
+        {
+          "find": "Billed monthly instead, 750 tasks is $29.99",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-11",
+          "volatile": true,
+          "note": "the monthly-billing toggle on zapier.com/pricing, read by eye on 11 December 2026"
         }
       ]
     },

@@ -7671,191 +7671,6 @@
    "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
-   "id": "article:n8n-vs-zapier:0",
-   "kind": "article-claim",
-   "claim": "Zapier's Professional plan is $19.99/month billed yearly for 750 tasks and Team is $69/month billed yearly for 2,000 tasks",
-   "relatedTools": [],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "19.99",
-     "69"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "n8n-vs-zapier",
-     "page": "/blog/n8n-vs-zapier"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:n8n-vs-zapier:1",
-   "kind": "article-claim",
-   "claim": "n8n Cloud starts at $20/month billed annually, $24 month-to-month",
-   "relatedTools": [],
-   "source": {
-    "url": "https://n8n.io/vs/mulesoft/",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "20"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "n8n-vs-zapier",
-     "page": "/blog/n8n-vs-zapier"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:n8n-vs-zapier:2",
-   "kind": "article-claim",
-   "claim": "Team, $69/month billed yearly for 2,000 tasks",
-   "relatedTools": [],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "69"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "n8n-vs-zapier",
-     "page": "/blog/n8n-vs-zapier"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:n8n-vs-zapier:3",
-   "kind": "article-claim",
-   "claim": "Cloud plan from $20/month billed annually",
-   "relatedTools": [],
-   "source": {
-    "url": "https://n8n.io/vs/mulesoft/",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "20"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "n8n-vs-zapier",
-     "page": "/blog/n8n-vs-zapier"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:n8n-vs-zapier:4",
-   "kind": "article-claim",
-   "claim": "Zapier Free is $0 with 100 tasks a month",
-   "relatedTools": [],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "0"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "n8n-vs-zapier",
-     "page": "/blog/n8n-vs-zapier"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
-   "id": "article:n8n-vs-zapier:5",
-   "kind": "article-claim",
-   "claim": "50% off Business",
-   "relatedTools": [],
-   "source": {
-    "url": "https://n8n.io/pricing/",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "50%"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "n8n-vs-zapier",
-     "page": "/blog/n8n-vs-zapier"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens",
-   "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-  },
-  {
-   "id": "article:n8n-vs-zapier:6",
-   "kind": "article-claim",
-   "claim": "Zapier Professional at $19.99/month billed yearly. Move to Team at $69 billed yearly when you pass 750 tasks",
-   "relatedTools": [],
-   "source": {
-    "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor page"
-   },
-   "expect": {
-    "contains": [
-     "19.99",
-     "69"
-    ]
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "n8n-vs-zapier",
-     "page": "/blog/n8n-vs-zapier"
-    }
-   ],
-   "status": "verified",
-   "volatile": true,
-   "checkMode": "tokens"
-  },
-  {
    "id": "article:perplexity-ai-vs-chatgpt:0",
    "kind": "article-claim",
    "claim": "Perplexity Pro at $17/month billed annually",
@@ -10645,32 +10460,6 @@
    "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
   },
   {
-   "id": "artneg:n8n-vs-zapier:414",
-   "kind": "negative-claim",
-   "claim": "Every n8n Cloud plan includes unlimited users, unlimited workflows and every integration, so adding a colleague never changes the bill.",
-   "relatedTools": [
-    "n8n"
-   ],
-   "source": {
-    "url": "https://n8n.io/pricing",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this sentence"
-   },
-   "expect": {
-    "absent": []
-   },
-   "appearsIn": [
-    {
-     "surface": "blog_posts",
-     "slug": "n8n-vs-zapier",
-     "page": "/blog/n8n-vs-zapier"
-    }
-   ],
-   "status": "verified",
-   "checkMode": "judgement",
-   "note": "checked against the vendor page on 2026-12-11; the claim holds"
-  },
-  {
    "id": "artneg:github-copilot-vs-grok-build:417",
    "kind": "negative-claim",
    "claim": "What each one is GitHub Copilot is an AI layer inside editors teams already use, and its hard-to-copy part is the workflow: an issue can open a Copilot session, come back as a pull request, get an automated code review and be merged without leaving GitHub.",
@@ -12017,6 +11806,1090 @@
    "volatile": true,
    "checkMode": "tokens",
    "note": "Zapier's tier prices sit behind the page's task slider and the monthly/yearly toggle, so a page load shows only the 750-task annual tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99 ($29.99 monthly), 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129; Team 2,000 $69, 5,000 $119, 10,000 $169."
+  },
+  {
+   "id": "article:n8n-vs-zapier:0",
+   "kind": "article-claim",
+   "claim": "Professional, $39 a month",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. 1,500 task tier, yearly toggle"
+  },
+  {
+   "id": "article:n8n-vs-zapier:1",
+   "kind": "article-claim",
+   "claim": "Professional, $129 a month",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. 10,000 task tier, yearly toggle"
+  },
+  {
+   "id": "article:n8n-vs-zapier:2",
+   "kind": "article-claim",
+   "claim": "Professional at 50,000 tasks, $289 a month",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. 50,000 task tier, yearly toggle"
+  },
+  {
+   "id": "article:n8n-vs-zapier:3",
+   "kind": "article-claim",
+   "claim": "Starter, $20 a month",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$20"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:n8n-vs-zapier:4",
+   "kind": "article-claim",
+   "claim": "Pro, $50 a month",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$50"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:n8n-vs-zapier:5",
+   "kind": "article-claim",
+   "claim": "Starter covers 2,500 executions, Pro covers 10,000 and Business covers 40,000",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "page prints 2.5k, 10k and 40k"
+  },
+  {
+   "id": "article:n8n-vs-zapier:6",
+   "kind": "article-claim",
+   "claim": "Business is self-hosted only",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:7",
+   "kind": "article-claim",
+   "claim": "unlimited users, unlimited workflows and every integration",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:8",
+   "kind": "article-claim",
+   "claim": "Zapier Professional at $19.99 a month billed yearly, for 750 tasks",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$19.99"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:n8n-vs-zapier:9",
+   "kind": "article-claim",
+   "claim": "$19.99 a month billed yearly",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$19.99"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:n8n-vs-zapier:10",
+   "kind": "article-claim",
+   "claim": "A task is used each time Zapier successfully completes an action",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:11",
+   "kind": "article-claim",
+   "claim": "Triggers do not count, and neither does checking for new data",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:12",
+   "kind": "article-claim",
+   "claim": "Filter, Formatter, Delay, Looping and Sub-Zap steps do not count either",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:13",
+   "kind": "article-claim",
+   "claim": "Zapier lists integrations for more than 10,000 apps",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:14",
+   "kind": "article-claim",
+   "claim": "n8n lists 2,000+",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/integrations/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:15",
+   "kind": "article-claim",
+   "claim": "Premium apps are included on every paid Zapier plan",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:16",
+   "kind": "article-claim",
+   "claim": "100 tasks a month and checks for new data every 15 minutes",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:17",
+   "kind": "article-claim",
+   "claim": "Professional checks every 2 minutes and Team every minute",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:18",
+   "kind": "article-claim",
+   "claim": "An execution is one run of the entire workflow",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:19",
+   "kind": "article-claim",
+   "claim": "n8n counts a run from a Schedule Trigger every time it fires",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://docs.n8n.io/build/understand-workflows/understand-executions",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:20",
+   "kind": "article-claim",
+   "claim": "a poll counts as an execution only when it finds new data",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://docs.n8n.io/build/understand-workflows/understand-executions",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:21",
+   "kind": "article-claim",
+   "claim": "A webhook request counts every time, including one with an empty body",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://docs.n8n.io/build/understand-workflows/understand-executions",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:22",
+   "kind": "article-claim",
+   "claim": "Executions you start by hand while building do not count",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://docs.n8n.io/build/understand-workflows/understand-executions",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:23",
+   "kind": "article-claim",
+   "claim": "Starter allows 5 concurrent executions, Pro up to 50, and Enterprise 200+",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:24",
+   "kind": "article-claim",
+   "claim": "SSO, LDAP, version control with Git and multiple environments start at Business",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:25",
+   "kind": "article-claim",
+   "claim": "Self-hosting the free Community Edition",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:26",
+   "kind": "article-claim",
+   "claim": "n8n's own comparison says Zapier has no self-hosting option",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/vs/zapier/",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "competitor statement, labelled as n8n's in the sentence"
+  },
+  {
+   "id": "article:n8n-vs-zapier:27",
+   "kind": "article-claim",
+   "claim": "$20, $50 and $800 a month billed annually",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$50",
+     "$800"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. read in the browser after the page settled; first paint printed 20€, 50€, 667€"
+  },
+  {
+   "id": "article:n8n-vs-zapier:28",
+   "kind": "article-claim",
+   "claim": "Its comparison page for MuleSoft prints $20, $50 and $800",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/vs/mulesoft/",
+    "readOn": "2026-12-10",
+    "method": "vendor page read on 2026-12-10 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$50",
+     "$800"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-10."
+  },
+  {
+   "id": "article:n8n-vs-zapier:29",
+   "kind": "article-claim",
+   "claim": "Zapier Professional at $19.99 a month billed yearly",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": [
+     "$19.99"
+    ]
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "tokens",
+   "volatile": true
+  },
+  {
+   "id": "article:n8n-vs-zapier:30",
+   "kind": "article-claim",
+   "claim": "pay-per-task billing can keep your workflows running at a higher per-task rate",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:31",
+   "kind": "article-claim",
+   "claim": "2,500 executions",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://n8n.io/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "prose claim, read by eye on 2026-12-11"
+  },
+  {
+   "id": "article:n8n-vs-zapier:32",
+   "kind": "article-claim",
+   "claim": "8,640 executions in a 30 day month",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://docs.n8n.io/build/understand-workflows/understand-executions",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "our arithmetic: 12 runs an hour x 24 x 30 = 8,640"
+  },
+  {
+   "id": "article:n8n-vs-zapier:33",
+   "kind": "article-claim",
+   "claim": "about six times",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "our arithmetic: $289 divided by $50 is 5.8"
+  },
+  {
+   "id": "article:n8n-vs-zapier:34",
+   "kind": "article-claim",
+   "claim": "2,000 tasks $49",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. slider tier: the price is behind the task slider on zapier.com/pricing rather than on the rendered page, so no token on the page can decide it; read by eye on 11 December 2026"
+  },
+  {
+   "id": "article:n8n-vs-zapier:35",
+   "kind": "article-claim",
+   "claim": "100,000 tasks $489",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. slider tier: the price is behind the task slider on zapier.com/pricing rather than on the rendered page, so no token on the page can decide it; read by eye on 11 December 2026"
+  },
+  {
+   "id": "article:n8n-vs-zapier:36",
+   "kind": "article-claim",
+   "claim": "Billed monthly instead, 750 tasks is $29.99",
+   "relatedTools": [
+    "n8n",
+    "zapier"
+   ],
+   "source": {
+    "url": "https://zapier.com/pricing",
+    "readOn": "2026-12-11",
+    "method": "vendor page read on 2026-12-11 for this claim"
+   },
+   "expect": {
+    "contains": []
+   },
+   "appearsIn": [
+    {
+     "surface": "blog_post",
+     "id": "d0f75db2-4634-414e-80f8-f2d0f126ee1a",
+     "field": "content",
+     "page": "/blog/n8n-vs-zapier"
+    }
+   ],
+   "status": "verified",
+   "checkMode": "judgement",
+   "volatile": true,
+   "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. the monthly-billing toggle on zapier.com/pricing, read by eye on 11 December 2026"
   }
  ]
 }

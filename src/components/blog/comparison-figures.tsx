@@ -435,17 +435,21 @@ export function FeatureScore({
   const bWins = scored.filter((r) => r.b).length;
   const ties = scored.filter((r) => r.a && r.b).length;
   const total = scored.length;
-  const aPct = ((aWins / total) * 100).toFixed(1);
-  const bPct = ((bWins / total) * 100).toFixed(1);
-  const lead =
-    aWins === bWins
-      ? 'Both sides are flagged on the same number of rows.'
-      : `${(aWins > bWins ? toolA : toolB).name} is flagged on ${Math.abs(aWins - bWins)} more ${
-          Math.abs(aWins - bWins) === 1 ? 'row' : 'rows'
-        } than ${(aWins > bWins ? toolB : toolA).name}.`;
 
   const aOnly = scored.filter((r) => r.a && !r.b).map((r) => r.name);
   const bOnly = scored.filter((r) => r.b && !r.a).map((r) => r.name);
+  const unmarked = features.length - total;
+
+  // A count of the rows where the comparison picks a side, stated as a count.
+  // It used to be a bar and a "3 of 3" against "0 of 3", which read as a
+  // scoreline next to a verdict that had gone the other way. The verdict is the
+  // page's judgement; this is only how many rows carry a mark.
+  const sideLine = (wins: number, names: string[]) => (
+    <>
+      marked stronger on {wins} of {features.length} rows
+      {names.length > 0 ? `: ${names.join(' · ')}` : ''}
+    </>
+  );
 
   return (
     <section
@@ -453,77 +457,41 @@ export function FeatureScore({
       className="rounded-2xl border border-white/10 bg-slate-900/70 p-4 shadow-lg sm:p-6"
     >
       <h2 id="feature-score-heading" className="text-lg font-bold text-white">
-        Where the stronger value sits
+        Where the comparison marks one side stronger
       </h2>
       <p className="mt-1 text-[12px] leading-relaxed text-slate-400">
-        Counted from the {features.length} feature rows on this page. A row counts when the
-        comparison marks that side as the better value in it.
+        The feature rows on this page mark one side as the better value in {total} of{' '}
+        {features.length} rows. The other {unmarked}{' '}
+        {unmarked === 1 ? 'row describes' : 'rows describe'} both tools without picking one. This is
+        a count of the marked rows, not a score for either tool: the verdict on this page weighs
+        price and fit, which this does not.
       </p>
 
-      <div
-        role="img"
-        aria-label={`Scorecard across ${total} flagged feature rows. ${toolA.name} is flagged on ${aWins}, ${toolB.name} on ${bWins}. ${lead}`}
-        className="mt-4"
-      >
-        <div className="flex h-4 w-full overflow-hidden rounded-full bg-slate-800">
-          <div
-            className={`h-full bg-gradient-to-r ${accent.a.bar}`}
-            style={{ width: `${aPct}%` }}
-          />
-          <div
-            className={`h-full bg-gradient-to-r ${accent.b.bar}`}
-            style={{ width: `${bPct}%` }}
-          />
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-6">
+        <div>
+          <div className="flex items-center gap-1.5">
+            <span className={`h-2 w-2 rounded-full ${accent.a.dot}`} aria-hidden="true" />
+            <span className="truncate text-[12px] font-semibold text-white">{toolA.name}</span>
+          </div>
+          <p className="mt-1 text-[13px] leading-relaxed text-slate-300">
+            {sideLine(aWins, aOnly)}
+          </p>
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className={`h-2 w-2 rounded-full ${accent.a.dot}`} aria-hidden="true" />
-              <span className="truncate text-[12px] font-semibold text-white">{toolA.name}</span>
-            </div>
-            <div className={`text-xl font-bold ${accent.a.text}`}>
-              {aWins}
-              <span className="ml-1 text-[11px] font-medium text-slate-400">
-                of {total} rows
-              </span>
-            </div>
+        <div>
+          <div className="flex items-center gap-1.5">
+            <span className={`h-2 w-2 rounded-full ${accent.b.dot}`} aria-hidden="true" />
+            <span className="truncate text-[12px] font-semibold text-white">{toolB.name}</span>
           </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className={`h-2 w-2 rounded-full ${accent.b.dot}`} aria-hidden="true" />
-              <span className="truncate text-[12px] font-semibold text-white">{toolB.name}</span>
-            </div>
-            <div className={`text-xl font-bold ${accent.b.text}`}>
-              {bWins}
-              <span className="ml-1 text-[11px] font-medium text-slate-400">
-                of {total} rows
-              </span>
-            </div>
-          </div>
+          <p className="mt-1 text-[13px] leading-relaxed text-slate-300">
+            {sideLine(bWins, bOnly)}
+          </p>
         </div>
       </div>
 
-      <p className="mt-3 text-[13px] font-semibold text-slate-200">{lead}</p>
       {ties > 0 && (
-        <p className="mt-1 text-[11px] text-slate-500">
-          {ties === 1 ? 'One row is flagged for both sides.' : `${ties} rows are flagged for both sides.`}
+        <p className="mt-3 text-[11px] text-slate-500">
+          {ties === 1 ? 'One row is marked for both sides.' : `${ties} rows are marked for both sides.`}
         </p>
-      )}
-      {(aOnly.length > 0 || bOnly.length > 0) && (
-        <div className="mt-3 space-y-1.5 border-t border-white/5 pt-3">
-          {aOnly.length > 0 && (
-            <p className="text-[11px] leading-snug text-slate-400">
-              <span className={`font-semibold ${accent.a.text}`}>{toolA.name}:</span>{' '}
-              {aOnly.join(' · ')}
-            </p>
-          )}
-          {bOnly.length > 0 && (
-            <p className="text-[11px] leading-snug text-slate-400">
-              <span className={`font-semibold ${accent.b.text}`}>{toolB.name}:</span>{' '}
-              {bOnly.join(' · ')}
-            </p>
-          )}
-        </div>
       )}
     </section>
   );

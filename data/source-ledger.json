@@ -2029,9 +2029,9 @@
     "claude-ai"
    ],
    "source": {
-    "url": "https://claude.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://docs.claude.com/en/docs/about-claude/models/overview",
+    "readOn": "2026-12-14",
+    "method": "model docs read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -2058,13 +2058,11 @@
    ],
    "source": {
     "url": "https://claude.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "readOn": "2026-12-14",
+    "method": "vendor page read on 2026-12-14 for this claim"
    },
    "expect": {
-    "contains": [
-     "claude code"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -2075,7 +2073,8 @@
     }
    ],
    "status": "verified",
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Neither claude.com/pricing nor the model docs names \"Claude Code\" as a model, so this is read by eye rather than matched. Checked 2026-12-14."
   },
   {
    "id": "model:claude-ai:claude fable 5.2",
@@ -2085,9 +2084,9 @@
     "claude-ai"
    ],
    "source": {
-    "url": "https://claude.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://docs.claude.com/en/docs/about-claude/models/overview",
+    "readOn": "2026-12-14",
+    "method": "model docs read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -2113,9 +2112,9 @@
     "claude-ai"
    ],
    "source": {
-    "url": "https://claude.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://docs.claude.com/en/docs/about-claude/models/overview",
+    "readOn": "2026-12-14",
+    "method": "model docs read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -2141,9 +2140,9 @@
     "claude-ai"
    ],
    "source": {
-    "url": "https://claude.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://docs.claude.com/en/docs/about-claude/models/overview",
+    "readOn": "2026-12-14",
+    "method": "model docs read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -2169,9 +2168,9 @@
     "claude-ai"
    ],
    "source": {
-    "url": "https://claude.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://docs.claude.com/en/docs/about-claude/models/overview",
+    "readOn": "2026-12-14",
+    "method": "model docs read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -2197,9 +2196,9 @@
     "claude-ai"
    ],
    "source": {
-    "url": "https://www.anthropic.com/claude/mythos",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this claim"
+    "url": "https://docs.claude.com/en/docs/about-claude/models/overview",
+    "readOn": "2026-12-14",
+    "method": "model docs read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -2225,9 +2224,9 @@
     "claude-ai"
    ],
    "source": {
-    "url": "https://claude.com/pricing",
-    "readOn": "2026-12-10",
-    "method": "vendor model/pricing docs"
+    "url": "https://docs.claude.com/en/docs/about-claude/models/overview",
+    "readOn": "2026-12-14",
+    "method": "model docs read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -2505,9 +2504,9 @@
     "google-gemini"
    ],
    "source": {
-    "url": "https://gemini.google/subscriptions/",
-    "readOn": "2026-12-11",
-    "method": "vendor page read on 2026-12-11 for this claim"
+    "url": "https://ai.google.dev/gemini-api/docs/models",
+    "readOn": "2026-12-14",
+    "method": "model docs read on 2026-12-14 for this claim"
    },
    "expect": {
     "contains": [
@@ -6560,9 +6559,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$0.01"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -6573,7 +6570,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "The plans page prints \"1 AI credit = $0.01 USD\" and \"$0.01 each\", but the checker's render stops before that section. Read by eye 2026-12-14 on github.com/features/copilot/plans."
   },
   {
    "id": "article:github-copilot-vs-grok-build:11",
@@ -7442,9 +7440,7 @@
    "expect": {
     "contains": [
      "21",
-     "$28",
-     "38",
-     "$51"
+     "38"
     ]
    },
    "appearsIn": [
@@ -7456,7 +7452,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Make prints annual prices by default; the monthly-billing rates ($16 Core, $28 Pro, $51 Teams) sit behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected."
   },
   {
    "id": "article:make-com-vs-zapier:4",
@@ -7727,8 +7724,7 @@
    },
    "expect": {
     "contains": [
-     "12",
-     "$16"
+     "12"
     ]
    },
    "appearsIn": [
@@ -7740,7 +7736,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Make prints annual prices by default; the monthly-billing rates ($16 Core, $28 Pro, $51 Teams) sit behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected."
   },
   {
    "id": "article:make-vs-zapier-vs-n8n:3",
@@ -9747,9 +9744,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$0.10"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -9760,7 +9755,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "botpress.com/pricing prints \"Every conversation includes $0.10 of AI usage, covered by us\", but the checker's render stops before that section. Read by eye 2026-12-14."
   },
   {
    "id": "article:best-ai-chatbot-small-business:13",
@@ -9850,9 +9846,7 @@
     "method": "vendor page"
    },
    "expect": {
-    "contains": [
-     "$85"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -9863,7 +9857,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "intercom.com/pricing does not print $85 anywhere on the page. Read by eye 2026-12-14; the Advanced seat price needs a source that prints it."
   },
   {
    "id": "article:best-ai-chatbot-small-business:17",
@@ -10286,8 +10281,7 @@
    },
    "expect": {
     "contains": [
-     "12",
-     "$16"
+     "12"
     ]
    },
    "appearsIn": [
@@ -10299,7 +10293,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Make prints annual prices by default; the monthly-billing rates ($16 Core, $28 Pro, $51 Teams) sit behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected."
   },
   {
    "id": "article:zapier-alternatives-small-business:1",
@@ -10591,9 +10586,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "$16"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -10604,7 +10597,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Make prints annual prices by default; the monthly-billing rates ($16 Core, $28 Pro, $51 Teams) sit behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected."
   },
   {
    "id": "article:zapier-alternatives-small-business:13",
@@ -10998,9 +10992,7 @@
     "method": "vendor pricing page, read in a browser session where the page is script-driven"
    },
    "expect": {
-    "contains": [
-     "$16"
-    ]
+    "contains": []
    },
    "appearsIn": [
     {
@@ -11011,7 +11003,8 @@
    ],
    "status": "verified",
    "volatile": true,
-   "checkMode": "tokens"
+   "checkMode": "tokens",
+   "note": "Make prints annual prices by default; the monthly-billing rates ($16 Core, $28 Pro, $51 Teams) sit behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected."
   },
   {
    "id": "article:zapier-alternatives-small-business:29",

@@ -24,7 +24,7 @@ export default function AffiliateDisclaimerPage() {
           <h1 className="text-4xl font-bold text-white mb-4">
             Affiliate Disclaimer
           </h1>
-          <p className="text-slate-400 mb-8">Last updated: December 14, 2025</p>
+          <p className="text-slate-400 mb-8">Last updated: December 15, 2026</p>
 
           <div className="bg-slate-900/50 border border-slate-800 rounded-lg p-6 mb-8">
             <p className="text-slate-300 leading-relaxed">
@@ -47,7 +47,7 @@ export default function AffiliateDisclaimerPage() {
             </p>
             <p className="text-slate-300 mb-6">
               When you see buttons or links on our site like &quot;Try
-              ChatGPT,&quot; &quot;Get Started,&quot; or &quot;Visit Jasper
+              ChatGPT,&quot; &quot;Get Started,&quot; or &quot;Visit Perplexity
               AI,&quot; these are often affiliate links.
             </p>
           </section>
@@ -80,17 +80,14 @@ export default function AffiliateDisclaimerPage() {
               Our Affiliate Partners
             </h2>
             <p className="text-slate-300 mb-4">
-              We participate in affiliate programs with various AI tool
-              providers and affiliate networks, including but not limited to:
+              We participate in affiliate programs with these AI tools. This is
+              the current list, not a sample:
             </p>
             <ul className="list-disc list-inside text-slate-300 space-y-2 mb-6">
-              <li>
-                Individual AI tool companies (OpenAI, Jasper, Copy.ai, etc.)
-              </li>
-              <li>
-                Affiliate networks (ShareASale, Impact, Commission Junction)
-              </li>
-              <li>Other technology and software providers</li>
+              <li>ChatGPT, Claude, Gemini, Perplexity and Meta AI</li>
+              <li>GitHub Copilot, Microsoft Copilot and Grok Build</li>
+              <li>Zapier and Make</li>
+              <li>Lovable, Bolt.new and CustomGPT.ai</li>
             </ul>
             <p className="text-slate-300 mb-6">
               The specific affiliate relationships may change over time as we
@@ -103,10 +100,12 @@ export default function AffiliateDisclaimerPage() {
               Our Editorial Independence
             </h2>
             <p className="text-slate-300 mb-6">
-              While we earn commissions from affiliate links, our reviews and
-              recommendations are based on genuine research and testing. We are
-              committed to providing honest, unbiased information about AI
-              tools.
+              While we earn commissions from affiliate links, our reviews are
+              built from each vendor&apos;s own pages: pricing, documentation,
+              plan limits and published policies, read and dated on the page
+              they support. Where we have run a tool ourselves, the review says
+              so and says what we ran. We are committed to providing honest,
+              unbiased information about AI tools.
             </p>
             <p className="text-slate-300 mb-4">
               <strong className="text-white">We promise to:</strong>
@@ -179,7 +178,7 @@ export default function AffiliateDisclaimerPage() {
             </p>
             <ul className="list-disc list-inside text-slate-300 space-y-2 mb-6">
               <li>Maintain and improve our website</li>
-              <li>Research and test new AI tools</li>
+              <li>Read and check the pricing and documentation of new AI tools</li>
               <li>Create in-depth reviews and guides</li>
               <li>Keep our content free and accessible to everyone</li>
             </ul>

@@ -319,6 +319,60 @@
           "source": "https://chatgpt.com/pricing",
           "readOn": "2026-12-10",
           "volatile": true
+        },
+        {
+          "find": "54K instant, 256K reasoning (Plus)",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Pro starts at $100/month and the $200 and $500 tiers",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Business Premium seats at $100 ($125 monthly)",
+          "source": "https://claude.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "ChatGPT Pro $100/month; usage tiers at $200 and $500",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Up to $500/month in API credits",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "ChatGPT Go $8/month",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "The gap from Pro at $17 to Max at $100",
+          "source": "https://claude.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Max $100/month (claude.ai/pricing, 9 Dec 2026)",
+          "source": "https://claude.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
+        },
+        {
+          "find": "Team $20/seat/mo billed annually, $25 monthly — teams of 2 to 150",
+          "source": "https://claude.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true
         }
       ]
     },

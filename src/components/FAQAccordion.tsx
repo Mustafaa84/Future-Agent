@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 
 interface FaqRecord {
     id: string
@@ -31,6 +31,7 @@ export default function FAQAccordion({ faqs }: FAQAccordionProps) {
                         onClick={() => toggleFAQ(faq.id)}
                         className="flex w-full items-center justify-between p-6 text-left focus:outline-none"
                         aria-expanded={openIndex === faq.id}
+                        aria-controls={`faq-panel-${faq.id}`}
                     >
                         <h3 className="text-lg font-semibold text-white">
                             {faq.question}
@@ -52,23 +53,26 @@ export default function FAQAccordion({ faqs }: FAQAccordionProps) {
                         </span>
                     </button>
 
-                    <AnimatePresence>
-                        {openIndex === faq.id && (
-                            <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: 'auto', opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                                className="overflow-hidden"
-                            >
-                                <div className="px-6 pb-6 pt-0">
-                                    <p className="leading-relaxed text-slate-400 border-t border-slate-800/50 pt-4">
-                                        {faq.answer}
-                                    </p>
-                                </div>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
+                    {/* The answer stays mounted and in the HTML at every state:
+                        the accordion only animates its height. Unmounting it
+                        left the FAQPage schema claiming an answer that was not
+                        on the page until someone clicked. */}
+                    <motion.div
+                        initial={false}
+                        animate={{
+                            height: openIndex === faq.id ? 'auto' : 0,
+                            opacity: openIndex === faq.id ? 1 : 0,
+                        }}
+                        transition={{ duration: 0.3, ease: 'easeInOut' }}
+                        className="overflow-hidden"
+                        id={`faq-panel-${faq.id}`}
+                    >
+                        <div className="px-6 pb-6 pt-0">
+                            <p className="leading-relaxed text-slate-400 border-t border-slate-800/50 pt-4">
+                                {faq.answer}
+                            </p>
+                        </div>
+                    </motion.div>
                 </div>
             ))}
         </div>

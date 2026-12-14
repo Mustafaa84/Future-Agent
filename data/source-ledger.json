@@ -5074,11 +5074,11 @@
   {
    "id": "article:best-ai-automation-tools-small-business:0",
    "kind": "article-claim",
-   "claim": "Its Core plan is $12/month billed annually for 10,000 credits",
+   "claim": "Core $12/month billed annually for 10,000 credits",
    "relatedTools": [],
    "source": {
     "url": "https://www.make.com/en/pricing",
-    "readOn": "2026-12-10",
+    "readOn": "2026-12-14",
     "method": "vendor page"
    },
    "expect": {
@@ -5100,11 +5100,11 @@
   {
    "id": "article:best-ai-automation-tools-small-business:1",
    "kind": "article-claim",
-   "claim": "Zapier's Professional plan is $19.99/month billed yearly for 750 tasks",
+   "claim": "Professional $19.99/month billed yearly with 750 tasks",
    "relatedTools": [],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-10",
+    "readOn": "2026-12-14",
     "method": "vendor page"
    },
    "expect": {
@@ -5561,11 +5561,11 @@
   {
    "id": "article:best-ai-automation-tools-small-business:18",
    "kind": "article-claim",
-   "claim": "Team at $69 billed yearly covers 2,000",
+   "claim": "Team $69/month billed yearly with 2,000 tasks",
    "relatedTools": [],
    "source": {
     "url": "https://zapier.com/pricing",
-    "readOn": "2026-12-10",
+    "readOn": "2026-12-14",
     "method": "vendor page"
    },
    "expect": {

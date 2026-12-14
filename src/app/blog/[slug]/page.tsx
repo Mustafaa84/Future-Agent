@@ -220,6 +220,48 @@ export default async function BlogPostPage({
   const postFaqs = post.content ? extractFaqsFromHtml(post.content) : []
   const faqSchema = postFaqs.length > 0 ? generateFAQSchema(postFaqs) : null
 
+  // ItemList for a tool roundup: built from the article's own at-a-glance table,
+  // in the order it prints, so adding a row to the table adds it here. Rows are
+  // matched to published tools by name or slug; a row that matches nothing is
+  // left out rather than guessed at.
+  const glanceTable = post.content
+    ? parseTables(post.content).find((t) => t.data.header[0]?.trim().toLowerCase() === 'tool')
+    : undefined
+  let toolListSchema: Record<string, unknown> | null = null
+  if (glanceTable) {
+    const labels = glanceTable.data.body.map((row) => (row[0] || '').trim()).filter(Boolean)
+    if (labels.length > 0) {
+      const { data: toolRows } = await supabase
+        .from('ai_tools')
+        .select('name, slug')
+        .eq('published', true)
+      const normalise = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '')
+      const slugFor = (label: string) => {
+        const key = normalise(label)
+        const hit = (toolRows || []).find(
+          (t) => normalise(t.slug || '') === key || normalise(t.name || '') === key
+        )
+        return hit?.slug as string | undefined
+      }
+      const entries = labels
+        .map((label) => ({ label, slug: slugFor(label) }))
+        .filter((e): e is { label: string; slug: string } => Boolean(e.slug))
+      if (entries.length > 0) {
+        toolListSchema = {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: post.title,
+          itemListElement: entries.map((e, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: e.label,
+            url: `${seoConfig.siteUrl}/tools/${e.slug}`,
+          })),
+        }
+      }
+    }
+  }
+
   const isComparison = post.category_slug === 'comparisons' ||
     post.category === 'Comparisons' ||
     post.category === 'Comparison' ||
@@ -250,6 +292,7 @@ export default async function BlogPostPage({
     <>
       {/* ✅ JSON-LD Schemas */}
       <JsonLd data={articleSchema} />
+      {toolListSchema && <JsonLd data={toolListSchema} />}
       {faqSchema && <JsonLd data={faqSchema} />}
 
       <div className="min-h-screen bg-gradient-to-b from-slate-950 to-slate-900 pt-1">

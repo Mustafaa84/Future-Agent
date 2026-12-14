@@ -248,6 +248,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
+// Tool pages that have a published cross-platform roundup link to it from the
+// pricing section, so a reader comparing platforms has a next step.
+const ROUNDUP_FOR_TOOL: Record<string, string> = {
+  zapier: 'best-ai-automation-tools-small-business',
+  'make-com': 'best-ai-automation-tools-small-business',
+  n8n: 'best-ai-automation-tools-small-business',
+}
+
 export default async function ToolPage({ params }: PageProps) {
   const { slug } = await params
 
@@ -904,6 +912,19 @@ export default async function ToolPage({ params }: PageProps) {
                     </div>
                   ))}
                 </div>
+
+                {ROUNDUP_FOR_TOOL[slug] && (
+                  <p className="mt-10 text-center text-sm text-slate-400">
+                    Comparing platforms rather than reading one review? See our{' '}
+                    <Link
+                      href={`/blog/${ROUNDUP_FOR_TOOL[slug]}`}
+                      className="text-cyan-400 underline decoration-cyan-400/50 hover:text-cyan-300"
+                    >
+                      the best AI automation tools for small business
+                    </Link>
+                    .
+                  </p>
+                )}
               </div>
             </section>
           )}

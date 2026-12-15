@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import EmailLink from '@/components/EmailLink'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 
@@ -256,12 +257,7 @@ export default function TermsPage() {
             <ul className="list-none text-slate-300 space-y-2">
               <li>
                 <strong>Email:</strong>{' '}
-                <a
-                  href="mailto:info@futureagent.net"
-                  className="text-cyan-400 hover:text-cyan-300"
-                >
-                  info@futureagent.net
-                </a>
+                <EmailLink className="text-cyan-400 hover:text-cyan-300" />
               </li>
               <li>
                 <strong>Contact Form:</strong>{' '}

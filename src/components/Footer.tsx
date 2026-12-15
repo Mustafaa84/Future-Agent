@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import EmailLink from '@/components/EmailLink'
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -138,12 +139,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href="mailto:info@futureagent.net"
-                  className="text-slate-400 hover:text-cyan-400 transition"
-                >
-                  Email Support
-                </a>
+                <EmailLink className="text-slate-400 hover:text-cyan-400 transition" label="Email Support" />
               </li>
             </ul>
           </div>

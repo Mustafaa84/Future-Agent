@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import EmailLink from '@/components/EmailLink'
 
 export default function ContactFormClient() {
   const [formData, setFormData] = useState({
@@ -209,12 +210,7 @@ export default function ContactFormClient() {
           <p className="text-red-400 text-sm">
             Oops! Something went wrong. Please try again or email us directly
             at{' '}
-            <a
-              href="mailto:info@futureagent.net"
-              className="text-cyan-400 hover:text-cyan-300"
-            >
-              info@futureagent.net
-            </a>
+            <EmailLink className="text-cyan-400 hover:text-cyan-300" />
           </p>
         </div>
       )}

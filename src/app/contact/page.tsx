@@ -1,5 +1,6 @@
 import ContactFormClient from '@/components/ContactFormClient'
 import { Metadata } from 'next'
+import EmailLink from '@/components/EmailLink'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 
@@ -70,12 +71,7 @@ export default function ContactPage() {
                   <h3 className="text-lg font-semibold text-white mb-1">
                     Email
                   </h3>
-                  <a
-                    href="mailto:info@futureagent.net"
-                    className="text-slate-400 hover:text-cyan-400 transition-colors"
-                  >
-                    info@futureagent.net
-                  </a>
+                  <EmailLink className="text-slate-400 hover:text-cyan-400 transition-colors" />
                 </div>
               </div>
             </div>

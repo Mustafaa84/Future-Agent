@@ -4,6 +4,7 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import { supabase } from '@/lib/supabase'
 import { getCategoryImage } from '@/lib/category-assets'
+import { categoriesWithPublishedTools } from '@/lib/category-visibility'
 
 export const metadata: Metadata = {
     title: 'About Future Agent | Navigating the Agentic Era',
@@ -24,11 +25,13 @@ const ABOUT_FAQS = [
 ]
 
 async function getCategories() {
-    const { data } = await supabase
-        .from('categories')
-        .select('*')
-        .order('name', { ascending: true })
-    return data || []
+    // Only categories that hold a published tool: the rest 404, and the pillars
+    // used to link three of them (ai-agent, marketing, writing).
+    const [{ data: categories }, { data: tools }] = await Promise.all([
+        supabase.from('categories').select('*').order('name', { ascending: true }),
+        supabase.from('ai_tools').select('category').eq('published', true),
+    ])
+    return categoriesWithPublishedTools(categories || [], tools || [])
 }
 
 export default async function AboutPage() {

@@ -353,6 +353,18 @@ export default function QuizClient({ tools, comparisons }: QuizClientProps) {
                   </div>
                 )}
 
+                {answers.goal === 'automation' && (
+                  <p className="mt-8 text-sm text-slate-400">
+                    Before you pick one: does the work pay for itself?{' '}
+                    <Link
+                      href="/blog/best-ai-automation-tools-small-business#roi-calculator"
+                      className="text-cyan-400 hover:text-cyan-300 underline underline-offset-4"
+                    >
+                      Run your numbers.
+                    </Link>
+                  </p>
+                )}
+
                 <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-800">
                   <button onClick={goBack} className="text-slate-400 hover:text-white text-sm transition flex items-center gap-1">← Change my answers</button>
                   <button onClick={reset} className="text-slate-400 hover:text-white text-sm transition underline underline-offset-4">Start over</button>

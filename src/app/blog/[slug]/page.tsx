@@ -16,6 +16,7 @@ import Image from 'next/image'
 import React from 'react'
 import JsonLd from '@/components/SEO/JsonLd'
 import ComparisonPost from '@/components/blog/ComparisonPost'
+import RoiCalculator from '@/components/blog/RoiCalculator'
 import ContentTable, { parseTables } from '@/components/blog/ContentTable'
 import Breadcrumbs from '@/components/SEO/Breadcrumbs'
 
@@ -109,10 +110,13 @@ export async function generateMetadata({
 
 export default async function BlogPostPage({
   params,
+  searchParams,
 }: {
   params: Promise<Params>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const { slug } = await params
+  const query = await searchParams
 
 
   // Fetch the current post
@@ -492,33 +496,64 @@ export default async function BlogPostPage({
                       // multi-column table is wider than the column and gets clipped by
                       // the article's overflow:hidden, so tables are parsed out and
                       // rendered by a component that stacks into labelled cards on a phone.
-                      const tables = parseTables(stripped)
-                      if (!tables.length) {
-                        return <div dangerouslySetInnerHTML={{ __html: stripped }} className={proseClass} />
-                      }
-                      const parts: React.ReactNode[] = []
-                      let cursor = 0
-                      tables.forEach((table, i) => {
-                        const at = stripped.indexOf(table.raw, cursor)
-                        if (at < 0) return
-                        const before = stripped.slice(cursor, at)
-                        if (before.trim()) {
-                          parts.push(
+                      const renderFragment = (html: string, keyPrefix: string): React.ReactNode => {
+                        const tables = parseTables(html)
+                        if (!tables.length) {
+                          return (
                             <div
-                              key={`before-${i}`}
-                              dangerouslySetInnerHTML={{ __html: before }}
+                              key={keyPrefix}
+                              dangerouslySetInnerHTML={{ __html: html }}
                               className={proseClass}
                             />
                           )
                         }
-                        parts.push(<ContentTable key={`table-${i}`} header={table.data.header} body={table.data.body} />)
-                        cursor = at + table.raw.length
-                      })
-                      const rest = stripped.slice(cursor)
-                      if (rest.trim()) {
-                        parts.push(<div key="tail" dangerouslySetInnerHTML={{ __html: rest }} className={proseClass} />)
+                        const parts: React.ReactNode[] = []
+                        let cursor = 0
+                        tables.forEach((table, i) => {
+                          const at = html.indexOf(table.raw, cursor)
+                          if (at < 0) return
+                          const before = html.slice(cursor, at)
+                          if (before.trim()) {
+                            parts.push(
+                              <div
+                                key={`${keyPrefix}-before-${i}`}
+                                dangerouslySetInnerHTML={{ __html: before }}
+                                className={proseClass}
+                              />
+                            )
+                          }
+                          parts.push(<ContentTable key={`${keyPrefix}-table-${i}`} header={table.data.header} body={table.data.body} />)
+                          cursor = at + table.raw.length
+                        })
+                        const rest = html.slice(cursor)
+                        if (rest.trim()) {
+                          parts.push(
+                            <div
+                              key={`${keyPrefix}-tail`}
+                              dangerouslySetInnerHTML={{ __html: rest }}
+                              className={proseClass}
+                            />
+                          )
+                        }
+                        return <React.Fragment key={keyPrefix}>{parts}</React.Fragment>
                       }
-                      return <>{parts}</>
+
+                      // The ROI calculator is a server component placed by a marker in
+                      // the stored HTML, so the article keeps its single H1 and the
+                      // section order the copy specifies.
+                      const MARK = '<!--roi-calculator-->'
+                      if (stripped.includes(MARK)) {
+                        const [head, tail] = stripped.split(MARK)
+                        return (
+                          <>
+                            {head.trim() ? renderFragment(head, 'head') : null}
+                            <RoiCalculator search={query} />
+                            {tail.trim() ? renderFragment(tail, 'tail') : null}
+                          </>
+                        )
+                      }
+
+                      return renderFragment(stripped, 'body')
                     })()
                   : (
                   <p className="text-slate-400 italic">Content not available yet.</p>

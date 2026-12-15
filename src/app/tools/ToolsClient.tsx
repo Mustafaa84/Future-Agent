@@ -158,6 +158,17 @@ function ToolsContent({
               ? 'Click the "+" button on any two agents below to initiate a live side-by-side battle analysis.'
               : 'Compare hand-picked autonomous AI agents and automated tools to build a workflow that actually gets work done.'}
           </p>
+          {initialSlug === 'automation' && (
+            <p className="mt-2 text-sm text-slate-500 max-w-2xl">
+              Not sure automation is worth the subscription?{' '}
+              <Link
+                href="/blog/best-ai-automation-tools-small-business#roi-calculator"
+                className="text-slate-400 underline underline-offset-4 hover:text-cyan-400 transition-colors"
+              >
+                Work it out with your own numbers.
+              </Link>
+            </p>
+          )}
         </header>
 
         {/* Filter Controls Row */}

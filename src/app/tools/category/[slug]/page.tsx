@@ -10,6 +10,8 @@ interface ToolsCategoryPageProps {
     params: Promise<{ slug: string }>
 }
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
+
 export async function generateMetadata({ params }: ToolsCategoryPageProps): Promise<Metadata> {
     const { slug } = await params
     const { data: category } = await supabase
@@ -23,6 +25,18 @@ export async function generateMetadata({ params }: ToolsCategoryPageProps): Prom
     return {
         title: category.meta_title || `Best ${category.name} AI Tools - Ranked & Reviewed | Future Agent`,
         description: category.meta_description || `Compare ${category.name} AI tools on pricing, plan limits and what each one does, from desk research against the vendor's own pages.`,
+        alternates: {
+            canonical: `${siteUrl}/tools/category/${slug}`,
+        },
+        openGraph: {
+            title: category.meta_title || `${category.name} | Future Agent`,
+            description: category.meta_description || `${category.name} on Future Agent.`,
+            url: `${siteUrl}/tools/category/${slug}`,
+            siteName: 'Future Agent',
+            images: [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: 'Tools by category' }],
+            locale: 'en_US',
+            type: 'website',
+        },
     }
 }
 

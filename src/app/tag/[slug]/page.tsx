@@ -48,6 +48,8 @@ export async function generateMetadata({
       title: `${tag.name} AI Tools`,
       description: tag.description,
       url: `${siteUrl}/tag/${slug}`,
+      siteName: 'Future Agent',
+      images: [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: `${tag.name} AI tools on Future Agent` }],
       type: 'website',
     },
   }

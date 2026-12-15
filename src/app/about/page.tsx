@@ -6,9 +6,25 @@ import { supabase } from '@/lib/supabase'
 import { getCategoryImage } from '@/lib/category-assets'
 import { categoriesWithPublishedTools } from '@/lib/category-visibility'
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
+
 export const metadata: Metadata = {
+  title: 'About Future Agent | Navigating the Agentic Era',
+  description:
+    'We help you navigate the complex world of AI agents and autonomous workflows. Discover our methodology and the 5 Power Pillars of the agentic revolution.',
+  alternates: {
+    canonical: `${siteUrl}/about`,
+  },
+  openGraph: {
     title: 'About Future Agent | Navigating the Agentic Era',
-    description: 'We help you navigate the complex world of AI agents and autonomous workflows. Discover our methodology and the 5 Power Pillars of the agentic revolution.',
+    description:
+      'We help you navigate the complex world of AI agents and autonomous workflows. Discover our methodology and the 5 Power Pillars of the agentic revolution.',
+    url: `${siteUrl}/about`,
+    siteName: 'Future Agent',
+    images: [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: 'About Future Agent' }],
+    locale: 'en_US',
+    type: 'website',
+  },
 }
 
 const ABOUT_FAQS = [

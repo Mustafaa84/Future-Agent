@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Fetch LIVE published tools
   const { data: tools } = await supabase
     .from('ai_tools')
-    .select('slug, updated_at, published_date, category')
+    .select('slug, updated_at, published_date, category, tags')
     .eq('published', true)
 
   // ✅ NEW: Fetch LIVE published blog posts (Task 1 indexes make this fast!)
@@ -41,6 +41,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'daily' as const,
       priority: 1,
+    },
+    {
+      url: `${siteUrl}/about`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
     },
     {
       url: `${siteUrl}/how-we-review`,
@@ -154,8 +160,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // /tag/[slug] resolves slugs against the static map in src/lib/tags.ts and
   // 404s for anything else, so only emit the tags that map can resolve.
+  // A tag page with no published tool is an empty grid; nine of them were in
+  // the sitemap. Only emit tags that at least one published tool carries.
+  const toolsByTag = new Set(
+    (tools ?? []).flatMap((tool) => {
+      const raw = (tool as { tags?: unknown }).tags
+      if (Array.isArray(raw)) return raw as string[]
+      if (typeof raw === 'string') {
+        try {
+          const parsed = JSON.parse(raw)
+          return Array.isArray(parsed) ? (parsed as string[]) : []
+        } catch {
+          return []
+        }
+      }
+      return []
+    })
+  )
   const tagPages = (tags ?? [])
-    .filter((tag) => Boolean(knownTags[tag.slug]))
+    .filter((tag) => Boolean(knownTags[tag.slug]) && toolsByTag.has(tag.slug))
     .map((tag) => ({
       url: `${siteUrl}/tag/${tag.slug}`,
       lastModified: new Date(),

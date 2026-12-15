@@ -64,8 +64,12 @@ async function loadSide(supabase: ReturnType<typeof createAdminClient>, tool: To
 export async function generateMetadata({ searchParams }: ComparePageProps): Promise<Metadata> {
     const { tools } = await searchParams
     const slugs = (tools || '').split(',').map((s) => s.trim()).filter(Boolean)
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
     if (slugs.length !== 2) {
-        return { title: 'Compare AI agents side by side' }
+        return {
+            title: 'Compare AI agents side by side',
+            alternates: { canonical: `${siteUrl}/compare` },
+        }
     }
     // Use the tool's real name, not the slug title-cased: "claude-ai" was
     // becoming "Claude Ai" in the tab title and search result.
@@ -75,9 +79,22 @@ export async function generateMetadata({ searchParams }: ComparePageProps): Prom
     const names = slugs.map(
         (s) => nameBySlug.get(s) || s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
     )
+    const title = `${names[0]} vs ${names[1]}: side-by-side comparison`
+    const description = `How ${names[0]} and ${names[1]} compare on pricing, strengths and weaknesses, taken from each vendor's own published plans.`
+    const canonical = `${siteUrl}/compare?tools=${slugs.join(',')}`
     return {
-        title: `${names[0]} vs ${names[1]}: side-by-side comparison`,
-        description: `How ${names[0]} and ${names[1]} compare on pricing, strengths and weaknesses, taken from each vendor's own published plans.`,
+        title,
+        description,
+        alternates: { canonical },
+        openGraph: {
+            title,
+            description,
+            url: canonical,
+            siteName: 'Future Agent',
+            images: [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: `${names[0]} vs ${names[1]}` }],
+            locale: 'en_US',
+            type: 'website',
+        },
     }
 }
 

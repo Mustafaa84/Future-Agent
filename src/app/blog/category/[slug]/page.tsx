@@ -26,6 +26,8 @@ interface BlogPost {
     tags: string[]
 }
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
+
 export async function generateMetadata({ params }: BlogCategoryPageProps): Promise<Metadata> {
     const { slug } = await params
     const { data: category } = await supabase
@@ -39,6 +41,18 @@ export async function generateMetadata({ params }: BlogCategoryPageProps): Promi
     return {
         title: category.meta_title || `${category.name} Guides & AI Insights | Future Agent`,
         description: category.meta_description || `Expert guides, reviews, and latest news about ${category.name}. Master the latest AI tools and workflows with our in-depth analysis.`,
+        alternates: {
+            canonical: `${siteUrl}/blog/category/${slug}`,
+        },
+        openGraph: {
+            title: category.meta_title || `${category.name} | Future Agent`,
+            description: category.meta_description || `${category.name} on Future Agent.`,
+            url: `${siteUrl}/blog/category/${slug}`,
+            siteName: 'Future Agent',
+            images: [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: 'Guides by category' }],
+            locale: 'en_US',
+            type: 'website',
+        },
     }
 }
 

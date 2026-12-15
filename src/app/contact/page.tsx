@@ -1,10 +1,25 @@
 import ContactFormClient from '@/components/ContactFormClient'
 import { Metadata } from 'next'
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
+
 export const metadata: Metadata = {
   title: 'Contact Us | Future Agent',
   description:
     "Get in touch with Future Agent. We're here to help you find the perfect AI tools for your needs.",
+  alternates: {
+    canonical: `${siteUrl}/contact`,
+  },
+  openGraph: {
+    title: 'Contact Us | Future Agent',
+    description:
+      "Get in touch with Future Agent. We're here to help you find the perfect AI tools for your needs.",
+    url: `${siteUrl}/contact`,
+    siteName: 'Future Agent',
+    images: [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: 'Contact Future Agent' }],
+    locale: 'en_US',
+    type: 'website',
+  },
 }
 
 export default function ContactPage() {

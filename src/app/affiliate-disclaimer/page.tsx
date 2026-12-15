@@ -1,10 +1,25 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
+
 export const metadata: Metadata = {
   title: 'Affiliate Disclaimer | Future Agent',
   description:
     "Learn about Future Agent's affiliate relationships and how we earn commissions.",
+  alternates: {
+    canonical: `${siteUrl}/affiliate-disclaimer`,
+  },
+  openGraph: {
+    title: 'Affiliate Disclaimer | Future Agent',
+    description:
+      "Learn about Future Agent's affiliate relationships and how we earn commissions.",
+    url: `${siteUrl}/affiliate-disclaimer`,
+    siteName: 'Future Agent',
+    images: [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: 'Future Agent affiliate disclaimer' }],
+    locale: 'en_US',
+    type: 'website',
+  },
 }
 
 export default function AffiliateDisclaimerPage() {
@@ -45,12 +60,6 @@ export default function AffiliateDisclaimerPage() {
               make a purchase. These links contain unique identifiers that let
               the merchant know you were referred by Future Agent.
             </p>
-            <p className="text-slate-300 mb-6">
-              Some of the buttons and links on our site, such as &quot;Try
-              ChatGPT&quot; or &quot;Get Started,&quot; are affiliate links.
-              Others are not: a link is only an affiliate link if it carries our
-              tracking identifier.
-            </p>
           </section>
 
           <section className="mb-8">
@@ -80,10 +89,11 @@ export default function AffiliateDisclaimerPage() {
               Which Links Are Affiliate Links
             </h2>
             <p className="text-slate-300 mb-6">
-              Some of the links on this site are affiliate links. If you buy or
-              sign up through one, the merchant may pay us a commission, and it
-              costs you nothing extra: you pay the price the merchant shows,
-              whether you arrived from here or went there directly.
+              Some of the buttons and links on this site, such as &quot;Try
+              ChatGPT&quot; or &quot;Get Started,&quot; are affiliate links.
+              Others are not: a link is only an affiliate link if it carries our
+              tracking identifier. If you buy or sign up through one, the
+              merchant may pay us a commission.
             </p>
             <p className="text-slate-300 mb-6">
               A commission does not change what we recommend. No tool pays for a

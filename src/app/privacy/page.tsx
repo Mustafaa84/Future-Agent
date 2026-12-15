@@ -171,6 +171,13 @@ export default function PrivacyPolicyPage() {
               <li>Track affiliate link clicks</li>
             </ul>
             <p className="text-slate-300 mb-6">
+              Google Analytics 4 sets cookies to count visits and see which
+              pages are read. Cloudflare Web Analytics counts page views without
+              cookies and without following you to other sites. Neither is used
+              to identify you personally, and we do not run advertising
+              trackers.
+            </p>
+            <p className="text-slate-300 mb-6">
               You can control cookies through your browser settings. However,
               disabling cookies may affect your ability to use certain features
               of our website.
@@ -191,12 +198,17 @@ export default function PrivacyPolicyPage() {
                 management
               </li>
               <li>
-                <strong>Hosting Provider:</strong> Website hosting and
-                infrastructure
+                <strong>Supabase:</strong> Database and account sign-in for the
+                site&apos;s own content, comments and reviews
               </li>
               <li>
-                <strong>Analytics Services:</strong> Website traffic and
-                behavior analysis (if implemented)
+                <strong>Cloudflare:</strong> Content delivery, network security
+                and Cloudflare Web Analytics, which counts page views in
+                aggregate
+              </li>
+              <li>
+                <strong>Google Analytics 4:</strong> Aggregated traffic and
+                behaviour measurement
               </li>
             </ul>
             <p className="text-slate-300 mb-6">

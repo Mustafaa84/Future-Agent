@@ -349,9 +349,6 @@ export default async function Home() {
                           </div>
                         </div>
 
-                        <div className="mt-8 pt-8 border-t border-white/10 w-full text-center">
-                          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">Processing Live Data...</span>
-                        </div>
                       </div>
                     </div>
                   </div>

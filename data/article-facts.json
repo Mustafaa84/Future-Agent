@@ -32,14 +32,15 @@
         {
           "find": "$1.20 per 1,000",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-14",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
-          "find": "$21 for 20,000 and $38 for 40,000",
+          "find": "Pro is $21 and Teams $38 at that same 10,000",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-16",
+          "volatile": true,
+          "note": "volume selector at 10,000 credits, annual billing; Pro and Teams are plans at the same volume, not a Core ladder"
         },
         {
           "find": "3,500+ integrations",
@@ -177,6 +178,13 @@
           "readOn": "2026-12-14",
           "volatile": true,
           "note": "our arithmetic from the four-workflow case"
+        },
+        {
+          "find": "Core is $1.00 per 1,000 at about 32,700 credits",
+          "source": "https://www.make.com/en/pricing",
+          "readOn": "2026-12-16",
+          "volatile": true,
+          "note": "volume selector moved to about 32,700 credits, annual billing; Core printed $32 a month"
         }
       ]
     },
@@ -1233,10 +1241,11 @@
           "volatile": true
         },
         {
-          "find": "Filter, Formatter, Delay, Looping and Sub-Zap steps do not count either",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
-          "volatile": true
+          "find": "Sub-Zap is mixed: a Call a Sub-Zap or Return From a Sub-Zap step costs a task, and so does each action step inside the sub-Zap",
+          "source": "https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier",
+          "readOn": "2026-12-16",
+          "volatile": true,
+          "note": "help page updated 10 December 2026; Sub-Zap was listed as free here and is not"
         },
         {
           "find": "Zapier lists integrations for more than 10,000 apps",

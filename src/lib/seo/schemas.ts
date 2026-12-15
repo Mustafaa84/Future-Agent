@@ -221,12 +221,24 @@ function stripTags(value: string): string {
 // Pull question/answer pairs out of a post's own FAQ section.
 // The body HTML is sanitized on save, so schema has to be derived from the
 // stored content at render time instead of being embedded as a script tag.
+//
+// Two rules keep the markup honest. The section may be headed "Questions",
+// "FAQ", "FAQs" or "Frequently Asked Questions", because that is how the posts
+// actually title it. And a pair only becomes schema when both its question and
+// its answer can be found in the text the page renders: a Q&A that sits in a
+// script, a style block or anything else that strips away never reaches a
+// reader, and markup that does not match what is visible is exactly what
+// Google's structured data policy forbids.
 export function extractFaqsFromHtml(html: string): { question: string; answer: string }[] {
   if (!html) return []
 
+  const renderedText = stripTags(
+    html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+  )
+
   const headings = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)]
   const faqHeading = headings.find((match) =>
-    /^(frequently asked questions|faqs?)$/i.test(stripTags(match[1]))
+    /^(frequently asked questions|faqs?|questions)$/i.test(stripTags(match[1]))
   )
   if (!faqHeading || faqHeading.index === undefined) return []
 
@@ -246,7 +258,13 @@ export function extractFaqsFromHtml(html: string): { question: string; answer: s
       question: stripTags(match[1]),
       answer: stripTags(match[2]),
     }))
-    .filter((faq) => faq.question.length > 3 && faq.answer.length > 20)
+    .filter(
+      (faq) =>
+        faq.question.length > 3 &&
+        faq.answer.length > 20 &&
+        renderedText.includes(faq.question) &&
+        renderedText.includes(faq.answer)
+    )
     .slice(0, 15)
 }
 

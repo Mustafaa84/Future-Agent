@@ -3,6 +3,17 @@ import { supabase } from '@/lib/supabase'
 import { tags as knownTags } from '@/lib/tags'
 import { categoriesWithPublishedPosts, categoriesWithPublishedTools } from '@/lib/category-visibility'
 
+// A page's lastmod is the later of its review date and its row update: the row
+// update can be older than the date the page was actually reviewed, which left
+// fifteen tool pages claiming March while their reviews were dated December.
+const latest = (...dates: (string | null | undefined)[]) => {
+  const times = dates
+    .filter((d): d is string => Boolean(d))
+    .map((d) => new Date(d).getTime())
+    .filter((t) => Number.isFinite(t))
+  return times.length ? new Date(Math.max(...times)) : new Date()
+}
+
 // Regenerate hourly instead of freezing the file at build time.
 export const revalidate = 3600
 
@@ -12,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Fetch LIVE published tools
   const { data: tools } = await supabase
     .from('ai_tools')
-    .select('slug, updated_at, category')
+    .select('slug, updated_at, published_date, category')
     .eq('published', true)
 
   // ✅ NEW: Fetch LIVE published blog posts (Task 1 indexes make this fast!)
@@ -90,7 +101,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Dynamic tool pages
   const toolPages = tools?.map((tool) => ({
     url: `${siteUrl}/tools/${tool.slug}`,
-    lastModified: new Date(tool.updated_at),
+    lastModified: latest(tool.published_date, tool.updated_at),
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   })) || []
@@ -98,7 +109,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ✅ NEW: Dynamic blog post pages (SEO boost!)
   const blogPages = posts?.map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.updated_at || post.published_date),
+    lastModified: latest(post.updated_at, post.published_date),
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   })) || []

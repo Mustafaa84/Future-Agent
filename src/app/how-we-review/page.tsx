@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     heading: 'What we do',
-    body: "For every tool on this site we read the vendor's own pages: pricing, documentation, plan limits and published policies. Every figure in a review traces back to the vendor page it was read from. Where the vendor dates a price change, the review carries that date, because these numbers move. Where a figure could not be sourced from the vendor's own page or its own announcement, it is not published at all: the review says the number is unverified instead. Where we have run the tool ourselves, the review says so and says what we ran.",
+    body: "For every tool on this site we read the vendor's own pages: pricing, documentation, plan limits and published policies. Every figure in a review traces back to the vendor page it was read from. Where the vendor dates a price change, the review carries that date, because these numbers move. Every published figure carries its source and the date it was read. A figure we took by eye, from a page that hides it behind a selector or a slider, is marked as read by eye with that date, and any arithmetic of ours is labelled as ours. If a figure cannot be pointed at a source, it is left out rather than published unverified. Where we have run the tool ourselves, the review says so and says what we ran.",
   },
   {
     heading: 'What we do not do',

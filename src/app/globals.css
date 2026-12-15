@@ -80,3 +80,60 @@ body {
   scrollbar-width: none;
   /* Firefox */
 }
+/* Article tables: one table in the HTML, reflowed into labelled cards below the
+   lg breakpoint with CSS. The old markup shipped the same table twice, once as
+   a table and once as cards, which doubled the weight of every table on the
+   page. Each cell carries data-label so the column name still prints. */
+@media (max-width: 1023px) {
+  .reflow-table {
+    display: block;
+    width: 100%;
+  }
+  .reflow-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .reflow-table tbody,
+  .reflow-table tr,
+  .reflow-table td {
+    display: block;
+    width: 100%;
+  }
+  .reflow-table tr {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid #1e293b;
+    border-radius: 0.75rem;
+    background-color: rgba(15, 23, 42, 0.5);
+  }
+  .reflow-table td {
+    border: 0;
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+  }
+  .reflow-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #67e8f9;
+  }
+  .reflow-table td:first-child {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+  .reflow-table td:first-child::before {
+    content: none;
+  }
+}

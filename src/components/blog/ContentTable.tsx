@@ -66,62 +66,44 @@ function parseTable(raw: string): { raw: string; data: ContentTableData } | null
 export default function ContentTable({ header, body }: ContentTableData) {
   const [first, ...rest] = header;
 
+  // One table in the DOM. Below lg, globals.css turns it into labelled cards
+  // with data-label, so the phone view no longer needs a second copy of every
+  // row and every cell.
   return (
-    <>
-      {/* Wide screens: the table, with columns that fit the container */}
-      <div className="mb-6 hidden overflow-hidden rounded-xl border border-slate-800 lg:block">
-        <table className="w-full table-fixed border-collapse bg-slate-900/40">
-          <thead className="bg-slate-800/80">
-            <tr>
-              {header.map((cell, i) => (
-                <th
-                  key={i}
-                  className={`border-b border-slate-700 p-3 text-left text-xs font-black uppercase tracking-widest text-slate-400 ${
-                    i === 0 ? 'w-[22%]' : ''
+    <div className="mb-6 overflow-hidden rounded-xl border border-slate-800">
+      <table className="reflow-table w-full table-fixed border-collapse bg-slate-900/40">
+        <thead className="bg-slate-800/80">
+          <tr>
+            {header.map((cell, i) => (
+              <th
+                key={i}
+                className={`border-b border-slate-700 p-3 text-left text-xs font-black uppercase tracking-widest text-slate-400 ${
+                  i === 0 ? 'w-[22%]' : ''
+                }`}
+              >
+                {cell}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {body.map((row, ri) => (
+            <tr key={ri} className="transition-colors hover:bg-white/[0.02]">
+              {row.map((cell, ci) => (
+                <td
+                  key={ci}
+                  data-label={ci === 0 ? undefined : rest[ci - 1] || first}
+                  className={`border-b border-slate-800/50 p-3 text-sm align-top ${
+                    ci === 0 ? 'font-semibold text-slate-200' : 'text-slate-300'
                   }`}
                 >
                   {cell}
-                </th>
+                </td>
               ))}
             </tr>
-          </thead>
-          <tbody>
-            {body.map((row, ri) => (
-              <tr key={ri} className="transition-colors hover:bg-white/[0.02]">
-                {row.map((cell, ci) => (
-                  <td
-                    key={ci}
-                    className={`border-b border-slate-800/50 p-3 text-sm align-top ${
-                      ci === 0 ? 'font-semibold text-slate-200' : 'text-slate-300'
-                    }`}
-                  >
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Phone: one card per row, each value labelled with its column */}
-      <div className="mb-6 space-y-2 lg:hidden">
-        {body.map((row, ri) => (
-          <div key={ri} className="rounded-xl border border-slate-800 bg-slate-900/50 p-3">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              {row[0]}
-            </div>
-            <dl className="mt-2 space-y-2">
-              {row.slice(1).map((cell, ci) => (
-                <div key={ci} className="rounded-lg bg-slate-950/40 p-2.5">
-                  <dt className="text-[11px] font-semibold text-cyan-300">{rest[ci] || first}</dt>
-                  <dd className="mt-0.5 text-[13px] leading-relaxed text-slate-200">{cell}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
-      </div>
-    </>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

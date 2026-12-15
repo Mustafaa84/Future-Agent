@@ -2219,6 +2219,210 @@
           "note": "task selector at 50,000, yearly toggle"
         }
       ]
+    },
+    "how-to-compare-ai-automation-tools": {
+      "reviewedOn": "2026-12-16",
+      "claims": [
+        {
+          "find": "Zapier counts a task, one per successful action.",
+          "source": "https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier",
+          "readOn": "2026-12-16",
+          "volatile": false,
+          "note": "help page updated 10 December 2026"
+        },
+        {
+          "find": "Triggers, Filter and Paths steps, testing in the editor, steps that error or never run, and the Formatter, Delay, Looping, Digest, Storage and Zapier Manager apps.",
+          "source": "https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "the Formatter, Delay, Looping, Digest, Storage and Zapier Manager apps.",
+          "source": "https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "A Call a Sub-Zap or Return From a Sub-Zap step is listed as one task each.",
+          "source": "https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier",
+          "readOn": "2026-12-16",
+          "volatile": false,
+          "note": "contradicts our live n8n-vs-zapier page, which lists Sub-Zap among the free steps; that page needs the word removed"
+        },
+        {
+          "find": "One action per Zap",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "polling every 15 minutes",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "Classic Zaps are capped at 100 steps",
+          "source": "https://help.zapier.com/hc/en-us/articles/8496181445261-Classic-Zap-limits",
+          "readOn": "2026-12-16",
+          "volatile": false,
+          "note": "help page updated 8 December 2026"
+        },
+        {
+          "find": "Classic Zaps are capped at 100 steps, and each action step at 1,000 fields.",
+          "source": "https://help.zapier.com/hc/en-us/articles/8496181445261-Classic-Zap-limits",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "When a Classic Zap reaches the task limit, Zapier stores the trigger data rather than losing it, and you can replay the held runs once you have tasks again.",
+          "source": "https://help.zapier.com/hc/en-us/articles/8496181445261-Classic-Zap-limits",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "It emails you as you approach the limit and again at 100%.",
+          "source": "https://help.zapier.com/hc/en-us/articles/8496181445261-Classic-Zap-limits",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "Pay-per-task billing, which is on by default for accounts created after January 2024, keeps Zaps running past the plan up to three times the plan",
+          "source": "https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier",
+          "readOn": "2026-12-16",
+          "volatile": false,
+          "note": "help page updated 11 December 2026"
+        },
+        {
+          "find": "Pay-per-task billing, which is on by default for accounts created after January 2024, keeps Zaps running past the plan up to three times the plan",
+          "source": "https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "Zapier documents import and export of Classic Zaps for Team and Enterprise accounts, and marks Free and Professional as not included on that page.",
+          "source": "https://help.zapier.com/hc/en-us/articles/8496308481933-Import-and-export-Classic-Zaps-in-your-Team-or-Enterprise-account",
+          "readOn": "2026-12-16",
+          "volatile": false,
+          "note": "help page updated 8 December 2026"
+        },
+        {
+          "find": "Make counts a credit, one per module that runs.",
+          "source": "https://help.make.com/how-features-use-credits",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "Routers, filters, error handler modules (Rollback, Break, Resume, Commit, Ignore) and Make Functions.",
+          "source": "https://help.make.com/how-features-use-credits",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "The Make Code app uses 2 credits per second of execution",
+          "source": "https://help.make.com/how-features-use-credits",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "Make Free Scenarios run no more often than every 15 minutes.",
+          "source": "https://www.make.com/pricing",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "Unlimited active scenarios start at Core.",
+          "source": "https://www.make.com/pricing",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "On Free, Core, Pro and Teams, going past the limit means buying extra credits at 25% more than the plan rate, which expire at the end of the billing cycle, or at each monthly reset on Core billed annually.",
+          "source": "https://help.make.com/extra-credits",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "On Free, Core, Pro and Teams, going past the limit means buying extra credits at 25% more than the plan rate, which expire at the end of the billing cycle, or at each monthly reset on Core billed annually.",
+          "source": "https://help.make.com/extra-credits",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "Overage protection, which keeps scenarios running once the credit limit is reached, is listed as an Enterprise feature.",
+          "source": "https://www.make.com/pricing",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "Make exports a scenario as a blueprint, a .json file carrying the modules, their settings and the mapped values.",
+          "source": "https://help.make.com/blueprints",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "n8n counts an execution, one per whole workflow run however many steps it contains.",
+          "source": "https://docs.n8n.io/workflows/executions/",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "runs you start by hand while building do not count",
+          "source": "https://docs.n8n.io/workflows/executions/",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "A scheduled run every time it fires, even with nothing to do, and a webhook request every time, even with an empty body.",
+          "source": "https://docs.n8n.io/workflows/executions/",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "5 concurrent executions, and a single execution is capped at 5 minutes.",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "Pro raises the cap to 40 minutes.",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "2.5 GB of saved-execution storage and 7 days of log retention.",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "n8n Cloud lists capped overage fees",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "n8n stores workflows as JSON and exports them from the editor.",
+          "source": "https://docs.n8n.io/build/manage-workflows/export-and-import",
+          "readOn": "2026-12-16",
+          "volatile": false
+        },
+        {
+          "find": "A three-action job that runs 500 times a month is 1,500 tasks on Zapier and 2,000 credits on Make, because Make charges for the trigger.",
+          "source": "https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier",
+          "readOn": "2026-12-16",
+          "volatile": false,
+          "note": "our arithmetic: 3x500, 4x500 including the trigger, 1x500"
+        },
+        {
+          "find": "The same schedule is 8,640 executions in a 30-day month on n8n Cloud, and 8,640 credits on a paid Make plan",
+          "source": "https://docs.n8n.io/workflows/executions/",
+          "readOn": "2026-12-16",
+          "volatile": false,
+          "note": "our arithmetic: 12 fires an hour x 24 x 30"
+        }
+      ]
     }
   }
 }

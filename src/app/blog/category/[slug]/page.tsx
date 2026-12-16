@@ -38,9 +38,13 @@ export async function generateMetadata({ params }: BlogCategoryPageProps): Promi
 
     if (!category) return { title: 'Blog Category' }
 
+    // The tools category and the blog category share a row in `categories`, so
+    // using its meta_title and meta_description made the two pages compete for
+    // the same query with the same words. The blog side says what it is: the
+    // articles, not the tool grid.
     return {
-        title: category.meta_title || `${category.name} Guides & AI Insights | Future Agent`,
-        description: category.meta_description || `Expert guides, reviews, and latest news about ${category.name}. Master the latest AI tools and workflows with our in-depth analysis.`,
+        title: `${category.name} articles and guides | Future Agent Blog`,
+        description: `Every ${category.name} article on Future Agent: reviews, comparisons and how-tos, with the figures read from each vendor's own pages and dated on the page.`,
         alternates: {
             canonical: `${siteUrl}/blog/category/${slug}`,
         },

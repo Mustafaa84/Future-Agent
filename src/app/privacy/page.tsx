@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-slate-400 mb-8">
-            Last updated: December 14, 2025
+            Last updated: December 15, 2026
           </p>
 
           <div className="bg-slate-900/50 border border-slate-800 rounded-lg p-6 mb-8">

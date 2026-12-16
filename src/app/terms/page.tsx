@@ -47,7 +47,7 @@ export default function TermsPage() {
           <h1 className="text-4xl font-bold text-white mb-4">
             Terms of Service
           </h1>
-          <p className="text-slate-400 mb-8">Last updated: December 14, 2025</p>
+          <p className="text-slate-400 mb-8">Last updated: March 24, 2026</p>
 
           <div className="bg-slate-900/50 border border-slate-800 rounded-lg p-6 mb-8">
             <p className="text-slate-300 leading-relaxed">

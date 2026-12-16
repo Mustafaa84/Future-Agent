@@ -79,6 +79,13 @@ export default async function TagPage({
 
   const filteredTools = ((toolsData ?? []) as Tool[]).filter(tool => toolTagSlugs(tool.tags).includes(slug))
 
+  // A tag with no published tool behind it is not a page: nine of them served a
+  // 200 saying "No tools found", which a crawler indexes as thin content. They
+  // 404 like an unknown tag, and come back the moment a tool carries the tag.
+  if (filteredTools.length === 0) {
+    notFound()
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 to-slate-900">
       {/* Hero Section */}

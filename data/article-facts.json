@@ -776,59 +776,59 @@
         {
           "find": "Professional, $39 a month",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "1,500 task tier, yearly toggle"
         },
         {
           "find": "Professional, $129 a month",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "10,000 task tier, yearly toggle"
         },
         {
           "find": "Professional at 50,000 tasks, $289 a month",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "50,000 task tier, yearly toggle"
         },
         {
           "find": "Core at 10,000 credits, $12 a month",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "credit selector at 10,000, annual billing (25% saving badge)"
         },
         {
           "find": "Core at about 19,800 credits, $21 a month",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Core at about 79,000 credits, $71 a month",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "A task is used each time Zapier successfully completes an action",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Triggers do not count, and neither does checking for new data",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Filter, Formatter, Delay, Looping and Sub-Zap steps do not count either",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
@@ -846,13 +846,13 @@
         {
           "find": "Routers and error handler modules use no credits",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "15-minute minimum interval between runs and 1,000 credits a month",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
@@ -865,105 +865,105 @@
         {
           "find": "Zapier lists integrations for more than 10,000 apps",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Make lists 3,500+",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Premium apps are included on every paid Zapier plan",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Professional every 2 minutes and Team every minute",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "The Free plan gives 100 tasks a month",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Core and above can run scenarios on a schedule down to the minute",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "unlimited active scenarios",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "scenarios stop until you add more, but incoming webhooks are queued",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "bundles of 1,000 or 10,000",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "auto-purchase of 10,000 credits on Core, Pro and Teams",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "$19.99 a month billed yearly for 750 tasks to $489 for 100,000 tasks",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Team starts at $69 billed yearly for 2,000 tasks",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Zapier Professional at $19.99 a month billed yearly, for 750 tasks",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Make Core. At 10,000 credits it is $12 a month on annual billing",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "about four times",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "our arithmetic: $289 divided by $71 is 4.07, about four times"
         },
         {
           "find": "by about 3 to 6 times",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "our arithmetic: $39/$12 = 3.3, $129/$21 = 6.1, $289/$72 = 4.0"
         },
         {
           "find": "prints Core at $12 a month for 10,000 credits, $21 for about 19,800, $38 for about 39,600, $71 for about 79,000, $128 for about 148,500 and $234 for about 296,000",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "credit selector, annual billing: 10,000/$12, 19,780/$21, 39,598/$38, 79,066/$71, 148,527/$128, 296,446/$234"
         },
@@ -1167,77 +1167,77 @@
         {
           "find": "Professional, $39 a month",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "1,500 task tier, yearly toggle"
         },
         {
           "find": "Professional, $129 a month",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "10,000 task tier, yearly toggle"
         },
         {
           "find": "Professional at 50,000 tasks, $289 a month",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "50,000 task tier, yearly toggle"
         },
         {
           "find": "Starter, $20 a month",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Pro, $50 a month",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Starter covers 2,500 executions, Pro covers 10,000 and Business covers 40,000",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "page prints 2.5k, 10k and 40k"
         },
         {
           "find": "Business is self-hosted only",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "unlimited users, unlimited workflows and every integration",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Zapier Professional at $19.99 a month billed yearly, for 750 tasks",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "$19.99 a month billed yearly",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "A task is used each time Zapier successfully completes an action",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Triggers do not count, and neither does checking for new data",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
@@ -1250,7 +1250,7 @@
         {
           "find": "Zapier lists integrations for more than 10,000 apps",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
@@ -1262,25 +1262,25 @@
         {
           "find": "Premium apps are included on every paid Zapier plan",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "100 tasks a month and checks for new data every 15 minutes",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Professional checks every 2 minutes and Team every minute",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "An execution is one run of the entire workflow",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
@@ -1310,19 +1310,19 @@
         {
           "find": "Starter allows 5 concurrent executions, Pro up to 50, and Enterprise 200+",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "SSO, LDAP, version control with Git and multiple environments start at Business",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "Self-hosting the free Community Edition",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
@@ -1335,7 +1335,7 @@
         {
           "find": "$20, $50 and $800 a month billed annually",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "read in the browser after the page settled; first paint printed 20€, 50€, 667€"
         },
@@ -1348,19 +1348,19 @@
         {
           "find": "Zapier Professional at $19.99 a month billed yearly",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "pay-per-task billing can keep your workflows running at a higher per-task rate",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
           "find": "2,500 executions",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true
         },
         {
@@ -1373,28 +1373,28 @@
         {
           "find": "about six times",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "our arithmetic: $289 divided by $50 is 5.8"
         },
         {
           "find": "2,000 tasks $49",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "slider tier: the price is behind the task slider on zapier.com/pricing rather than on the rendered page, so no token on the page can decide it; read by eye on 11 December 2026"
         },
         {
           "find": "100,000 tasks $489",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "slider tier: the price is behind the task slider on zapier.com/pricing rather than on the rendered page, so no token on the page can decide it; read by eye on 11 December 2026"
         },
         {
           "find": "the 750-task tier is $29.99",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-11",
+          "readOn": "2026-12-16",
           "volatile": true,
           "note": "the monthly-billing toggle on zapier.com/pricing, read by eye on 11 December 2026"
         },

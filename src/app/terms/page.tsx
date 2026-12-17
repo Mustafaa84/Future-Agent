@@ -155,11 +155,20 @@ export default function TermsPage() {
             <ul className="list-disc list-inside text-slate-300 space-y-2 mb-6">
               <li>The Website will be uninterrupted, secure, or error-free</li>
               <li>
-                The information provided is accurate, complete, or up-to-date
+                The information provided is accurate, complete, or up-to-date.
+                Providers change prices, plans, and limits without telling us,
+                so check the provider&apos;s own page before you buy
               </li>
               <li>Any errors or defects will be corrected</li>
               <li>The Website is free of viruses or harmful components</li>
             </ul>
+            <p className="text-slate-300 mb-6">
+              What we do hold ourselves to: every price, plan limit, and figure
+              we quote names the provider page it came from and the date we read
+              it, and when we find a mistake we correct it and move the date
+              forward. That is a record of our sourcing, not a promise that a
+              provider has not changed its pricing since we looked.
+            </p>
             <p className="text-slate-300 mb-6">
               You use the Website at your own risk.
             </p>

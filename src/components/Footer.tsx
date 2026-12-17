@@ -3,7 +3,9 @@
 import Link from 'next/link'
 import EmailLink from '@/components/EmailLink'
 
-export default function Footer() {
+export type NavCategory = { name: string; slug: string }
+
+export default function Footer({ categories = [] }: { categories?: NavCategory[] }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -12,7 +14,7 @@ export default function Footer() {
     <footer className="bg-slate-950 border-t border-slate-900">
       {/* Mobile-optimized Main Footer Content */}
       <div className="mx-auto max-w-7xl px-4 py-10">
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
+        <div className="grid grid-cols-2 gap-6 md:grid-cols-5 md:gap-8">
           <div className="col-span-2 mb-4 flex flex-col items-center border-b border-slate-900 pb-8 text-center md:col-span-1 md:mb-0 md:items-start md:border-0 md:pb-0 md:text-left">
             <Link href="/" className="flex items-center gap-3 group mb-4 w-fit">
               <svg
@@ -143,6 +145,22 @@ export default function Footer() {
               </li>
             </ul>
           </div>
+
+          {/* Categories - the five pillars, from the same rule as the directory */}
+          {categories.length > 0 && (
+            <div>
+              <h3 className="text-sm font-bold text-white mb-4">Categories</h3>
+              <ul className="space-y-2.5 text-sm">
+                {categories.map((category) => (
+                  <li key={category.slug}>
+                    <Link href={`/tools/category/${category.slug}`} className="text-slate-400 hover:text-cyan-400 transition">
+                      {category.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Legal */}
           <div>

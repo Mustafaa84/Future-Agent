@@ -10,7 +10,7 @@ so `src/lib/category-assets.ts` maps the slug to the local file.
 | `workflows.png` | Automation Agents (`automation`) | dark server room, glowing gears and glass conduits, teal |
 | `coding.png` | Code Agents (`coding`) | stacked blocks and code panels, blue/violet |
 | `intelligence.png` | Research Agents (`research`) | neural mesh in a dark room, blue |
-| `marketing.png` | Marketing Agents (`marketing`) | matching series |
+| `marketing.png` | AI Agent (`ai-agent`); also mapped to the hidden `marketing` category | matching series |
 | `content.png` | Writing Agents (`writing`) | matching series |
 
 **Provenance, stated honestly:** these five files entered the repository in
@@ -23,6 +23,11 @@ Two ways to close that: confirm the source and add it to the table above, or
 replace the set with art generated for the site, which can then be recorded as
 such. Until one of those happens, the honest statement is "original artwork
 supplied with the site; licence not recorded in the repository".
+
+The `ai-agent` slug had no entry in `src/lib/category-assets.ts`, so it fell
+through to `/categories/default.png`, which does not exist. It maps to
+`marketing.png`, the fifth file in the series, and the filename is unchanged
+because renaming it would touch the mapping the hidden marketing category uses.
 
 The automation category used to point `image_url` at
 `winfomi.com/services/ai agent services/...webp`, a third-party file that 404s

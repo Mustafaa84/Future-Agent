@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-export default function Header() {
+export type NavCategory = { name: string; slug: string }
+
+export default function Header({ categories = [] }: { categories?: NavCategory[] }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const pathname = usePathname()
 
@@ -95,9 +97,33 @@ export default function Header() {
             <Link href="/" className="text-sm text-slate-300 hover:text-cyan-400 transition font-medium">
               Home
             </Link>
-            <Link href="/tools" className="text-sm text-slate-300 hover:text-cyan-400 transition font-medium">
-              Directory
-            </Link>
+            <div className="relative group">
+              <Link
+                href="/tools"
+                className="flex items-center gap-1 text-sm text-slate-300 hover:text-cyan-400 transition font-medium"
+                aria-haspopup="true"
+              >
+                Directory
+                <svg className="h-3 w-3 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+                </svg>
+              </Link>
+              {categories.length > 0 && (
+                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="w-56 rounded-xl border border-slate-800 bg-slate-950/98 p-2 shadow-2xl shadow-black/40">
+                    {categories.map((category) => (
+                      <Link
+                        key={category.slug}
+                        href={`/tools/category/${category.slug}`}
+                        className="block rounded-lg px-3 py-2 text-sm text-slate-300 transition hover:bg-slate-900 hover:text-cyan-400"
+                      >
+                        {category.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
             <Link href="/quiz" className="text-sm text-slate-300 hover:text-cyan-400 transition font-medium">
               Tool Finder
             </Link>
@@ -157,6 +183,16 @@ export default function Header() {
               >
                 Directory
               </Link>
+              {categories.map((category) => (
+                <Link
+                  key={category.slug}
+                  href={`/tools/category/${category.slug}`}
+                  className="flex min-h-[52px] touch-manipulation items-center pl-4 text-[15px] font-normal text-slate-400 transition hover:text-cyan-400 active:bg-slate-900/70"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {category.name}
+                </Link>
+              ))}
               <Link
                 href="/quiz"
                 className="flex min-h-[52px] touch-manipulation items-center text-base font-medium text-slate-300 transition hover:text-cyan-400 active:bg-slate-900/70"

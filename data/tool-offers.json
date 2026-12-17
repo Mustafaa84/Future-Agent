@@ -66,6 +66,11 @@
       "text": "No free plan for new builders since November 2026: Core is $20/month, or $18 billed annually.",
       "source": "https://replit.com/pricing",
       "checkedOn": "2026-12-17"
+    },
+    "autogpt": {
+      "text": "Pro is $50/month with a 7-day free trial; workflow runs are charged to a credit wallet on top.",
+      "source": "https://agpt.co/pricing",
+      "checkedOn": "2026-12-17"
     }
   }
 }

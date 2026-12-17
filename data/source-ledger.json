@@ -13872,6 +13872,210 @@
       "status": "verified",
       "checkMode": "tokens",
       "volatile": true
+    },
+    {
+      "id": "price:autogpt:e349d769",
+      "kind": "price",
+      "claim": "AutoGPT Pro: $50/month, 7-day free trial",
+      "relatedTools": [
+        "autogpt"
+      ],
+      "source": {
+        "url": "https://agpt.co/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page, read 2026-12-17"
+      },
+      "expect": {
+        "contains": [
+          "$50"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "e349d769-3c91-461d-88d9-c165723d2eb4",
+          "field": "price_label",
+          "page": "/tools/autogpt"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true
+    },
+    {
+      "id": "price:autogpt:d03ad1ee",
+      "kind": "price",
+      "claim": "AutoGPT Max: $320/month",
+      "relatedTools": [
+        "autogpt"
+      ],
+      "source": {
+        "url": "https://agpt.co/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page, read 2026-12-17"
+      },
+      "expect": {
+        "contains": [
+          "$320"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "d03ad1ee-30f9-4fb0-8a85-e4f8b6f51f77",
+          "field": "price_label",
+          "page": "/tools/autogpt"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true
+    },
+    {
+      "id": "price:autogpt:05573dcd",
+      "kind": "price",
+      "claim": "AutoGPT Self-host (open source): Free, open source, you bring the keys",
+      "relatedTools": [
+        "autogpt"
+      ],
+      "source": {
+        "url": "https://agpt.co/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page, read 2026-12-17"
+      },
+      "expect": {
+        "contains": [
+          "open source"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "05573dcd-8eb0-4345-b3c2-263cd5f5152c",
+          "field": "price_label",
+          "page": "/tools/autogpt"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true
+    },
+    {
+      "id": "faq:autogpt:runs",
+      "kind": "price",
+      "claim": "Workflow runs are pay-as-you-go from a credit wallet on every plan, with a per-Expert spending cap.",
+      "relatedTools": [
+        "autogpt"
+      ],
+      "source": {
+        "url": "https://agpt.co/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page, read 2026-12-17"
+      },
+      "expect": {
+        "contains": [
+          "credit wallet",
+          "spending cap"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_faqs",
+          "id": "e16a69d9-f367-4bbb-ae98-510e8490f4af",
+          "field": "answer",
+          "page": "/tools/autogpt"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true
+    },
+    {
+      "id": "faq:autogpt:selfhost",
+      "kind": "price",
+      "claim": "Self-host is open source with your own keys; hosted billing, managed credentials, hosted email and marketplace publishing are cloud-only.",
+      "relatedTools": [
+        "autogpt"
+      ],
+      "source": {
+        "url": "https://agpt.co/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page, read 2026-12-17"
+      },
+      "expect": {
+        "contains": [
+          "bring your own API keys"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_faqs",
+          "id": "8dc66218-8eb8-46f4-9bee-2ba43f4038d5",
+          "field": "answer",
+          "page": "/tools/autogpt"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true
+    },
+    {
+      "id": "faq:autogpt:team",
+      "kind": "price",
+      "claim": "Team is listed as coming soon with multi-user workspaces, admin controls, centralized billing and approvals.",
+      "relatedTools": [
+        "autogpt"
+      ],
+      "source": {
+        "url": "https://agpt.co/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page, read 2026-12-17"
+      },
+      "expect": {
+        "contains": [
+          "Coming soon"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_faqs",
+          "id": "aa39b806-beff-4519-bbd1-061b38a4f980",
+          "field": "answer",
+          "page": "/tools/autogpt"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true
+    },
+    {
+      "id": "faq:autogpt:pro",
+      "kind": "price",
+      "claim": "Pro is $50/month with a 7-day free trial that requires a card, and covers Otto and Expert chat.",
+      "relatedTools": [
+        "autogpt"
+      ],
+      "source": {
+        "url": "https://agpt.co/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page, read 2026-12-17"
+      },
+      "expect": {
+        "contains": [
+          "7-day free trial"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_faqs",
+          "id": "e0330aee-1fbb-4bcf-9eaa-97be366c02be",
+          "field": "answer",
+          "page": "/tools/autogpt"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true
     }
   ]
 }

@@ -13663,6 +13663,215 @@
       "checkMode": "judgement",
       "volatile": true,
       "note": "the docs page prints \"$19 USD per granted seat per month\" and \"$39 USD per granted seat per month\"; the rendered features page prints the same figures on its Businesses tab; read in the browser on 14 December 2026"
+    },
+    {
+      "id": "price:replit:52416d75",
+      "kind": "price",
+      "claim": "Replit Core: $20/month, or $18/month billed annually",
+      "relatedTools": [
+        "replit"
+      ],
+      "source": {
+        "url": "https://replit.com/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page, read in a browser session on 2026-12-17"
+      },
+      "expect": {
+        "contains": [
+          "$20",
+          "$18"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "52416d75-b671-42e3-bd2f-c9e800a91dcd",
+          "field": "price_label",
+          "page": "/tools/replit"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true,
+      "note": "read on the yearly toggle, which shows the monthly price beside the annual one"
+    },
+    {
+      "id": "price:replit:4c15d49e",
+      "kind": "price",
+      "claim": "Replit Pro: $100/month, or $90/month billed annually",
+      "relatedTools": [
+        "replit"
+      ],
+      "source": {
+        "url": "https://replit.com/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page, read in a browser session on 2026-12-17"
+      },
+      "expect": {
+        "contains": [
+          "$100",
+          "$90"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "4c15d49e-5657-4fd4-897d-0c27d0bb9df0",
+          "field": "price_label",
+          "page": "/tools/replit"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true,
+      "note": "read on the yearly toggle, which shows the monthly price beside the annual one"
+    },
+    {
+      "id": "price:replit:2fbe7dc1",
+      "kind": "price",
+      "claim": "Replit Enterprise: Custom pricing",
+      "relatedTools": [
+        "replit"
+      ],
+      "source": {
+        "url": "https://replit.com/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page, read in a browser session on 2026-12-17"
+      },
+      "expect": {
+        "contains": []
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "2fbe7dc1-2ef7-4558-9f53-43da1c4b4acf",
+          "field": "price_label",
+          "page": "/tools/replit"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "judgement",
+      "volatile": true,
+      "note": "read on the yearly toggle, which shows the monthly price beside the annual one"
+    },
+    {
+      "id": "faq:replit:free-plan",
+      "kind": "price",
+      "claim": "Replit has no free plan for new builders since November 2026; Core at $20 is the entry point.",
+      "relatedTools": [
+        "replit"
+      ],
+      "source": {
+        "url": "https://docs.replit.com/billing/plans",
+        "readOn": "2026-12-17",
+        "method": "vendor docs page"
+      },
+      "expect": {
+        "contains": [
+          "November 2026",
+          "Starter plan is no longer available"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_faqs",
+          "id": "bea4837a-6002-4414-b451-24a6708a03dd",
+          "field": "answer",
+          "page": "/tools/replit"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true,
+      "note": "the docs page states the closure date; the pricing page shows Core as the cheapest listed plan"
+    },
+    {
+      "id": "faq:replit:free-mode",
+      "kind": "price",
+      "claim": "Free Mode allowance resets every five hours with weekly limits on Core and Pro.",
+      "relatedTools": [
+        "replit"
+      ],
+      "source": {
+        "url": "https://docs.replit.com/replitai/agent",
+        "readOn": "2026-12-17",
+        "method": "vendor docs page"
+      },
+      "expect": {
+        "contains": [
+          "every five hours",
+          "weekly limits"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_faqs",
+          "id": "c41ab675-44bb-437b-b84d-61f448f44025",
+          "field": "answer",
+          "page": "/tools/replit"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true
+    },
+    {
+      "id": "faq:replit:no-code",
+      "kind": "price",
+      "claim": "Replit writes code, sets up infrastructure and fixes what fails; the vendor notes the agent is probabilistic.",
+      "relatedTools": [
+        "replit"
+      ],
+      "source": {
+        "url": "https://docs.replit.com/replitai/agent",
+        "readOn": "2026-12-17",
+        "method": "vendor docs page"
+      },
+      "expect": {
+        "contains": [
+          "sets up infrastructure"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_faqs",
+          "id": "d8319993-099a-40f2-9d16-7588cd77bf5d",
+          "field": "answer",
+          "page": "/tools/replit"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true
+    },
+    {
+      "id": "faq:replit:deploy",
+      "kind": "price",
+      "claim": "Artifacts in a project publish together; Pro adds database rollback up to 28 days.",
+      "relatedTools": [
+        "replit"
+      ],
+      "source": {
+        "url": "https://replit.com/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page, read in a browser session on 2026-12-17"
+      },
+      "expect": {
+        "contains": [
+          "28 days"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_faqs",
+          "id": "abd96d8d-9b89-449a-bb05-428ec74266e6",
+          "field": "answer",
+          "page": "/tools/replit"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "volatile": true
     }
   ]
 }

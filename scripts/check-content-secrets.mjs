@@ -53,6 +53,11 @@ const PUBLIC_TABLES = [
   { table: 'tags', filter: '', label: (r) => `tag/${r.slug || r.name}` },
   { table: 'tool_comments', filter: 'approved=eq.true', label: (r) => `tool-comment/${r.id}` },
   { table: 'blog_comments', filter: 'approved=eq.true', label: (r) => `blog-comment/${r.id}` },
+  // The older visitor-comment table, from before blog_comments. Nothing in the
+  // app reads it today, but "nothing reads it" is a claim that can stop being
+  // true without anyone touching this file, so it is scanned rather than
+  // assumed dead. It has no approved column: every row is treated as public.
+  { table: 'comments', filter: '', label: (r) => `comment/${r.id}` },
   // Rendered as the buttons under a tool's offer. A tracking URL is fine; a
   // webhook or a key pasted into one would be public the same way.
   { table: 'affiliate_links', filter: '', label: (r) => `affiliate-link/${r.id}` },

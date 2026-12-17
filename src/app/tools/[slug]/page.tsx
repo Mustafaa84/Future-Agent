@@ -556,9 +556,38 @@ export default async function ToolPage({ params }: PageProps) {
               ? 'Yes — available'
               : freeLabel
           const glanceItems = [
-            { icon: '💰', label: 'Starting Price', value: startingPrice || 'Free' },
-            { icon: '🆓', label: 'Free Tier', value: freeTierValue },
-            { icon: '📂', label: 'Category', value: tool.category || '—' },
+            {
+              // Outline glyphs, not emoji: the stock emoji rendered near-black on the dark
+              // card, so the tile looked like it had a smudge on it rather than an icon.
+              icon: (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-slate-400" aria-hidden="true">
+                  <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 3 12V4a1 1 0 0 1 1-1h8a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.6Z" />
+                  <circle cx="7.5" cy="7.5" r="1.3" />
+                </svg>
+              ),
+              label: 'Starting Price',
+              value: startingPrice || 'Free',
+            },
+            {
+              icon: (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-slate-400" aria-hidden="true">
+                  <path d="M20 12v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8" />
+                  <path d="M2 7h20v5H2zM12 21V7" />
+                  <path d="M12 7S10.5 3 8 3a2.5 2.5 0 0 0 0 5h4Zm0 0s1.5-4 4-4a2.5 2.5 0 0 1 0 5h-4Z" />
+                </svg>
+              ),
+              label: 'Free Tier',
+              value: freeTierValue,
+            },
+            {
+              icon: (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-slate-400" aria-hidden="true">
+                  <path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h4.2a2 2 0 0 1 1.4.6l.9.9h6.5A1.5 1.5 0 0 1 20 9v8.5A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5Z" />
+                </svg>
+              ),
+              label: 'Category',
+              value: tool.category || '—',
+            },
             {
               // Plain calendar outline, no numeral: the stock calendar emoji prints "17" on its face,
               // which read as a day of the month next to a month-year value.

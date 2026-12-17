@@ -20,7 +20,26 @@ export async function generateMetadata({ params }: ToolsCategoryPageProps): Prom
         .eq('slug', slug)
         .single()
 
-    if (!category) return { title: 'Category Not Found' }
+    if (!category) {
+        return { title: 'Category Not Found | Future Agent', robots: { index: false, follow: false } }
+    }
+
+    // Same rule as the page body: a category with no published tool 404s. The
+    // metadata used to name the category anyway, so a crawler was told a page
+    // exists that a reader gets a 404 for.
+    const { data: published } = await supabase
+        .from('ai_tools')
+        .select('category')
+        .eq('published', true)
+
+    const holdsATool = (published ?? []).some((row) => {
+        const value = (row.category || '').trim()
+        return value === category.name || value === slug
+    })
+
+    if (!holdsATool) {
+        return { title: 'Category Not Found | Future Agent', robots: { index: false, follow: false } }
+    }
 
     return {
         title: category.meta_title || `Best ${category.name} AI Tools - Ranked & Reviewed | Future Agent`,

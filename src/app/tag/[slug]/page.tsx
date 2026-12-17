@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import ToolAvatar from '@/components/ToolAvatar'
@@ -22,17 +23,40 @@ interface TagMetadataParams {
   params: Promise<{ slug: string }>
 }
 
+// Metadata and the page must agree on what exists. They used to disagree: the
+// page 404s a tag with no published tool behind it, while the metadata still
+// served "<Tag> AI Tools | Future Agent", so a crawler was told a page exists
+// that a reader gets a 404 for. One cached loader answers both.
+const loadTag = cache(async (slug: string) => {
+  const tag = (await getTagFromDb(slug)) ?? getTagBySlug(slug)
+  if (!tag) return { tag: null, tools: [] as Tool[] }
+
+  const { data, error } = await supabase
+    .from('ai_tools')
+    .select('id, name, slug, tagline, rating, logo, description, category, tags')
+    .eq('published', true)
+    .order('published_date', { ascending: false })
+    .order('name', { ascending: true })
+
+  if (error) {
+    throw new Error(`Could not load tools for tag ${slug}: ${error.message}`)
+  }
+
+  const tools = ((data ?? []) as Tool[]).filter(tool => toolTagSlugs(tool.tags).includes(slug))
+  return { tag, tools }
+})
+
 // Generate metadata for SEO
 export async function generateMetadata({
   params,
 }: TagMetadataParams): Promise<Metadata> {
   const { slug } = await params
-  // Database first: any tag a tool carries has a page.
-  const tag = (await getTagFromDb(slug)) ?? getTagBySlug(slug)
+  const { tag, tools } = await loadTag(slug)
 
-  if (!tag) {
+  if (!tag || tools.length === 0) {
     return {
-      title: 'Tag Not Found',
+      title: 'Tag Not Found | Future Agent',
+      robots: { index: false, follow: false },
     }
   }
 
@@ -59,25 +83,11 @@ export default async function TagPage({
   params,
 }: TagMetadataParams) {
   const { slug } = await params
-  const tag = (await getTagFromDb(slug)) ?? getTagBySlug(slug)
+  const { tag, tools: filteredTools } = await loadTag(slug)
 
   if (!tag) {
     notFound()
   }
-
-  // Fetch the published directory and match normalized tags in application code.
-  const { data: toolsData, error } = await supabase
-    .from('ai_tools')
-    .select('id, name, slug, tagline, rating, logo, description, category, tags')
-    .eq('published', true)
-    .order('published_date', { ascending: false })
-    .order('name', { ascending: true })
-
-  if (error) {
-    throw new Error(`Could not load tools for tag ${slug}: ${error.message}`)
-  }
-
-  const filteredTools = ((toolsData ?? []) as Tool[]).filter(tool => toolTagSlugs(tool.tags).includes(slug))
 
   // A tag with no published tool behind it is not a page: nine of them served a
   // 200 saying "No tools found", which a crawler indexes as thin content. They

@@ -8,7 +8,8 @@
 # failure in the report.
 #
 # Env needed: NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and
-# NODE_OPTIONS="--require /tmp/dnsshim.js" for the database guards.
+# NODE_OPTIONS="--require /tmp/dnsshim.js" for the database guards. The runner
+# refuses to start without the two credentials rather than let a skip pass.
 #
 # check-source-ledger ignores its page cache once a page is 12 hours old, so a
 # first run after a quiet spell renders about forty vendor pages and can take
@@ -19,6 +20,16 @@
 # scripts/seed-page-cache.sh <url> <text-file>.
 set -u
 cd "$(dirname "$0")/.." || exit 1
+
+# Six of these guards skip themselves when the database credentials are absent,
+# and with --allow-skip a skip exits 0 - a clean-looking pass that checked
+# nothing. In a build that is honest, because Vercel has no database; here the
+# verdict is the point, so stop before running anything and say so.
+if [ -z "${NEXT_PUBLIC_SUPABASE_URL:-}" ] || [ -z "${SUPABASE_SERVICE_ROLE_KEY:-}" ]; then
+  echo "guards: NOT READ - NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set."
+  echo "  Most guards would skip and report PASS, so no verdict was taken. Nothing was checked."
+  exit 2
+fi
 
 fail=0
 passed=0
@@ -58,6 +69,7 @@ run() {
 }
 
 run check-routes       node scripts/check-routes.mjs --allow-skip
+run check-content-secrets node scripts/check-content-secrets.mjs
 run check-data         node scripts/check-data.mjs --allow-skip
 run check-tool-tables  node scripts/check-tool-tables.mjs --allow-skip
 run check-article-facts node scripts/check-article-facts.mjs --allow-skip

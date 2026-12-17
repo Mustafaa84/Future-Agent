@@ -36,11 +36,11 @@
           "volatile": true
         },
         {
-          "find": "Pro is $21 and Teams $38 at that same 10,000",
+          "find": "The same plan at 20,000 credits is $21 ($1.05 per 1,000) and at 40,000 it is $38 ($0.95 per 1,000)",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-16",
+          "readOn": "2026-12-17",
           "volatile": true,
-          "note": "volume selector at 10,000 credits, annual billing; Pro and Teams are plans at the same volume, not a Core ladder"
+          "note": "plan set to Core, annual billing; 10,000 $12 ($1.20), 20,000 $21 ($1.05), 40,000 $38 ($0.95)"
         },
         {
           "find": "3,500+ integrations",
@@ -178,13 +178,6 @@
           "readOn": "2026-12-14",
           "volatile": true,
           "note": "our arithmetic from the four-workflow case"
-        },
-        {
-          "find": "Core is $1.00 per 1,000 at about 32,700 credits",
-          "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-16",
-          "volatile": true,
-          "note": "volume selector moved to about 32,700 credits, annual billing; Core printed $32 a month"
         }
       ]
     },

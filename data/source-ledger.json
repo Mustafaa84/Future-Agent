@@ -621,23 +621,19 @@
     {
       "id": "price:open-claw:857f5714",
       "kind": "price",
-      "claim": "OpenClaw OpenClaw Cloud: $98/month, 50% off at $49/month ($39/month billed yearly) (price 98.0, period month)",
+      "claim": "OpenClaw Managed: $29/month, or $199/year billed annually (price 29.0, period month)",
       "relatedTools": [
         "open-claw"
       ],
       "source": {
         "url": "https://www.getopenclaw.ai/en/pricing",
-        "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "readOn": "2026-12-18",
+        "method": "vendor page read in a cloud browser on 18 December 2026"
       },
       "expect": {
         "contains": [
-          "$49",
-          "$39",
-          {
-            "token": "$98",
-            "url": "https://www.getopenclaw.ai/"
-          }
+          "$29",
+          "$199"
         ]
       },
       "appearsIn": [
@@ -650,7 +646,7 @@
       ],
       "status": "verified",
       "checkMode": "tokens",
-      "note": "read again on 14 December 2026: the pricing page prints only the promotional price, Cloud at $49/month or $39/month billed yearly ($468 a year). The $98 list price is printed on the vendor home page (50% off, just $49/mo, normally $98), so that figure is checked there and the two prices on the pricing page are checked here. The $49 is a promotion, so the next sweep must re-check whether it is still running rather than assume $49 is the standing price."
+      "note": "re-read 18 December 2026: the ladder changed shape. One plan, OpenClaw Managed, at $29/month or $199/year billed annually (43% less, about $17/month). The $98 list price and the 50% launch price are gone from the page."
     },
     {
       "id": "price:bolt-new:16bc20d6",
@@ -4186,19 +4182,19 @@
     {
       "id": "faq:open-claw:e01e5022",
       "kind": "price",
-      "claim": "If you do not, Cloud at $49 a month, or $39 billed yearly, is what that time costs.",
+      "claim": "If you do not, the managed Cloud plan is $29 a month, or $199 a year billed annually.",
       "relatedTools": [
         "open-claw"
       ],
       "source": {
         "url": "https://www.getopenclaw.ai/en/pricing",
-        "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "readOn": "2026-12-18",
+        "method": "vendor page read in a cloud browser on 18 December 2026"
       },
       "expect": {
         "contains": [
-          "49",
-          "39"
+          "$29",
+          "$199"
         ]
       },
       "appearsIn": [
@@ -11545,17 +11541,17 @@
     {
       "id": "article:best-ai-automation-tools-small-business:18",
       "kind": "article-claim",
-      "claim": "the managed Cloud plan is $49 a month, or $39 a month billed yearly",
+      "claim": "the managed Cloud plan is $29 a month, or $199 a year billed annually",
       "relatedTools": [],
       "source": {
-        "url": "https://www.getopenclaw.ai/pricing",
-        "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "url": "https://www.getopenclaw.ai/en/pricing",
+        "readOn": "2026-12-18",
+        "method": "vendor page read in a cloud browser on 18 December 2026"
       },
       "expect": {
         "contains": [
-          "$49",
-          "$39"
+          "$29",
+          "$199"
         ]
       },
       "appearsIn": [

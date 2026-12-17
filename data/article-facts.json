@@ -115,10 +115,11 @@
           "volatile": true
         },
         {
-          "find": "the managed Cloud plan is $49 a month, or $39 a month billed yearly",
+          "find": "the managed Cloud plan is $29 a month, or $199 a year billed annually",
           "source": "https://www.getopenclaw.ai/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "re-read 18 December 2026: one Cloud plan now, $29 monthly or $199 annual (43% less, about $17 a month); the $98 list price and half-price launch offer are gone"
         },
         {
           "find": "a 7-day trial, Standard at $99 a month or $89 a month billed annually, Premium at $499 or $449 billed annually",
@@ -178,6 +179,20 @@
           "readOn": "2026-12-14",
           "volatile": true,
           "note": "our arithmetic from the four-workflow case"
+        },
+        {
+          "find": "the managed Cloud plan is $29 a month, or $199 a year billed annually",
+          "source": "https://www.getopenclaw.ai/en/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "one Cloud plan now, 43% less on annual"
+        },
+        {
+          "find": "misses the 1,500-task tier at $39 and needs the 2,000-task tier at $49",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-14",
+          "volatile": true,
+          "note": "Zapier Professional tiers, billed yearly"
         }
       ]
     },

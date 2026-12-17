@@ -2,6 +2,7 @@
 // Each file is the vendor's own icon, downloaded from the vendor's domain and
 // normalised to a 256x256 tile in /public/logos. Keyed by tool slug.
 export const TOOL_LOGOS: Record<string, string> = {
+  'autogpt': '/logos/autogpt.png',
   'bolt-new': '/logos/bolt-new.png',
   'chatgpt': '/logos/chatgpt.png',
   'claude-ai': '/logos/claude-ai.png',
@@ -16,6 +17,7 @@ export const TOOL_LOGOS: Record<string, string> = {
   'n8n': '/logos/n8n.png',
   'open-claw': '/logos/open-claw.png',
   'perplexity-ai': '/logos/perplexity-ai.png',
+  'replit': '/logos/replit.png',
   'zapier': '/logos/zapier.png',
 }
 

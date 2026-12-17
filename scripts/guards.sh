@@ -22,21 +22,39 @@ cd "$(dirname "$0")/.." || exit 1
 
 fail=0
 passed=0
+drift=0
+unread=0
 
+# Exit codes carry the meaning, so keep them apart: a claim that no longer
+# matches its page is a publishing problem, a page that could not be read is a
+# tooling problem, and a log that shows one word for both sends the wrong person.
 run() {
   local name=$1
   shift
   local out code
   out=$("$@" 2>&1)
   code=$?
-  if [ "$code" -eq 0 ]; then
-    passed=$((passed + 1))
-    printf 'PASS  %-22s exit 0\n' "$name"
-  else
-    fail=$((fail + 1))
-    printf 'FAIL  %-22s exit %s\n' "$name" "$code"
-    printf '%s\n' "$out" | tail -20 | sed 's/^/        /'
-  fi
+  case "$code" in
+    0)
+      passed=$((passed + 1))
+      printf 'PASS       %-22s exit 0\n' "$name"
+      ;;
+    1)
+      drift=$((drift + 1))
+      printf 'DRIFT      %-22s exit 1  a claim no longer matches its page\n' "$name"
+      printf '%s\n' "$out" | tail -25 | sed 's/^/           /'
+      ;;
+    2)
+      unread=$((unread + 1))
+      printf 'NOT READ   %-22s exit 2  nothing was checked, needs a browser read\n' "$name"
+      printf '%s\n' "$out" | grep -E "NOT READ|needs a cloud-browser read|HTTP 4|blocked|timed out" | head -25 | sed 's/^/           /'
+      ;;
+    *)
+      fail=$((fail + 1))
+      printf 'FAIL       %-22s exit %s\n' "$name" "$code"
+      printf '%s\n' "$out" | tail -25 | sed 's/^/           /'
+      ;;
+  esac
 }
 
 run check-routes       node scripts/check-routes.mjs --allow-skip
@@ -51,9 +69,15 @@ run check-blog-cats    node scripts/check-blog-cats.js
 run check-alternatives node scripts/check-alternatives.mjs --allow-skip
 
 echo
-if [ "$fail" -eq 0 ]; then
-  echo "guards: ${passed} passed, 0 failed"
-  exit 0
+summary="guards: ${passed} passed, ${drift} drifted, ${unread} not read, ${fail} failed"
+echo "$summary"
+if [ "$drift" -gt 0 ] || [ "$fail" -gt 0 ]; then
+  echo "  drifted or failed: a claim no longer matches its page, or a guard broke. Publish-side."
+  exit 1
 fi
-echo "guards: ${passed} passed, ${fail} FAILED"
-exit 1
+if [ "$unread" -gt 0 ]; then
+  echo "  not read: pages could not be read, so nothing was checked there. Tooling-side:"
+  echo "  read each named URL in the cloud browser and seed it with scripts/seed-page-cache.sh."
+  exit 2
+fi
+exit 0

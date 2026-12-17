@@ -59,6 +59,16 @@ const ledger = JSON.parse(
   readFileSync(new URL('../data/source-ledger.json', import.meta.url), 'utf8')
 )
 
+// Pages a headless browser cannot read but the cloud browser can. When one of
+// these comes back unreadable the fix has a name, so say it instead of leaving
+// a bare 403 in the log.
+const browserOnlyPath = new URL('../data/browser-only-sources.json', import.meta.url)
+const BROWSER_ONLY = new Set(
+  existsSync(browserOnlyPath)
+    ? (JSON.parse(readFileSync(browserOnlyPath, 'utf8')).urls || []).map((u) => u.replace(/\/+$/, ''))
+    : []
+)
+
 // A token matches when the text is present and the next character is not a digit.
 // Rendered text breaks prices across lines ("$100\n/ month"), so layout
 // whitespace is collapsed to single spaces on both sides before matching.
@@ -171,7 +181,10 @@ for (const entry of ledger.entries || []) {
     }
     const page = await getPage(t.url)
     if (!page.ok) {
-      blocked = blocked || { url: t.url, reason: page.reason }
+      const reason = BROWSER_ONLY.has(t.url.replace(/\/+$/, ''))
+        ? `${page.reason}; known browser-only page, needs a cloud-browser read: scripts/seed-page-cache.sh ${t.url} <text-file>`
+        : page.reason
+      blocked = blocked || { url: t.url, reason }
       perToken.push({ token: t.token, url: t.url, found: false, unreadable: true })
       continue
     }
@@ -192,11 +205,17 @@ for (const entry of ledger.entries || []) {
   }
 }
 
-const summaryLine =
-  `source ledger: ${found} verified by token, ${skipped} by eye (no tokens), ` +
-  `${unreadable} could not be read` +
-  (missing ? `, ${missing} token${missing === 1 ? '' : 's'} missing` : '') +
-  ` [${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h]`
+// Two different problems, two different sentences, so nobody has to guess which
+// one they are looking at: a claim that no longer matches its page is a
+// publishing problem; a page that could not be read is a tooling problem.
+const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h]`
+const summaryLine = missing
+  ? `source ledger: DRIFT - ${missing} token${missing === 1 ? '' : 's'} no longer on the page` +
+    ` (${found} matched, ${skipped} by eye, ${unreadable} could not be read) ${cacheLine}`
+  : unreadable
+    ? `source ledger: NOT CHECKED - ${unreadable} claim${unreadable === 1 ? '' : 's'} could not be read,` +
+      ` which is a tooling problem and not a drift (${found} matched, ${skipped} by eye) ${cacheLine}`
+    : `source ledger: OK - ${found} verified by token, ${skipped} by eye (no tokens), 0 could not be read ${cacheLine}`
 
 if (JSON_OUT) {
   console.log(JSON.stringify({ summary: summaryLine, results, found, skipped, missing, unreadable, renderedPages, cachedPages }, null, 1))
@@ -209,7 +228,7 @@ if (JSON_OUT) {
     if (r.status === 'skip') {
       console.log(`SKIP       ${r.id}\n           ${r.detail}`)
     } else if (r.status === 'unreadable') {
-      console.log(`UNREADABLE ${r.id}\n           ${r.url}\n           ${r.detail}`)
+      console.log(`NOT READ   ${r.id}\n           ${r.url}\n           ${r.detail}`)
     } else if (r.status === 'missing') {
       const bad = r.tokens
         .filter((t) => !t.found)
@@ -220,6 +239,8 @@ if (JSON_OUT) {
     }
   }
   console.log('')
+  console.log('exit 1 = a claim no longer matches its page (drift, publish-side).')
+  console.log('exit 2 = a page could not be read (tooling, nothing was checked).')
   console.log(summaryLine)
 }
 

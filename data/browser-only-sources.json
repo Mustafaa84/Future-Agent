@@ -1,0 +1,9 @@
+{
+  "note": "Vendor pages that answer a headless browser with 403 but read fine in the cloud browser. check-source-ledger names these when their cached text is stale, so the fix is scripts/seed-page-cache.sh rather than a hunt. Add a URL here only after a headless 403 and a successful cloud-browser read of the same page.",
+  "urls": [
+    "https://www.make.com/en/pricing",
+    "https://www.perplexity.ai/pro",
+    "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
+    "https://help.openai.com/en/articles/20001261-enterprise-daybreak-onboarding"
+  ]
+}

@@ -40,7 +40,7 @@
  * Exit:  0 every token found; 1 at least one MISSING; 2 nothing missing but at
  *        least one page UNREADABLE.
  */
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { chromium } from 'playwright'
 
@@ -48,6 +48,12 @@ const args = process.argv.slice(2)
 const JSON_OUT = args.includes('--json')
 const onlyIdx = args.indexOf('--only')
 const ONLY = onlyIdx > -1 ? args[onlyIdx + 1] : null
+// A cached page is a page nobody re-read. Without an age limit a sweep keeps
+// comparing the site against text rendered days ago and calls it verification.
+const FRESH = args.includes('--fresh')
+const MAX_CACHE_AGE_HOURS = Number(process.env.SL_CACHE_HOURS ?? 12)
+let renderedPages = 0
+let cachedPages = 0
 
 const ledger = JSON.parse(
   readFileSync(new URL('../data/source-ledger.json', import.meta.url), 'utf8')
@@ -85,7 +91,14 @@ async function getPage(url) {
   if (cache.has(url)) return cache.get(url)
   const promise = (async () => {
     const cached = cachePath(url)
-    if (existsSync(cached)) return { ok: true, body: readFileSync(cached, 'utf8') }
+    if (existsSync(cached)) {
+      const ageHours = (Date.now() - statSync(cached).mtimeMs) / 3_600_000
+      if (!FRESH && ageHours < MAX_CACHE_AGE_HOURS) {
+        cachedPages++
+        return { ok: true, body: readFileSync(cached, 'utf8') }
+      }
+    }
+    renderedPages++
     try {
       if (!browser) {
         // chatgpt.com serves 403 to a default headless browser and 200 to this,
@@ -182,10 +195,11 @@ for (const entry of ledger.entries || []) {
 const summaryLine =
   `source ledger: ${found} verified by token, ${skipped} by eye (no tokens), ` +
   `${unreadable} could not be read` +
-  (missing ? `, ${missing} token${missing === 1 ? '' : 's'} missing` : '')
+  (missing ? `, ${missing} token${missing === 1 ? '' : 's'} missing` : '') +
+  ` [${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h]`
 
 if (JSON_OUT) {
-  console.log(JSON.stringify({ summary: summaryLine, results, found, skipped, missing, unreadable }, null, 1))
+  console.log(JSON.stringify({ summary: summaryLine, results, found, skipped, missing, unreadable, renderedPages, cachedPages }, null, 1))
 } else {
   // First line out: if the number verified by token shrinks week to week, that
   // is a check quietly going blind, and it should be the first thing anyone sees.

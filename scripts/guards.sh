@@ -9,6 +9,14 @@
 #
 # Env needed: NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and
 # NODE_OPTIONS="--require /tmp/dnsshim.js" for the database guards.
+#
+# check-source-ledger ignores its page cache once a page is 12 hours old, so a
+# first run after a quiet spell renders about forty vendor pages and can take
+# several minutes. If the call times out, run it again: it resumes from the
+# pages it already rendered. Sites that answer a headless browser with 403
+# (make.com, perplexity.ai) come back as "could not be read" and exit 2; read
+# those pages in the cloud browser and seed them with
+# scripts/seed-page-cache.sh <url> <text-file>.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 

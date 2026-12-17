@@ -23,6 +23,10 @@ interface Category {
 
 interface ToolsClientProps {
   tools: Tool[]
+  /** Page-specific H1. The directory keeps the default; a category page names itself. */
+  heading?: string
+  /** One line under the H1 that says what this page covers. */
+  intro?: string
   initialCategories: Category[]
   initialCategory?: string
   initialQuery?: string
@@ -34,6 +38,8 @@ interface ToolsClientProps {
 
 function ToolsContent({
   tools,
+  heading,
+  intro,
   initialCategories,
   initialCategory = 'All',
   initialQuery = '',
@@ -139,7 +145,7 @@ function ToolsContent({
                   Battle Engine: Select Agents
                 </span>
               ) : (
-                'Best AI Agents & Workflows'
+                heading || 'Best AI Agents & Workflows'
               )}
             </h1>
 
@@ -156,7 +162,7 @@ function ToolsContent({
           <p className="mt-4 text-sm sm:text-base text-slate-400 max-w-2xl font-medium">
             {compareMode
               ? 'Click the "+" button on any two agents below to initiate a live side-by-side battle analysis.'
-              : 'Compare hand-picked autonomous AI agents and automated tools to build a workflow that actually gets work done.'}
+              : intro || 'Compare hand-picked autonomous AI agents and automated tools to build a workflow that actually gets work done.'}
           </p>
           {initialSlug === 'automation' && (
             <p className="mt-2 text-sm text-slate-500 max-w-2xl">

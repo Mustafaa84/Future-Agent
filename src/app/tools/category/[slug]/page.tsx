@@ -62,7 +62,7 @@ async function getTools() {
 async function getCategories() {
     const { data, error } = await supabase
         .from('categories')
-        .select('name, slug')
+        .select('name, slug, description')
         .order('name', { ascending: true })
 
     if (error) {
@@ -94,6 +94,11 @@ export default async function ToolsCategoryPage({ params }: ToolsCategoryPagePro
     return (
         <ToolsClient
             tools={tools}
+            // Each category page names itself. Five pages sharing one H1 made
+            // them compete for the same title while the metadata title was
+            // already per category.
+            heading={`Best ${category.name}`}
+            intro={(category as { description?: string | null }).description || undefined}
             initialCategories={categoriesWithPublishedTools(allCategories, tools)}
             initialCategory={category.slug}
         />

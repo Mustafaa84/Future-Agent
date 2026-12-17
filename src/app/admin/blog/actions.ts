@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase'
 import { revalidatePath } from 'next/cache'
 import { sanitizeHtml } from '@/lib/sanitize'
 import { requireAdmin } from '@/lib/admin-action-guard'
+import { credentialMessage, formFields } from '@/lib/content-guard'
 
 interface BlogPostInsertData {
   slug: string
@@ -138,6 +139,15 @@ export async function createBlogPost(
     // Auto-generate excerpt
     const excerpt =
       (formData.get('excerpt') as string) || generateExcerpt(content)
+
+    // A published post is public the moment it saves, and content goes straight
+    // to the database: no commit, no diff, nothing a repository guard can see.
+    // This is the gate that catches a key pasted into a walkthrough; the build
+    // re-checks published content in scripts/check-content-secrets.mjs.
+    if (published) {
+      const blocked = credentialMessage(formFields(formData), 'this post')
+      if (blocked) return { success: false, error: blocked }
+    }
 
     // Check if slug already exists
     const { data: existingPost } = await supabase
@@ -294,6 +304,13 @@ export async function updateBlogPost(
 
     const excerpt =
       (formData.get('excerpt') as string) || generateExcerpt(content)
+
+    // Same gate as create: an update that publishes must not put a credential
+    // on the site. See src/lib/content-guard.ts.
+    if (published) {
+      const blocked = credentialMessage(formFields(formData), 'this post')
+      if (blocked) return { success: false, error: blocked }
+    }
 
     // Update blog post (matching YOUR exact schema)
     const { data, error } = await supabase

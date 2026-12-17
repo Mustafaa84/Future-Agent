@@ -2,6 +2,7 @@
 
 import { createAdminClient } from '@/lib/supabase'
 import { requireAdmin } from '@/lib/admin-action-guard'
+import { assertNoCredential } from '@/lib/content-guard'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -12,6 +13,7 @@ import { requireAdmin } from '@/lib/admin-action-guard'
 
 export async function addPricingPlan(toolId: string, plan: any) {
     await requireAdmin()
+    assertNoCredential(plan, 'pricing plan')
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_pricing_plans')
@@ -24,6 +26,7 @@ export async function addPricingPlan(toolId: string, plan: any) {
 
 export async function updatePricingPlan(id: string, fields: any) {
     await requireAdmin()
+    assertNoCredential(fields, 'pricing plan')
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_pricing_plans')
@@ -58,6 +61,7 @@ export async function reorderPricingPlans(items: { id: string; sort_order: numbe
 
 export async function addFaq(toolId: string, faq: any) {
     await requireAdmin()
+    assertNoCredential(faq, 'FAQ')
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_faqs')
@@ -70,6 +74,7 @@ export async function addFaq(toolId: string, faq: any) {
 
 export async function updateFaq(id: string, fields: any) {
     await requireAdmin()
+    assertNoCredential(fields, 'FAQ')
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_faqs')
@@ -104,6 +109,7 @@ export async function reorderFaqs(items: { id: string; sort_order: number }[]) {
 
 export async function addAlternative(toolId: string, alt: any) {
     await requireAdmin()
+    assertNoCredential(alt, 'alternative')
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_alternatives')
@@ -116,6 +122,7 @@ export async function addAlternative(toolId: string, alt: any) {
 
 export async function updateAlternative(id: string, fields: any) {
     await requireAdmin()
+    assertNoCredential(fields, 'alternative')
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_alternatives')
@@ -150,6 +157,7 @@ export async function reorderAlternatives(items: { id: string; sort_order: numbe
 
 export async function addComparisonRow(toolId: string, row: any) {
     await requireAdmin()
+    assertNoCredential(row, 'comparison row')
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_comparisons')
@@ -162,6 +170,7 @@ export async function addComparisonRow(toolId: string, row: any) {
 
 export async function updateComparisonRow(id: string, fields: any) {
     await requireAdmin()
+    assertNoCredential(fields, 'comparison row')
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_comparisons')
@@ -196,6 +205,7 @@ export async function reorderComparisonRows(items: { id: string; sort_order: num
 
 export async function addIntegration(toolId: string, integration: any) {
     await requireAdmin()
+    assertNoCredential(integration, 'integration')
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_integrations')
@@ -208,6 +218,7 @@ export async function addIntegration(toolId: string, integration: any) {
 
 export async function updateIntegration(id: string, fields: any) {
     await requireAdmin()
+    assertNoCredential(fields, 'integration')
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_integrations')
@@ -242,6 +253,7 @@ export async function reorderIntegrations(items: { id: string; sort_order: numbe
 
 export async function addFeature(toolId: string, feature: any) {
     await requireAdmin()
+    assertNoCredential(feature, 'feature')
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_features')
@@ -254,6 +266,7 @@ export async function addFeature(toolId: string, feature: any) {
 
 export async function updateFeature(id: string, fields: any) {
     await requireAdmin()
+    assertNoCredential(fields, 'feature')
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_features')
@@ -288,6 +301,7 @@ export async function reorderFeatures(items: { id: string; sort_order: number }[
 
 export async function addPro(toolId: string, pro: any) {
     await requireAdmin()
+    assertNoCredential(pro, 'pro')
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_pros')
@@ -300,6 +314,7 @@ export async function addPro(toolId: string, pro: any) {
 
 export async function updatePro(id: string, fields: any) {
     await requireAdmin()
+    assertNoCredential(fields, 'pro')
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_pros')
@@ -334,6 +349,7 @@ export async function reorderPros(items: { id: string; sort_order: number }[]) {
 
 export async function addCon(toolId: string, con: any) {
     await requireAdmin()
+    assertNoCredential(con, 'con')
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_cons')
@@ -346,6 +362,7 @@ export async function addCon(toolId: string, con: any) {
 
 export async function updateCon(id: string, fields: any) {
     await requireAdmin()
+    assertNoCredential(fields, 'con')
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_cons')
@@ -403,6 +420,7 @@ export async function ensureToolReview(toolId: string): Promise<string> {
 
 export async function addReviewSection(reviewId: string, section: any) {
     await requireAdmin()
+    assertNoCredential(section, 'review section')
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_review_sections')
@@ -415,6 +433,7 @@ export async function addReviewSection(reviewId: string, section: any) {
 
 export async function updateReviewSection(id: string, fields: any) {
     await requireAdmin()
+    assertNoCredential(fields, 'review section')
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_review_sections')

@@ -17,6 +17,7 @@ import CategorySelect from '@/components/admin/CategorySelect'
 import TagsSelect from '@/components/admin/TagsSelect'
 import ImageUpload from '@/components/ImageUpload'
 import { revalidateTool } from '@/app/actions/revalidate-tool'
+import { credentialMessage } from '@/lib/content-guard'
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 type Tool = any
@@ -173,6 +174,32 @@ export default function ToolForm({ mode, toolId }: ToolFormProps) {
       setSaving(false)
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
+    }
+
+    // A published tool page is public the moment it saves, and this form writes
+    // straight to the database from the browser: no commit, no diff, nothing a
+    // repository guard can see. Block a pasted key here. The build re-checks
+    // published content in scripts/check-content-secrets.mjs.
+    if (payload.published) {
+      const blocked = credentialMessage(
+        {
+          tool: payload,
+          features: (window as any).__featuresData,
+          pros: (window as any).__prosData,
+          cons: (window as any).__consData,
+          pricing: (window as any).__pricingData,
+          faqs: (window as any).__faqsData,
+          alternatives: (window as any).__alternativesData,
+          comparison: (window as any).__comparisonData,
+        },
+        'this tool'
+      )
+      if (blocked) {
+        setSaving(false)
+        setError(blocked)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
     }
 
     try {

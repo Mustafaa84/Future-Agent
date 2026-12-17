@@ -53,6 +53,9 @@ const PUBLIC_TABLES = [
   { table: 'tags', filter: '', label: (r) => `tag/${r.slug || r.name}` },
   { table: 'tool_comments', filter: 'approved=eq.true', label: (r) => `tool-comment/${r.id}` },
   { table: 'blog_comments', filter: 'approved=eq.true', label: (r) => `blog-comment/${r.id}` },
+  // Rendered as the buttons under a tool's offer. A tracking URL is fine; a
+  // webhook or a key pasted into one would be public the same way.
+  { table: 'affiliate_links', filter: '', label: (r) => `affiliate-link/${r.id}` },
 ]
 
 // Rows that belong to a tool page. They are public exactly when their tool is.
@@ -70,6 +73,7 @@ const TOOL_CHILD_TABLES = [
 ]
 
 const findings = []
+const unresolved = []
 let records = 0
 let chars = 0
 
@@ -118,12 +122,31 @@ async function scanDatabase() {
     for (const row of rows) scanRow(row, label(row))
   }
 
+  // tool_review_sections carries no tool_id: a section belongs to a review and
+  // the review belongs to the tool. Without that hop every section was skipped
+  // while the run still reported a clean pass, which is how 92 rows of
+  // article-shaped content sat outside the scan.
+  const reviewTool = new Map()
+  if (TOOL_CHILD_TABLES.includes('tool_review_sections')) {
+    const reviews = await get('tool_reviews?select=id,tool_id')
+    for (const r of reviews) reviewTool.set(r.id, r.tool_id)
+  }
+  const toolIdOf = (table, row) =>
+    table === 'tool_review_sections' ? reviewTool.get(row.review_id) : row.tool_id
+
   for (const table of TOOL_CHILD_TABLES) {
     const rows = await get(`${table}?select=*`)
     for (const row of rows) {
-      if (!publishedIds.has(row.tool_id)) continue
-      const tool = publishedTools.find((t) => t.id === row.tool_id)
-      scanRow(row, `tool/${tool ? tool.slug : row.tool_id}/${table}`)
+      const toolId = toolIdOf(table, row)
+      if (toolId === undefined) {
+        // A row with no tool cannot be called public or private. Say so rather
+        // than skip it quietly: that is the failure this whole file exists for.
+        unresolved.push(`${table}/${row.id}`)
+        continue
+      }
+      if (!publishedIds.has(toolId)) continue
+      const tool = publishedTools.find((t) => t.id === toolId)
+      scanRow(row, `tool/${tool ? tool.slug : toolId}/${table}`)
     }
   }
   return publishedTools.length
@@ -157,6 +180,13 @@ if (FROM_FILE) {
   process.exit(2)
 } else {
   checked = `local data only (${dataFiles} files; no database credentials in this build)`
+}
+
+if (unresolved.length) {
+  console.error(`content secrets: NOT CHECKED - ${unresolved.length} row(s) in tool tables have no tool to belong to`)
+  console.error(`  ${unresolved.slice(0, 10).join(', ')}${unresolved.length > 10 ? ' ...' : ''}`)
+  console.error('  Nothing is known about those rows, so this is not a pass. Fix the join, not the exit code.')
+  process.exit(2)
 }
 
 if (findings.length) {

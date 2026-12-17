@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-17",
+  "checkedOn": "2026-12-14",
   "offers": {
     "bolt-new": {
       "text": "Free plan available.",
@@ -59,7 +59,8 @@
     },
     "zapier": {
       "text": "Free plan available. New accounts get a 14-day Professional trial with no credit card required; sign-ups from 1 to 16 December 2026 get 30 days.",
-      "source": "https://zapier.com/pricing"
+      "source": "https://zapier.com/pricing",
+      "checkedOn": "2026-12-17"
     }
   }
 }

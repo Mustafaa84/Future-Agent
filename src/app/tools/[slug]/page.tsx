@@ -281,8 +281,9 @@ export default async function ToolPage({ params }: PageProps) {
   const primaryCtaHref = affiliateSlug ? `/go/${affiliateSlug}` : tool.website_url || '#'
 
   const normalizedTagSlugs = toolTagSlugs(tool.tags)
-  const offers: Partial<Record<string, { text: string; source: string }>> = toolOffers.offers
+  const offers: Partial<Record<string, { text: string; source: string; checkedOn?: string }>> = toolOffers.offers
   const offer = offers[tool.slug]
+  const offerCheckedOn = offer?.checkedOn ?? toolOffers.checkedOn
 
   const { data: allTags } = await supabase
     .from('tags')
@@ -1190,7 +1191,7 @@ export default async function ToolPage({ params }: PageProps) {
                 <a href={offer.source} className="underline" target="_blank" rel="noopener noreferrer">
                   Vendor source
                 </a>{' '}
-                (checked <time dateTime={toolOffers.checkedOn}>{toolOffers.checkedOn}</time>).
+                (checked <time dateTime={offerCheckedOn}>{offerCheckedOn}</time>).
               </p>
             )}
           </div>

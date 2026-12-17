@@ -14076,6 +14076,255 @@
       "status": "verified",
       "checkMode": "tokens",
       "volatile": true
+    },
+    {
+      "id": "price:manus-ai:3f4000fd",
+      "kind": "price",
+      "claim": "Manus Free: $0, 300 credits a day (price 0.0, period month)",
+      "relatedTools": [
+        "manus-ai"
+      ],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
+      },
+      "expect": {
+        "contains": []
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "9eeb6d7b-897a-4a85-94fa-ec47668b3797",
+          "field": "price_label",
+          "page": "/tools/manus-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "by-eye",
+      "note": "Price read from the rendered plan card in a browser screenshot; the page animates each digit as a separate element, so the figure cannot be matched as a token."
+    },
+    {
+      "id": "price:manus-ai:af596b6b",
+      "kind": "price",
+      "claim": "Manus Pro: $20/month, $17/month billed yearly (price 20.0, period month)",
+      "relatedTools": [
+        "manus-ai"
+      ],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
+      },
+      "expect": {
+        "contains": [
+          "$20"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "49237ca2-c0e4-4eb5-b94f-f31681fd22ab",
+          "field": "price_label",
+          "page": "/tools/manus-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "price:manus-ai:f8fff519",
+      "kind": "price",
+      "claim": "Manus Max: $200/month, $167/month billed yearly (price 200.0, period month)",
+      "relatedTools": [
+        "manus-ai"
+      ],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
+      },
+      "expect": {
+        "contains": []
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "dcbee1b3-5bc2-4368-89a9-6fa693f36728",
+          "field": "price_label",
+          "page": "/tools/manus-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "by-eye",
+      "note": "Price read from the rendered plan card in a browser screenshot; the page animates each digit as a separate element, so the figure cannot be matched as a token."
+    },
+    {
+      "id": "price:manus-ai:41ebc7ae",
+      "kind": "price",
+      "claim": "Manus Team: US$20 per seat per month, US$200 per seat per year (price 20.0, period seat/month)",
+      "relatedTools": [
+        "manus-ai"
+      ],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
+      },
+      "expect": {
+        "contains": []
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "84501001-5647-4e00-865c-9712c5b245de",
+          "field": "price_label",
+          "page": "/tools/manus-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "by-eye",
+      "note": "Price read from the rendered plan card in a browser screenshot; the page animates each digit as a separate element, so the figure cannot be matched as a token."
+    },
+    {
+      "id": "claim:manus-ai:2e82d4d5",
+      "kind": "claim",
+      "claim": "Free plan gives 300 credits a day on Manus 2.0 Lite",
+      "relatedTools": [
+        "manus-ai"
+      ],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
+      },
+      "expect": {
+        "contains": [
+          "300 credits / day"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_review_sections",
+          "id": "7d0dab6b-14a9-4490-8ce6-b82f18abfe92",
+          "field": "content",
+          "page": "/tools/manus-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "claim:manus-ai:6a0be658",
+      "kind": "claim",
+      "claim": "Pro gives 4,000 credits a month for $20",
+      "relatedTools": [
+        "manus-ai"
+      ],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
+      },
+      "expect": {
+        "contains": [
+          "4,000 credits / month"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_review_sections",
+          "id": "7980afac-f4a2-4069-a343-a617b8112338",
+          "field": "content",
+          "page": "/tools/manus-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "claim:manus-ai:e2cd3d1b",
+      "kind": "claim",
+      "claim": "Max gives 40,000 credits a month for $200",
+      "relatedTools": [
+        "manus-ai"
+      ],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
+      },
+      "expect": {
+        "contains": [
+          "40,000 credits / month"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_review_sections",
+          "id": "7980afac-f4a2-4069-a343-a617b8112338",
+          "field": "content",
+          "page": "/tools/manus-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "claim:manus-ai:6167059a",
+      "kind": "claim",
+      "claim": "The annual option saves 17%",
+      "relatedTools": [
+        "manus-ai"
+      ],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-17",
+        "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
+      },
+      "expect": {
+        "contains": [
+          "Save 17%"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_review_sections",
+          "id": "c4b04df8-7876-42cc-b20c-fbe90589dc6e",
+          "field": "content",
+          "page": "/tools/manus-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "claim:manus-ai:5fa7196f",
+      "kind": "claim",
+      "claim": "Team plan lists SOC 2 Type II and ISO 27001",
+      "relatedTools": [
+        "manus-ai"
+      ],
+      "source": {
+        "url": "https://manus.im/team",
+        "readOn": "2026-12-17",
+        "method": "vendor team page read in a cloud browser session"
+      },
+      "expect": {
+        "contains": [
+          "SOC 2 Type II"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_review_sections",
+          "id": "038df3d7-0ed0-4863-8bb4-7c654dbcde3e",
+          "field": "content",
+          "page": "/tools/manus-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
     }
   ]
 }

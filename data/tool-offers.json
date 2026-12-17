@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-14",
+  "checkedOn": "2026-12-17",
   "offers": {
     "bolt-new": {
       "text": "Free plan available.",
@@ -70,6 +70,11 @@
     "autogpt": {
       "text": "Pro is $50/month with a 7-day free trial; workflow runs are charged to a credit wallet on top.",
       "source": "https://agpt.co/pricing",
+      "checkedOn": "2026-12-17"
+    },
+    "manus-ai": {
+      "text": "Pro is $20/month ($17 billed yearly) for 4,000 credits; Max is $200/month ($167 billed yearly) for 40,000. The free plan is 300 credits a day.",
+      "source": "https://manus.im/pricing",
       "checkedOn": "2026-12-17"
     }
   }

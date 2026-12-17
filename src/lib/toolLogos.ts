@@ -12,6 +12,7 @@ export const TOOL_LOGOS: Record<string, string> = {
   'grok-build': '/logos/grok-build.png',
   'lovable': '/logos/lovable.png',
   'make-com': '/logos/make-com.png',
+  'manus-ai': '/logos/manus-ai.png',
   'meta-ai': '/logos/meta-ai.png',
   'microsoft-copilot': '/logos/microsoft-copilot.png',
   'n8n': '/logos/n8n.png',

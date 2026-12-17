@@ -58,6 +58,9 @@ const CHARTS = [
   { slug: 'how-to-use-n8n-to-automate-basic-daily-tasks', file: 'n8n-five-automations.svg', from: 'diagram' },
   { slug: 'how-to-use-n8n-to-automate-basic-daily-tasks', file: 'n8n-beginner-month.svg', from: 'body' },
   { slug: 'how-to-build-professional-automation-with-n8n', file: 'n8n-lead-capture-workflow.svg', from: 'diagram' },
+  { slug: 'fireflies-ai-review', file: 'fireflies-plan-tiers.svg', from: 'body' },
+  { slug: 'fireflies-ai-review', file: 'fireflies-annual-vs-monthly.svg', from: 'body' },
+  { slug: 'fireflies-ai-review', file: 'fireflies-storage-maths.svg', from: 'body' },
 ]
 
 const money = (s) => [...new Set((s.match(/\$[0-9][0-9,]*(?:\.[0-9]+)?/g) || []))]

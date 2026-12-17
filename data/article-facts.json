@@ -2418,6 +2418,207 @@
           "note": "our arithmetic: 12 fires an hour x 24 x 30"
         }
       ]
+    },
+    "fireflies-ai-review": {
+      "reviewedOn": "2026-12-18",
+      "claims": [
+        {
+          "find": "G2 shows 4.7 out of 5 from 757 reviews, last updated 4 November 2026",
+          "source": "https://www.g2.com/products/fireflies-ai/reviews",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "aggregate rating, moves on its own"
+        },
+        {
+          "find": "400 minutes of storage for the whole team",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "Free plan storage, team-wide, not monthly"
+        },
+        {
+          "find": "8,000 minutes a seat",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "Pro storage per seat"
+        },
+        {
+          "find": "Two hours on Free and Pro, three on Business, four on Enterprise",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "single-recording cap"
+        },
+        {
+          "find": "20 credits a month",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "Free and Pro AI credits; Business 30, Enterprise 50"
+        },
+        {
+          "find": "50 credits for $5 a month, 200 for $20, 1,000 for $90",
+          "source": "https://guide.fireflies.ai/articles/2114151875-learn-about-ai-credits",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "extra credit packs, annual 20% lower"
+        },
+        {
+          "find": "purchased credits do not carry over to the next cycle",
+          "source": "https://guide.fireflies.ai/articles/2114151875-learn-about-ai-credits",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "knowledge base"
+        },
+        {
+          "find": "transcription is not charged in AI credits",
+          "source": "https://guide.fireflies.ai/articles/2114151875-learn-about-ai-credits",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "knowledge base"
+        },
+        {
+          "find": "The Free card says \"unlimited transcription\" with an asterisk",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "card wording; the comparison table below lists the Free transcript as limited and no footnote explains the asterisk (checked again 18 December 2026)"
+        },
+        {
+          "find": "Transcription is in 100+ languages",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "10+ platforms",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Chrome extension that records without a bot",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "SOC 2 Type II and ISO 42001",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "HIPAA and FERPA coverage with a BAA on Enterprise",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "does not train AI models on your meeting content",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "300 transcription minutes a month, 3 lifetime file imports",
+          "source": "https://otter.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "Otter Basic, re-read 18 December 2026"
+        },
+        {
+          "find": "$16.99 a user a month, or $8.33 billed annually",
+          "source": "https://otter.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "Otter Pro; the page's annual tab shows $8.33 with save 51%, monthly tab $16.99"
+        },
+        {
+          "find": "$30 a user a month, or $19.99 billed annually",
+          "source": "https://otter.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "Otter Business; the $24 shown on the monthly tab is a 20% off for 3 months promotion, so the standard annual rate is used"
+        },
+        {
+          "find": "1,200 in-app recording minutes a month, 90-minute meeting cap",
+          "source": "https://otter.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "Otter Pro"
+        },
+        {
+          "find": "$50 a month billed annually against $90 billed monthly",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "our arithmetic: 5 x $10 and 5 x $18"
+        },
+        {
+          "find": "Business is $95 a month billed annually",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "our arithmetic: 5 x $19"
+        },
+        {
+          "find": "$10 a seat a month on annual billing against $18 monthly",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "Pro annual and monthly"
+        },
+        {
+          "find": "$19 a seat annual ($29 monthly)",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "Business"
+        },
+        {
+          "find": "$39 a seat a month billed annually",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "Enterprise, annual only"
+        },
+        {
+          "find": "the difference between $120 and $216 a seat a year",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "our arithmetic: 12 x $10 and 12 x $18"
+        },
+        {
+          "find": "annual billing 20% lower",
+          "source": "https://guide.fireflies.ai/articles/2114151875-learn-about-ai-credits",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "extra credit packs"
+        },
+        {
+          "find": "a free plan at $0 with 400 minutes of storage",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "8,000 minutes a seat",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "also appears in the plan tiers figure"
+        },
+        {
+          "find": "Business moves from $348 a year to $228 the same way, and the Pro saving is $96 a seat a year",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true,
+          "note": "our arithmetic: 12 x $29, 12 x $19, and $216 minus $120"
+        }
+      ]
     }
   }
 }

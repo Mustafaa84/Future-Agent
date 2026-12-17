@@ -10,6 +10,7 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import ToolAvatar from '@/components/ToolAvatar'
+import ScrollableTable from '@/components/ScrollableTable'
 import JsonLd from '@/components/SEO/JsonLd'
 import TagBadge from '@/components/TagBadge'
 import {
@@ -1040,8 +1041,8 @@ export default async function ToolPage({ params }: PageProps) {
                   {tool.name} vs Competitors
                 </h2>
 
-                <div className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/40 backdrop-blur-sm overflow-x-auto">
-                  <table className="w-full text-left border-collapse">
+                <ScrollableTable className="rounded-3xl border border-slate-800 bg-slate-900/40 backdrop-blur-sm">
+                  <table className="w-full min-w-[560px] text-left border-collapse">
                     <thead>
                       <tr className="bg-slate-800/50">
                         <th className="p-5 text-xs font-black uppercase tracking-[0.2em] text-slate-500 border-b border-slate-800">Feature</th>
@@ -1073,7 +1074,7 @@ export default async function ToolPage({ params }: PageProps) {
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </ScrollableTable>
               </div>
             </section>
           )}

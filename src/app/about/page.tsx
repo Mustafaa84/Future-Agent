@@ -11,14 +11,14 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 export const metadata: Metadata = {
   title: 'About Future Agent | Navigating the Agentic Era',
   description:
-    'We help you navigate the complex world of AI agents and autonomous workflows. Discover our methodology and the 5 Power Pillars of the agentic revolution.',
+    'We help you navigate the complex world of AI agents and autonomous workflows. Discover our methodology and the Power Pillars of the agentic revolution.',
   alternates: {
     canonical: `${siteUrl}/about`,
   },
   openGraph: {
     title: 'About Future Agent | Navigating the Agentic Era',
     description:
-      'We help you navigate the complex world of AI agents and autonomous workflows. Discover our methodology and the 5 Power Pillars of the agentic revolution.',
+      'We help you navigate the complex world of AI agents and autonomous workflows. Discover our methodology and the Power Pillars of the agentic revolution.',
     url: `${siteUrl}/about`,
     siteName: 'Future Agent',
     images: [{ url: `${siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: 'About Future Agent' }],
@@ -27,18 +27,26 @@ export const metadata: Metadata = {
   },
 }
 
-const ABOUT_FAQS = [
-    {
-        question: 'What is Future Agent?',
-        answer:
-            'Future Agent is a specialized research hub and directory focused on the "Agentic Era" of AI—where software moves from providing suggestions to executing tasks autonomously.',
-    },
-    {
-        question: 'What are the 5 Power Pillars?',
-        answer:
-            'We focus on five cornerstone disciplines being re-architected by AI: Marketing, Coding, Content, Workflows, and Intelligence.',
-    },
-]
+// Built from the categories the directory actually has, so the answer cannot
+// drift from the pillars above it. It used to name five disciplines that were
+// not the three on the page.
+function buildFaqs(pillarNames: string[]) {
+    const list =
+        pillarNames.length > 1
+            ? `${pillarNames.slice(0, -1).join(', ')} and ${pillarNames[pillarNames.length - 1]}`
+            : pillarNames[0] || 'the categories in the directory'
+    return [
+        {
+            question: 'What is Future Agent?',
+            answer:
+                'Future Agent is a specialized research hub and directory focused on the "Agentic Era" of AI—where software moves from providing suggestions to executing tasks autonomously.',
+        },
+        {
+            question: `What are the ${pillarNames.length} Power Pillars?`,
+            answer: `The directory is built around ${pillarNames.length} disciplines: ${list}. Each one is a category you can browse, and every tool we cover sits in one of them.`,
+        },
+    ]
+}
 
 async function getCategories() {
     // Only categories that hold a published tool: the rest 404, and the pillars
@@ -68,10 +76,11 @@ export default async function AboutPage() {
     }
 
 
+    const faqs = buildFaqs(categories.map((c) => c.name))
     const faqSchema = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: ABOUT_FAQS.map((faq) => ({
+        mainEntity: faqs.map((faq) => ({
             '@type': 'Question',
             name: faq.question,
             acceptedAnswer: {
@@ -193,7 +202,7 @@ export default async function AboutPage() {
                         Common questions
                     </h2>
                     <div className="space-y-8">
-                        {ABOUT_FAQS.map((faq) => (
+                        {faqs.map((faq) => (
                             <div key={faq.question}>
                                 <h3 className="text-lg font-bold text-white mb-2">
                                     {faq.question}

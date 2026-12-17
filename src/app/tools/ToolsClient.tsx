@@ -281,6 +281,43 @@ function ToolsContent({
           </div>
         )}
 
+        {/* Nothing matched: say so and offer the way back, instead of a blank
+            page under the count. */}
+        {filteredTools.length === 0 && (
+          <div className="mt-10 rounded-xl border border-slate-800 bg-slate-900/40 p-8 text-center">
+            <p className="text-slate-300">
+              No tools match{searchQuery ? ` "${searchQuery}"` : ' these filters'}
+              {searchQuery && (pricingFilter !== 'All' || selectedCategory !== 'All') ? ' with the filters you set' : ''}.
+            </p>
+            <p className="mt-2 text-sm text-slate-500">
+              {searchQuery
+                ? 'Try a shorter search, a tool name, or clear it to see all of them.'
+                : 'Clear the filters to see the full directory.'}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="rounded-full border border-cyan-500/40 bg-cyan-500/10 px-5 py-2 text-xs font-black uppercase tracking-widest text-cyan-400 transition-colors hover:border-cyan-400 hover:text-cyan-300"
+                >
+                  Clear search
+                </button>
+              )}
+              {(pricingFilter !== 'All' || selectedCategory !== 'All') && (
+                <button
+                  onClick={() => {
+                    setPricingFilter('All')
+                    setSelectedCategory('All')
+                  }}
+                  className="rounded-full border border-slate-700 px-5 py-2 text-xs font-black uppercase tracking-widest text-slate-400 transition-colors hover:border-slate-500 hover:text-slate-200"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Tools Grid */}
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredTools.map((tool) => (

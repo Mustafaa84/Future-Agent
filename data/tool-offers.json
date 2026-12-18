@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-17",
+  "checkedOn": "2026-12-18",
   "offers": {
     "bolt-new": {
       "text": "Free plan available.",
@@ -76,6 +76,11 @@
       "text": "Pro is $20/month ($17 billed yearly) for 4,000 credits; Max is $200/month ($167 billed yearly) for 40,000. The free plan is 300 credits a day.",
       "source": "https://manus.im/pricing",
       "checkedOn": "2026-12-17"
+    },
+    "fireflies-ai": {
+      "text": "Free plan with 400 minutes of team storage; Pro is $18 a seat a month, or $10 billed annually, for 8,000 minutes a seat.",
+      "source": "https://fireflies.ai/pricing",
+      "checkedOn": "2026-12-18"
     }
   }
 }

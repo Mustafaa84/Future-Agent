@@ -14321,6 +14321,265 @@
       ],
       "status": "verified",
       "checkMode": "tokens"
+    },
+    {
+      "id": "price:fireflies-ai:a583dd2c",
+      "kind": "price",
+      "claim": "Fireflies Free: $0 with 400 minutes of team storage and 20 AI credits (price 0.0, period month)",
+      "relatedTools": [
+        "fireflies-ai"
+      ],
+      "source": {
+        "url": "https://fireflies.ai/pricing",
+        "readOn": "2026-12-18",
+        "method": "vendor pricing page read in a cloud browser on 18 December 2026"
+      },
+      "expect": {
+        "contains": [
+          "$0"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "81232f13-e1a1-43f5-87ab-f910cc2ddae8",
+          "field": "price_label",
+          "page": "/tools/fireflies-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "price:fireflies-ai:ad00e618",
+      "kind": "price",
+      "claim": "Fireflies Pro: $18/seat/month, or $10 billed annually (price 18.0, period seat/month)",
+      "relatedTools": [
+        "fireflies-ai"
+      ],
+      "source": {
+        "url": "https://fireflies.ai/pricing",
+        "readOn": "2026-12-18",
+        "method": "vendor pricing page read in a cloud browser on 18 December 2026"
+      },
+      "expect": {
+        "contains": [
+          "$18"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "223beafe-9c46-480a-9a0c-d8dba580207e",
+          "field": "price_label",
+          "page": "/tools/fireflies-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "price:fireflies-ai:1b5b5772",
+      "kind": "price",
+      "claim": "Fireflies Business: $29/seat/month, or $19 billed annually (price 29.0, period seat/month)",
+      "relatedTools": [
+        "fireflies-ai"
+      ],
+      "source": {
+        "url": "https://fireflies.ai/pricing",
+        "readOn": "2026-12-18",
+        "method": "vendor pricing page read in a cloud browser on 18 December 2026"
+      },
+      "expect": {
+        "contains": [
+          "$29"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "5e591bbc-8c4d-48cf-9ab8-3dd0fe3307b3",
+          "field": "price_label",
+          "page": "/tools/fireflies-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "price:fireflies-ai:c70ed8f0",
+      "kind": "price",
+      "claim": "Fireflies Enterprise: $39/seat/month, annual only (price 39.0, period seat/month)",
+      "relatedTools": [
+        "fireflies-ai"
+      ],
+      "source": {
+        "url": "https://fireflies.ai/pricing",
+        "readOn": "2026-12-18",
+        "method": "vendor pricing page read in a cloud browser on 18 December 2026"
+      },
+      "expect": {
+        "contains": [
+          "$39"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_pricing_plans",
+          "id": "dc70c6db-2665-4901-a319-f40d50d6d622",
+          "field": "price_label",
+          "page": "/tools/fireflies-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "claim:fireflies-ai:11d84dea",
+      "kind": "claim",
+      "claim": "Free plan gives 400 minutes of storage for the whole team",
+      "relatedTools": [
+        "fireflies-ai"
+      ],
+      "source": {
+        "url": "https://fireflies.ai/pricing",
+        "readOn": "2026-12-18",
+        "method": "vendor pricing page read in a cloud browser on 18 December 2026"
+      },
+      "expect": {
+        "contains": [
+          "400 mins"
+        ]
+      },
+      "appearsIn": [],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "claim:fireflies-ai:70a07bb2",
+      "kind": "claim",
+      "claim": "Pro gives 8,000 minutes of storage per seat",
+      "relatedTools": [
+        "fireflies-ai"
+      ],
+      "source": {
+        "url": "https://fireflies.ai/pricing",
+        "readOn": "2026-12-18",
+        "method": "vendor pricing page read in a cloud browser on 18 December 2026"
+      },
+      "expect": {
+        "contains": [
+          "8,000 mins"
+        ]
+      },
+      "appearsIn": [],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "claim:fireflies-ai:df5d4a55",
+      "kind": "claim",
+      "claim": "A single recording is capped at 2 hours on Free and Pro, 3 on Business and 4 on Enterprise",
+      "relatedTools": [
+        "fireflies-ai"
+      ],
+      "source": {
+        "url": "https://fireflies.ai/pricing",
+        "readOn": "2026-12-18",
+        "method": "vendor pricing page read in a cloud browser on 18 December 2026"
+      },
+      "expect": {
+        "contains": [
+          "2 Hours"
+        ]
+      },
+      "appearsIn": [],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "claim:fireflies-ai:e5ad84f0",
+      "kind": "claim",
+      "claim": "AI credits: 20 on Free and Pro, 30 on Business, 50 on Enterprise",
+      "relatedTools": [
+        "fireflies-ai"
+      ],
+      "source": {
+        "url": "https://fireflies.ai/pricing",
+        "readOn": "2026-12-18",
+        "method": "vendor pricing page read in a cloud browser on 18 December 2026"
+      },
+      "expect": {
+        "contains": [
+          "20 credits"
+        ]
+      },
+      "appearsIn": [],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "claim:fireflies-ai:f390fa1a",
+      "kind": "claim",
+      "claim": "The Free card says Unlimited transcription with an asterisk; the comparison table lists the Free transcript as Limited and no footnote explains it",
+      "relatedTools": [
+        "fireflies-ai"
+      ],
+      "source": {
+        "url": "https://fireflies.ai/pricing",
+        "readOn": "2026-12-18",
+        "method": "vendor pricing page read in a cloud browser on 18 December 2026"
+      },
+      "expect": {
+        "contains": [
+          "Unlimited transcription*"
+        ]
+      },
+      "appearsIn": [],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "claim:fireflies-ai:e8c55dd1",
+      "kind": "claim",
+      "claim": "Transcription is not charged in AI credits",
+      "relatedTools": [
+        "fireflies-ai"
+      ],
+      "source": {
+        "url": "https://guide.fireflies.ai/articles/2114151875-learn-about-ai-credits",
+        "readOn": "2026-12-18",
+        "method": "vendor knowledge base read in a cloud browser on 18 December 2026"
+      },
+      "expect": {
+        "contains": [
+          "not charged in AI credits"
+        ]
+      },
+      "appearsIn": [],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "claim:fireflies-ai:b95a7683",
+      "kind": "claim",
+      "claim": "Purchased AI credits do not carry over to the next billing cycle",
+      "relatedTools": [
+        "fireflies-ai"
+      ],
+      "source": {
+        "url": "https://guide.fireflies.ai/articles/2114151875-learn-about-ai-credits",
+        "readOn": "2026-12-18",
+        "method": "vendor knowledge base read in a cloud browser on 18 December 2026"
+      },
+      "expect": {
+        "contains": [
+          "do not carry over"
+        ]
+      },
+      "appearsIn": [],
+      "status": "verified",
+      "checkMode": "tokens"
     }
   ]
 }

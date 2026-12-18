@@ -7,6 +7,7 @@ export const TOOL_LOGOS: Record<string, string> = {
   'chatgpt': '/logos/chatgpt.png',
   'claude-ai': '/logos/claude-ai.png',
   'customgptai': '/logos/customgptai.png',
+  'fireflies-ai': '/logos/fireflies-ai.png',
   'github-copilot': '/logos/github-copilot.png',
   'google-gemini': '/logos/google-gemini.png',
   'grok-build': '/logos/grok-build.png',

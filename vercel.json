@@ -53,5 +53,6 @@
                 }
             ]
         }
-    ]
+    ],
+    "buildCommand": "npm run build:ci"
 }

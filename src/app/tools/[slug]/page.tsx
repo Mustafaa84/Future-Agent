@@ -298,7 +298,11 @@ export default async function ToolPage({ params }: PageProps) {
 
   const affiliateSlug = affiliateLink?.slug || null
 
-  const primaryCtaHref = affiliateSlug ? `/go/${affiliateSlug}` : tool.website_url || '#'
+  // Every tool page sends its CTA through /go/<tool slug>, whether or not an
+  // affiliate row exists yet. The route resolves the affiliate row when there
+  // is one and records the click either way; a direct vendor link here meant
+  // nine pages whose clicks were never written down at all.
+  const primaryCtaHref = `/go/${tool.slug}`
 
   const normalizedTagSlugs = toolTagSlugs(tool.tags)
   const offers: Partial<Record<string, { text: string; source: string; checkedOn?: string }>> = toolOffers.offers

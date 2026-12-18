@@ -109,8 +109,11 @@ export async function GET(
       if (byTool) {
         link = byTool
       } else if (tool.website_url) {
+        // No affiliate row yet: still send the visitor on, and still record the
+        // click. Returning early here meant the tool pages that had no
+        // affiliate row recorded nothing, so their traffic was invisible.
+        link = { target_url: tool.website_url, tool_id: tool.id }
         logAffiliateEvent('redirect_success', slug, { via: 'website_url' })
-        return NextResponse.redirect(tool.website_url, 302)
       }
     }
   }

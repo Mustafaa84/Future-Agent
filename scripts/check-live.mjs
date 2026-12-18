@@ -16,10 +16,11 @@ function flag(name, fallback) {
 }
 
 const BASE = flag('base', process.env.LIVE_BASE_URL || 'https://futureagent.net').replace(/\/$/, '')
-const LIMIT = Number(flag('limit', '60'))
+const LIMIT = Number(flag('limit', '500'))
 
 const problems = []
 let checked = 0
+let toolUrls = []
 
 async function head(url) {
   const res = await fetch(url, { method: 'GET', redirect: 'follow', headers: { 'cache-control': 'no-cache' } })
@@ -45,11 +46,27 @@ async function main() {
   } else {
     const xml = await sitemap.text()
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
+    toolUrls = urls.filter((u) => /\/tools\/[^/]+$/.test(u) && !u.includes('/tools/category/'))
     for (const url of urls.slice(0, LIMIT)) await checkUrl(url, 'text/html')
     console.log(`sitemap: ${urls.length} URLs, ${Math.min(urls.length, LIMIT)} checked`)
   }
 
-  // 2. Every og:image a page advertises has to resolve, which is the check that
+  // 2. Every tool page's call to action goes through /go/. A direct vendor link
+  //    still works for the reader and records nothing, which is how nine tool
+  //    pages shipped with zero clicks. The link is the money; this fails it.
+  for (const url of toolUrls.slice(0, LIMIT)) {
+    const res = await fetch(url, { headers: { 'cache-control': 'no-cache' } })
+    checked++
+    if (res.status !== 200) { problems.push(`${url} answered ${res.status}`); continue }
+    const html = await res.text()
+    const ctas = [...html.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]{0,120}?)<\/a>/g)]
+      .filter((m) => /visit/i.test(m[2]))
+    if (!ctas.length) { problems.push(`${url} has no call to action to check`); continue }
+    const bad = new Set(ctas.map(([, href]) => href).filter((href) => !href.startsWith('/go/')))
+    for (const href of bad) problems.push(`${url} sends its call to action straight to ${href} instead of /go/<slug>, so the click is not recorded`)
+  }
+
+  // 3. Every og:image a page advertises has to resolve, which is the check that
   //    used to stop the build when a tool was published before its card.
   for (const path of ['/tools', '/blog', '/']) {
     const page = await fetch(`${BASE}${path}`, { headers: { 'cache-control': 'no-cache' } })

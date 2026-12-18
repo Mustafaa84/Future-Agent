@@ -7,7 +7,13 @@
 // locally, because the check read the database. That check belongs here, where
 // it names the URL a reader would open.
 //
-// Usage: node scripts/check-live.mjs [--base https://futureagent.net] [--limit 60]
+// Usage: node scripts/check-live.mjs [--base https://futureagent.net] [--limit 500]
+//
+// What it checks: every sitemap URL answers; everything linked from /tools and
+// /blog is in the sitemap; every tool page's call to action goes through /go/
+// and carries an affiliate disclosure; every tool page and blog post has an
+// og:image that resolves; and every blog post's visible "Last updated" date
+// agrees with its dateModified.
 
 const args = process.argv.slice(2)
 function flag(name, fallback) {
@@ -113,6 +119,10 @@ async function main() {
     checked++
     if (res.status !== 200) continue
     const html = await res.text()
+    const postOg = html.match(/property="og:image"\s+content="([^"]+)"/)
+    if (!postOg) problems.push(`${url} advertises no og:image`)
+    else await checkUrl(postOg[1].startsWith('http') ? postOg[1] : `${BASE}${postOg[1]}`, 'image/')
+
     const mod = html.match(/"dateModified"\s*:\s*"([^"]+)"/)
     const shown = html.match(/Last updated (\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/)
     if (!mod || !shown) continue

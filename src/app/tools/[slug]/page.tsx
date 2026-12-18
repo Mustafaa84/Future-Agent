@@ -547,10 +547,10 @@ export default async function ToolPage({ params }: PageProps) {
           {primaryCtaHref.startsWith('/go/') && (
             <div className="mx-auto mt-6 max-w-5xl">
               <p className="border-l-4 border-green-500 bg-slate-900/40 px-4 py-3 text-sm leading-relaxed text-slate-400">
-                <strong className="text-slate-200">Disclosure:</strong> This
-                page contains affiliate links. If you sign up through one, we
-                may earn a commission at no extra cost to you, and it does not
-                change what we recommend. See our{' '}
+                <strong className="text-slate-200">Disclosure:</strong> The
+                links on this page are tracked. If a program pays a commission
+                when a reader signs up through one, we may earn it at no extra
+                cost to you, and it does not change what we recommend. See our{' '}
                 <Link
                   href="/affiliate-disclaimer"
                   className="text-blue-300 underline hover:text-blue-200"

@@ -21,6 +21,7 @@ const LIMIT = Number(flag('limit', '500'))
 const problems = []
 let checked = 0
 let toolUrls = []
+let sitemapUrls = []
 
 async function head(url) {
   const res = await fetch(url, { method: 'GET', redirect: 'follow', headers: { 'cache-control': 'no-cache' } })
@@ -47,8 +48,25 @@ async function main() {
     const xml = await sitemap.text()
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
     toolUrls = urls.filter((u) => /\/tools\/[^/]+$/.test(u) && !u.includes('/tools/category/'))
+    sitemapUrls = urls
     for (const url of urls.slice(0, LIMIT)) await checkUrl(url, 'text/html')
     console.log(`sitemap: ${urls.length} URLs, ${Math.min(urls.length, LIMIT)} checked`)
+  }
+
+  // 1b. Everything the site lists has to be in the sitemap. A page that exists
+  //     and is linked but absent from the sitemap is a page search engines find
+  //     late, which is the whole point of publishing it.
+  const listed = new Set()
+  for (const path of ['/tools', '/blog']) {
+    const res = await fetch(`${BASE}${path}`, { headers: { 'cache-control': 'no-cache' } })
+    if (res.status !== 200) { problems.push(`${BASE}${path} answered ${res.status}`); continue }
+    const html = await res.text()
+    for (const m of html.matchAll(/href="(\/(?:tools|blog)\/(?!category\/)[a-z0-9-]+)"/g)) listed.add(m[1])
+    for (const m of html.matchAll(/href="(\/tools\/category\/[a-z0-9-]+)"/g)) listed.add(m[1])
+  }
+  for (const path of listed) {
+    const absolute = `${BASE}${path}`
+    if (!sitemapUrls.includes(absolute)) problems.push(`${absolute} is linked from the site but missing from sitemap.xml`)
   }
 
   // 2. Every tool page's call to action goes through /go/. A direct vendor link

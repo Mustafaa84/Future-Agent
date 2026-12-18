@@ -107,6 +107,12 @@ const nextConfig: NextConfig = {
         destination: '/tools/pabbly-connect',
         statusCode: 301,
       },
+      // The Kit review lives on its tool page; the blog URL keeps working.
+      {
+        source: '/blog/kit-review',
+        destination: '/tools/kit',
+        statusCode: 301,
+      },
       // The Cursor record is now Grok Build. Old links and search results keep
       // working. statusCode is set explicitly because `permanent: true` answers
       // 308, and a plain 301 is what was asked for here.

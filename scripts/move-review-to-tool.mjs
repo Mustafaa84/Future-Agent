@@ -37,7 +37,10 @@ const headers = { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': '
 async function rest(path, init = {}) {
   const res = await fetch(`${BASE}/rest/v1${path}`, { headers, ...init })
   if (!res.ok) throw new Error(`${path}: ${res.status} ${await res.text()}`)
-  return res.status === 204 ? null : res.json()
+  if (res.status === 204) return null
+  // A POST without return=representation answers 201 with an empty body.
+  const text = await res.text()
+  return text ? JSON.parse(text) : null
 }
 
 const decode = (s) => s

@@ -64,6 +64,16 @@ async function main() {
     if (!ctas.length) { problems.push(`${url} has no call to action to check`); continue }
     const bad = new Set(ctas.map(([, href]) => href).filter((href) => !href.startsWith('/go/')))
     for (const href of bad) problems.push(`${url} sends its call to action straight to ${href} instead of /go/<slug>, so the click is not recorded`)
+
+    // The tool page's own og:image, not only the ones the three index pages
+    // advertise. A published row whose image never shipped is the failure that
+    // started this file, and it lives on the tool page.
+    const og = html.match(/property="og:image"\s+content="([^"]+)"/)
+    if (!og) problems.push(`${url} advertises no og:image`)
+    else {
+      const img = og[1].startsWith('http') ? og[1] : `${BASE}${og[1]}`
+      await checkUrl(img, 'image/')
+    }
   }
 
   // 3. Every og:image a page advertises has to resolve, which is the check that

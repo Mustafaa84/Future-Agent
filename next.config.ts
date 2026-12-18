@@ -93,6 +93,14 @@ const nextConfig: NextConfig = {
         destination: '/tools/customgptai',
         permanent: true,
       },
+      // A tool review lives on the tool page. The blog post that used to carry
+      // this one is unpublished, and this keeps every existing link and search
+      // result landing on the single URL that holds the review.
+      {
+        source: '/blog/fireflies-ai-review',
+        destination: '/tools/fireflies-ai',
+        statusCode: 301,
+      },
       // The Cursor record is now Grok Build. Old links and search results keep
       // working. statusCode is set explicitly because `permanent: true` answers
       // 308, and a plain 301 is what was asked for here.

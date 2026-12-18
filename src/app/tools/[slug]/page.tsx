@@ -1,5 +1,6 @@
 import { toolTagSlugs } from '@/lib/tool-tags'
 import toolOffers from '../../../../data/tool-offers.json'
+import reviewFigureData from '../../../../data/review-figures.json'
 import type { Metadata } from 'next'
 import { cache } from 'react'
 import { supabase } from '@/lib/supabase'
@@ -26,6 +27,15 @@ import CommentsSection from '@/components/CommentsSection'
 import { summarizeRatings, formatAverage } from '@/lib/ratings'
 import { previewImagePath } from '@/lib/previewImage'
 import FAQAccordion from '@/components/FAQAccordion'
+
+// A review section holds one image in its own row. A few reviews carry a second
+// figure for the same section; those live here, keyed by tool slug and the
+// 1-based section they follow, so the body stays plain text in the database.
+interface ReviewFigureSlot { after: number; src: string; alt: string; height?: number }
+const REVIEW_FIGURES = reviewFigureData as Record<string, ReviewFigureSlot[]>
+function figuresAfter(slug: string, sectionNumber: number): ReviewFigureSlot[] {
+  return (REVIEW_FIGURES[slug] || []).filter((f) => f.after === sectionNumber)
+}
 
 // Review copy is stored as plain text with blank lines between paragraphs.
 // Split it here so the writing keeps its shape instead of collapsing into one
@@ -747,6 +757,17 @@ export default async function ToolPage({ params }: PageProps) {
                               text={section.content}
                               className="text-base leading-loose text-slate-300 group-hover:text-slate-200 transition-colors"
                             />
+                            {figuresAfter(tool.slug, i + 1).map((figure) => (
+                              <div key={figure.src} className="mt-6 w-full rounded-xl overflow-hidden border border-slate-800">
+                                <Image
+                                  src={figure.src}
+                                  alt={figure.alt}
+                                  width={760}
+                                  height={figure.height ?? 430}
+                                  className="w-full h-auto"
+                                />
+                              </div>
+                            ))}
                           </div>
                         </div>
                       </div>

@@ -3010,6 +3010,123 @@
           "note": "our arithmetic: 24x60/12"
         }
       ]
+    },
+    "murf-review": {
+      "reviewedOn": "2026-12-18",
+      "claims": [
+        {
+          "find": "Free plan: 10 minutes of voice generation, 1 editor, no commercial rights",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Creator: $19 a month, $228 a year, 24 hours of generation a year, 100 projects, 1 editor",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Business: $66 a month, $792 a year, 96 hours a year, 500 projects, 1 editor",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Maximum editor seats: 1 on Creator and Business, custom 5+ on Enterprise",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Commercial rights on all paid plans, not including broadcast rights",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Business licence on the Business plan",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Custom voice clones listed as an Enterprise add-on",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Project credits are not allocated monthly",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Dubbing: 2 credits a minute, pay as you go from $0.25 a credit, 100 free credits",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "200+ voices across 30+ languages and accents",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Canva and PowerPoint integrations",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "ElevenLabs Starter: $6 a month or $60 a year, about 30 minutes, 11 full seats",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "ElevenLabs Creator: $22 a month or $220 a year, about 121 minutes",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Creator works out at about $0.16 a minute",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false,
+          "note": "our arithmetic: 228 / 1440"
+        },
+        {
+          "find": "Business works out at about $0.14 a minute",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false,
+          "note": "our arithmetic: 792 / 5760"
+        },
+        {
+          "find": "24 hours a year is 1,440 minutes a year, about 120 a month",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false,
+          "note": "our arithmetic"
+        },
+        {
+          "find": "Three Creator plans cost $684 a year against $220 for ElevenLabs Creator",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false,
+          "note": "our arithmetic: 3 x 228"
+        },
+        {
+          "find": "ElevenLabs entry rate is about $0.20 a minute",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        }
+      ]
     }
   }
 }

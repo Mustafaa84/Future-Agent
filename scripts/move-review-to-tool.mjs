@@ -60,7 +60,7 @@ function toText(chunk) {
     // glued together ("What one unit isOne action step"). They are not prose
     // and the page's own plan and comparison blocks carry the numbers.
     if (/[a-z]{2}[A-Z][a-z]/.test(line) && line.length < 240) continue
-    if (/^(What one unit|What does not count|What else you get|Plan that covers|Year one\$)/.test(line)) continue
+    if (/^(What one unit|What does not count|What else you get|Plan that covers|Price\$|Year one\$|Tasks\$|Storage\d)/.test(line)) continue
     out.push(line)
   }
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim()

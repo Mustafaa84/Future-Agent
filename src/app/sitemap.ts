@@ -15,7 +15,10 @@ const latest = (...dates: (string | null | undefined)[]) => {
 }
 
 // Regenerate hourly instead of freezing the file at build time.
-export const revalidate = 3600
+// Five minutes, not an hour: a page edited straight in the database (rather
+// than through the admin, which revalidates this route) otherwise shows a
+// lastmod that lags the edit, telling a crawler the page has not changed.
+export const revalidate = 300
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'

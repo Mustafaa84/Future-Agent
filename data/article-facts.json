@@ -3390,6 +3390,47 @@
           "readOn": "2026-12-18"
         }
       ]
+    },
+    "ai-automation-agency": {
+      "reviewedOn": "2026-12-18",
+      "claims": [
+        {
+          "find": "The stack costs you $12 to $69 a month, and published agency ranges put a small-business retainer at $1,000 to $3,500 a month.",
+          "source": "https://www.make.com/en/pricing, https://zapier.com/pricing, https://forge.so/articles/ai-automation-agency-pricing",
+          "readOn": "2026-12-18"
+        },
+        {
+          "find": "Swarmz, writing in 2026, puts light advisory and maintenance at $1,500 to $5,000 a month, embedded weekly delivery at $5,000 to $15,000, and cites Digital Agency Network for automation maintenance retainers around $500 to $5,000.",
+          "source": "https://swarmz.net/blog/ai-agency-retainer-pricing",
+          "readOn": "2026-12-18"
+        },
+        {
+          "find": "Platform What it counts Entry paid plan Monthly billing Make.com Credits, one per module, routers and error handlers free Core, $12 a month billed annually at 10,000 credits ($1.20 per 1,000) $16 Zapier Tasks, one per completed action Professional billed annually: $19.99 at 750 tasks, $49 at 2,000, $129 at 10,000; Team $69 at 2,000 and $169 at 10,000 (task-count selector on the pricing page) not quoted n8n Cloud Executions, one per whole run however many steps Starter, 20€ a month billed annually at 2,500 executions about 24€ We have a full review of each of the three: Make.com , Zapier and n8n .",
+          "source": "https://www.make.com/en/pricing, https://zapier.com/pricing, https://n8n.io/pricing",
+          "readOn": "2026-12-18"
+        },
+        {
+          "find": "Forge's pricing article, updated October 2026, puts a small-business monthly retainer at $1,000 to $3,500, a mid-market retainer at $4,000 to $12,000, a fixed-fee project at $10,000 to $75,000 or more, and hourly work at $100 to $149.",
+          "source": "https://forge.so/articles/ai-automation-agency-pricing",
+          "readOn": "2026-12-18"
+        },
+        {
+          "find": "A $1,000 retainer that takes eight hours a month is $125 an hour before your costs, which is a real business only if the work is repeatable and the monitoring is automated.",
+          "source": "https://forge.so/articles/ai-automation-agency-pricing",
+          "readOn": "2026-12-18",
+          "kind": "arithmetic from the published $1,000 retainer"
+        },
+        {
+          "find": "AI Agency Radar, also 2026, reports Clutch-displayed minimums of $10,000 to $25,000 for most automation agencies and hourly bands from $25 to $49 for offshore delivery up to $200 to $300 for marketing agencies.",
+          "source": "https://aiagencyradar.com/for-agencies/guides/how-to-price-ai-agency-services/",
+          "readOn": "2026-12-18"
+        },
+        {
+          "find": "Published guide ranges put a small-business retainer at $1,000 to $3,500 a month and a fixed project at $10,000 to $75,000, with mid-market retainers higher.",
+          "source": "https://forge.so/articles/ai-automation-agency-pricing",
+          "readOn": "2026-12-18"
+        }
+      ]
     }
   }
 }

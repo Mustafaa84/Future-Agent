@@ -2,197 +2,73 @@
   "_note": "What each published blog article claims, and where each hard fact came from. A hard fact is a price, a percentage, a limit figure or a model name: check-article-facts.mjs fails the build when an article contains one of those that no entry here accounts for, and when an entry's quoted text no longer appears in the article (which means the sentence changed and nobody re-read the source). Re-read the source URL, update readOn, and keep `volatile` on anything that moves on its own: prices, limits, model names, survey numbers.",
   "articles": {
     "best-ai-automation-tools-small-business": {
-      "reviewedOn": "2026-12-14",
+      "reviewedOn": "2026-12-18",
       "claims": [
         {
-          "find": "$12 a month billed annually for 10,000 credits",
+          "find": "What it costs, read 18 December 2026 on make.com's pricing page, with the credit slider on its default 10,000 credits a month: Free at $0 with 1,000 credits and a 15-minute minimum interval. Core at 10,000 credits is $12 a month billed annually ($1.20 per 1,000 credits) or $16 billed monthly, which is the page's 25 percent annual discount. Pro at 10,000 credits is $21 billed annually or $28 monthly, and Teams is $38 or $51. The page prices other volumes on the same slider.",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true,
-          "note": "Core 10,000 credits, annual billing"
+          "readOn": "2026-12-18"
         },
         {
-          "find": "one operation is one credit",
+          "find": "Short answer. For most small businesses, AI automation starts with the job that loses money every week: the missed call, the invoice that goes out late, the enquiry nobody answers first. Price that job before you pick a platform. The four workflows a five-person service firm runs most cost 2,196 credits on Make, 1,622 tasks on Zapier and 574 executions on n8n, which is $12 to $49 a month depending on the platform and how it counts. Then the tool: Make.com for value per operation, Zapier for app coverage and an easy handover, and n8n only if someone on your team can run a server.",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-18"
         },
         {
-          "find": "Routers and error handler modules cost nothing",
+          "find": "Same four workflows, same month: Make $12, n8n Cloud 20&euro;, Zapier $49, n8n self-hosted nothing but the server. On Make the month is 2,196 credits, inside Core's 10,000. On Zapier it is 1,622 tasks, which needs the 2,000-task tier at $49 billed annually, or $73.50 billed monthly. On n8n it is 574 executions, inside Starter's 2,500 at 20&euro; billed annually. The platforms do not quote in the same currency: n8n showed euros to our location, Make and Zapier showed dollars, and we have not converted either.",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-18"
         },
         {
-          "find": "Free at $0 with 1,000 credits and a 15-minute minimum interval",
+          "find": "Example, using our numbers. Four runs a month of an hour-long job, 30 to 45 minutes saved, $40 an hour, $400 to build, $20 a month to run. The hourly rate, the build cost and the monthly running cost here are assumptions we picked to show the arithmetic, not figures from a vendor, a survey or a client. First year, after costs: $320 to $800. Break-even: 4 to 7 months. That is 2.0 to 3.0 hours a month back, worth $80 to $120 at $40 an hour. It needs 20 minutes saved a task to pay back within a year, less than the 30 to 45 we assumed. Arithmetic on numbers, not a measured result, not a promise.",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "$1.20 per 1,000",
-          "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-16",
-          "volatile": true
-        },
-        {
-          "find": "The same plan at 20,000 credits is $21 ($1.05 per 1,000) and at 40,000 it is $38 ($0.95 per 1,000)",
-          "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-17",
-          "volatile": true,
-          "note": "plan set to Core, annual billing; 10,000 $12 ($1.20), 20,000 $21 ($1.05), 40,000 $38 ($0.95)"
-        },
-        {
-          "find": "3,500+ integrations",
-          "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "More than 10,000 apps",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "one per successfully completed action",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "Triggers are free, checking for new data is free",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "Filter, Paths, Formatter, Delay, Looping, Sub-Zap, Digest, Storage and the Zapier Manager steps are free",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "Free at $0 with 100 tasks and two-step Zaps",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "$19.99 a month for 750 tasks, $49 for 2,000, $129 for 10,000",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "Team at $69 a month for 2,000 tasks, $169 for 10,000",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "Professional is $29.99 at 750 tasks",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "one execution is a whole workflow run however many steps it contains",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "Community Edition free to self-host, with no execution limit",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "Cloud Starter €20 a month billed annually for 2,500 executions, Pro €50 for 10,000, Business €667 for 40,000",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "OpenClaw publishes no Cloud plan of its own, and managed hosting is sold by third parties at prices that vary",
-          "source": "https://www.getopenclaw.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": true,
-          "note": "re-read 18 December 2026: one Cloud plan now, $29 monthly or $199 annual (43% less, about $17 a month); the $98 list price and half-price launch offer are gone"
+          "kind": "worked example, our arithmetic"
         },
         {
-          "find": "a 7-day trial, Standard at $99 a month or $89 a month billed annually, Premium at $499 or $449 billed annually",
-          "source": "https://customgpt.ai/pricing/",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "find": "Zapier Professional $129/mo billed annually 10,000 tasks Covers it",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-18"
         },
         {
-          "find": "a free trial, Premium at $15 a user a month paid yearly, and Process at $150 a bot a month",
-          "source": "https://powerautomate.microsoft.com/en-us/pricing/",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "find": "Power Automate Microsoft 365 shops Free trial; Premium $15 a user a month paid yearly No",
+          "source": "https://www.microsoft.com/en-us/power-platform/pricing",
+          "readOn": "2026-12-18"
         },
         {
-          "find": "Free with 100 automation runs a month, Team at $20 a seat a month billed yearly with 25,000 runs, Business at $45 a seat with 100,000",
+          "find": "Read 18 December 2026 on Microsoft's own pricing page: Premium at $15 a user a month paid yearly, Process at $150 a bot a month for unattended runs, and Hosted Process at $215 a bot a month.",
+          "source": "https://www.microsoft.com/en-us/power-platform/pricing",
+          "readOn": "2026-12-18"
+        },
+        {
+          "find": "Zapier Widest app coverage, easiest handover Free, 100 tasks; Professional $19.99/mo billed annually, 750 tasks Yes",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-18"
+        },
+        {
+          "find": "The CRM most small businesses land on. Read 18 December 2026 on hubspot.com/pricing/marketing: free for two users, Starter at $7 a seat a month billed annually or $20 billed monthly, Professional at $800 a month billed annually or $890 monthly for three core seats, and Enterprise at $3,600 a month. Professional also carries a one-time $3,000 onboarding fee and Enterprise $7,000, which the page states separately from the subscription. That last number is the reason this only makes sense if you are already on HubSpot for the CRM rather than buying it for the automation.",
+          "source": "https://www.hubspot.com/pricing/marketing",
+          "readOn": "2026-12-18"
+        },
+        {
+          "find": "Read 18 December 2026 on customgpt.ai/pricing: a 7-day trial, then Standard at $99 a month or $89 a month billed annually, for 10 agents, 1,000 queries a month and 5,000 documents per agent. Premium at $499 or $449 billed annually for 25 agents and 5,000 queries, Enterprise quoted. Extra queries are $375 a month for 2,500. Read the full CustomGPT.ai review .",
+          "source": "https://customgpt.ai/pricing",
+          "readOn": "2026-12-18"
+        },
+        {
+          "find": "Read 18 December 2026 on airtable.com/pricing: Free, then Team at $20 a user a month billed annually and Business at $45 a user a month billed annually. Airtable charges per seat with edit permissions, so read-only collaborators and form submissions are not charged.",
           "source": "https://www.airtable.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-18"
         },
         {
-          "find": "free for two users, Starter from $7 a seat a month billed yearly, and the marketing automation tier at $800 a month billed yearly for three core seats",
-          "source": "https://www.hubspot.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "$129/mo billed yearly",
+          "find": "What it costs, read 18 December 2026 on zapier.com/pricing, with the task selector set to each tier and the pay toggle named: Free at $0 with 100 tasks and two-step Zaps. Professional billed annually is $19.99 a month for 750 tasks, $49 for 2,000 and $129 for 10,000; at 2,000 tasks billed monthly it is $73.50. Team starts at $69 a month billed annually for 2,000 tasks.",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true,
-          "note": "Professional 10,000 task tier"
+          "readOn": "2026-12-18"
         },
         {
-          "find": "2,196 credits",
-          "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true,
-          "note": "our arithmetic: 300x4 + 150x4 + 120x3 + 4x9"
-        },
-        {
-          "find": "1,622 tasks",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true,
-          "note": "our arithmetic: 300x3 + 150x3 + 120x2 + 4x8"
-        },
-        {
-          "find": "574 executions",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-14",
-          "volatile": true,
-          "note": "our arithmetic: 300+150+120+4 runs"
-        },
-        {
-          "find": "$12 on Make and $49 on Zapier",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true,
-          "note": "our arithmetic from the four-workflow case"
-        },
-        {
-          "find": "OpenClaw publishes no Cloud plan of its own, and managed hosting is sold by third parties at prices that vary",
-          "source": "https://www.getopenclaw.ai/en/pricing",
-          "readOn": "2026-12-18",
-          "volatile": true,
-          "note": "one Cloud plan now, 43% less on annual"
-        },
-        {
-          "find": "misses the 1,500-task tier at $39 and needs the 2,000-task tier at $49",
-          "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true,
-          "note": "Zapier Professional tiers, billed yearly"
+          "find": "CustomGPT.ai Customer questions on your own documents $99/mo, or $89/mo billed annually Yes",
+          "source": "https://customgpt.ai/pricing",
+          "readOn": "2026-12-18"
         }
       ]
     },

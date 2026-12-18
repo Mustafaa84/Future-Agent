@@ -41,6 +41,11 @@ function figuresAfter(slug: string, sectionNumber: number): ReviewFigureSlot[] {
   return (REVIEW_FIGURES[slug] || []).filter((f) => f.after === sectionNumber)
 }
 
+// A review body moved off a blog post brings whatever the post's HTML held:
+// a wide table that the post rendered as a grid comes across as mashed cells
+// ("What one unit isOne action step"). Sections are plain text, so those lines
+// are dropped at the source and the page's own plan and comparison blocks carry
+// the numbers.
 // Review copy is stored as plain text with blank lines between paragraphs.
 // Split it here so the writing keeps its shape instead of collapsing into one
 // block, and give a closing "Verdict:" line its own emphasis.

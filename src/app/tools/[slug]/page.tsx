@@ -28,6 +28,10 @@ import { summarizeRatings, formatAverage } from '@/lib/ratings'
 import { previewImagePath } from '@/lib/previewImage'
 import FAQAccordion from '@/components/FAQAccordion'
 
+// Review bodies are moved out of blog posts, where the price table lives in the
+// page's own plan table. A table that came across as text ("Billed monthly$0")
+// is flattened prose, not a table, so it is dropped at the source and the
+// section keeps only the sentences that read the numbers.
 // A review section holds one image in its own row. A few reviews carry a second
 // figure for the same section; those live here, keyed by tool slug and the
 // 1-based section they follow, so the body stays plain text in the database.

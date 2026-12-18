@@ -48,11 +48,13 @@ export default async function CategoryNavigation() {
   // Icon mapper for emojis
   const getIcon = (iconName: string | null) => {
     const icons: Record<string, string> = {
+      'Bot': '🤖',
       'Megaphone': '📣',
       'Code2': '💻',
       'PenTool': '✍️',
       'Zap': '⚡',
       'Search': '🔍',
+      'Swap': '⚖️',
       'Video': '🎥',
       'Image': '🖼️',
       'MessageSquare': '💬'

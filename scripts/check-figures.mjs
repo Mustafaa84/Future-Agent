@@ -64,6 +64,9 @@ const CHARTS = [
   { slug: 'kit-review', file: 'kit-plans.svg', from: 'body' },
   { slug: 'kit-review', file: 'kit-paid-jump.svg', from: 'body' },
   { slug: 'kit-review', file: 'kit-vs-mailchimp-free.svg', from: 'body' },
+  { slug: 'pabbly-connect-review', file: 'pabbly-10000-actions.svg', from: 'body' },
+  { slug: 'pabbly-connect-review', file: 'pabbly-comparison-block.svg', from: 'body' },
+  { slug: 'pabbly-connect-review', file: 'pabbly-lifetime-breakeven.svg', from: 'body' },
 ]
 
 const money = (s) => [...new Set((s.match(/\$[0-9][0-9,]*(?:\.[0-9]+)?/g) || []))]

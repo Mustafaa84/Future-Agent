@@ -2544,18 +2544,18 @@
           "note": "Otter Basic, re-read 18 December 2026"
         },
         {
-          "find": "$16.99 a user a month, or $8.33 billed annually",
+          "find": "$16.99 a user a month billed monthly, or $8.33 billed annually",
           "source": "https://otter.ai/pricing",
           "readOn": "2026-12-18",
           "volatile": true,
           "note": "Otter Pro; the page's annual tab shows $8.33 with save 51%, monthly tab $16.99"
         },
         {
-          "find": "$30 a user a month, or $19.99 billed annually",
+          "find": "$30 a user a month billed monthly ($24 with the current 20%-off offer) or $19.99 billed annually",
           "source": "https://otter.ai/pricing",
           "readOn": "2026-12-18",
           "volatile": true,
-          "note": "Otter Business; the $24 shown on the monthly tab is a 20% off for 3 months promotion, so the standard annual rate is used"
+          "note": "the $24 is a 20% off for 3 months promotion on the monthly tab; $19.99 is the annual rate"
         },
         {
           "find": "1,200 in-app recording minutes a month, 90-minute meeting cap",

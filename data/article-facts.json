@@ -3127,6 +3127,91 @@
           "volatile": false
         }
       ]
+    },
+    "se-ranking-pricing": {
+      "reviewedOn": "2026-12-18",
+      "claims": [
+        {
+          "find": "Core: $129 a month, $103.20 billed annually",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "Growth: $279 a month, $223.20 billed annually",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "Core includes 10 projects, 1 manager seat, 2,000 keywords tracked daily",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Growth includes 30 projects, 3 manager seats, 5,000 keywords tracked daily",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Extra manager seats from $16 a month",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Extra keywords from $22.40 on Core and from $32 on Growth",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Audit: 250,000 pages a month on Core, 2,000,000 on Growth, with per-project caps of 250,000 and 1,000,000",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "API credits: 25,000 on Core, 100,000 on Growth",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Historical data: 6 months on Core, all time on Growth",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "AI visibility tracking on both plans: 25 prompts a day, 5 engines, 1 project",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Guest links start on Growth",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Ten projects at 2,000 keywords average 200 keywords each",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": false,
+          "note": "our arithmetic: 2000/10"
+        },
+        {
+          "find": "A three-person team on Core is about $161 a month",
+          "source": "https://seranking.com/pricing.html",
+          "readOn": "2026-12-18",
+          "volatile": false,
+          "note": "our arithmetic: 129 + 2 x 16"
+        }
+      ]
     }
   }
 }

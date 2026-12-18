@@ -540,7 +540,11 @@ export default async function ToolPage({ params }: PageProps) {
             </div>
           </div>
 
-          {affiliateSlug && (
+          {/* Every call to action on this page goes through /go/, which records
+              the click and may carry a commission, so the disclosure belongs on
+              the page whether or not an affiliate row exists yet. It used to
+              depend on the row, which left nine tracked pages silent. */}
+          {primaryCtaHref.startsWith('/go/') && (
             <div className="mx-auto mt-6 max-w-5xl">
               <p className="border-l-4 border-green-500 bg-slate-900/40 px-4 py-3 text-sm leading-relaxed text-slate-400">
                 <strong className="text-slate-200">Disclosure:</strong> This

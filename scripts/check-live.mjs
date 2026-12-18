@@ -80,6 +80,14 @@ async function main() {
     const ctas = [...html.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]{0,120}?)<\/a>/g)]
       .filter((m) => /visit/i.test(m[2]))
     if (!ctas.length) { problems.push(`${url} has no call to action to check`); continue }
+    // A page that routes its call to action through /go/ is telling a reader
+    // nothing about the commission unless it says so. /how-we-review promises
+    // the line on every page that carries one.
+    const hasGo = /href="\/go\//.test(html)
+    if (hasGo && !/Disclosure:\s*<\/strong>|This\s+page contains affiliate links/i.test(html)) {
+      problems.push(`${url} sends its call to action through /go/ but carries no affiliate disclosure`)
+    }
+
     const bad = new Set(ctas.map(([, href]) => href).filter((href) => !href.startsWith('/go/')))
     for (const href of bad) problems.push(`${url} sends its call to action straight to ${href} instead of /go/<slug>, so the click is not recorded`)
 

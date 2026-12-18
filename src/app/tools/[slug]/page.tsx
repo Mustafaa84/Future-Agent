@@ -747,13 +747,21 @@ export default async function ToolPage({ params }: PageProps) {
                             {/* Section Image */}
                             {section.image_url && (
                               <div className="w-full mb-6 rounded-xl overflow-hidden border border-slate-800">
-                                <Image
-                                  src={section.image_url}
-                                  alt={section.title}
-                                  width={1024}
-                                  height={576}
-                                  className="w-full h-auto object-contain"
-                                />
+                                {/* A 760px figure squeezed into a 390px column puts
+                                    its own labels at about 8px. It keeps its
+                                    designed size and scrolls, with the same fade
+                                    and swipe cue the comparison tables use. */}
+                                <ScrollableTable hint="Swipe to see the whole figure" className="bg-slate-950/40">
+                                  <div className="min-w-[680px]">
+                                    <Image
+                                      src={section.image_url}
+                                      alt={section.title}
+                                      width={1024}
+                                      height={576}
+                                      className="w-full h-auto object-contain"
+                                    />
+                                  </div>
+                                </ScrollableTable>
                               </div>
                             )}
 
@@ -763,13 +771,17 @@ export default async function ToolPage({ params }: PageProps) {
                             />
                             {figuresAfter(tool.slug, i + 1).map((figure) => (
                               <div key={figure.src} className="mt-6 w-full rounded-xl overflow-hidden border border-slate-800">
-                                <Image
-                                  src={figure.src}
-                                  alt={figure.alt}
-                                  width={760}
-                                  height={figure.height ?? 430}
-                                  className="w-full h-auto"
-                                />
+                                <ScrollableTable hint="Swipe to see the whole figure" className="bg-slate-950/40">
+                                  <div className="min-w-[680px]">
+                                    <Image
+                                      src={figure.src}
+                                      alt={figure.alt}
+                                      width={760}
+                                      height={figure.height ?? 430}
+                                      className="w-full h-auto"
+                                    />
+                                  </div>
+                                </ScrollableTable>
                               </div>
                             ))}
                           </div>

@@ -109,13 +109,13 @@
           "volatile": true
         },
         {
-          "find": "Cloud Starter $20 a month billed annually for 2,500 executions, Pro $50 for 10,000, Business $800 for 40,000",
+          "find": "Cloud Starter €20 a month billed annually for 2,500 executions, Pro €50 for 10,000, Business €667 for 40,000",
           "source": "https://n8n.io/pricing/",
           "readOn": "2026-12-14",
           "volatile": true
         },
         {
-          "find": "the managed Cloud plan is $29 a month, or $199 a year billed annually",
+          "find": "OpenClaw publishes no Cloud plan of its own, and managed hosting is sold by third parties at prices that vary",
           "source": "https://www.getopenclaw.ai/pricing",
           "readOn": "2026-12-18",
           "volatile": true,
@@ -181,7 +181,7 @@
           "note": "our arithmetic from the four-workflow case"
         },
         {
-          "find": "the managed Cloud plan is $29 a month, or $199 a year billed annually",
+          "find": "OpenClaw publishes no Cloud plan of its own, and managed hosting is sold by third parties at prices that vary",
           "source": "https://www.getopenclaw.ai/en/pricing",
           "readOn": "2026-12-18",
           "volatile": true,

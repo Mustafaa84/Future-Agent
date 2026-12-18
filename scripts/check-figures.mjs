@@ -102,6 +102,17 @@ for (const chart of CHARTS) {
     failures++
     continue
   }
+  // A figure is designed at its full width and the page scrolls it on a narrow
+  // screen. A figure drawn narrow enough to "fit" a phone shrinks its own labels
+  // to about 8px, which reads as a defect, so anything under 700px fails here.
+  const svgSource = readFileSync(path, 'utf8')
+  const declaredWidth = Number((/width="(\d+)"/.exec(svgSource) || [])[1] || 0)
+  if (declaredWidth && declaredWidth < 700) {
+    console.log(`TOO NARROW     ${chart.file}  ${declaredWidth}px wide; design it at 700px or more and let the page scroll it`)
+    failures++
+    continue
+  }
+
   const values = money(readFileSync(path, 'utf8'))
   if (chart.from === 'diagram' || values.length === 0) {
     console.log(`ok (no money)  ${chart.file}`)

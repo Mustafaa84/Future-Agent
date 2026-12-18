@@ -61,6 +61,9 @@ const CHARTS = [
   { slug: 'fireflies-ai-review', file: 'fireflies-plan-tiers.svg', from: 'body' },
   { slug: 'fireflies-ai-review', file: 'fireflies-annual-vs-monthly.svg', from: 'body' },
   { slug: 'fireflies-ai-review', file: 'fireflies-storage-maths.svg', from: 'body' },
+  { slug: 'kit-review', file: 'kit-plans.svg', from: 'body' },
+  { slug: 'kit-review', file: 'kit-paid-jump.svg', from: 'body' },
+  { slug: 'kit-review', file: 'kit-vs-mailchimp-free.svg', from: 'body' },
 ]
 
 const money = (s) => [...new Set((s.match(/\$[0-9][0-9,]*(?:\.[0-9]+)?/g) || []))]

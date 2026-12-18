@@ -13,16 +13,19 @@
 //
 // Needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
 
+const { readFileSync } = await import('node:fs')
+
 const args = process.argv.slice(2)
 const opt = (name, fallback) => {
   const i = args.indexOf(`--${name}`)
   return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : fallback
 }
 const POST = opt('post')
+const FILE = opt('file')
 const TOOL = opt('tool')
 const WRITE = args.includes('--write')
-if (!POST || !TOOL) {
-  console.error('need --post <slug> and --tool <slug>')
+if ((!POST && !FILE) || !TOOL) {
+  console.error('need --post <slug> or --file <path>, and --tool <slug>')
   process.exit(2)
 }
 
@@ -35,7 +38,12 @@ if (!BASE || !KEY) {
 const headers = { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' }
 
 async function rest(path, init = {}) {
-  const res = await fetch(`${BASE}/rest/v1${path}`, { headers, ...init })
+  // Always ask for the row back: a POST without this answers 201 with an empty
+  // body, and the caller then has no id to write the sections against.
+  const res = await fetch(`${BASE}/rest/v1${path}`, {
+    headers: { ...headers, Prefer: 'return=representation' },
+    ...init,
+  })
   if (!res.ok) throw new Error(`${path}: ${res.status} ${await res.text()}`)
   if (res.status === 204) return null
   // A POST without return=representation answers 201 with an empty body.
@@ -69,7 +77,9 @@ function toText(chunk) {
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim()
 }
 
-const [post] = await rest(`/blog_posts?select=content&slug=eq.${POST}`)
+const post = FILE
+  ? { content: readFileSync(FILE, 'utf8') }
+  : (await rest(`/blog_posts?select=content&slug=eq.${POST}`))[0]
 if (!post) throw new Error(`no post ${POST}`)
 const [tool] = await rest(`/ai_tools?select=id,name&slug=eq.${TOOL}`)
 if (!tool) throw new Error(`no tool ${TOOL}`)
@@ -87,7 +97,7 @@ for (let i = 1; i < parts.length; i += 2) {
 }
 
 const [review] = await rest(`/tool_reviews?select=id&tool_id=eq.${tool.id}`)
-console.log(`${POST} -> /tools/${TOOL}: ${sections.length} sections, intro ${intro.length} chars`)
+console.log(`${POST || FILE} -> /tools/${TOOL}: ${sections.length} sections, intro ${intro.length} chars`)
 for (const s of sections) console.log(`  ${s.title}  (${s.content.length} chars${s.image_url ? ', ' + s.image_url : ''})`)
 
 if (!WRITE) {

@@ -2876,6 +2876,140 @@
           "note": "Unlimited tasks plan"
         }
       ]
+    },
+    "elevenlabs-review": {
+      "reviewedOn": "2026-12-18",
+      "claims": [
+        {
+          "find": "Free: $0, 10,000 credits, about 10 minutes, limited commercial use",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Starter: $6 a month, $5 a month billed annually ($60 a year), 30,000 credits, about 30 minutes",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Creator: $22 a month, $18.33 billed annually ($220 a year), 121,000 credits, about 121 minutes",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Pro: $99 a month, $82.50 billed annually ($990 a year), 600,000 credits, about 600 minutes",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Scale: $299 a month, $249.17 billed annually ($2,990 a year), 1.8M credits, 660 voice slots, 3 professional clones",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Business: $990 a month, $825 billed annually ($9,900 a year), 6M credits, low-latency TTS from 5c a minute, 10 professional clones",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Extra minute rates: about $0.36 Free, $0.20 Starter, $0.18 Creator, $0.17 Pro, Scale and Business",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Text to speech costs 1 credit per character on the website; Turbo, Flash and v3 Conversational cost 0.5 through the API",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "A single web generation is capped at 10,000 characters on Eleven v4 and 5,000 on other models",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Speech to text 330 credits a minute, music about 900, voice changer and isolator 1,000, dubbing 2,000 to 13,500",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Paid-plan credits roll over for up to two months, balance capped at three times the quota; Free does not roll over; top-ups expire after 12 months",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Every plan except Enterprise includes 11 full seats and 20 basic seats; more than 11 full seats needs Enterprise",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Starter includes the commercial licence and instant voice cloning; professional cloning starts on Creator",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "192kbps output and 44.1kHz PCM via API start on Pro",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Murf Free: 10 minutes of voice generation, no commercial rights",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Murf Creator: $19 a month, $228 a year, 24 hours of voice generation a year, 200+ voices, commercial rights, 1 editor",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Murf Business: $66 a month, $792 a year, 96 hours a year",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "Custom voice clones are listed as an Enterprise add-on at Murf",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false
+        },
+        {
+          "find": "About 1,000 credits per minute of text to speech",
+          "source": "https://elevenlabs.io/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false,
+          "note": "our reading of the page's own minutes column: 10,000 credits, about 10 minutes"
+        },
+        {
+          "find": "Murf Creator works out at about $0.16 a minute and ElevenLabs Starter at about $0.20",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false,
+          "note": "our arithmetic: 228/(24x60) and 6/30"
+        },
+        {
+          "find": "24 hours a year is 120 minutes a month",
+          "source": "https://murf.ai/pricing",
+          "readOn": "2026-12-18",
+          "volatile": false,
+          "note": "our arithmetic: 24x60/12"
+        }
+      ]
     }
   }
 }

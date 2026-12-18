@@ -33,6 +33,7 @@ export async function deleteBlogPost(
 
         revalidatePath('/admin/blog')
         revalidatePath('/blog')
+        revalidatePath('/sitemap.xml')
 
         return { success: true }
     } catch (error) {

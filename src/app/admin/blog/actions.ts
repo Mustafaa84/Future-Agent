@@ -203,6 +203,10 @@ export async function createBlogPost(
     revalidatePath('/blog')
     revalidatePath(`/blog/${slug}`)
     revalidatePath('/blog/[slug]', 'page')
+    // The sitemap is a cached route. A post published here was live and linked
+    // from /blog while sitemap.xml still listed the old set, so search engines
+    // saw it late and the live check called it missing. Revalidate it too.
+    revalidatePath('/sitemap.xml')
 
     return {
       success: true,
@@ -350,6 +354,10 @@ export async function updateBlogPost(
     revalidatePath('/blog')
     revalidatePath(`/blog/${slug}`)
     revalidatePath('/blog/[slug]', 'page')
+    // The sitemap is a cached route. A post published here was live and linked
+    // from /blog while sitemap.xml still listed the old set, so search engines
+    // saw it late and the live check called it missing. Revalidate it too.
+    revalidatePath('/sitemap.xml')
 
     return {
       success: true,

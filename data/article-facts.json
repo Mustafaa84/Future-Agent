@@ -2634,6 +2634,107 @@
           "note": "our arithmetic: 12 x $29, 12 x $19, and $216 minus $120"
         }
       ]
+    },
+    "kit-review": {
+      "reviewedOn": "2026-12-18",
+      "claims": [
+        {
+          "find": "Its free plan goes to 10,000 subscribers, which is far more than most email tools give away, and it includes unlimited broadcasts, landing pages and digital product sales.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "What it does not include is the thing most people switch for: visual automations and email sequences start on Creator at $39 a month, or $390 a year, which is $33 a month over the year, for 1,000 subscribers.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "Pro at $79 a month, or $66 a month over the year, adds analytics and team seats rather than more sending capacity.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "The vendor says 550,000+ creator businesses use it.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "d 18 December 2026 Plan Monthly Annual Subscribers included The line that decides it Free $0 $0 Up to 10,000 No visual automations, no sequences, Kit",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "Monthly billing is $39 on Creator and $79 on Pro: the annual figures in that column are what you pay per month when you buy a year, which is where the 17% saving comes from.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "Up to 10,000 subscribers, unlimited broadcasts, unlimited landing pages and forms, tagging and segmentation, and the ability to sell digital products and paid subscriptions.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "That is friendlier than pausing an account, and it also means the $33 a month over the year is a starting point rather than a bill.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "Kit Mailchimp Free plan Up to 10,000 subscribers, unlimited broadcasts Limit of 250 contacts When you exceed the free limit Automatically moves you to",
+          "source": "https://mailchimp.com/pricing/marketing/",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "A creator with 2,000 subscribers pays Kit nothing and pays Mailchimp something, because 2,000 contacts is well past Mailchimp's free limit.",
+          "source": "https://mailchimp.com/pricing/marketing/",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "Mailchimp's $13 and $20 are its regular monthly rates at the page's default contact tier.",
+          "source": "https://mailchimp.com/pricing/marketing/",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "The 50% offer applies to the first 12 months, so you pay $6.50 on Essentials and $10 on Standard until it ends, and the regular rate afterwards.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "If your plan is a welcome sequence and a launch funnel, you are a Creator customer from the first week, so price it as $390 a year rather than $0.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "If yes, the real comparison is Creator at $390 a year against the alternatives, not the free plan against them.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "There is a free plan up to 10,000 subscribers with unlimited broadcasts, landing pages and digital product sales.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        },
+        {
+          "find": "Creator is $390 a year and Pro $790 a year at 1,000 subscribers, which is $33 and $66 a month over the year, against $39 and $79 if you pay monthly.",
+          "source": "https://kit.com/pricing",
+          "readOn": "2026-12-18",
+          "volatile": true
+        }
+      ]
     }
   }
 }

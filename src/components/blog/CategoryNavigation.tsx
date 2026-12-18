@@ -1,7 +1,7 @@
 // src/components/blog/CategoryNavigation.tsx
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
-import { categoriesWithPublishedPosts } from '@/lib/category-visibility'
+import { categoriesWithPublishedTools } from '@/lib/category-visibility'
 
 // Map known category slugs to icons (fallback is 📁)
 const CATEGORY_ICONS: Record<string, string> = {
@@ -16,24 +16,29 @@ const CATEGORY_ICONS: Record<string, string> = {
 }
 
 export default async function CategoryNavigation() {
-  // Fetch from official categories table
-  const { data: allCategories } = await supabase
-    .from('categories')
-    .select('name, slug, icon')
-    .order('name', { ascending: true })
+  // The same list the directory shows: categories that hold at least one
+  // published tool, in the directory's own order (name ascending, comparisons
+  // left out there and left out here). Before this the block was built from
+  // published posts instead, which dropped Research Agents and Writing Agents
+  // while listing Comparisons, and pointed at blog category pages.
+  const [allCategories, publishedTools] = await Promise.all([
+    supabase
+      .from('categories')
+      .select('name, slug, icon')
+      .order('name', { ascending: true })
+      .then((r) => r.data || []),
+    supabase
+      .from('ai_tools')
+      .select('category')
+      .eq('published', true)
+      .then((r) => r.data || []),
+  ])
 
-  // Only categories that hold a live published post. The category route 404s
-  // for an empty category on purpose, so linking every row here was a dead
-  // link on every blog post: same filter the blog index uses.
-  const { data: livePostCategories } = await supabase
-    .from('blog_posts')
-    .select('category, category_slug')
-    .eq('published', true)
-    .lte('published_date', new Date().toISOString())
-
-  const categories = categoriesWithPublishedPosts(
-    (allCategories || []) as { name: string; slug: string; icon?: string | null }[],
-    livePostCategories || []
+  const categories = categoriesWithPublishedTools(
+    (allCategories as { name: string; slug: string; icon?: string | null }[]).filter(
+      (c) => c.slug !== 'comparisons'
+    ),
+    publishedTools as { category?: string | null }[]
   )
 
   if (!categories || !categories.length) {
@@ -66,7 +71,7 @@ export default async function CategoryNavigation() {
           return (
             <Link
               key={category.slug}
-              href={`/blog/category/${category.slug}`}
+              href={`/tools/category/${category.slug}`}
               className="group flex items-center gap-3 p-3 rounded-lg bg-slate-800/50 border border-slate-700/50 hover:border-cyan-500/50 hover:bg-slate-800 transition-all"
             >
               <span className="text-lg">{icon}</span>

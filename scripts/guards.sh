@@ -80,6 +80,19 @@ run check-source-ledger node scripts/check-source-ledger.mjs
 run check-blog-cats    node scripts/check-blog-cats.js
 run check-alternatives node scripts/check-alternatives.mjs --allow-skip
 
+# A published page whose /go/ link earns nothing looks exactly like one that
+# does. This never changes the exit code: a tool can be worth publishing before
+# its program exists. It is printed every run so it cannot be forgotten.
+aff_out=$(node scripts/check-affiliate-links.mjs 2>&1)
+aff_code=$?
+if [ "$aff_code" -eq 0 ]; then
+  printf 'WARN       %-22s %s\n' "check-affiliate-links" "$(printf '%s\n' "$aff_out" | head -1)"
+  printf '%s\n' "$aff_out" | grep '^WARN' | sed 's/^WARN      /           /' | head -20
+elif [ "$aff_code" -eq 2 ]; then
+  unread=$((unread + 1))
+  printf 'NOT READ   %-22s exit 2  %s\n' "check-affiliate-links" "$(printf '%s\n' "$aff_out" | head -1)"
+fi
+
 echo
 summary="guards: ${passed} passed, ${drift} drifted, ${unread} not read, ${fail} failed"
 echo "$summary"

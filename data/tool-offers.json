@@ -81,6 +81,31 @@
       "text": "Free plan with 400 minutes of team storage; Pro is $18 a seat a month, or $10 billed annually, for 8,000 minutes a seat.",
       "source": "https://fireflies.ai/pricing",
       "checkedOn": "2026-12-18"
+    },
+    "kit": {
+      "text": "Free plan to 10,000 subscribers with unlimited broadcasts, landing pages and forms; Creator is $39 a month or $390 a year.",
+      "source": "https://kit.com/pricing",
+      "checkedOn": "2026-12-18"
+    },
+    "pabbly-connect": {
+      "text": "Free plan with 100 tasks a month; paid plans are $19 a month, $79 a month, or a one-time lifetime licence.",
+      "source": "https://www.pabbly.com/connect/pricing/",
+      "checkedOn": "2026-12-18"
+    },
+    "elevenlabs": {
+      "text": "Free plan with 10,000 credits a month, about ten minutes of speech, and limited commercial use; Starter is $6 a month.",
+      "source": "https://elevenlabs.io/pricing",
+      "checkedOn": "2026-12-18"
+    },
+    "murf": {
+      "text": "Free plan with 10 minutes of voice generation and no commercial rights; Creator is $19 a month or $228 a year.",
+      "source": "https://murf.ai/pricing",
+      "checkedOn": "2026-12-18"
+    },
+    "se-ranking": {
+      "text": "No free plan. Core is $129 a month, or $103.20 a month billed annually; Growth is $279 or $223.20.",
+      "source": "https://seranking.com/pricing.html",
+      "checkedOn": "2026-12-18"
     }
   }
 }

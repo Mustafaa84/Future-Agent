@@ -71,6 +71,8 @@ function toText(chunk) {
     // glued together ("What one unit isOne action step"). They are not prose
     // and the page's own plan and comparison blocks carry the numbers.
     if (/[a-z]{2}[A-Z][a-z]/.test(line) && line.length < 240) continue
+    // The same glue with an acronym as the second cell ("LicenceSSO, translation…").
+    if (/[a-z][A-Z]{2}/.test(line) && line.length < 240) continue
     if (/^(What one unit|What does not count|What else you get|Plan that covers|Price\$|Annual\$|Monthly\$|Year one\$|Tasks\$|Storage\d)/.test(line)) continue
     out.push(line)
   }

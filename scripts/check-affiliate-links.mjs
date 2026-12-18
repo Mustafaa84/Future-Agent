@@ -46,14 +46,15 @@ try {
     const differs = link && link.target_url && plain(link.target_url) !== plain(tool.website_url)
     if (link && link.target_url && (carriesCode(link.target_url) || differs)) earning.push([tool, link])
     else if (link) notEarning.push([tool, `row "${link.slug}" points at the plain website, ${link.target_url}, so nothing is attributable`])
-    else notEarning.push([tool, 'no affiliate_links row: /go/ sends readers to the plain website and records the click only'])
+    else notEarning.push([tool, 'no program link yet: /go/ resolves to the plain website and records the click; the affiliate row waits for a link the vendor issues'])
   }
 
   console.log(`affiliate links: ${earning.length} of ${tools.length} published tool pages earn`)
   for (const [tool, reason] of notEarning) console.log(`WARN      /tools/${tool.slug}  ${reason}`)
   if (notEarning.length) {
-    console.log(`  ${notEarning.length} page(s) published without a commission row. Not a build failure: a page can`)
-    console.log('  be worth publishing before its program exists. Add the affiliate row when it does.')
+    console.log(`  ${notEarning.length} page(s) with no commission row yet. That is a state, not a fault: a`)
+    console.log('  program link that has not been issued cannot be constructed. Each page is listed here')
+    console.log('  on every run until its row exists, so none of them quietly stops earning.')
   }
   process.exit(0)
 } catch (err) {

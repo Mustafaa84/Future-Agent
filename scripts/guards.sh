@@ -35,6 +35,7 @@ fail=0
 passed=0
 drift=0
 unread=0
+unrendered=0
 
 # Exit codes carry the meaning, so keep them apart: a claim that no longer
 # matches its page is a publishing problem, a page that could not be read is a
@@ -59,6 +60,14 @@ run() {
       unread=$((unread + 1))
       printf 'NOT READ   %-22s exit 2  nothing was checked, needs a browser read\n' "$name"
       printf '%s\n' "$out" | grep -E "NOT READ|needs a cloud-browser read|HTTP 4|blocked|timed out" | head -25 | sed 's/^/           /'
+      ;;
+    3)
+      # The page loaded, but its text never carried the claim: the plan cards had
+      # not rendered. Tooling-side like exit 2, and deliberately a different word,
+      # so nobody reads it as a vendor changing a number.
+      unrendered=$((unrendered + 1))
+      printf 'NOT RENDERED %-19s exit 3  the page loaded but its text never carried the claim\n' "$name"
+      printf '%s\n' "$out" | grep -E "NOT RENDERED|never arrived|seed-page-cache|exit 3" | head -25 | sed 's/^/           /'
       ;;
     *)
       fail=$((fail + 1))
@@ -94,11 +103,17 @@ elif [ "$aff_code" -eq 2 ]; then
 fi
 
 echo
-summary="guards: ${passed} passed, ${drift} drifted, ${unread} not read, ${fail} failed"
+summary="guards: ${passed} passed, ${drift} drifted, ${unread} not read, ${unrendered} not rendered, ${fail} failed"
 echo "$summary"
 if [ "$drift" -gt 0 ] || [ "$fail" -gt 0 ]; then
   echo "  drifted or failed: a claim no longer matches its page, or a guard broke. Publish-side."
   exit 1
+fi
+if [ "$unrendered" -gt 0 ]; then
+  echo "  not rendered: a page loaded without the text the claim needs, so nothing was compared there."
+  echo "  Tooling-side, not a drift: re-read each named URL in the cloud browser and seed it with"
+  echo "  scripts/seed-page-cache.sh. If the page really has changed, the next run says DRIFT."
+  exit 2
 fi
 if [ "$unread" -gt 0 ]; then
   echo "  not read: pages could not be read, so nothing was checked there. Tooling-side:"

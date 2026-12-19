@@ -44,7 +44,7 @@ verdict=0
   case "$verdict" in
     0) echo "verify: PASS  guards exit ${guards}, live exit ${live}" ;;
     1) echo "verify: RED   guards exit ${guards}, live exit ${live}  publish-side: fix the claim, page or guard named above" ;;
-    *) echo "verify: NOT READ  guards exit ${guards}, live exit ${live}  tooling-side: nothing was checked, see above" ;;
+    *) echo "verify: NOT CHECKED  guards exit ${guards}, live exit ${live}  tooling-side: a page could not be read or was not rendered, so nothing was compared there, see above" ;;
   esac
 } | tee -a "$REPORT"
 

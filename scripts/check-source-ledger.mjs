@@ -26,19 +26,42 @@
  * page prints only the promotional price. Without that per-token page the
  * second figure could go stale while the entry still passed on its first.
  *
- * Three outcomes, and they are not the same fact:
- *   FOUND      the token is on the page
- *   MISSING    the page was read and does not contain the token
- *   UNREADABLE the page could not be loaded (blocked, timed out), so nothing was checked
+ * Four outcomes, and they are not the same fact:
+ *   FOUND        the token is on the page
+ *   MISSING      the page was read in full and does not contain the token: DRIFT,
+ *                the vendor changed the number or the wording
+ *   NOT RENDERED the page loaded, but its text never carried the claim: the
+ *                plan cards or the price block had not arrived when we read it.
+ *                A tooling problem, not a drift, and reported as its own word
+ *   UNREADABLE   the page could not be loaded (blocked, timed out), so nothing was checked
  * An entry with no tokens is SKIPped: it was read by eye, and the note says what
  * the page says. A denial cannot be confirmed by absence, so those are not
  * machine-decidable.
  *
+ * Patience, and why it is deliberate. Several pricing pages paint their plan
+ * cards after the HTML lands (manus.im animates each digit and fetches the
+ * plan list), so a capture taken too early is a skeleton that contains none of
+ * the claims. Before this, that skeleton was reported as DRIFT, which sent
+ * someone to re-read a page that had not changed. So a token that is missing
+ * from a capture buys the page exactly one more render, after
+ * RETRY_WAIT_MS, never the same capture replayed. The retry is cheap (one page
+ * render) and bounded (one per URL, not one per token), and a page that has
+ * really changed still reports DRIFT after it.
+ *
+ * Telling the two apart after the retry is a page-level judgement, not a guess
+ * about the vendor: if the page's text carries none of the claims this ledger
+ * makes about that URL, and the text is short enough to be a skeleton, nothing
+ * was seen and the verdict is NOT RENDERED. If any other claim from that page
+ * is present, the page was read and the missing token is a real change, so it
+ * stays DRIFT.
+ *
  * Not in the build chain on purpose: a network hiccup must never fail a deploy.
  *
- * Usage: node scripts/check-source-ledger.mjs [--json] [--only <entry-id>]
- * Exit:  0 every token found; 1 at least one MISSING; 2 nothing missing but at
- *        least one page UNREADABLE.
+ * Usage: node scripts/check-source-ledger.mjs [--json] [--only <entry-id>] [--fresh]
+ * Env:   SL_CACHE_HOURS (default 12), SL_RETRY_WAIT_MS (default 2500)
+ * Exit:  0 every token found; 1 at least one MISSING (drift, publish-side);
+ *        2 nothing missing but a page was UNREADABLE; 3 nothing missing or
+ *        unreadable but a page was NOT RENDERED (tooling-side).
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -84,6 +107,27 @@ function hasToken(pageText, token) {
 }
 
 const TIMEOUT_MS = 30000
+// How long the retry waits before reading again. A page that paints its plan
+// cards late needs time, so the retry is slower rather than merely repeated.
+const RETRY_WAIT_MS = Number(process.env.SL_RETRY_WAIT_MS ?? 2500)
+// A capture shorter than this, carrying none of the page's claims, is a
+// skeleton rather than a page that changed its mind about a number.
+const SKELETON_MAX_CHARS = 3000
+
+// Every token this ledger expects from a URL. A page that carries none of them
+// was not seen; a page that carries some of them was read, and the missing one
+// is a real change.
+const tokensByUrl = new Map()
+for (const e of ledger.entries || []) {
+  const base = e?.source?.url
+  for (const t of e?.expect?.contains ?? []) {
+    const tok = typeof t === 'string' ? t : t?.token
+    const url = typeof t === 'string' ? base : t?.url || base
+    if (!tok || !url) continue
+    if (!tokensByUrl.has(url)) tokensByUrl.set(url, new Set())
+    tokensByUrl.get(url).add(tok)
+  }
+}
 const cache = new Map()
 let browser = null
 let context = null
@@ -97,6 +141,49 @@ const cachePath = (url) => `${CACHE_DIR}/${createHash('sha1').update(url).digest
 
 // Render the page and return the text a reader would see. A page that blocks
 // the browser (Cloudflare, a login wall) is unreadable, not wrong.
+//
+// waitMs is the pause between the load event and reading the text. The default
+// is the everyday one; the retry path waits longer, because a page that paints
+// its plan cards late needs time rather than a second attempt at the same speed.
+async function renderPage(url, { waitMs = 1200, writeCache = true } = {}) {
+  renderedPages++
+  try {
+    if (!browser) {
+      // chatgpt.com serves 403 to a default headless browser and 200 to this,
+      // so the automation flag is dropped before the first request.
+      browser = await chromium.launch({ args: ['--disable-blink-features=AutomationControlled', '--no-sandbox'] })
+    }
+    if (!context) context = await browser.newContext({
+      userAgent:
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+      locale: 'en-US',
+      extraHTTPHeaders: { 'accept-language': 'en-US,en;q=0.9' },
+      viewport: { width: 1280, height: 900 },
+    })
+    const page = await context.newPage()
+    const res = await page.goto(url, { waitUntil: 'load', timeout: TIMEOUT_MS })
+    if (res && res.status() >= 400) return { ok: false, reason: `HTTP ${res.status()}` }
+    await page.waitForTimeout(waitMs)
+    const text = await page.evaluate(() => document.body?.innerText || '')
+    const title = await page.title()
+    if (/just a moment|attention required|access denied|verify you are human/i.test(title)) {
+      return { ok: false, reason: `blocked by the site (${title})` }
+    }
+    if (text.trim().length < 40) return { ok: false, reason: 'page rendered no readable text' }
+    if (writeCache) writeFileSync(cachePath(url), text)
+    return { ok: true, body: text }
+  } catch (err) {
+    const reason = err?.name === 'TimeoutError' ? `timed out after ${TIMEOUT_MS / 1000}s` : String(err?.message || err).split('\n')[0]
+    return { ok: false, reason }
+  } finally {
+    if (context) {
+      try {
+        for (const pg of context.pages()) await pg.close().catch(() => {})
+      } catch {}
+    }
+  }
+}
+
 async function getPage(url) {
   if (cache.has(url)) return cache.get(url)
   const promise = (async () => {
@@ -108,52 +195,27 @@ async function getPage(url) {
         return { ok: true, body: readFileSync(cached, 'utf8') }
       }
     }
-    renderedPages++
-    try {
-      if (!browser) {
-        // chatgpt.com serves 403 to a default headless browser and 200 to this,
-        // so the automation flag is dropped before the first request.
-        browser = await chromium.launch({ args: ['--disable-blink-features=AutomationControlled', '--no-sandbox'] })
-      }
-      if (!context) context = await browser.newContext({
-        userAgent:
-          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-        locale: 'en-US',
-        extraHTTPHeaders: { 'accept-language': 'en-US,en;q=0.9' },
-        viewport: { width: 1280, height: 900 },
-      })
-      const page = await context.newPage()
-      const res = await page.goto(url, { waitUntil: 'load', timeout: TIMEOUT_MS })
-      if (res && res.status() >= 400) return { ok: false, reason: `HTTP ${res.status()}` }
-      await page.waitForTimeout(1200)
-      const text = await page.evaluate(() => document.body?.innerText || '')
-      const title = await page.title()
-      if (/just a moment|attention required|access denied|verify you are human/i.test(title)) {
-        return { ok: false, reason: `blocked by the site (${title})` }
-      }
-      if (text.trim().length < 40) return { ok: false, reason: 'page rendered no readable text' }
-      writeFileSync(cached, text)
-      return { ok: true, body: text }
-    } catch (err) {
-      const reason = err?.name === 'TimeoutError' ? `timed out after ${TIMEOUT_MS / 1000}s` : String(err?.message || err).split('\n')[0]
-      return { ok: false, reason }
-    } finally {
-      if (context) {
-        try {
-          for (const pg of context.pages()) await pg.close().catch(() => {})
-        } catch {}
-      }
-    }
+    return renderPage(url)
   })()
   cache.set(url, promise)
   return promise
 }
 
+// One more render of a page whose capture did not carry the claim, never the
+// same capture replayed. Bounded by the caller to one per URL per run.
+async function retryPage(url) {
+  const again = await renderPage(url, { waitMs: RETRY_WAIT_MS })
+  cache.set(url, Promise.resolve(again))
+  return again
+}
+
 const results = []
 let missing = 0
 let unreadable = 0
+let notRendered = 0
 let found = 0
 let skipped = 0
+let retriedPages = 0
 
 for (const entry of ledger.entries || []) {
   if (ONLY && entry.id !== ONLY) continue
@@ -196,8 +258,45 @@ for (const entry of ledger.entries || []) {
     continue
   }
   const missed = perToken.filter((t) => !t.found)
+  // A token missing from a capture buys the page one more render, never the
+  // same capture replayed. One retry per URL, not one per token.
+  const retryText = new Map()
   if (missed.length) {
-    missing += missed.length
+    for (const url of [...new Set(missed.map((t) => t.url).filter(Boolean))]) {
+      const again = await retryPage(url)
+      retriedPages++
+      if (!again.ok) continue
+      retryText.set(url, again.body)
+      for (const t of missed) if (t.url === url) t.found = hasToken(again.body, t.token)
+    }
+  }
+  const stillMissed = perToken.filter((t) => !t.found)
+  if (stillMissed.length) {
+    // After the retry, which of the two problems is this? A page that carries
+    // some other claim of ours was read, so the missing token is a real change.
+    // A short page carrying none of them was never seen: its plan cards had not
+    // rendered. Those get different words and different exit codes.
+    const urls = [...new Set(stillMissed.map((t) => t.url).filter(Boolean))]
+    const unseen = urls.filter((url) => {
+      const text = retryText.get(url) ?? ''
+      const anyClaim = [...(tokensByUrl.get(url) || [])].some((tok) => hasToken(text, tok))
+      return !anyClaim && text.replace(/\s+/g, ' ').trim().length < SKELETON_MAX_CHARS
+    })
+    if (unseen.length === urls.length && urls.length > 0) {
+      notRendered += stillMissed.length
+      results.push({
+        id: entry.id,
+        status: 'notRendered',
+        url: urls[0],
+        tokens: perToken,
+        detail:
+          `page loaded but its text carried none of the ${tokensByUrl.get(urls[0])?.size ?? 1} claims` +
+          ` we check on it, after a re-render with a ${RETRY_WAIT_MS}ms wait; likely the plan cards never arrived.` +
+          ` Re-read it in the cloud browser and seed it: scripts/seed-page-cache.sh ${urls[0]} <text-file>`,
+      })
+      continue
+    }
+    missing += stillMissed.length
     results.push({ id: entry.id, status: 'missing', url, tokens: perToken })
   } else {
     found++
@@ -208,17 +307,20 @@ for (const entry of ledger.entries || []) {
 // Two different problems, two different sentences, so nobody has to guess which
 // one they are looking at: a claim that no longer matches its page is a
 // publishing problem; a page that could not be read is a tooling problem.
-const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h]`
+const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h, ${retriedPages} re-rendered after a missing token]`
 const summaryLine = missing
   ? `source ledger: DRIFT - ${missing} token${missing === 1 ? '' : 's'} no longer on the page` +
-    ` (${found} matched, ${skipped} by eye, ${unreadable} could not be read) ${cacheLine}`
+    ` (${found} matched, ${skipped} by eye, ${unreadable} could not be read, ${notRendered} not rendered) ${cacheLine}`
   : unreadable
     ? `source ledger: NOT CHECKED - ${unreadable} claim${unreadable === 1 ? '' : 's'} could not be read,` +
-      ` which is a tooling problem and not a drift (${found} matched, ${skipped} by eye) ${cacheLine}`
-    : `source ledger: OK - ${found} verified by token, ${skipped} by eye (no tokens), 0 could not be read ${cacheLine}`
+      ` which is a tooling problem and not a drift (${found} matched, ${skipped} by eye, ${notRendered} not rendered) ${cacheLine}`
+    : notRendered
+      ? `source ledger: NOT RENDERED - ${notRendered} token${notRendered === 1 ? '' : 's'} never arrived in the page text.` +
+        ` Nothing drifted; the page was not seen (${found} matched, ${skipped} by eye) ${cacheLine}`
+      : `source ledger: OK - ${found} verified by token, ${skipped} by eye (no tokens), 0 could not be read ${cacheLine}`
 
 if (JSON_OUT) {
-  console.log(JSON.stringify({ summary: summaryLine, results, found, skipped, missing, unreadable, renderedPages, cachedPages }, null, 1))
+  console.log(JSON.stringify({ summary: summaryLine, results, found, skipped, missing, unreadable, notRendered, retriedPages, renderedPages, cachedPages }, null, 1))
 } else {
   // First line out: if the number verified by token shrinks week to week, that
   // is a check quietly going blind, and it should be the first thing anyone sees.
@@ -229,6 +331,8 @@ if (JSON_OUT) {
       console.log(`SKIP       ${r.id}\n           ${r.detail}`)
     } else if (r.status === 'unreadable') {
       console.log(`NOT READ   ${r.id}\n           ${r.url}\n           ${r.detail}`)
+    } else if (r.status === 'notRendered') {
+      console.log(`NOT RENDERED ${r.id}\n           ${r.url}\n           ${r.detail}`)
     } else if (r.status === 'missing') {
       const bad = r.tokens
         .filter((t) => !t.found)
@@ -241,8 +345,9 @@ if (JSON_OUT) {
   console.log('')
   console.log('exit 1 = a claim no longer matches its page (drift, publish-side).')
   console.log('exit 2 = a page could not be read (tooling, nothing was checked).')
+  console.log('exit 3 = a page loaded but its text never carried the claim (tooling, NOT RENDERED, not a drift).')
   console.log(summaryLine)
 }
 
 if (browser) await browser.close().catch(() => {})
-process.exit(missing > 0 ? 1 : unreadable > 0 ? 2 : 0)
+process.exit(missing > 0 ? 1 : unreadable > 0 ? 2 : notRendered > 0 ? 3 : 0)

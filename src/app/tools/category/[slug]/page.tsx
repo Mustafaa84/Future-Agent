@@ -116,7 +116,12 @@ export default async function ToolsCategoryPage({ params }: ToolsCategoryPagePro
             // Each category page names itself. Five pages sharing one H1 made
             // them compete for the same title while the metadata title was
             // already per category.
-            heading={`Best ${category.name}`}
+            // The H1 and the title tag have to name the same thing. The title
+            // was per category and the H1 was not, so a reader arrived from a
+            // result saying "AI Writing Tools" and landed on "Best Writing
+            // Agents". The H1 is now the title's own leading phrase, which
+            // keeps them in step by construction instead of by memory.
+            heading={(category as { meta_title?: string | null }).meta_title?.split(':')[0]?.trim() || `Best ${category.name}`}
             intro={(category as { description?: string | null }).description || undefined}
             initialCategories={categoriesWithPublishedTools(allCategories, tools)}
             initialCategory={category.slug}

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import ToolAvatar from '@/components/ToolAvatar'
+import { directoryRank } from '@/lib/directory-order'
 interface Tool {
   id: string
   slug: string
@@ -54,7 +55,7 @@ function ToolsContent({
   const [selectedCategory, setSelectedCategory] = useState<string>(initialSlug)
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery)
   const [pricingFilter, setPricingFilter] = useState<'All' | 'Free' | 'Paid'>('All')
-  const [sortBy, setSortBy] = useState<'newest' | 'name'>('newest')
+  const [sortBy, setSortBy] = useState<'recommended' | 'newest' | 'name'>('recommended')
   const [selectedTools, setSelectedTools] = useState<Tool[]>([])
 
   const toggleToolSelection = (tool: Tool) => {
@@ -128,9 +129,14 @@ function ToolsContent({
     })
     .sort((a, b) => {
       if (sortBy === 'name') return a.name.localeCompare(b.name)
-      // Default: newest
       const dateA = a.published_date ? new Date(a.published_date).getTime() : 0
       const dateB = b.published_date ? new Date(b.published_date).getTime() : 0
+      // Recommended: the curated front-door order, newest-first inside it.
+      if (sortBy === 'recommended') {
+        const rankA = directoryRank(a.slug)
+        const rankB = directoryRank(b.slug)
+        if (rankA !== rankB) return rankA - rankB
+      }
       return dateB - dateA
     })
 
@@ -229,6 +235,7 @@ function ToolsContent({
               onChange={(e) => setSortBy(e.target.value as any)}
               className="bg-slate-900/70 border border-slate-800 text-sky-400 text-xs font-bold rounded-xl px-4 py-3 outline-none focus:border-sky-500 transition-all cursor-pointer min-w-[140px]"
             >
+              <option value="recommended">Recommended</option>
               <option value="newest">Latest First</option>
               <option value="name">Name A-Z</option>
             </select>

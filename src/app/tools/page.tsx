@@ -5,7 +5,7 @@ import ToolsClient from './ToolsClient'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 const url = `${siteUrl}/tools`
-const title = 'AI Tools Directory: Reviews, Pricing and Comparisons | Future Agent'
+const title = 'Best AI Agents & Workflows: Reviews, Pricing and Comparisons | Future Agent'
 const description = 'Browse reviews of AI assistants, automation platforms and coding tools. Filter by category or pricing and compare tools side by side.'
 const image = `${siteUrl}/og-image.jpg`
 

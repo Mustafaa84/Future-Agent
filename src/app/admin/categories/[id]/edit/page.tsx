@@ -151,7 +151,7 @@ export default function CategoryEditPage({ params }: CategoryFormProps) {
                                 value={formData.name}
                                 onChange={handleNameChange}
                                 className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500/20"
-                                placeholder="e.g. Marketing Agents"
+                                placeholder="e.g. Marketing & Media"
                             />
                         </div>
 

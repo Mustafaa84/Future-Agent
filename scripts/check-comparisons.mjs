@@ -57,8 +57,25 @@ function extractBlob(content) {
 // A page may carry its verdict as a section of the article instead of a card.
 // That is how the three-way comparison does it, and it is better there than a
 // card written for two tools.
+//
+// The heading does not have to say "Verdict". Requiring that word failed a page
+// whose section was headed "Which should you choose?" and ended in a pick,
+// which is a verdict in every sense a reader cares about: the guard was asking
+// for one shape of a thing that has several. These are the phrasings the site
+// uses; a new one belongs on this list rather than in a rewritten article.
+const VERDICT_HEADINGS = [
+  /verdict/i,
+  /\bwhich (?:should|one) (?:you|to) (?:choose|pick|buy)\b/i,
+  /\bwhich to (?:choose|pick|buy)\b/i,
+  /\bthe pick\b/i,
+  /\bbottom line\b/i,
+]
+
 function hasVerdictSection(content) {
-  return /<h2[^>]*>[^<]*verdict[^<]*<\/h2>/i.test(content || '')
+  const headings = [...String(content || '').matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) =>
+    m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  )
+  return headings.some((h) => VERDICT_HEADINGS.some((re) => re.test(h)))
 }
 
 async function load() {

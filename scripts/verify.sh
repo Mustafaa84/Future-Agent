@@ -35,16 +35,27 @@ guards=${PIPESTATUS[0]}
 node scripts/check-live.mjs "$@" 2>&1 | tee -a "$REPORT"
 live=${PIPESTATUS[0]}
 
+{
+  echo
+  echo "== layout: does anything break out of its box at phone width =="
+} >> "$REPORT"
+# The promo card that spilled 49px past its own border on every phone passed
+# the build, the guards and the live check: it was only wrong at a width nobody
+# looked at. This looks at 390 and 768 and fails on a child outside its parent.
+node scripts/check-overflow.mjs "$@" 2>&1 | tee -a "$REPORT"
+layout=${PIPESTATUS[0]}
+
 verdict=0
 [ "$guards" -ne 0 ] && verdict=$guards
 [ "$live" -ne 0 ] && [ "$verdict" -eq 0 ] && verdict=$live
+[ "$layout" -ne 0 ] && [ "$verdict" -eq 0 ] && verdict=$layout
 
 {
   echo
   case "$verdict" in
-    0) echo "verify: PASS  guards exit ${guards}, live exit ${live}" ;;
-    1) echo "verify: RED   guards exit ${guards}, live exit ${live}  publish-side: fix the claim, page or guard named above" ;;
-    *) echo "verify: NOT CHECKED  guards exit ${guards}, live exit ${live}  tooling-side: a page could not be read or was not rendered, so nothing was compared there, see above" ;;
+    0) echo "verify: PASS  guards exit ${guards}, live exit ${live}, layout exit ${layout}" ;;
+    1) echo "verify: RED   guards exit ${guards}, live exit ${live}, layout exit ${layout}  publish-side: fix the claim, page, layout or guard named above" ;;
+    *) echo "verify: NOT CHECKED  guards exit ${guards}, live exit ${live}, layout exit ${layout}  tooling-side: a page could not be read or was not rendered, so nothing was compared there, see above" ;;
   esac
 } | tee -a "$REPORT"
 

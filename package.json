@@ -11,7 +11,9 @@
     "lint": "next lint",
     "migrate": "tsx scripts/migrate-data.ts",
     "test:e2e": "playwright test",
-    "check:articles": "node scripts/check-article-facts.mjs"
+    "check:articles": "node scripts/check-article-facts.mjs",
+    "check:overflow": "node scripts/check-overflow.mjs",
+    "check:overflow:self": "node scripts/check-overflow.mjs --self-test"
   },
   "dependencies": {
     "@next/third-parties": "^16.5.1",

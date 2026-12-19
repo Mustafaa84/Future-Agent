@@ -317,9 +317,16 @@ export default async function Home() {
                     </div>
                   </div>
 
-                  <div className="flex-1 relative">
+                  {/* The illustration column is a flex item in a centred
+                      column below lg. With flex-1 alone it had no basis, so it
+                      shrink-wrapped to 0x0: the panel inside collapsed, its
+                      inner card spilled 49px past the promo card's bottom edge
+                      as a clipped fragment of the emoji tile, and the
+                      illustration was invisible on every phone and tablet.
+                      w-full gives it the width it needs at those widths. */}
+                  <div className="relative w-full lg:flex-1">
                     {/* Visual representation of a battle */}
-                    <div className="relative aspect-square max-w-[400px] mx-auto">
+                    <div className="relative aspect-square w-full max-w-[400px] mx-auto">
                       <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 rounded-full blur-3xl animate-pulse" />
                       <div className="absolute inset-4 rounded-[2rem] border border-white/10 bg-slate-900/50 backdrop-blur-xl flex flex-col items-center justify-center p-8 overflow-hidden">
                         <div className="flex items-center gap-4 w-full justify-between mb-8">

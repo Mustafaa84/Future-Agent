@@ -11,9 +11,24 @@
 //
 // What it checks: every sitemap URL answers; everything linked from /tools and
 // /blog is in the sitemap; every tool page's call to action goes through /go/
-// and carries an affiliate disclosure; every tool page and blog post has an
-// og:image that resolves; and every blog post's visible "Last updated" date
-// agrees with its dateModified.
+// and carries an affiliate disclosure; every tool page names its own tool in its
+// title tag and carries a real meta description; every tool page and blog post
+// has an og:image that resolves; and every blog post's visible "Last updated"
+// date agrees with its dateModified.
+
+const SITE_DEFAULT_TITLE = 'Future Agent - Best AI Tools Directory'
+const SITE_DEFAULT_DESCRIPTION = 'Discover, compare, and choose the best AI tools for your business'
+
+const decodeEntities = (s) =>
+  String(s)
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
 
 const args = process.argv.slice(2)
 function flag(name, fallback) {
@@ -85,6 +100,26 @@ async function main() {
     checked++
     if (res.status !== 200) { problems.push(`${url} answered ${res.status}`); continue }
     const html = await res.text()
+    const slug = url.split('/').filter(Boolean).pop() || ''
+    const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '')
+    const titleTag = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)
+    const title = titleTag ? decodeEntities(titleTag[1]) : ''
+    // The slug's own words, ignoring fragments shorter than four letters so
+    // "se-ranking" does not pass on the letters "se".
+    const slugWords = slug.split(/[-_.]+/).filter((t) => t.length >= 4).map(norm)
+    const titleNorm = norm(title)
+    const namesTool =
+      titleNorm.includes(norm(slug)) || (slugWords.length > 0 && slugWords.every((t) => titleNorm.includes(t)))
+    if (!title) problems.push(`${url} serves no title tag`)
+    else if (title === SITE_DEFAULT_TITLE) problems.push(`${url} serves the site's default title "${title}" instead of naming ${slug}`)
+    else if (!namesTool) problems.push(`${url} title does not name its own tool: "${title}"`)
+
+    const descTag = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i)
+    const desc = descTag ? decodeEntities(descTag[1]) : ''
+    if (!desc) problems.push(`${url} serves no meta description`)
+    else if (desc === SITE_DEFAULT_DESCRIPTION) problems.push(`${url} serves the site's default meta description`)
+    else if (desc.length < 40) problems.push(`${url} meta description is ${desc.length} characters: "${desc}"`)
+
     const ctas = [...html.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]{0,120}?)<\/a>/g)]
       .filter((m) => /visit/i.test(m[2]))
     if (!ctas.length) { problems.push(`${url} has no call to action to check`); continue }

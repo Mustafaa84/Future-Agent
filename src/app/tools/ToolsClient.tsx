@@ -244,7 +244,11 @@ function ToolsContent({
 
         {/* Category Pills - Modern Horizontal Scroll */}
         <div className="mt-8 relative">
-          <div className="flex gap-2 pb-4 overflow-x-auto no-scrollbar scroll-smooth">
+          {/* Seven chips fit on a desktop line and do not on a narrow one. A
+              single non-wrapping scroller cut the last chip mid-word at 1280
+              with no sign it could scroll, which reads as a broken layout. It
+              wraps from md up and only scrolls on the widths that need it. */}
+          <div className="flex flex-nowrap gap-2 pb-4 overflow-x-auto no-scrollbar scroll-smooth md:flex-wrap md:overflow-visible md:pb-0">
             <button
               onClick={() => setSelectedCategory('All')}
               className={`whitespace-nowrap rounded-full px-5 py-2 text-xs font-black uppercase tracking-widest transition-all italic border ${selectedCategory === 'All'

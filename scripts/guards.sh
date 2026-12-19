@@ -89,6 +89,19 @@ run check-source-ledger node scripts/check-source-ledger.mjs
 run check-blog-cats    node scripts/check-blog-cats.js
 run check-alternatives node scripts/check-alternatives.mjs --allow-skip
 
+# A category's text and its list describe the same thing, or they do not. This
+# warns, never fails: a clumsy sentence is not a reason to block a publish, but
+# a voice tool under Writing is a reason to look.
+cat_out=$(node scripts/check-categories.mjs 2>&1)
+cat_code=$?
+if [ "$cat_code" -eq 0 ]; then
+  printf 'WARN       %-22s %s\n' "check-categories" "$(printf '%s\n' "$cat_out" | head -1)"
+  printf '%s\n' "$cat_out" | grep '^WARN      ' | sed 's/^WARN      /           /' | head -20
+elif [ "$cat_code" -eq 2 ]; then
+  unread=$((unread + 1))
+  printf 'NOT READ   %-22s exit 2  %s\n' "check-categories" "$(printf '%s\n' "$cat_out" | head -1)"
+fi
+
 # A published page whose /go/ link earns nothing looks exactly like one that
 # does. This never changes the exit code: a tool can be worth publishing before
 # its program exists. It is printed every run so it cannot be forgotten.

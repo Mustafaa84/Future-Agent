@@ -124,7 +124,14 @@ export default async function ToolsCategoryPage({ params }: ToolsCategoryPagePro
             // result saying "AI Writing Tools" and landed on "Best Writing
             // Agents". The H1 is now the title's own leading phrase, which
             // keeps them in step by construction instead of by memory.
-            heading={(category as { meta_title?: string | null }).meta_title?.split(':')[0]?.trim() || `Best ${category.name}`}
+            heading={
+                (category as { meta_title?: string | null }).meta_title
+                    // Drop the site suffix first: three titles carry no colon,
+                    // so splitting on one alone put "| Future Agent" in the H1.
+                    ?.split('|')[0]
+                    ?.split(':')[0]
+                    ?.trim() || `Best ${category.name}`
+            }
             intro={(category as { description?: string | null }).description || undefined}
             initialCategories={categoriesWithPublishedTools(allCategories, tools)}
             initialCategory={category.slug}

@@ -3332,6 +3332,149 @@
           "volatile": true
         }
       ]
+    },
+    "chatgpt-vs-gemini": {
+      "claims": [
+        {
+          "find": "hort answer. At $20 a month, ChatGPT Plus and Google AI Pro are not the same product.",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "The plans, side by side ChatGPT Google Free $0. GPT-6.1 Terra, GPT-6 Luna and GPT-5 Thinking Mini, unlimited text chats, limited uploads, voice, memory and deep research, 27K instant context $0.",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "The page says this plan may include ads Google AI Plus, $4.99 a month: Gemini Helium, Gemini in Gmail, 400 GB, Omni Flash video generation, Lyria 3.5 music The $20 tier Plus, $20 a month: GPT-6.3 Astra plus older models, Codex, Dots, agentic actions across apps and files, deep research, voice with live video, 54K insta",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "The page says this plan may include ads Google AI Plus, $4.99 a month: Gemini Helium, Gemini in Gmail, 400 GB, Omni Flash video generation, Lyria 3.5 music The $20 tier Plus, $20 a month: GPT-6.3 Astra plus older models, Codex, Dots, agentic actions across apps and files, deep research, voice with live video, 54K insta",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "The page says this plan may include ads Google AI Plus, $4.99 a month: Gemini Helium, Gemini in Gmail, 400 GB, Omni Flash video generation, Lyria 3.5 music The $20 tier Plus, $20 a month: GPT-6.3 Astra plus older models, Codex, Dots, agentic actions across apps and files, deep research, voice with live video, 54K insta",
+          "source": "https://gemini.google/subscriptions/",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "The page says this plan may include ads Google AI Plus, $4.99 a month: Gemini Helium, Gemini in Gmail, 400 GB, Omni Flash video generation, Lyria 3.5 music The $20 tier Plus, $20 a month: GPT-6.3 Astra plus older models, Codex, Dots, agentic actions across apps and files, deep research, voice with live video, 54K insta",
+          "source": "https://gemini.google/subscriptions/",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "The page says this plan may include ads Google AI Plus, $4.99 a month: Gemini Helium, Gemini in Gmail, 400 GB, Omni Flash video generation, Lyria 3.5 music The $20 tier Plus, $20 a month: GPT-6.3 Astra plus older models, Codex, Dots, agentic actions across apps and files, deep research, voice with live video, 54K insta",
+          "source": "https://one.google.com/about/plans",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "OpenAI's table lists thirteen model names across its four plans, and Google's uses three across five: Helium, Neon and Carbon.",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "On Google, Free gets Gemini, Plus gets Gemini Helium, Pro gets Gemini Neon, and Ultra gets Gemini Carbon, which Google's page describes as being for coding and complex work.",
+          "source": "https://gemini.google/subscriptions/",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "Google AI Pro includes a 1-million-token context window.",
+          "source": "https://gemini.google/subscriptions/",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "ChatGPT Plus runs a 54,000-token total context in instant mode and 256,000 in reasoning mode; the $100 Pro plan raises those to 128,000 and 400,000.",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "Google's table gives this tier Gemini Neon, Gemini in Gmail, Docs, Drive, Slides and more, a 1-million-token context window, expanded Antigravity agent requests, expanded Flow and Flow Music credits (1,000 and 10,000 a month), Gemini Notebook, Google Pics, and the Workspace features that only appear from Pro upwards: p",
+          "source": "https://gemini.google/subscriptions/",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "The page says this plan may include ads Google AI Plus, $4.99 a month: Gemini Helium, Gemini in Gmail, 400 GB, Omni Flash video generation, Lyria 3.5 music The $20 tier Plus, $20 a month: GPT-6.3 Astra plus older models, Codex, Dots, agentic actions across apps and files, deep research, voice with live video, 54K insta",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "The two companies do not price the same rungs: $4.99 against $8 for the entry plan, $19.99 against $20 at the middle, and then both jump to about $100 for the tier that unlocks the best model.",
+          "source": "https://gemini.google/subscriptions/",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "If the question is which is cheaper, Google wins at the bottom by three dollars and ties at the middle within a cent.",
+          "source": "https://gemini.google/subscriptions/",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "At $20, ChatGPT Plus sells models and tools while Google AI Pro sells Gemini inside Docs and a 1M context. What each plan includes, read 19 December 2026.",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "Neither $20 plan includes the best model either company sells: ChatGPT's GPT-5.6 Sol Pro starts on the $100 Pro plan, and Gemini Carbon starts on the $99.99 Ultra plan.",
+          "source": "https://gemini.google/subscriptions/",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "Top tier Pro, from $100 a month in three usage tiers: GPT-5.6 Sol Pro, 128K instant and 400K reasoning context, up to $500 in monthly API credits, Skydive, ChatGPT Space Google AI Ultra, $99.99 a month at 5x usage or $199.99 at 20x: Gemini Carbon, 20x the Pro plan's Gemini limits, third-party agents",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "Google is free, $4.99 for AI Plus, $19.99 for AI Pro, and $99.99 or $199.99 for AI Ultra at 5x and 20x.",
+          "source": "https://gemini.google/subscriptions/",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "GPT-5.6 Sol Pro starts at $100 a month; Gemini Carbon starts at $99.99",
+          "source": "https://gemini.google/subscriptions/",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "That is $40 a month at the middle tier",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "Plus, $20 a month: GPT-6.3 Astra plus older models, Codex, Dots, agentic actions across apps and files, deep research, voice with live video, 54K instant and 256K reasoning context",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        },
+        {
+          "find": "Long-document analysis Google AI Pro 1M tokens against ChatGPT's 54K instant and 256K reasoning at the same price",
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-19",
+          "volatile": true
+        }
+      ],
+      "reviewedOn": "2026-12-19"
     }
   }
 }

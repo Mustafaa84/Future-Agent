@@ -246,7 +246,7 @@
       "retired": []
     },
     "perplexity-ai": {
-      "readOn": "2026-12-10",
+      "readOn": "2026-12-19",
       "sources": [
         "https://www.perplexity.ai/pro"
       ],
@@ -254,7 +254,6 @@
       "models": [
         "gpt-6.2 sol",
         "gemini 4 neon",
-        "gemini 4 hydrogen",
         "claude sonnet 5.5",
         "kimi",
         "glm",

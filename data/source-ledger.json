@@ -119,7 +119,7 @@
     "perplexity-ai": {
       "name": "Perplexity AI",
       "pricingUrl": "https://www.perplexity.ai/pro",
-      "readOn": "2026-12-10",
+      "readOn": "2026-12-19",
       "sources": [
         "https://www.perplexity.ai/pro"
       ]
@@ -151,7 +151,7 @@
     "manus-ai": {
       "name": "Manus AI",
       "pricingUrl": "https://manus.im/pricing",
-      "readOn": "2026-12-10",
+      "readOn": "2026-12-19",
       "sources": [
         "https://manus.im/pricing"
       ]
@@ -2304,18 +2304,18 @@
     {
       "id": "model:google-gemini:gemini 4",
       "kind": "model",
-      "claim": "Google Gemini offers model 'gemini 4'",
+      "claim": "Google Gemini offers model 'Gemini 4'",
       "relatedTools": [
         "google-gemini"
       ],
       "source": {
-        "url": "https://gemini.google/subscriptions/",
-        "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "url": "https://ai.google.dev/gemini-api/docs/models",
+        "readOn": "2026-12-19",
+        "method": "Gemini API models reference read on 2026-12-19; the model code is what the page prints"
       },
       "expect": {
         "contains": [
-          "gemini 4"
+          "Gemini 4"
         ]
       },
       "appearsIn": [
@@ -2332,18 +2332,18 @@
     {
       "id": "model:google-gemini:gemini 4 carbon",
       "kind": "model",
-      "claim": "Google Gemini offers model 'gemini 4 carbon'",
+      "claim": "Google Gemini offers model 'Gemini Carbon' (gemini-4-carbon)",
       "relatedTools": [
         "google-gemini"
       ],
       "source": {
-        "url": "https://gemini.google/subscriptions/",
-        "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "url": "https://ai.google.dev/gemini-api/docs/models",
+        "readOn": "2026-12-19",
+        "method": "Gemini API models reference read on 2026-12-19; the model code is what the page prints"
       },
       "expect": {
         "contains": [
-          "gemini 4 carbon"
+          "gemini-4-carbon"
         ]
       },
       "appearsIn": [
@@ -2360,18 +2360,18 @@
     {
       "id": "model:google-gemini:gemini 4 neon",
       "kind": "model",
-      "claim": "Google Gemini offers model 'gemini 4 neon'",
+      "claim": "Google Gemini offers model 'Gemini Neon' (gemini-4-neon)",
       "relatedTools": [
         "google-gemini"
       ],
       "source": {
-        "url": "https://gemini.google/subscriptions/",
-        "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "url": "https://ai.google.dev/gemini-api/docs/models",
+        "readOn": "2026-12-19",
+        "method": "Gemini API models reference read on 2026-12-19; the model code is what the page prints"
       },
       "expect": {
         "contains": [
-          "gemini 4 neon"
+          "gemini-4-neon"
         ]
       },
       "appearsIn": [
@@ -2388,18 +2388,18 @@
     {
       "id": "model:google-gemini:gemini 4 hydrogen",
       "kind": "model",
-      "claim": "Google Gemini offers model 'gemini 4 hydrogen'",
+      "claim": "Google Gemini offers model 'Gemini Hydrogen' (gemini-4-hydrogen)",
       "relatedTools": [
         "google-gemini"
       ],
       "source": {
-        "url": "https://gemini.google/subscriptions/",
-        "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "url": "https://ai.google.dev/gemini-api/docs/models",
+        "readOn": "2026-12-19",
+        "method": "Gemini API models reference read on 2026-12-19; the model code is what the page prints"
       },
       "expect": {
         "contains": [
-          "gemini 4 hydrogen"
+          "gemini-4-hydrogen"
         ]
       },
       "appearsIn": [
@@ -2904,34 +2904,6 @@
       "expect": {
         "contains": [
           "gemini 4 neon"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "vendor-facts",
-          "slug": "perplexity-ai",
-          "field": "models",
-          "page": "/tools/perplexity-ai"
-        }
-      ],
-      "status": "verified",
-      "checkMode": "tokens"
-    },
-    {
-      "id": "model:perplexity-ai:gemini 4 hydrogen",
-      "kind": "model",
-      "claim": "Perplexity AI offers model 'gemini 4 hydrogen'",
-      "relatedTools": [
-        "perplexity-ai"
-      ],
-      "source": {
-        "url": "https://www.perplexity.ai/pro",
-        "readOn": "2026-12-10",
-        "method": "vendor model/pricing docs"
-      },
-      "expect": {
-        "contains": [
-          "gemini 4 hydrogen"
         ]
       },
       "appearsIn": [
@@ -14082,7 +14054,7 @@
       ],
       "source": {
         "url": "https://manus.im/pricing",
-        "readOn": "2026-12-17",
+        "readOn": "2026-12-19",
         "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
       },
       "expect": {
@@ -14109,7 +14081,7 @@
       ],
       "source": {
         "url": "https://manus.im/pricing",
-        "readOn": "2026-12-17",
+        "readOn": "2026-12-19",
         "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
       },
       "expect": {
@@ -14137,7 +14109,7 @@
       ],
       "source": {
         "url": "https://manus.im/pricing",
-        "readOn": "2026-12-17",
+        "readOn": "2026-12-19",
         "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
       },
       "expect": {
@@ -14164,7 +14136,7 @@
       ],
       "source": {
         "url": "https://manus.im/pricing",
-        "readOn": "2026-12-17",
+        "readOn": "2026-12-19",
         "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
       },
       "expect": {
@@ -14191,7 +14163,7 @@
       ],
       "source": {
         "url": "https://manus.im/pricing",
-        "readOn": "2026-12-17",
+        "readOn": "2026-12-19",
         "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
       },
       "expect": {
@@ -14219,7 +14191,7 @@
       ],
       "source": {
         "url": "https://manus.im/pricing",
-        "readOn": "2026-12-17",
+        "readOn": "2026-12-19",
         "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
       },
       "expect": {
@@ -14247,7 +14219,7 @@
       ],
       "source": {
         "url": "https://manus.im/pricing",
-        "readOn": "2026-12-17",
+        "readOn": "2026-12-19",
         "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
       },
       "expect": {
@@ -14275,7 +14247,7 @@
       ],
       "source": {
         "url": "https://manus.im/pricing",
-        "readOn": "2026-12-17",
+        "readOn": "2026-12-19",
         "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
       },
       "expect": {
@@ -14303,7 +14275,7 @@
       ],
       "source": {
         "url": "https://manus.im/team",
-        "readOn": "2026-12-17",
+        "readOn": "2026-12-19",
         "method": "vendor team page read in a cloud browser session"
       },
       "expect": {

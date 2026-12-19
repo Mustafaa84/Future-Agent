@@ -95,8 +95,12 @@ run check-alternatives node scripts/check-alternatives.mjs --allow-skip
 cat_out=$(node scripts/check-categories.mjs 2>&1)
 cat_code=$?
 if [ "$cat_code" -eq 0 ]; then
-  printf 'WARN       %-22s %s\n' "check-categories" "$(printf '%s\n' "$cat_out" | head -1)"
-  printf '%s\n' "$cat_out" | grep '^WARN      ' | sed 's/^WARN      /           /' | head -20
+  first=$(printf '%s\n' "$cat_out" | head -1)
+  case "$first" in
+    OK*) printf 'PASS       %-22s %s\n' "check-categories" "${first#OK  }" ;;
+    *)   printf 'WARN       %-22s %s\n' "check-categories" "$first"
+         printf '%s\n' "$cat_out" | grep '^WARN      ' | sed 's/^WARN      /           /' | head -20 ;;
+  esac
 elif [ "$cat_code" -eq 2 ]; then
   unread=$((unread + 1))
   printf 'NOT READ   %-22s exit 2  %s\n' "check-categories" "$(printf '%s\n' "$cat_out" | head -1)"

@@ -109,7 +109,7 @@ async function main() {
     process.exit(0)
   }
   if (!warnings.length) {
-    console.log(`WARN  categories: ${categories.length} categories, ${published.length} published tools, text and lists agree`)
+    console.log(`OK  categories: ${categories.length} categories, ${published.length} published tools, text and lists agree`)
   } else {
     console.log(`WARN  categories: ${warnings.length} categor${warnings.length === 1 ? 'y' : 'ies'} where the text and the list disagree`)
     for (const w of warnings) console.log(`WARN      ${w}`)

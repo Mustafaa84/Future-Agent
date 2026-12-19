@@ -81,7 +81,10 @@ async function getTools() {
 async function getCategories() {
     const { data, error } = await supabase
         .from('categories')
-        .select('name, slug, description')
+        // meta_title is what the H1 is built from, so it has to be here: the
+        // cast below reads a field this query did not fetch and silently fell
+        // back to the old heading.
+        .select('name, slug, description, meta_title')
         .order('name', { ascending: true })
 
     if (error) {

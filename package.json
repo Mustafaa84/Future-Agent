@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "check:articles": "node scripts/check-article-facts.mjs",
     "check:overflow": "node scripts/check-overflow.mjs",
-    "check:overflow:self": "node scripts/check-overflow.mjs --self-test"
+    "check:overflow:self": "node scripts/check-overflow.mjs --self-test",
+    "check:model-claims": "node scripts/check-model-claims.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.5.1",

@@ -1,0 +1,189 @@
+{
+  "_comment": "Every model the site is allowed to name, what its vendor says about it today, and where that was read. check-model-claims.mjs fails on a model name that is not here and on a version the vendor no longer sells, and warns when two pages pair the same model with different plans. Re-read the sources before adding a row; never add one from memory. Plan facts are the two context rows on the same pricing page: GPT Instant total context window (27K/54K/54K/128K) and GPT Reasoning total context window (Varies/256K/256K/400K). api_context is the models page and is a different quantity: it must never be used in a sentence about what a plan includes.",
+  "read": "2026-12-20",
+  "vendors": {
+    "openai": {
+      "source": "https://openai.com/chatgpt/pricing/",
+      "models_source": "https://platform.openai.com/docs/models",
+      "plans": [
+        "Free",
+        "Go",
+        "Plus",
+        "Pro"
+      ],
+      "models": {
+        "GPT-6.3 Astra": {
+          "plans": [
+            "Plus",
+            "Pro"
+          ],
+          "note": "Plus: Yes, Pro: Expanded. Flagship per the models page."
+        },
+        "GPT-6.2 Astra": {
+          "plans": [
+            "Plus",
+            "Pro"
+          ]
+        },
+        "GPT-6.2 Sol": {
+          "plans": [
+            "Plus",
+            "Pro"
+          ]
+        },
+        "GPT-6.1 Sol": {
+          "plans": [
+            "Plus",
+            "Pro"
+          ]
+        },
+        "GPT-6.1 Terra": {
+          "plans": [
+            "Free",
+            "Go",
+            "Plus",
+            "Pro"
+          ]
+        },
+        "GPT-6 Astra": {
+          "plans": [
+            "Plus",
+            "Pro"
+          ]
+        },
+        "GPT-6 Sol": {
+          "plans": [
+            "Plus",
+            "Pro"
+          ]
+        },
+        "GPT-6 Luna": {
+          "plans": [
+            "Free",
+            "Go",
+            "Plus",
+            "Pro"
+          ]
+        },
+        "GPT-5.6 Sol": {
+          "plans": [
+            "Plus",
+            "Pro"
+          ]
+        },
+        "GPT-5.6 Sol Pro": {
+          "plans": [
+            "Pro"
+          ],
+          "note": "The only model no plan below $100 reaches."
+        },
+        "GPT-5.6 Terra": {
+          "plans": [
+            "Plus",
+            "Pro"
+          ],
+          "note": "Limited access on Free and Go, in Work and Codex on desktop."
+        },
+        "GPT-5.6 Luna": {
+          "plans": [
+            "Plus",
+            "Pro"
+          ]
+        },
+        "GPT-5 Thinking Mini": {
+          "plans": [
+            "Free",
+            "Go",
+            "Plus",
+            "Pro"
+          ]
+        },
+        "GPT-6": {
+          "plans": [
+            "Free",
+            "Go",
+            "Plus",
+            "Pro"
+          ],
+          "note": "Family label: Free has unlimited text chats with GPT-6."
+        },
+        "GPT-6.3": {
+          "plans": [
+            "Plus",
+            "Pro"
+          ],
+          "note": "Bare form, as OpenAI's own Plus bullet names it: 'Advanced reasoning models with GPT-6.3'."
+        }
+      },
+      "plan_facts": {
+        "Free": {
+          "instant": "27K",
+          "reasoning": "Varies",
+          "price": "$0"
+        },
+        "Go": {
+          "instant": "54K",
+          "reasoning": "256K",
+          "price": "$8"
+        },
+        "Plus": {
+          "instant": "54K",
+          "reasoning": "256K",
+          "price": "$20"
+        },
+        "Pro": {
+          "instant": "128K",
+          "reasoning": "400K",
+          "price": "from $100"
+        }
+      },
+      "api_context": {
+        "GPT-6.3 Astra": "1.05M",
+        "GPT-6.2 Sol": "1.05M",
+        "GPT-6.1 Terra": "1.05M",
+        "GPT-6 Luna": "1.05M"
+      }
+    },
+    "anthropic": {
+      "source": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+      "current": [
+        "Claude Fable 5.2",
+        "Claude Opus 5.5",
+        "Claude Sonnet 5.5",
+        "Claude Haiku 5.5"
+      ],
+      "families": {
+        "Claude Fable": [
+          "5.2"
+        ],
+        "Claude Opus": [
+          "5.5"
+        ],
+        "Claude Sonnet": [
+          "5.5"
+        ],
+        "Claude Haiku": [
+          "5.5"
+        ]
+      }
+    },
+    "google": {
+      "source": "https://ai.google.dev/gemini-api/docs/models",
+      "current": [
+        "Gemini 4 Carbon",
+        "Gemini 4 Neon",
+        "Gemini Helium",
+        "Gemini Live 1",
+        "Gemini 4 Live Translate"
+      ],
+      "families": {
+        "Gemini": [
+          "4",
+          "4 Carbon",
+          "4 Neon",
+          "Helium"
+        ]
+      }
+    }
+  }
+}

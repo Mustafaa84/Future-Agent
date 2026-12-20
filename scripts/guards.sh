@@ -88,6 +88,10 @@ run check-comparisons  node scripts/check-comparisons.mjs --allow-skip
 run check-source-ledger node scripts/check-source-ledger.mjs
 run check-blog-cats    node scripts/check-blog-cats.js
 run check-alternatives node scripts/check-alternatives.mjs --allow-skip
+# A model name and a plan claim are facts with a source and a date. The ledger
+# in data/model-claims.json holds both; a page that names a model nobody
+# verified, or sells a plan a number the vendor does not, fails here.
+run check-model-claims node scripts/check-model-claims.mjs
 
 # A category's text and its list describe the same thing, or they do not. This
 # warns, never fails: a clumsy sentence is not a reason to block a publish, but

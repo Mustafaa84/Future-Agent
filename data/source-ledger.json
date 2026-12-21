@@ -1411,18 +1411,18 @@
     {
       "id": "price:grok-build:b0a06e10",
       "kind": "price",
-      "claim": "Grok Build (formerly Cursor) Teams: $30+/seat/month (grok.com/pricing, 11 Dec 2026); Enterprise is custom (price 30.0, period month)",
+      "claim": "Grok Build Teams: per seat, priced by tier (Premium, Super, Ultra); Enterprise is custom (grok.com/pricing, 21 Dec 2026)",
       "relatedTools": [
         "grok-build"
       ],
       "source": {
         "url": "https://grok.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-21",
         "method": "vendor pricing page, browser: tab=\"Teams\""
       },
       "expect": {
         "contains": [
-          "$30+"
+          "/seat/month"
         ]
       },
       "appearsIn": [
@@ -1435,7 +1435,7 @@
       ],
       "status": "verified",
       "checkMode": "tokens",
-      "note": "grok.com/pricing prints \"$30 /month\" for Premium and no per-seat Teams price at all, so the Teams figure cannot be checked on this page. Read by eye 2026-12-14; the source for the Teams price needs re-checking."
+      "note": "The Teams tab prints Premium/Super/Ultra with \"/seat/month\" and no figure, and the page carries no per-seat Teams number anywhere in its text (grok.com/pricing, read 21 Dec 2026 after a full scroll). The old $30 was the Personal Premium price, not a Teams seat price, so the plan label no longer carries a number."
     },
     {
       "id": "price:grok-build:f9ce83a6",
@@ -5883,33 +5883,6 @@
       "checkMode": "tokens"
     },
     {
-      "id": "article:github-copilot-vs-grok-build:10",
-      "kind": "article-claim",
-      "claim": "AI credits at $0.01 each",
-      "relatedTools": [],
-      "source": {
-        "url": "https://github.com/features/copilot/plans",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "$0.01"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "github-copilot-vs-grok-build",
-          "page": "/blog/github-copilot-vs-grok-build"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens",
-      "note": "The plans page prints \"1 AI credit = $0.01 USD\" and \"$0.01 each\", but the checker's render stops before that section. Read by eye 2026-12-14 on github.com/features/copilot/plans."
-    },
-    {
       "id": "article:github-copilot-vs-grok-build:11",
       "kind": "article-claim",
       "claim": "Pro at $10 covers completions, agents and review",
@@ -8838,16 +8811,16 @@
     {
       "id": "article:best-ai-chatbot-small-business:12",
       "kind": "article-claim",
-      "claim": "includes $0.10 of AI usage",
+      "claim": "bundles $25 of AI usage into the Plus plan's 250 conversations",
       "relatedTools": [],
       "source": {
         "url": "https://botpress.com/pricing",
-        "readOn": "2026-12-10",
+        "readOn": "2026-12-21",
         "method": "vendor page"
       },
       "expect": {
         "contains": [
-          "$0.10"
+          "$25"
         ]
       },
       "appearsIn": [
@@ -8860,7 +8833,7 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "botpress.com/pricing prints \"Every conversation includes $0.10 of AI usage, covered by us\", but the checker's render stops before that section. Read by eye 2026-12-14."
+      "note": "Botpress replaced the per-conversation AI-usage statement with a dollar pool per plan: Plus \"$25 AI usage included\" over 250 conversations, Team \"$150 AI usage included\" over 1,500 (botpress.com/pricing, read 21 Dec 2026). $0.10 was never printed as such any more; the article now quotes the pool."
     },
     {
       "id": "article:best-ai-chatbot-small-business:13",

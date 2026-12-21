@@ -108,7 +108,15 @@ const BROWSER_ONLY = new Set(
 // Rendered text breaks prices across lines ("$100\n/ month"), so layout
 // whitespace is collapsed to single spaces on both sides before matching.
 // That is layout, not wording: the characters either side still have to match.
-const squash = (v) => v.replace(/[\s\u00a0]+/g, ' ')
+// A page that prints a currency symbol and its number as separate elements
+// ("$\n0.01\nUSD") has not changed its price; it has changed its markup. The
+// space between a currency symbol and a digit is layout, so it is closed on
+// both sides before matching. It cannot merge two words, because it only ever
+// removes space that sits directly between a symbol and a number.
+const squash = (v) =>
+  v
+    .replace(/[\s\u00a0]+/g, ' ')
+    .replace(/([$\u20ac\u00a3])\s+(?=\d)/g, '$1')
 
 function hasToken(pageText, token) {
   const escaped = squash(token).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

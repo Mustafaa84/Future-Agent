@@ -2,7 +2,7 @@
   "_note": "What each vendor's own page said on readOn. The build fails when a page or comparison cell makes a model, context-window or price claim about a tool with no dated record here, or uses a name the record marks retired. A claim with no dated record is removed, never labelled.",
   "tools": {
     "chatgpt": {
-      "readOn": "2026-12-11",
+      "readOn": "2026-12-21",
       "sources": [
         "https://platform.openai.com/docs/models",
         "https://chatgpt.com/pricing",
@@ -11,6 +11,9 @@
       ],
       "context": [
         "1.05M",
+        "27K",
+        "54K",
+        "128K",
         "256K",
         "400K"
       ],
@@ -36,7 +39,7 @@
       ],
       "retired": [
         "dall-e",
-        "dall·e",
+        "dall\u00b7e",
         "dall e",
         "sora",
         "o3",

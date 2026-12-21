@@ -9255,8 +9255,8 @@
       "relatedTools": [],
       "source": {
         "url": "https://www.tidio.com/pricing/",
-        "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: select=\"Conversations per month\"=\"300\""
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page, browser: select=\"Conversations per month\"=\"200\"; select=\"Conversations per month\"=\"300\"; select=\"Conversations per month\"=\"500\"; select=\"Conversations per month\"=\"750\"; select=\"Conversations per month\"=\"1,000\""
       },
       "expect": {
         "contains": [
@@ -10061,12 +10061,12 @@
     {
       "id": "article:zapier-alternatives-small-business:27",
       "kind": "article-claim",
-      "claim": "$12 billed yearly against $129 billed yearly",
+      "claim": "Zapier Professional $129 a month billed yearly for 10,000 tasks",
       "relatedTools": [],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=10000"
       },
       "expect": {
         "contains": [
@@ -10083,7 +10083,34 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
+      "note": "Split from one entry that named two vendors against a single source URL, so the Make half could never be checked and never failed. This half is the Zapier figure."
+    },
+    {
+      "id": "article:zapier-alternatives-small-business:27-make",
+      "kind": "article-claim",
+      "claim": "Make Core $12 a month billed yearly for 10,000 credits",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.make.com/en/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page (browser-only: seed the page cache)"
+      },
+      "expect": {
+        "contains": [
+          "$12"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "zapier-alternatives-small-business",
+          "page": "/blog/zapier-alternatives-small-business"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Split from the same two-vendor entry. make.com answers a headless browser with 403, so this entry needs scripts/seed-page-cache.sh with a cloud-browser read; until then it fails loudly as unreadable rather than passing on a page that does not carry the figure."
     },
     {
       "id": "article:zapier-alternatives-small-business:28",
@@ -10092,7 +10119,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
-        "readOn": "2026-12-10",
+        "readOn": "2026-12-21",
         "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
@@ -10110,7 +10137,7 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "Make prints annual prices by default; the monthly-billing rates ($16 Core, $28 Pro, $51 Teams) sit behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected."
+      "note": "make.com answers a headless browser with 403; read in the cloud browser on 21 Dec 2026 with Monthly billing selected: Core $16, Pro $28, Teams $51 for 10,000 credits. Seed the cache with scripts/seed-page-cache.sh <url> <text> billing=\"monthly\"."
     },
     {
       "id": "article:zapier-alternatives-small-business:29",
@@ -11741,12 +11768,12 @@
     {
       "id": "article:best-ai-automation-tools-small-business:27",
       "kind": "article-claim",
-      "claim": "$12 on Make and $49 on Zapier",
+      "claim": "Zapier Professional $49 a month billed yearly for 2,000 tasks",
       "relatedTools": [],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-14",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=2000"
       },
       "expect": {
         "contains": [
@@ -11763,7 +11790,34 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "Zapier's tier prices sit behind the page's task slider and the monthly/yearly toggle, so a page load shows only the 750-task annual tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99 ($29.99 monthly), 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129; Team 2,000 $69, 5,000 $119, 10,000 $169."
+      "note": "Split from one entry that named two vendors against a single source URL, so the Make half could never be checked and never failed. This half is the Zapier figure."
+    },
+    {
+      "id": "article:best-ai-automation-tools-small-business:27-make",
+      "kind": "article-claim",
+      "claim": "Make Core $12/mo billed annually for 10,000 credits",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.make.com/en/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page (browser-only: seed the page cache)"
+      },
+      "expect": {
+        "contains": [
+          "$12"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "best-ai-automation-tools-small-business",
+          "page": "/blog/best-ai-automation-tools-small-business"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Split from the same two-vendor entry. make.com answers a headless browser with 403, so this entry needs scripts/seed-page-cache.sh with a cloud-browser read; until then it fails loudly as unreadable rather than passing on a page that does not carry the figure."
     },
     {
       "id": "article:n8n-vs-zapier:0",

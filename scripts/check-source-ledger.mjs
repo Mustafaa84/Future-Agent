@@ -215,11 +215,27 @@ async function applyInteraction(page, interaction) {
     page.evaluate((p) => {
       const rx = new RegExp(p, 'i')
       const nodes = Array.from(document.querySelectorAll('button, a, [role="tab"], [role="button"], label, li, div'))
-      const hit = nodes.find((el) => {
-        const t = (el.innerText || el.textContent || '').trim()
-        return t && t.length < 40 && rx.test(t) && el.offsetParent !== null
-      })
+      // Shortest match wins: a fieldset wrapping both toggles also contains the
+      // words "Pay yearly", and clicking it picks whichever radio comes first -
+      // which is how "Pay yearly" once selected "Pay monthly" and the checker
+      // reported an annual price as drift.
+      const hits = nodes
+        .filter((el) => {
+          const t = (el.innerText || el.textContent || '').trim()
+          return t && t.length < 40 && rx.test(t) && el.offsetParent !== null
+        })
+        .sort((a, b) => (a.innerText || '').trim().length - (b.innerText || '').trim().length)
+      const hit = hits[0]
       if (!hit) return false
+      // If the match wraps several controls, take the one whose own label matches.
+      const ownInput = Array.from(hit.querySelectorAll('input')).find((i) => {
+        const l = i.closest('label')
+        return l && rx.test((l.innerText || '').trim())
+      })
+      if (ownInput) {
+        ownInput.click()
+        return true
+      }
       // A toggle is often a radio inside a <label>. Clicking the wrapper div does
       // nothing, which reads as "the page did not change" and is really a missed
       // click. Aim at the control itself.
@@ -312,7 +328,26 @@ async function applyInteraction(page, interaction) {
       },
       { v: value, src: `const m = String(t || '').match(/([\d.]+)\s*([KkMm])?/); if (!m) return null; let n = parseFloat(m[1]); const u = (m[2] || '').toLowerCase(); if (u === 'k') n *= 1e3; if (u === 'm') n *= 1e6; return Math.round(n)` }
     )
-    if (viaSelect) return { ok: true }
+    // A control that was set but did not move is a missed interaction, not a
+    // price change. Read the control back before believing it: if it still shows
+    // another tier, wait and look again, then fail as a tooling problem so the
+    // run cannot report drift that is really a click that landed nowhere.
+    const readBack = () =>
+      page.evaluate(() => {
+        const range = document.querySelector('input[type="range"]')
+        if (range) return range.value
+        const el = document.querySelector('[role="slider"]')
+        return el ? el.getAttribute('aria-valuetext') || el.getAttribute('aria-valuenow') || '' : null
+      })
+    if (viaSelect) {
+      let okNow = parseTier(await readBack()) === value
+      for (let attempt = 0; attempt < 2 && !okNow; attempt++) {
+        await page.waitForTimeout(1200)
+        okNow = parseTier(await readBack()) === value
+      }
+      if (!okNow) return { ok: false, reason: `tier control did not move to ${value} (reads ${await readBack()})` }
+      return { ok: true }
+    }
 
     const readTier = () =>
       page.evaluate(() => {
@@ -336,7 +371,7 @@ async function applyInteraction(page, interaction) {
     }
     return current === value
       ? { ok: true }
-      : { ok: false, reason: `slider would not move to ${value} (stopped at ${current})` }
+      : { ok: false, reason: `tier control did not move to ${value} (reads ${await readTier()})` }
   }
 
   if (interaction.kind === 'select') {
@@ -373,11 +408,17 @@ async function applyInteraction(page, interaction) {
     if (!opened) return { ok: false, reason: 'dropdown "' + label + '" / option "' + option + '" not found' }
     await page.waitForTimeout(900)
     const picked = await page.evaluate((opt) => {
-      const rx = new RegExp(opt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-      const nodes = Array.from(document.querySelectorAll('[role="option"], li, button, div, span'))
+      // A thousands separator is formatting, not a different number: a claim that
+      // says 1,000 must find the option a site prints as "1000".
+      const bare = (v) => v.replace(/,/g, '')
+      const rx = new RegExp('^\\s*' + bare(opt).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      const nodes = [
+        ...Array.from(document.querySelectorAll('[role="option"], [role="menuitem"], [role="menuitemradio"]')),
+        ...Array.from(document.querySelectorAll('li, button, div, span')),
+      ]
       const hit = nodes.find((el) => {
         const t = (el.innerText || el.textContent || '').trim()
-        return t && t.length < 60 && rx.test(t) && el.offsetParent !== null
+        return t && t.length < 60 && rx.test(bare(t)) && el.offsetParent !== null
       })
       if (!hit) return false
       hit.click()
@@ -414,9 +455,13 @@ async function renderPage(url, { waitMs = 1200, writeCache = true, interaction =
       // slider position only ever shows one of them, so the page is read once at
       // each position named and the readings are joined. Anything else would
       // report the second figure as drift when it is simply not on screen.
-      const positions = (interaction.steps || []).filter((x) => x.kind === 'slider').map((x) => x.arg)
+      // Positions are the steps that pick one tier out of many: a slider value or
+      // a dropdown option. A claim that names several tiers is read once at each,
+      // because one position only ever shows its own figure, and reporting the
+      // rest as drift would be the checker's fault rather than the page's.
+      const positions = (interaction.steps || []).filter((x) => x.kind === 'slider' || x.kind === 'select')
       if (positions.length > 1) {
-        const pre = (interaction.steps || []).filter((x) => x.kind !== 'slider')
+        const pre = (interaction.steps || []).filter((x) => x.kind !== 'slider' && x.kind !== 'select')
         for (const step of pre) {
           const r = await applyInteraction(page, step)
           if (!r.ok) return { ok: false, reason: r.reason, interactionFailed: true }
@@ -424,17 +469,17 @@ async function renderPage(url, { waitMs = 1200, writeCache = true, interaction =
         }
         if (pre.length) await page.waitForTimeout(1200)
         const reads = []
-        for (const value of positions) {
-          const r = await applyInteraction(page, { kind: 'slider', arg: value })
+        for (const step of positions) {
+          const r = await applyInteraction(page, step)
           if (!r.ok) return { ok: false, reason: r.reason, interactionFailed: true }
-          await page.waitForTimeout(1200)
+          await page.waitForTimeout(2500)
           reads.push(await page.evaluate(() => document.body?.innerText || ''))
         }
         text = reads.join('\n')
       } else {
         const applied = await applyInteraction(page, interaction)
         if (!applied.ok) return { ok: false, reason: applied.reason, interactionFailed: true }
-        await page.waitForTimeout(1200)
+        await page.waitForTimeout(2500)
         text = await page.evaluate(() => document.body?.innerText || '')
       }
     } else {
@@ -445,7 +490,8 @@ async function renderPage(url, { waitMs = 1200, writeCache = true, interaction =
       return { ok: false, reason: `blocked by the site (${title})` }
     }
     if (text.trim().length < 40) return { ok: false, reason: 'page rendered no readable text' }
-    if (writeCache) writeFileSync(cachePath(url), text)
+    if (process.env.SL_DEBUG_TEXT) writeFileSync(`/tmp/sl-debug-${Date.now()}.txt`, text)
+    if (writeCache) writeFileSync(cachePath(url, interaction), text)
     return { ok: true, body: text }
   } catch (err) {
     const reason = err?.name === 'TimeoutError' ? `timed out after ${TIMEOUT_MS / 1000}s` : String(err?.message || err).split('\n')[0]

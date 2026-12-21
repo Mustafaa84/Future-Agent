@@ -1418,7 +1418,7 @@
       "source": {
         "url": "https://grok.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, browser: Teams tab"
+        "method": "vendor pricing page, browser: tab=\"Teams\""
       },
       "expect": {
         "contains": [
@@ -4565,7 +4565,7 @@
       "source": {
         "url": "https://chatgpt.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: Business & Enterprise tab"
+        "method": "vendor pricing page, browser: tab=\"Business & Enterprise\""
       },
       "expect": {
         "contains": [
@@ -6333,7 +6333,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: Pay monthly selected"
+        "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -6361,7 +6361,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: Pay monthly selected"
+        "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -6389,7 +6389,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: Pay monthly selected"
+        "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -6600,7 +6600,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=2000; slider=5000"
       },
       "expect": {
         "contains": [
@@ -6654,7 +6654,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: Pay monthly selected"
+        "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -6864,7 +6864,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=5000; slider=10000"
       },
       "expect": {
         "contains": [
@@ -6892,7 +6892,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=5000; slider=10000"
       },
       "expect": {
         "contains": [
@@ -6920,7 +6920,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=5000; slider=10000"
       },
       "expect": {
         "contains": [
@@ -7551,7 +7551,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: slider=5000; billing=\"yearly\""
       },
       "expect": {
         "contains": [
@@ -7578,7 +7578,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: slider=5000; billing=\"yearly\""
       },
       "expect": {
         "contains": [
@@ -7840,7 +7840,7 @@
       "source": {
         "url": "https://www.perplexity.ai/pro",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: price only in the rendered page"
+        "method": "vendor pricing page, browser: none"
       },
       "expect": {
         "contains": [
@@ -9469,7 +9469,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: slider=10000; billing=\"yearly\""
       },
       "expect": {
         "contains": [
@@ -9596,7 +9596,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=10000"
       },
       "expect": {
         "contains": [
@@ -9623,7 +9623,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: Pay monthly selected"
+        "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -9702,7 +9702,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: Pay monthly selected"
+        "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -9729,7 +9729,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=10000"
       },
       "expect": {
         "contains": [
@@ -9886,7 +9886,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=5000; slider=10000; slider=50000"
       },
       "expect": {
         "contains": [
@@ -9941,7 +9941,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: Pay monthly selected"
+        "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -10120,7 +10120,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: Pay monthly selected"
+        "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -10147,7 +10147,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: Pay monthly selected"
+        "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -10331,7 +10331,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: slider=2000; billing=\"yearly\""
       },
       "expect": {
         "contains": [
@@ -10358,7 +10358,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: slider=5000; billing=\"yearly\""
       },
       "expect": {
         "contains": [
@@ -10385,7 +10385,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: slider=20000; billing=\"yearly\""
       },
       "expect": {
         "contains": [
@@ -10412,7 +10412,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: slider=50000; billing=\"yearly\""
       },
       "expect": {
         "contains": [
@@ -11500,7 +11500,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=750; slider=2000; slider=10000"
       },
       "expect": {
         "contains": [
@@ -11527,7 +11527,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=2000; slider=10000"
       },
       "expect": {
         "contains": [
@@ -11554,7 +11554,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor pricing page, browser: Pay monthly selected"
+        "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -11746,7 +11746,7 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
+        "method": "vendor pricing page, browser: billing=\"yearly\"; slider=10000"
       },
       "expect": {
         "contains": [

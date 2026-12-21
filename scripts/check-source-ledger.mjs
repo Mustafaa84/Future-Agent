@@ -34,6 +34,18 @@
  *                plan cards or the price block had not arrived when we read it.
  *                A tooling problem, not a drift, and reported as its own word
  *   UNREADABLE   the page could not be loaded (blocked, timed out), so nothing was checked
+ *   UNKNOWN      the entry names an interaction this script does not implement, so
+ *                nothing was read there. Never a pass: an instruction the checker
+ *                cannot carry out must not quietly become a plain render.
+ *
+ * What the numbers in the summary mean, because they count different things and
+ * two people have already compared them as if they did not: the ledger holds N
+ * entries in total. Each one resolves to exactly one of: matched (a token was
+ * found on the page), by eye (the entry has no tokens and was read by a person),
+ * missing (a token is not on the page), unreadable (the page could not be
+ * loaded), not rendered (the page loaded without the text), or unknown (the
+ * method names an interaction the script does not implement). "Entries checked"
+ * means every entry in the file; "clean" means matched or by eye.
  * An entry with no tokens is SKIPped: it was read by eye, and the note says what
  * the page says. A denial cannot be confirmed by absence, so those are not
  * machine-decidable.
@@ -70,7 +82,7 @@ import { chromium } from 'playwright'
 const args = process.argv.slice(2)
 const JSON_OUT = args.includes('--json')
 const onlyIdx = args.indexOf('--only')
-const ONLY = onlyIdx > -1 ? args[onlyIdx + 1] : null
+const ONLY = onlyIdx > -1 ? new Set(args[onlyIdx + 1].split(',').map((x) => x.trim()).filter(Boolean)) : null
 // A cached page is a page nobody re-read. Without an age limit a sweep keeps
 // comparing the site against text rendered days ago and calls it verification.
 const FRESH = args.includes('--fresh')
@@ -137,7 +149,12 @@ let context = null
 // run would make the check tedious to repeat.
 const CACHE_DIR = '/tmp/sl-page-cache'
 mkdirSync(CACHE_DIR, { recursive: true })
-const cachePath = (url) => `${CACHE_DIR}/${createHash('sha1').update(url).digest('hex')}.txt`
+const interactionKey = (interaction) =>
+  !interaction || interaction.kind === 'none'
+    ? ''
+    : `|${interaction.kind}:${JSON.stringify(interaction.steps || interaction.arg)}`
+const cachePath = (url, interaction) =>
+  `${CACHE_DIR}/${createHash('sha1').update(url + interactionKey(interaction)).digest('hex')}.txt`
 
 // Render the page and return the text a reader would see. A page that blocks
 // the browser (Cloudflare, a login wall) is unreadable, not wrong.
@@ -145,7 +162,187 @@ const cachePath = (url) => `${CACHE_DIR}/${createHash('sha1').update(url).digest
 // waitMs is the pause between the load event and reading the text. The default
 // is the everyday one; the retry path waits longer, because a page that paints
 // its plan cards late needs time rather than a second attempt at the same speed.
-async function renderPage(url, { waitMs = 1200, writeCache = true } = {}) {
+// What a page needs before its figure exists.
+//
+// Some prices only appear after a click: a billing toggle, a plan tab, a task
+// slider. The method string records what was done to read the figure, but prose
+// cannot be executed, so the part after "browser:" is a small vocabulary this
+// parses and performs. Anything it does not recognise is an UNKNOWN
+// INTERACTION and fails loudly: an instruction nobody implemented must never
+// quietly become a plain render that passes.
+//
+//   browser: none                 take the page as it renders
+//   browser: tab="Teams"          click the tab or button carrying that text
+//   browser: billing="yearly"     click the yearly or monthly billing toggle
+//   browser: slider=2000          move the range slider to that value
+//   browser: select="Seats"="25"  open the dropdown labelled Seats, pick 25
+//
+// Steps chain with ";". Two slider steps mean the page is read at each of those
+// positions and the readings joined, for a claim that names two tiers:
+//   browser: billing="yearly"; slider=5000; slider=10000
+function parseInteraction(method) {
+  const raw = String(method || '')
+  const at = raw.indexOf('browser:')
+  if (at === -1) return { kind: 'none', steps: [] }
+  const spec = raw
+    .slice(at + 'browser:'.length)
+    .split(/\.\s|\n/)[0]
+    .trim()
+  if (!spec || /^none$/i.test(spec)) return { kind: 'none', steps: [] }
+  const steps = []
+  for (const part of spec.split(';').map((x) => x.trim()).filter(Boolean)) {
+    let m
+    if ((m = part.match(/^tab\s*=\s*"([^"]+)"$/i))) steps.push({ kind: 'tab', arg: m[1] })
+    else if ((m = part.match(/^billing\s*=\s*"(yearly|monthly)"$/i))) steps.push({ kind: 'billing', arg: m[1].toLowerCase() })
+    else if ((m = part.match(/^slider\s*=\s*(\d+)$/i))) steps.push({ kind: 'slider', arg: Number(m[1]) })
+    else if ((m = part.match(/^select\s*=\s*"([^"]+)"\s*=\s*"([^"]+)"$/i))) steps.push({ kind: 'select', arg: [m[1], m[2]] })
+    else return { kind: 'unknown', arg: part }
+  }
+  const positions = steps.filter((x) => x.kind === 'slider').map((x) => x.arg)
+  return { kind: 'chain', steps, positions }
+}
+
+async function applyInteraction(page, interaction) {
+  const clickByText = (pattern) =>
+    page.evaluate((p) => {
+      const rx = new RegExp(p, 'i')
+      const nodes = Array.from(document.querySelectorAll('button, a, [role="tab"], [role="button"], label, li, div'))
+      const hit = nodes.find((el) => {
+        const t = (el.innerText || el.textContent || '').trim()
+        return t && t.length < 40 && rx.test(t) && el.offsetParent !== null
+      })
+      if (!hit) return false
+      hit.click()
+      return true
+    }, pattern)
+
+  if (interaction.kind === 'none') return { ok: true }
+
+  if (interaction.kind === 'chain') {
+    // Billing and tab steps first, sliders last: a slider moved before the page
+    // has finished wiring itself up reads its starting value as zero.
+    const ordered = [
+      ...interaction.steps.filter((x) => x.kind !== 'slider'),
+      ...interaction.steps.filter((x) => x.kind === 'slider'),
+    ]
+    for (const step of ordered) {
+      const r = await applyInteraction(page, step)
+      if (!r.ok) return r
+      await page.waitForTimeout(900)
+    }
+    return { ok: true }
+  }
+
+  if (interaction.kind === 'tab') {
+    const escaped = interaction.arg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const ok = await clickByText('^\\s*' + escaped + '\\s*$')
+    return ok ? { ok: true } : { ok: false, reason: 'tab "' + interaction.arg + '" not found' }
+  }
+
+  if (interaction.kind === 'billing') {
+    const ok = await clickByText(
+      interaction.arg === 'yearly' ? 'pay yearly|billed yearly|annual' : 'pay monthly|billed monthly|monthly'
+    )
+    return ok ? { ok: true } : { ok: false, reason: 'billing toggle "' + interaction.arg + '" not found' }
+  }
+
+  if (interaction.kind === 'slider') {
+    const value = interaction.arg
+    // Sites build the same control three ways, and a checker that only knows the
+    // first reports the other two as "no slider", which is a tooling lie. Try the
+    // native range input, then a tier dropdown, then an ARIA slider the keyboard
+    // steps through. Zapier is the third kind: a div with role="slider" and an
+    // aria-valuetext of "2K", beside a hidden <select> of the same tiers.
+    const parseTier = (t) => {
+      const m = String(t || '').match(/([\d.]+)\s*([KkMm])?/)
+      if (!m) return null
+      let n = parseFloat(m[1])
+      const u = (m[2] || '').toLowerCase()
+      if (u === 'k') n *= 1e3
+      if (u === 'm') n *= 1e6
+      return Math.round(n)
+    }
+
+    const native = await page.evaluate((v) => {
+      const el = document.querySelector('input[type="range"]')
+      if (!el) return false
+      el.value = String(v)
+      el.dispatchEvent(new Event('input', { bubbles: true }))
+      el.dispatchEvent(new Event('change', { bubbles: true }))
+      return true
+    }, value)
+    if (native) return { ok: true }
+
+    const viaSelect = await page.evaluate(
+      ({ v, src }) => {
+        const parse = new Function('t', src)
+        const selects = Array.from(document.querySelectorAll('select'))
+        for (const sel of selects) {
+          const opts = Array.from(sel.options)
+          if (!opts.some((o) => parse(o.text) !== null && /task|record|contact|lead|conversation|subscriber|email|request|credit|visit/i.test(o.text))) continue
+          const opt = opts.find((o) => parse(o.text) === v)
+          if (!opt) continue
+          sel.value = opt.value
+          sel.dispatchEvent(new Event('input', { bubbles: true }))
+          sel.dispatchEvent(new Event('change', { bubbles: true }))
+          return true
+        }
+        return false
+      },
+      { v: value, src: `const m = String(t || '').match(/([\d.]+)\s*([KkMm])?/); if (!m) return null; let n = parseFloat(m[1]); const u = (m[2] || '').toLowerCase(); if (u === 'k') n *= 1e3; if (u === 'm') n *= 1e6; return Math.round(n)` }
+    )
+    if (viaSelect) return { ok: true }
+
+    const readTier = () =>
+      page.evaluate(() => {
+        const el = document.querySelector('[role="slider"]')
+        if (!el) return null
+        return el.getAttribute('aria-valuetext') || el.getAttribute('aria-valuenow') || ''
+      })
+    const first = await page.evaluate(() => {
+      const el = document.querySelector('[role="slider"]')
+      if (!el) return false
+      el.focus()
+      return true
+    })
+    if (!first) return { ok: false, reason: 'no range input, tier dropdown or ARIA slider on the page' }
+    let current = parseTier(await readTier())
+    for (let i = 0; i < 40 && current !== value; i++) {
+      const back = current !== null && current > value
+      await page.keyboard.press(back ? 'ArrowLeft' : 'ArrowRight')
+      await page.waitForTimeout(350)
+      current = parseTier(await readTier())
+    }
+    return current === value
+      ? { ok: true }
+      : { ok: false, reason: `slider would not move to ${value} (stopped at ${current})` }
+  }
+
+  if (interaction.kind === 'select') {
+    const label = interaction.arg[0]
+    const option = interaction.arg[1]
+    const ok = await page.evaluate(
+      ({ label, option }) => {
+        const selects = Array.from(document.querySelectorAll('select'))
+        const s = selects.find(
+          (el) => new RegExp(label, 'i').test(el.name || '') || new RegExp(label, 'i').test(el.getAttribute('aria-label') || '')
+        )
+        if (!s) return false
+        const opt = Array.from(s.options).find((o) => new RegExp(option, 'i').test(o.textContent || ''))
+        if (!opt) return false
+        s.value = opt.value
+        s.dispatchEvent(new Event('change', { bubbles: true }))
+        return true
+      },
+      { label, option }
+    )
+    return ok ? { ok: true } : { ok: false, reason: 'dropdown "' + label + '" / option "' + option + '" not found' }
+  }
+
+  return { ok: false, reason: 'unknown interaction "' + interaction.arg + '"' }
+}
+
+async function renderPage(url, { waitMs = 1200, writeCache = true, interaction = { kind: 'none' } } = {}) {
   renderedPages++
   try {
     if (!browser) {
@@ -164,7 +361,38 @@ async function renderPage(url, { waitMs = 1200, writeCache = true } = {}) {
     const res = await page.goto(url, { waitUntil: 'load', timeout: TIMEOUT_MS })
     if (res && res.status() >= 400) return { ok: false, reason: `HTTP ${res.status()}` }
     await page.waitForTimeout(waitMs)
-    const text = await page.evaluate(() => document.body?.innerText || '')
+    let text = ''
+    if (interaction && interaction.kind !== 'none') {
+      // A claim can name two tiers ("$89 at 5,000 tasks and $129 at 10,000"). One
+      // slider position only ever shows one of them, so the page is read once at
+      // each position named and the readings are joined. Anything else would
+      // report the second figure as drift when it is simply not on screen.
+      const positions = (interaction.steps || []).filter((x) => x.kind === 'slider').map((x) => x.arg)
+      if (positions.length > 1) {
+        const pre = (interaction.steps || []).filter((x) => x.kind !== 'slider')
+        for (const step of pre) {
+          const r = await applyInteraction(page, step)
+          if (!r.ok) return { ok: false, reason: r.reason, interactionFailed: true }
+          await page.waitForTimeout(900)
+        }
+        if (pre.length) await page.waitForTimeout(1200)
+        const reads = []
+        for (const value of positions) {
+          const r = await applyInteraction(page, { kind: 'slider', arg: value })
+          if (!r.ok) return { ok: false, reason: r.reason, interactionFailed: true }
+          await page.waitForTimeout(1200)
+          reads.push(await page.evaluate(() => document.body?.innerText || ''))
+        }
+        text = reads.join('\n')
+      } else {
+        const applied = await applyInteraction(page, interaction)
+        if (!applied.ok) return { ok: false, reason: applied.reason, interactionFailed: true }
+        await page.waitForTimeout(1200)
+        text = await page.evaluate(() => document.body?.innerText || '')
+      }
+    } else {
+      text = await page.evaluate(() => document.body?.innerText || '')
+    }
     const title = await page.title()
     if (/just a moment|attention required|access denied|verify you are human/i.test(title)) {
       return { ok: false, reason: `blocked by the site (${title})` }
@@ -184,10 +412,11 @@ async function renderPage(url, { waitMs = 1200, writeCache = true } = {}) {
   }
 }
 
-async function getPage(url) {
-  if (cache.has(url)) return cache.get(url)
+async function getPage(url, interaction = { kind: 'none' }) {
+  const key = url + interactionKey(interaction)
+  if (cache.has(key)) return cache.get(key)
   const promise = (async () => {
-    const cached = cachePath(url)
+    const cached = cachePath(url, interaction)
     if (existsSync(cached)) {
       const ageHours = (Date.now() - statSync(cached).mtimeMs) / 3_600_000
       if (!FRESH && ageHours < MAX_CACHE_AGE_HOURS) {
@@ -195,21 +424,21 @@ async function getPage(url) {
         return { ok: true, body: readFileSync(cached, 'utf8') }
       }
     }
-    return renderPage(url)
+    return renderPage(url, { interaction })
   })()
-  cache.set(url, promise)
+  cache.set(key, promise)
   return promise
 }
 
 // One more render of a page whose capture did not carry the claim, never the
 // same capture replayed. Bounded by the caller to one per URL per run.
-async function retryPage(url) {
-  const again = await renderPage(url, { waitMs: RETRY_WAIT_MS })
+async function retryPage(url, interaction = { kind: 'none' }) {
+  const again = await renderPage(url, { waitMs: RETRY_WAIT_MS, interaction })
   // Only a successful re-render replaces what we already have. A failed one
   // used to be cached too, so one token missing from a page turned every later
   // claim on that page into "could not be read": twelve perplexity entries
   // reported NOT READ in one run and each one was found when checked alone.
-  if (again.ok) cache.set(url, Promise.resolve(again))
+  if (again.ok) cache.set(url + interactionKey(interaction), Promise.resolve(again))
   return again
 }
 
@@ -220,9 +449,10 @@ let notRendered = 0
 let found = 0
 let skipped = 0
 let retriedPages = 0
+let unknownInteractions = 0
 
 for (const entry of ledger.entries || []) {
-  if (ONLY && entry.id !== ONLY) continue
+  if (ONLY && !ONLY.has(entry.id)) continue
   const declared = entry?.expect?.contains ?? []
   const url = entry?.source?.url
   const tokens = declared
@@ -237,6 +467,20 @@ for (const entry of ledger.entries || []) {
     results.push({ id: entry.id, status: 'skip', url, detail: 'no tokens: read by eye' })
     continue
   }
+  const interaction = parseInteraction(entry?.source?.method)
+  if (interaction.kind === 'unknown') {
+    unknownInteractions++
+    results.push({
+      id: entry.id,
+      status: 'unknownInteraction',
+      url,
+      detail:
+        `source.method says "browser: ${interaction.arg}", which is not one of the interactions this checker implements ` +
+        `(none, tab="...", billing="yearly|monthly", slider=N, select="label"="option"). Nothing was read: ` +
+        `an unrecognised instruction must not fall back to a plain render that passes.`,
+    })
+    continue
+  }
   const perToken = []
   let blocked = null
   for (const t of tokens) {
@@ -245,7 +489,7 @@ for (const entry of ledger.entries || []) {
       perToken.push({ token: t.token, url: null, found: false, unreadable: true })
       continue
     }
-    const page = await getPage(t.url)
+    const page = await getPage(t.url, interaction)
     if (!page.ok) {
       const reason = BROWSER_ONLY.has(t.url.replace(/\/+$/, ''))
         ? `${page.reason}; known browser-only page, needs a cloud-browser read: scripts/seed-page-cache.sh ${t.url} <text-file>`
@@ -267,7 +511,7 @@ for (const entry of ledger.entries || []) {
   const retryText = new Map()
   if (missed.length) {
     for (const url of [...new Set(missed.map((t) => t.url).filter(Boolean))]) {
-      const again = await retryPage(url)
+      const again = await retryPage(url, interaction)
       retriedPages++
       if (!again.ok) continue
       retryText.set(url, again.body)
@@ -311,8 +555,11 @@ for (const entry of ledger.entries || []) {
 // Two different problems, two different sentences, so nobody has to guess which
 // one they are looking at: a claim that no longer matches its page is a
 // publishing problem; a page that could not be read is a tooling problem.
-const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h, ${retriedPages} re-rendered after a missing token]`
-const summaryLine = missing
+const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h, ${retriedPages} re-rendered after a missing token, ${unknownInteractions} unknown interaction]`
+const summaryLine = unknownInteractions
+  ? `source ledger: UNKNOWN INTERACTION - ${unknownInteractions} entr${unknownInteractions === 1 ? 'y' : 'ies'} name an interaction the checker does not implement, so nothing was read there` +
+    ` (${found} matched, ${skipped} by eye, ${missing} missing, ${unreadable} unreadable, ${notRendered} not rendered) ${cacheLine}`
+  : missing
   ? `source ledger: DRIFT - ${missing} token${missing === 1 ? '' : 's'} no longer on the page` +
     ` (${found} matched, ${skipped} by eye, ${unreadable} could not be read, ${notRendered} not rendered) ${cacheLine}`
   : unreadable
@@ -337,6 +584,8 @@ if (JSON_OUT) {
       console.log(`NOT READ   ${r.id}\n           ${r.url}\n           ${r.detail}`)
     } else if (r.status === 'notRendered') {
       console.log(`NOT RENDERED ${r.id}\n           ${r.url}\n           ${r.detail}`)
+    } else if (r.status === 'unknownInteraction') {
+      console.log(`UNKNOWN    ${r.id}\n           ${r.url}\n           ${r.detail}`)
     } else if (r.status === 'missing') {
       const bad = r.tokens
         .filter((t) => !t.found)
@@ -354,4 +603,4 @@ if (JSON_OUT) {
 }
 
 if (browser) await browser.close().catch(() => {})
-process.exit(missing > 0 ? 1 : unreadable > 0 ? 2 : notRendered > 0 ? 3 : 0)
+process.exit(missing > 0 || unknownInteractions > 0 ? 1 : unreadable > 0 ? 2 : notRendered > 0 ? 3 : 0)

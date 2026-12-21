@@ -148,6 +148,16 @@ for (const e of ledger.entries || []) {
     tokensByUrl.get(url).add(tok)
   }
 }
+// Pages that render on some days and not others are marked alwaysFresh on their
+// entry: the cache is skipped for them, so a claim on such a page is either read
+// from the vendor today or reported as unreadable. A cached capture of a page
+// that half-renders is how a stale price passes for a fresh one.
+const ALWAYS_FRESH = new Set(
+  (ledger.entries || [])
+    .filter((e) => e?.alwaysFresh && e?.source?.url)
+    .map((e) => String(e.source.url).replace(/\/+$/, ''))
+)
+
 const cache = new Map()
 let browser = null
 let context = null
@@ -510,7 +520,7 @@ async function getPage(url, interaction = { kind: 'none' }) {
   if (cache.has(key)) return cache.get(key)
   const promise = (async () => {
     const cached = cachePath(url, interaction)
-    if (existsSync(cached)) {
+    if (!ALWAYS_FRESH.has(String(url).replace(/\/+$/, '')) && existsSync(cached)) {
       const ageHours = (Date.now() - statSync(cached).mtimeMs) / 3_600_000
       if (!FRESH && ageHours < MAX_CACHE_AGE_HOURS) {
         cachedPages++

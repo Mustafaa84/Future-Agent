@@ -88,7 +88,7 @@
           "volatile": true
         },
         {
-          "find": "unlimited members and 100 subscription credits a month",
+          "find": "unlimited users and 100 monthly credits",
           "source": "https://lovable.dev/pricing",
           "readOn": "2026-12-21",
           "volatile": true

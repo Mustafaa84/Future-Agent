@@ -14817,7 +14817,8 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "The page rendered on 21 Dec 2026, so the price is dated today rather than 15 Dec. It prints \"100 monthly credits\" and \"Unlimited users\"; \"subscription credits\" is the docs phrase, not the pricing page one."
+      "note": "lovable.dev/pricing renders on some days and not others. Read directly in a browser on 21 Dec 2026 (HTTP 200, \"$25 / month\", \"100 monthly credits\", \"Unlimited users\"). The entry is marked alwaysFresh so the guard never answers from a cached capture: on a day the page does not render it reports the claim as unreadable, and the fix is scripts/seed-page-cache.sh with a cloud-browser read.",
+      "alwaysFresh": true
     },
     {
       "id": "article:bolt-new-vs-lovable:lovable-docs-subscription-credits",

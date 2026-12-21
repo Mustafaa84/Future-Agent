@@ -1,6 +1,6 @@
 {
   "_comment": "Every model the site is allowed to name, what its vendor says about it today, and where that was read. check-model-claims.mjs fails on a model name that is not here and on a version the vendor no longer sells, and warns when two pages pair the same model with different plans. Re-read the sources before adding a row; never add one from memory. Plan facts are the two context rows on the same pricing page: GPT Instant total context window (27K/54K/54K/128K) and GPT Reasoning total context window (Varies/256K/256K/400K). api_context is the models page and is a different quantity: it must never be used in a sentence about what a plan includes.",
-  "read": "2026-12-20",
+  "read": "2026-12-21",
   "vendors": {
     "openai": {
       "source": "https://openai.com/chatgpt/pricing/",

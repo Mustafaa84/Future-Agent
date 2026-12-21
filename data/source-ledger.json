@@ -5069,424 +5069,6 @@
       "checkMode": "judgement"
     },
     {
-      "id": "article:bolt-new-vs-lovable:0",
-      "kind": "article-claim",
-      "claim": "cost the same to start: $25/month each on the entry paid plan",
-      "relatedTools": [],
-      "source": {
-        "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "25"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens"
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:1",
-      "kind": "article-claim",
-      "claim": "$30 per seat once you need a shared workspace",
-      "relatedTools": [],
-      "source": {
-        "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "30"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens"
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:2",
-      "kind": "article-claim",
-      "claim": "Starting price $25/month (yearly billing saves up to 28%)",
-      "relatedTools": [],
-      "source": {
-        "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
-      },
-      "expect": {
-        "contains": [
-          "25",
-          "28%"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens"
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:3",
-      "kind": "article-claim",
-      "claim": "$25/month (yearly billing = 2 months free)",
-      "relatedTools": [],
-      "source": {
-        "url": "https://lovable.dev/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "25"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens"
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:4",
-      "kind": "article-claim",
-      "claim": "1M tokens/month, 300K daily cap",
-      "relatedTools": [],
-      "source": {
-        "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "1M",
-          "300K"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens",
-      "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:5",
-      "kind": "article-claim",
-      "claim": "5 build credits/day (up to 30/month) + 20 Cloud credits/month",
-      "relatedTools": [],
-      "source": {
-        "url": "https://lovable.dev/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": []
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "judgement",
-      "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:6",
-      "kind": "article-claim",
-      "claim": "10M tokens with rollover",
-      "relatedTools": [],
-      "source": {
-        "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "10M"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens",
-      "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:7",
-      "kind": "article-claim",
-      "claim": "100 monthly credits + 100 Pro credits",
-      "relatedTools": [],
-      "source": {
-        "url": "https://lovable.dev/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": []
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "judgement",
-      "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:8",
-      "kind": "article-claim",
-      "claim": "$150/month (5 x $30 Teams seats)",
-      "relatedTools": [],
-      "source": {
-        "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "$30"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens"
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:9",
-      "kind": "article-claim",
-      "claim": "Teams $30/paid seat",
-      "relatedTools": [],
-      "source": {
-        "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "30"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens"
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:10",
-      "kind": "article-claim",
-      "claim": "Business $50/month (team workspace, RBAC, SSO, security centre)",
-      "relatedTools": [],
-      "source": {
-        "url": "https://lovable.dev/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "50"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens"
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:11",
-      "kind": "article-claim",
-      "claim": "so a five-person team pays the same $25 it would pay alone",
-      "relatedTools": [],
-      "source": {
-        "url": "https://lovable.dev/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "25"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens"
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:12",
-      "kind": "article-claim",
-      "claim": "Five people is $150/month",
-      "relatedTools": [],
-      "source": {
-        "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "$30"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens"
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:13",
-      "kind": "article-claim",
-      "claim": "Pro at $25 includes unlimited members",
-      "relatedTools": [],
-      "source": {
-        "url": "https://lovable.dev/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "25"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens"
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:14",
-      "kind": "article-claim",
-      "claim": "It is $25 against $25 for one person, and $150 against $25 for five",
-      "relatedTools": [],
-      "source": {
-        "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-10",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": [
-          "$25",
-          "$30"
-        ]
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": true,
-      "checkMode": "tokens"
-    },
-    {
-      "id": "article:bolt-new-vs-lovable:15",
-      "kind": "article-claim",
-      "claim": "The earlier version of this page said Bolt.new had no two-way GitHub sync",
-      "relatedTools": [],
-      "source": {
-        "url": "https://support.bolt.new/integrations/github",
-        "readOn": "2026-12-11",
-        "method": "vendor page"
-      },
-      "expect": {
-        "contains": []
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "volatile": false,
-      "checkMode": "judgement",
-      "note": "no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read. no token on the vendor page can decide this one; it is arithmetic or prose, so it has to be read."
-    },
-    {
       "id": "article:chatgpt-vs-claude-comparison:0",
       "kind": "article-claim",
       "claim": "ChatGPT Plus is $20/month",
@@ -10877,85 +10459,6 @@
       "note": "checked against the vendor page on 2026-12-11; the claim holds"
     },
     {
-      "id": "artneg:bolt-new-vs-lovable:445",
-      "kind": "negative-claim",
-      "claim": "Lovable sells credits to a workspace and puts no per-seat price on any plan, so a five-person team pays the same $25 it would pay alone.",
-      "relatedTools": [
-        "lovable"
-      ],
-      "source": {
-        "url": "https://lovable.dev/pricing",
-        "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this sentence"
-      },
-      "expect": {
-        "absent": []
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "checkMode": "judgement",
-      "note": "checked against the vendor page on 2026-12-11; the claim holds"
-    },
-    {
-      "id": "artneg:bolt-new-vs-lovable:446",
-      "kind": "negative-claim",
-      "claim": "Pro at $25 includes unlimited members, and Lovable publishes no per-seat price on Free, Pro or Business.",
-      "relatedTools": [
-        "lovable"
-      ],
-      "source": {
-        "url": "https://lovable.dev/pricing",
-        "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this sentence"
-      },
-      "expect": {
-        "absent": []
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "checkMode": "judgement",
-      "note": "checked against the vendor page on 2026-12-11; the claim holds"
-    },
-    {
-      "id": "artneg:bolt-new-vs-lovable:447",
-      "kind": "negative-claim",
-      "claim": "If you are not sure, both free tiers are usable: Bolt.new gives 1M tokens a month, Lovable gives 5 build credits a day.",
-      "relatedTools": [
-        "lovable",
-        "bolt-new"
-      ],
-      "source": {
-        "url": "https://lovable.dev/pricing",
-        "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this sentence"
-      },
-      "expect": {
-        "absent": []
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_posts",
-          "slug": "bolt-new-vs-lovable",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "checkMode": "judgement",
-      "note": "checked against the vendor page on 2026-12-11; the claim holds"
-    },
-    {
       "id": "artneg:perplexity-ai-vs-chatgpt:456",
       "kind": "negative-claim",
       "claim": "Free plans compared Perplexity Free is not a trial: you get basic search with citations and limited Pro Search.",
@@ -13643,34 +13146,6 @@
       "note": "no token on the page decides this one; read by eye on 14 December 2026"
     },
     {
-      "id": "article:bolt-new-vs-lovable:100credits",
-      "kind": "article-claim",
-      "claim": "with unlimited members sharing 100 credits a month",
-      "relatedTools": [
-        "lovable"
-      ],
-      "source": {
-        "url": "https://lovable.dev/pricing",
-        "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
-      },
-      "expect": {
-        "contains": []
-      },
-      "appearsIn": [
-        {
-          "surface": "blog_post",
-          "id": "55244d01-4c92-4238-9db4-0bed9a418a66",
-          "field": "content",
-          "page": "/blog/bolt-new-vs-lovable"
-        }
-      ],
-      "status": "verified",
-      "checkMode": "judgement",
-      "volatile": true,
-      "note": "a credit allowance, not a price; the rendered pricing page prints \"100 monthly credits\"; read by eye on 14 December 2026"
-    },
-    {
       "id": "article:perplexity-ai-vs-chatgpt:enterprise40",
       "kind": "article-claim",
       "claim": "Enterprise Pro is priced through sales rather than a public list; it was $40 a seat when we read it on 10 December 2026",
@@ -15002,6 +14477,486 @@
       "status": "verified",
       "checkMode": "tokens",
       "note": "Absence is not a token: the tokens prove the page was read, not that a free plan is missing. Re-read by eye when this entry is checked."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:bolt-pro",
+      "kind": "article-claim",
+      "claim": "Bolt Pro is $25 a month for 10 million tokens with rollover",
+      "relatedTools": [],
+      "source": {
+        "url": "https://bolt.new/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$25",
+          "10M tokens/month with rollover"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "bolt.new/pricing carries a YEARLY/MONTHLY switch and Pro reads $25 in both positions on 21 Dec 2026, so the price is not a billing-period figure. \"Billed monthly\" appears on some variants of the page and not others, so it is not used as a token: a guard that fails on a variant difference reports drift that is not there."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:bolt-free",
+      "kind": "article-claim",
+      "claim": "Bolt Free is 1 million tokens a month with a 300K daily limit that Bolt calls about three prompts",
+      "relatedTools": [],
+      "source": {
+        "url": "https://bolt.new/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$0",
+          "1M tokens/month",
+          "300K daily token limit"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The vendor itself glosses the daily cap: \"300K daily token limit (~3 prompts)\"."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:bolt-pro-limits",
+      "kind": "article-claim",
+      "claim": "Bolt Pro removes the daily token limit and includes custom domains and unlimited collaborators",
+      "relatedTools": [],
+      "source": {
+        "url": "https://bolt.new/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "No daily token limit",
+          "Custom domains",
+          "Unlimited collaborators"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "These are the three lines that separate Pro from Free on the card, not our reading of it."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:bolt-teams",
+      "kind": "article-claim",
+      "claim": "Bolt Teams is $30 a month per paid seat",
+      "relatedTools": [],
+      "source": {
+        "url": "https://bolt.new/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$30",
+          "Per paid seat"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The card reads \"$30 / month / paid seat\" with \"billed monthly\" beneath it."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:replit-core",
+      "kind": "article-claim",
+      "claim": "Replit Core is $20 a month, or $18 billed annually",
+      "relatedTools": [],
+      "source": {
+        "url": "https://replit.com/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$20",
+          "$18",
+          "billed annually"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Replit prints both numbers in the same line: \"$20 $18 / month, billed annually\". The page has a Monthly/Yearly switch; the annual figure is visible without switching."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:replit-core-freemode",
+      "kind": "article-claim",
+      "claim": "Replit Core includes up to 30 hours of chat and up to 60 projects on Free Mode",
+      "relatedTools": [],
+      "source": {
+        "url": "https://replit.com/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "30 hours of chat",
+          "60 projects"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Both lines sit in the Core card under \"For personal projects and simple apps\"."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:replit-core-models",
+      "kind": "article-claim",
+      "claim": "Replit Core includes $20 towards the more powerful models",
+      "relatedTools": [],
+      "source": {
+        "url": "https://replit.com/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$20 towards more powerful models"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "This is a dollar balance against model usage, not a credit count, which is why the article does not convert it."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:replit-pro",
+      "kind": "article-claim",
+      "claim": "Replit Pro is $100 a month, or $90 billed annually",
+      "relatedTools": [],
+      "source": {
+        "url": "https://replit.com/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$100",
+          "$90",
+          "billed annually"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Same line shape as Core: \"$100 $90 / month, billed annually\"."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:replit-pro-models",
+      "kind": "article-claim",
+      "claim": "Replit Pro includes $100 towards the most powerful models",
+      "relatedTools": [],
+      "source": {
+        "url": "https://replit.com/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$100 towards most powerful models"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Pro card says \"most powerful\", the Core card says \"more powerful\"; the article keeps the distinction."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:replit-pro-collab",
+      "kind": "article-claim",
+      "claim": "Replit Pro includes up to 15 collaborators and database rollback up to 28 days",
+      "relatedTools": [],
+      "source": {
+        "url": "https://replit.com/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "15 collaborators",
+          "28 days"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Rollback is printed as \"Database rollback up to 28 days\", so a token looking for \"28-day\" would miss it."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:replit-packs",
+      "kind": "article-claim",
+      "claim": "Replit sells monthly credit packs at $215, $425, $825 and $2,000",
+      "relatedTools": [],
+      "source": {
+        "url": "https://replit.com/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$215",
+          "$425",
+          "$825",
+          "$2,000"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Four pack prices sit under the Pro card, each with \"/ month\" after it."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:lovable-pro",
+      "kind": "article-claim",
+      "claim": "Lovable Pro is $25 a month with 100 monthly credits and unlimited users",
+      "relatedTools": [],
+      "source": {
+        "url": "https://lovable.dev/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$25",
+          "100 monthly credits",
+          "Unlimited users"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The page rendered on 21 Dec 2026, so the price is dated today rather than 15 Dec. It prints \"100 monthly credits\" and \"Unlimited users\"; \"subscription credits\" is the docs phrase, not the pricing page one."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:lovable-docs-subscription-credits",
+      "kind": "article-claim",
+      "claim": "Lovable docs list 100 monthly subscription credits on Pro",
+      "relatedTools": [],
+      "source": {
+        "url": "https://docs.lovable.dev/introduction/subscription-plans.md",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "Monthly subscription credits",
+          "From 100/month"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Read from the docs page source, which the guard renders as plain text."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:lovable-build-credits",
+      "kind": "article-claim",
+      "claim": "Lovable adds 5 build credits a day on Pro",
+      "relatedTools": [],
+      "source": {
+        "url": "https://docs.lovable.dev/introduction/credits-and-usage.md",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "5 per day"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The grant table gives Pro \"5 per day\"; Free adds \"up to 30 per month\" on the same row shape."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:lovable-grants",
+      "kind": "article-claim",
+      "claim": "Lovable adds 20 Cloud, 4 AI and 1 connector credit a month",
+      "relatedTools": [],
+      "source": {
+        "url": "https://docs.lovable.dev/introduction/credits-and-usage.md",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "20 credits per month",
+          "4 credits per month",
+          "1 credit per month"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Read from the included usage-specific grants table; the docs call these grants temporary and subject to change."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:lovable-simulator",
+      "kind": "article-claim",
+      "claim": "Lovable adds 10 simulator credits a week",
+      "relatedTools": [],
+      "source": {
+        "url": "https://docs.lovable.dev/introduction/credits-and-usage.md",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "10 credits per week"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Weekly simulator credits are listed for Free, Pro and Business; Enterprise does not include them."
+    },
+    {
+      "id": "article:bolt-new-vs-lovable:lovable-rollover",
+      "kind": "article-claim",
+      "claim": "Lovable rolls unused credits over and sells top-ups on paid plans",
+      "relatedTools": [],
+      "source": {
+        "url": "https://docs.lovable.dev/introduction/credits-and-usage.md",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "roll over",
+          "Top-up credits"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "bolt-new-vs-lovable",
+          "page": "/blog/bolt-new-vs-lovable"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Rollover and top-ups are documented on the credits page; the pricing page repeats them as \"Credit rollovers\" and \"On-demand credit top-ups\"."
     }
   ]
 }

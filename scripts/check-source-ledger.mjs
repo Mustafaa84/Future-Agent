@@ -205,7 +205,11 @@ async function getPage(url) {
 // same capture replayed. Bounded by the caller to one per URL per run.
 async function retryPage(url) {
   const again = await renderPage(url, { waitMs: RETRY_WAIT_MS })
-  cache.set(url, Promise.resolve(again))
+  // Only a successful re-render replaces what we already have. A failed one
+  // used to be cached too, so one token missing from a page turned every later
+  // claim on that page into "could not be read": twelve perplexity entries
+  // reported NOT READ in one run and each one was found when checked alone.
+  if (again.ok) cache.set(url, Promise.resolve(again))
   return again
 }
 

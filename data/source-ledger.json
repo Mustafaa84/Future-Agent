@@ -626,7 +626,7 @@
         "open-claw"
       ],
       "source": {
-        "url": "https://www.getopenclaw.ai/en/pricing",
+        "url": "https://www.getopenclaw.ai/pricing",
         "readOn": "2026-12-18",
         "method": "vendor page read in a cloud browser on 18 December 2026"
       },
@@ -1418,10 +1418,12 @@
       "source": {
         "url": "https://grok.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, browser: Teams tab"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$30+"
+        ]
       },
       "appearsIn": [
         {
@@ -2063,7 +2065,9 @@
         "method": "vendor page read on 2026-12-14 for this claim"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "Claude Code"
+        ]
       },
       "appearsIn": [
         {
@@ -4159,7 +4163,7 @@
         "open-claw"
       ],
       "source": {
-        "url": "https://www.getopenclaw.ai/en/pricing",
+        "url": "https://www.getopenclaw.ai/pricing",
         "readOn": "2026-12-18",
         "method": "vendor page read in a cloud browser on 18 December 2026"
       },
@@ -4388,12 +4392,14 @@
         "grok-build"
       ],
       "source": {
-        "url": "https://grok.com/pricing",
+        "url": "https://github.com/features/copilot/plans",
         "readOn": "2026-12-11",
         "method": "vendor pricing page"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$10"
+        ]
       },
       "appearsIn": [
         {
@@ -4557,12 +4563,14 @@
         "microsoft-copilot"
       ],
       "source": {
-        "url": "https://www.microsoft.com/en-us/copilot/pricing/enterprise",
+        "url": "https://chatgpt.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page"
+        "method": "vendor pricing page, browser: Business & Enterprise tab"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$20"
+        ]
       },
       "appearsIn": [
         {
@@ -4584,7 +4592,7 @@
         "microsoft-copilot"
       ],
       "source": {
-        "url": "https://www.microsoft.com/en-us/microsoft-365/copilot/business",
+        "url": "https://www.microsoft.com/en-us/copilot/pricing/business",
         "readOn": "2026-12-10",
         "method": "vendor pricing page"
       },
@@ -4614,7 +4622,7 @@
         "microsoft-copilot"
       ],
       "source": {
-        "url": "https://www.microsoft.com/en-us/microsoft-365/copilot/business",
+        "url": "https://www.microsoft.com/en-us/copilot/pricing/business",
         "readOn": "2026-12-10",
         "method": "vendor pricing page"
       },
@@ -5659,8 +5667,8 @@
       ],
       "status": "verified",
       "volatile": true,
-      "checkMode": "tokens",
-      "note": "This claim says a price is NOT on the page, which absence cannot prove. Read by eye 2026-12-14: cursor.com/pricing no longer lists a $20 Pro plan."
+      "checkMode": "by-eye",
+      "note": "a negative about a plan the page used to quote"
     },
     {
       "id": "article:github-copilot-vs-grok-build:2",
@@ -5885,7 +5893,9 @@
         "method": "vendor page"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$0.01"
+        ]
       },
       "appearsIn": [
         {
@@ -6323,10 +6333,13 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, browser: Pay monthly selected"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$12",
+          "$1.20"
+        ]
       },
       "appearsIn": [
         {
@@ -6348,10 +6361,13 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, browser: Pay monthly selected"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$21",
+          "$2.10"
+        ]
       },
       "appearsIn": [
         {
@@ -6373,10 +6389,13 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, browser: Pay monthly selected"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$38",
+          "$3.80"
+        ]
       },
       "appearsIn": [
         {
@@ -6581,10 +6600,13 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$49",
+          "$89"
+        ]
       },
       "appearsIn": [
         {
@@ -6632,10 +6654,12 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, browser: Pay monthly selected"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$12"
+        ]
       },
       "appearsIn": [
         {
@@ -6751,8 +6775,8 @@
       ],
       "status": "verified",
       "volatile": true,
-      "checkMode": "tokens",
-      "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
+      "checkMode": "by-eye",
+      "note": "40% is our arithmetic"
     },
     {
       "id": "article:make-com-vs-zapier:6",
@@ -6840,10 +6864,13 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$89",
+          "$119"
+        ]
       },
       "appearsIn": [
         {
@@ -6865,10 +6892,13 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$89",
+          "$129"
+        ]
       },
       "appearsIn": [
         {
@@ -6890,10 +6920,13 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$119",
+          "$169"
+        ]
       },
       "appearsIn": [
         {
@@ -7518,10 +7551,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$119"
+        ]
       },
       "appearsIn": [
         {
@@ -7543,10 +7578,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$119"
+        ]
       },
       "appearsIn": [
         {
@@ -7803,10 +7840,12 @@
       "source": {
         "url": "https://www.perplexity.ai/pro",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: price only in the rendered page"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$167"
+        ]
       },
       "appearsIn": [
         {
@@ -8807,7 +8846,9 @@
         "method": "vendor page"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$0.10"
+        ]
       },
       "appearsIn": [
         {
@@ -8920,8 +8961,8 @@
       ],
       "status": "verified",
       "volatile": true,
-      "checkMode": "tokens",
-      "note": "intercom.com/pricing does not print $85 anywhere on the page. Read by eye 2026-12-14; the Advanced seat price needs a source that prints it."
+      "checkMode": "by-eye",
+      "note": "Advanced reads $85 per seat/month, but only in aria-label on the plan card; the visible digits are an animated roller. Read in a browser 2026-12-21. Claim holds."
     },
     {
       "id": "article:best-ai-chatbot-small-business:17",
@@ -8995,7 +9036,8 @@
       ],
       "status": "verified",
       "volatile": true,
-      "checkMode": "tokens"
+      "checkMode": "by-eye",
+      "note": "$40 and $1,500 are our arithmetic"
     },
     {
       "id": "article:best-ai-chatbot-small-business:20",
@@ -9214,10 +9256,12 @@
       "source": {
         "url": "https://www.tidio.com/pricing/",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, browser: conversation quota dropdown"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$175"
+        ]
       },
       "appearsIn": [
         {
@@ -9239,10 +9283,16 @@
       "source": {
         "url": "https://www.tidio.com/pricing/",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, browser: conversation quota dropdown"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$117",
+          "$175",
+          "$292",
+          "$438",
+          "$583"
+        ]
       },
       "appearsIn": [
         {
@@ -9419,10 +9469,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$129"
+        ]
       },
       "appearsIn": [
         {
@@ -9544,10 +9596,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$129"
+        ]
       },
       "appearsIn": [
         {
@@ -9569,10 +9623,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: Pay monthly selected"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$29.99"
+        ]
       },
       "appearsIn": [
         {
@@ -9646,10 +9702,12 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, browser: Pay monthly selected"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$16"
+        ]
       },
       "appearsIn": [
         {
@@ -9671,10 +9729,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$129"
+        ]
       },
       "appearsIn": [
         {
@@ -9826,10 +9886,14 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$89",
+          "$129",
+          "$289"
+        ]
       },
       "appearsIn": [
         {
@@ -9877,10 +9941,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: Pay monthly selected"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$103.50"
+        ]
       },
       "appearsIn": [
         {
@@ -10027,10 +10093,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$129"
+        ]
       },
       "appearsIn": [
         {
@@ -10052,10 +10120,12 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, browser: Pay monthly selected"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$16"
+        ]
       },
       "appearsIn": [
         {
@@ -10077,10 +10147,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: Pay monthly selected"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$19.99"
+        ]
       },
       "appearsIn": [
         {
@@ -10157,7 +10229,9 @@
         "method": "vendor page"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$19.99"
+        ]
       },
       "appearsIn": [
         {
@@ -10257,10 +10331,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$49"
+        ]
       },
       "appearsIn": [
         {
@@ -10282,10 +10358,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$89"
+        ]
       },
       "appearsIn": [
         {
@@ -10307,10 +10385,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$189"
+        ]
       },
       "appearsIn": [
         {
@@ -10332,10 +10412,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$289"
+        ]
       },
       "appearsIn": [
         {
@@ -11393,7 +11475,10 @@
         "method": "vendor page read on 2026-12-14 for this claim"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$0",
+          "100 tasks"
+        ]
       },
       "appearsIn": [
         {
@@ -11415,10 +11500,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$19.99"
+        ]
       },
       "appearsIn": [
         {
@@ -11440,10 +11527,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$69"
+        ]
       },
       "appearsIn": [
         {
@@ -11465,10 +11554,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor pricing page, browser: Pay monthly selected"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$29.99"
+        ]
       },
       "appearsIn": [
         {
@@ -11516,7 +11607,7 @@
       "claim": "the managed Cloud plan is $29 a month, or $199 a year billed annually",
       "relatedTools": [],
       "source": {
-        "url": "https://www.getopenclaw.ai/en/pricing",
+        "url": "https://www.getopenclaw.ai/pricing",
         "readOn": "2026-12-18",
         "method": "vendor page read in a cloud browser on 18 December 2026"
       },
@@ -11655,10 +11746,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$129"
+        ]
       },
       "appearsIn": [
         {
@@ -11680,10 +11773,12 @@
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor pricing page, browser: task slider moved to the count in the claim, Pay yearly"
       },
       "expect": {
-        "contains": []
+        "contains": [
+          "$49"
+        ]
       },
       "appearsIn": [
         {

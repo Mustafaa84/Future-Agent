@@ -73,108 +73,96 @@
       ]
     },
     "bolt-new-vs-lovable": {
-      "reviewedOn": "2026-12-10",
+      "reviewedOn": "2026-12-21",
       "claims": [
         {
-          "find": "cost the same to start: $25/month each on the entry paid plan",
+          "find": "10 million tokens a month with rollover, no daily token limit, custom domains, unlimited collaborators",
           "source": "https://bolt.new/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-21",
           "volatile": true
         },
         {
-          "find": "$30 per seat once you need a shared workspace",
+          "find": "1 million tokens a month with a 300,000 daily limit that Bolt itself describes as roughly three prompts",
           "source": "https://bolt.new/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-21",
           "volatile": true
         },
         {
-          "find": "Starting price $25/month (yearly billing saves up to 28%)",
-          "source": "https://bolt.new/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "$25/month (yearly billing = 2 months free)",
+          "find": "unlimited members and 100 subscription credits a month",
           "source": "https://lovable.dev/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-21",
           "volatile": true
         },
         {
-          "find": "1M tokens/month, 300K daily cap",
+          "find": "adds 5 build credits a day, 20 cloud credits, 4 AI credits and 1 connector credit a month, 10 simulator credits a week, rollover and top-ups on paid plans",
+          "source": "https://docs.lovable.dev/introduction/credits-and-usage",
+          "readOn": "2026-12-21",
+          "volatile": true
+        },
+        {
+          "find": "$18 a month billed annually, up to 30 hours of chat on Free Mode, up to 60 projects on Free Mode",
+          "source": "https://replit.com/pricing",
+          "readOn": "2026-12-21",
+          "volatile": true
+        },
+        {
+          "find": "$20 towards the more powerful models",
+          "source": "https://replit.com/pricing",
+          "readOn": "2026-12-21",
+          "volatile": true
+        },
+        {
+          "find": "Pro is $100 a month, $90 billed annually, and buys $100 towards the most powerful models, up to 15 collaborators and database rollback",
+          "source": "https://replit.com/pricing",
+          "readOn": "2026-12-21",
+          "volatile": true
+        },
+        {
+          "find": "Replit also sells monthly credit packs at $215, $425, $825 and $2,000",
+          "source": "https://replit.com/pricing",
+          "readOn": "2026-12-21",
+          "volatile": true
+        },
+        {
+          "find": "Bolt Pro, $25/month",
           "source": "https://bolt.new/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-21",
           "volatile": true
         },
         {
-          "find": "5 build credits/day (up to 30/month) + 20 Cloud credits/month",
+          "find": "Lovable Pro, $25/month",
           "source": "https://lovable.dev/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-21",
           "volatile": true
         },
         {
-          "find": "10M tokens with rollover",
+          "find": "Replit Core, $20/month",
+          "source": "https://replit.com/pricing",
+          "readOn": "2026-12-21",
+          "volatile": true
+        },
+        {
+          "find": "Bolt Pro at $25",
           "source": "https://bolt.new/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-21",
           "volatile": true
         },
         {
-          "find": "100 monthly credits + 100 Pro credits",
+          "find": "Lovable Pro at $25",
           "source": "https://lovable.dev/pricing",
-          "readOn": "2026-12-10",
+          "readOn": "2026-12-21",
           "volatile": true
         },
         {
-          "find": "$150/month (5 x $30 Teams seats)",
-          "source": "https://bolt.new/pricing",
-          "readOn": "2026-12-10",
+          "find": "Replit Core at $20",
+          "source": "https://replit.com/pricing",
+          "readOn": "2026-12-21",
           "volatile": true
         },
         {
-          "find": "Teams $30/paid seat",
-          "source": "https://bolt.new/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Business $50/month (team workspace, RBAC, SSO, security centre)",
-          "source": "https://lovable.dev/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "so a five-person team pays the same $25 it would pay alone",
-          "source": "https://lovable.dev/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Five people is $150/month",
-          "source": "https://bolt.new/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "Pro at $25 includes unlimited members",
-          "source": "https://lovable.dev/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "It is $25 against $25 for one person, and $150 against $25 for five",
-          "source": "https://bolt.new/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
-        },
-        {
-          "find": "The earlier version of this page said Bolt.new had no two-way GitHub sync",
-          "source": "https://support.bolt.new/integrations/github",
-          "readOn": "2026-12-11",
-          "volatile": false
-        },
-        {
-          "find": "with unlimited members sharing 100 credits a month",
-          "source": "https://lovable.dev/pricing",
-          "readOn": "2026-12-14",
+          "find": "Pro at $100, not Core at $20",
+          "source": "https://replit.com/pricing",
+          "readOn": "2026-12-21",
           "volatile": true
         }
       ]

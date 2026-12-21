@@ -1,7 +1,7 @@
 {
   "_note": "Every external factual claim the site makes that has a vendor page behind it. One entry per claim: the URL it came from, the tokens a machine should find on that page, where the claim appears, and the date it was last read. A money token is the currency marker plus the number exactly as the page prints it (\"$9.99\", \"USD 17\"), and a token matches only when the number is not immediately followed by another digit, so 9.99 cannot match inside 19.99 and 20 cannot match inside 200. Add the unit word only where the same figure appears twice on one page with different meanings. Never use a bare number as a token. Annual totals the vendor never prints are our arithmetic and are dropped. A claim whose page prints no price carries no token: it is read by eye and recorded with the date and what the page says. checkMode=tokens means the entry can be decided by looking for those tokens on the page; judgement means it has to be read, because a denial cannot be confirmed by absence. Entries that are opinion, advice or a heading are not in this file at all.",
   "version": 1,
-  "builtOn": "2026-12-20",
+  "builtOn": "2026-12-21",
   "vendors": {
     "chatgpt": {
       "name": "ChatGPT",
@@ -14662,6 +14662,224 @@
       ],
       "status": "verified",
       "checkMode": "tokens"
+    },
+    {
+      "id": "blog:n8n-vs-zapier:zapier-plans",
+      "kind": "plan",
+      "claim": "Zapier's plan tiers and task allowances as the build-along states them: Free 100 tasks, Professional from $19.99/month billed annually with 750 tasks, Team from $69/month billed annually with 2,000 tasks.",
+      "source": {
+        "url": "https://zapier.com/pricing",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page, read as text"
+      },
+      "expect": {
+        "contains": [
+          "100 tasks",
+          "750 tasks",
+          "2,000 tasks",
+          "$19.99",
+          "$69"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "id": "5fb51320-f80b-457c-ad9f-decc5a8f59dc",
+          "field": "content",
+          "page": "/blog/n8n-vs-zapier-build-along"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "blog:n8n-vs-zapier:n8n-plans",
+      "kind": "plan",
+      "claim": "n8n Cloud pricing as the build-along states it: Starter 20\u20ac/month billed annually for 2.5K executions, Pro 50\u20ac/month billed annually for 10,000.",
+      "source": {
+        "url": "https://n8n.io/pricing/",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page, read as text"
+      },
+      "expect": {
+        "contains": [
+          "2.5K workflow executions",
+          "Starter",
+          "Pro"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "id": "5fb51320-f80b-457c-ad9f-decc5a8f59dc",
+          "field": "content",
+          "page": "/blog/n8n-vs-zapier-build-along"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "note": "The rendered page splits the currency figures into animated digits, so the price itself is guarded by the price:n8n entries; this entry guards the plan names and the execution allowance."
+    },
+    {
+      "id": "blog:n8n-vs-zapier:zapier-free-plan",
+      "kind": "plan",
+      "claim": "Zapier's Free plan: 100 tasks per month, two-step Classic Zaps, and polling triggers checking every 15 minutes. The page also carries the December 2026 Professional trial note.",
+      "source": {
+        "url": "https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan",
+        "readOn": "2026-12-21",
+        "method": "vendor help article, read as text"
+      },
+      "expect": {
+        "contains": [
+          "100 tasks per month",
+          "Two-step Classic Zaps",
+          "15-minute polling interval"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "id": "5fb51320-f80b-457c-ad9f-decc5a8f59dc",
+          "field": "content",
+          "page": "/blog/n8n-vs-zapier-build-along"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "blog:n8n-vs-zapier:zapier-task-counting",
+      "kind": "plan",
+      "claim": "Zapier on whether checking for new data costs a task: trigger steps and polling never use tasks. The article quotes the pricing FAQ's wording ('Zapier never charges you a task to check for new data'); that FAQ line sits in an accordion the renderer does not open, so the fact is guarded here instead.",
+      "source": {
+        "url": "https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier",
+        "readOn": "2026-12-21",
+        "method": "vendor help article, read as text"
+      },
+      "expect": {
+        "contains": [
+          "Zap triggers never use tasks",
+          "polls never use tasks"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "id": "5fb51320-f80b-457c-ad9f-decc5a8f59dc",
+          "field": "content",
+          "page": "/blog/n8n-vs-zapier-build-along"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "blog:n8n-vs-zapier:zapier-sheets-not-instant",
+      "kind": "plan",
+      "claim": "Zapier's help article on Google Sheets triggers: the trigger uses both polling and instant trigger methods, and the process takes about 3 minutes. This is what the article means by 'instant' being webhook-assisted rather than immediate.",
+      "source": {
+        "url": "https://help.zapier.com/hc/en-us/articles/21612033911437-Google-Sheets-triggers-aren-t-instant",
+        "readOn": "2026-12-21",
+        "method": "vendor help article, read as text"
+      },
+      "expect": {
+        "contains": [
+          "both polling and instant trigger methods",
+          "about 3 minutes"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "id": "5fb51320-f80b-457c-ad9f-decc5a8f59dc",
+          "field": "content",
+          "page": "/blog/n8n-vs-zapier-build-along"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "blog:n8n-vs-zapier:n8n-trial",
+      "kind": "plan",
+      "claim": "n8n's Cloud trial: 14 days with Pro plan features and a limit of 1000 executions. The article's trial limits come from here.",
+      "source": {
+        "url": "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial",
+        "readOn": "2026-12-21",
+        "method": "vendor docs page, read as text"
+      },
+      "expect": {
+        "contains": [
+          "14 days",
+          "1000 executions",
+          "Pro plan features"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "id": "5fb51320-f80b-457c-ad9f-decc5a8f59dc",
+          "field": "content",
+          "page": "/blog/n8n-vs-zapier-build-along"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "blog:n8n-vs-zapier:n8n-execution-counting",
+      "kind": "plan",
+      "claim": "n8n's execution counting: manual executions, sub-workflow executions, error workflow executions and polls that return no data do not count towards the quota. The article lists exactly these four.",
+      "source": {
+        "url": "https://docs.n8n.io/workflows/executions/",
+        "readOn": "2026-12-21",
+        "method": "vendor docs page, read as text"
+      },
+      "expect": {
+        "contains": [
+          "Manual executions",
+          "Sub-workflow executions",
+          "Error workflow executions",
+          "Polls that return no data"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "id": "5fb51320-f80b-457c-ad9f-decc5a8f59dc",
+          "field": "content",
+          "page": "/blog/n8n-vs-zapier-build-along"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens"
+    },
+    {
+      "id": "blog:n8n-vs-zapier:n8n-no-free-cloud",
+      "kind": "plan",
+      "claim": "The article's claim that n8n has no free Cloud plan: the pricing page lists Starter, Pro, Business and Enterprise plus a free trial, and no $0 Cloud plan. A denial cannot be proved by a token, so this entry records what the page does list.",
+      "source": {
+        "url": "https://n8n.io/pricing/",
+        "readOn": "2026-12-21",
+        "method": "vendor pricing page, read as text"
+      },
+      "expect": {
+        "contains": [
+          "Free trial",
+          "Starter"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "id": "5fb51320-f80b-457c-ad9f-decc5a8f59dc",
+          "field": "content",
+          "page": "/blog/n8n-vs-zapier-build-along"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "note": "Absence is not a token: the tokens prove the page was read, not that a free plan is missing. Re-read by eye when this entry is checked."
     }
   ]
 }

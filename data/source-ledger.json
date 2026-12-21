@@ -9256,7 +9256,7 @@
       "source": {
         "url": "https://www.tidio.com/pricing/",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: conversation quota dropdown"
+        "method": "vendor pricing page, browser: select=\"Conversations per month\"=\"300\""
       },
       "expect": {
         "contains": [
@@ -9283,7 +9283,7 @@
       "source": {
         "url": "https://www.tidio.com/pricing/",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: conversation quota dropdown"
+        "method": "vendor pricing page, browser: select=\"Conversations per month\"=\"300\""
       },
       "expect": {
         "contains": [

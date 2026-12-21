@@ -212,6 +212,19 @@ async function applyInteraction(page, interaction) {
         return t && t.length < 40 && rx.test(t) && el.offsetParent !== null
       })
       if (!hit) return false
+      // A toggle is often a radio inside a <label>. Clicking the wrapper div does
+      // nothing, which reads as "the page did not change" and is really a missed
+      // click. Aim at the control itself.
+      const label = hit.closest('label')
+      const input = hit.querySelector('input') || (label && label.querySelector('input'))
+      if (input && /^(radio|checkbox)$/i.test(input.type || '')) {
+        input.click()
+        return true
+      }
+      if (label) {
+        label.click()
+        return true
+      }
       hit.click()
       return true
     }, pattern)
@@ -336,7 +349,33 @@ async function applyInteraction(page, interaction) {
       },
       { label, option }
     )
-    return ok ? { ok: true } : { ok: false, reason: 'dropdown "' + label + '" / option "' + option + '" not found' }
+    if (ok) return { ok: true }
+
+    // A custom combobox: a div with role="combobox" and an aria-label, whose
+    // options only exist after it is opened. Tidio's conversation quota is this.
+    const opened = await page.evaluate((lab) => {
+      const rx = new RegExp(lab, 'i')
+      const el = Array.from(document.querySelectorAll('[role="combobox"]')).find(
+        (e) => rx.test(e.getAttribute('aria-label') || '') && e.offsetParent !== null
+      )
+      if (!el) return false
+      el.click()
+      return true
+    }, label)
+    if (!opened) return { ok: false, reason: 'dropdown "' + label + '" / option "' + option + '" not found' }
+    await page.waitForTimeout(900)
+    const picked = await page.evaluate((opt) => {
+      const rx = new RegExp(opt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      const nodes = Array.from(document.querySelectorAll('[role="option"], li, button, div, span'))
+      const hit = nodes.find((el) => {
+        const t = (el.innerText || el.textContent || '').trim()
+        return t && t.length < 60 && rx.test(t) && el.offsetParent !== null
+      })
+      if (!hit) return false
+      hit.click()
+      return true
+    }, option)
+    return picked ? { ok: true } : { ok: false, reason: 'option "' + option + '" not found under "' + label + '"' }
   }
 
   return { ok: false, reason: 'unknown interaction "' + interaction.arg + '"' }

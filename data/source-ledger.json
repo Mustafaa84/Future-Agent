@@ -478,7 +478,7 @@
     {
       "id": "price:lovable:15e724c2",
       "kind": "price",
-      "claim": "Lovable Pro: $25/month \u2014 unlimited members, 100 Pro credits a month (price 25.0, period month)",
+      "claim": "Lovable Pro: $25/month — unlimited members, 100 Pro credits a month (price 25.0, period month)",
       "relatedTools": [
         "lovable"
       ],
@@ -795,7 +795,7 @@
     {
       "id": "price:claude-ai:3ed3ebe7",
       "kind": "price",
-      "claim": "Claude AI Team: $20/seat/mo billed annually, $25 monthly \u2014 teams of 2 to 150 (9 Dec 2026) (price 20.0, period month)",
+      "claim": "Claude AI Team: $20/seat/mo billed annually, $25 monthly — teams of 2 to 150 (9 Dec 2026) (price 20.0, period month)",
       "relatedTools": [
         "claude-ai"
       ],
@@ -908,7 +908,7 @@
     {
       "id": "price:lovable:b37614f8",
       "kind": "price",
-      "claim": "Lovable Enterprise: Custom pricing \u2014 book a demo",
+      "claim": "Lovable Enterprise: Custom pricing — book a demo",
       "relatedTools": [
         "lovable"
       ],
@@ -1048,7 +1048,7 @@
     {
       "id": "price:lovable:8043ef7d",
       "kind": "price",
-      "claim": "Lovable Business: $50/month \u2014 unlimited members, 100 Business credits a month (price 50.0, period month)",
+      "claim": "Lovable Business: $50/month — unlimited members, 100 Business credits a month (price 50.0, period month)",
       "relatedTools": [
         "lovable"
       ],
@@ -1186,7 +1186,7 @@
     {
       "id": "price:make-com:0a77f020",
       "kind": "price",
-      "claim": "Make Core: $12/mo billed annually \u2014 or $16/mo month-to-month (price 12.0, period month)",
+      "claim": "Make Core: $12/mo billed annually — or $16/mo month-to-month (price 12.0, period month)",
       "relatedTools": [
         "make-com"
       ],
@@ -1214,7 +1214,7 @@
     {
       "id": "price:make-com:9be9a490",
       "kind": "price",
-      "claim": "Make Teams: $51/mo month-to-month \u2014 or $38/mo billed annually (price 38.0, period month)",
+      "claim": "Make Teams: $51/mo month-to-month — or $38/mo billed annually (price 38.0, period month)",
       "relatedTools": [
         "make-com"
       ],
@@ -1496,7 +1496,7 @@
     {
       "id": "price:make-com:c5455279",
       "kind": "price",
-      "claim": "Make Pro: $28/mo month-to-month \u2014 or $21/mo billed annually (price 21.0, period month)",
+      "claim": "Make Pro: $28/mo month-to-month — or $21/mo billed annually (price 21.0, period month)",
       "relatedTools": [
         "make-com"
       ],
@@ -1524,7 +1524,7 @@
     {
       "id": "price:make-com:a8f99f3b",
       "kind": "price",
-      "claim": "Make Enterprise: Custom pricing \u2014 contact sales",
+      "claim": "Make Enterprise: Custom pricing — contact sales",
       "relatedTools": [
         "make-com"
       ],
@@ -3624,7 +3624,7 @@
     {
       "id": "cmpneg:google-gemini:6d9f774a:1",
       "kind": "negative-claim",
-      "claim": "Google Gemini page, 'Video Generation' row says ChatGPT: No \u2014 video generation was discontinued in April 2026",
+      "claim": "Google Gemini page, 'Video Generation' row says ChatGPT: No — video generation was discontinued in April 2026",
       "relatedTools": [
         "chatgpt"
       ],
@@ -3635,7 +3635,7 @@
       },
       "expect": {
         "absent": [
-          "No \u2014 video generation was discontinued in April 2026"
+          "No — video generation was discontinued in April 2026"
         ]
       },
       "appearsIn": [
@@ -3736,7 +3736,7 @@
     {
       "id": "cmpneg:microsoft-copilot:8cc3ebd7:1",
       "kind": "negative-claim",
-      "claim": "Microsoft Copilot page, 'Microsoft 365 Integration' row says ChatGPT: Limited \u2014 via plugins only",
+      "claim": "Microsoft Copilot page, 'Microsoft 365 Integration' row says ChatGPT: Limited — via plugins only",
       "relatedTools": [
         "chatgpt"
       ],
@@ -3747,7 +3747,7 @@
       },
       "expect": {
         "absent": [
-          "Limited \u2014 via plugins only"
+          "Limited — via plugins only"
         ]
       },
       "appearsIn": [
@@ -3792,7 +3792,7 @@
     {
       "id": "cmpneg:customgptai:86573adc:2",
       "kind": "negative-claim",
-      "claim": "CustomGPT.ai page, 'Hallucination Risk' row says n8n: N/A \u2014 not a knowledge tool",
+      "claim": "CustomGPT.ai page, 'Hallucination Risk' row says n8n: N/A — not a knowledge tool",
       "relatedTools": [
         "n8n"
       ],
@@ -3803,7 +3803,7 @@
       },
       "expect": {
         "absent": [
-          "N/A \u2014 not a knowledge tool"
+          "N/A — not a knowledge tool"
         ]
       },
       "appearsIn": [
@@ -3820,7 +3820,7 @@
     {
       "id": "cmpneg:bolt-new:63e7c42c:2",
       "kind": "negative-claim",
-      "claim": "Bolt.new page, 'Code Export' row says Grok Build: N/A \u2014 local editor",
+      "claim": "Bolt.new page, 'Code Export' row says Grok Build: N/A — local editor",
       "relatedTools": [
         "grok-build"
       ],
@@ -3831,7 +3831,7 @@
       },
       "expect": {
         "absent": [
-          "N/A \u2014 local editor"
+          "N/A — local editor"
         ]
       },
       "appearsIn": [
@@ -3876,7 +3876,7 @@
     {
       "id": "cmpneg:customgptai:8faea75e:2",
       "kind": "negative-claim",
-      "claim": "CustomGPT.ai page, 'Source Citations' row says n8n: N/A \u2014 not a knowledge tool",
+      "claim": "CustomGPT.ai page, 'Source Citations' row says n8n: N/A — not a knowledge tool",
       "relatedTools": [
         "n8n"
       ],
@@ -3887,7 +3887,7 @@
       },
       "expect": {
         "absent": [
-          "N/A \u2014 not a knowledge tool"
+          "N/A — not a knowledge tool"
         ]
       },
       "appearsIn": [
@@ -5702,7 +5702,7 @@
     {
       "id": "article:make-com-pricing-credits:2",
       "kind": "article-claim",
-      "claim": "at Core\u2019s rate of $1.20 per 1,000, that is about $52 a month",
+      "claim": "at Core’s rate of $1.20 per 1,000, that is about $52 a month",
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
@@ -5779,7 +5779,7 @@
     {
       "id": "article:make-com-pricing-credits:5",
       "kind": "article-claim",
-      "claim": "comfortably inside Core\u2019s 10,000 at $12 a month billed annually",
+      "claim": "comfortably inside Core’s 10,000 at $12 a month billed annually",
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
@@ -6073,7 +6073,7 @@
     {
       "id": "article:make-com-pricing-credits:16",
       "kind": "article-claim",
-      "claim": "Make\u2019s Teams plan, the one with roles, starts at $38 for 10,000 credits",
+      "claim": "Make’s Teams plan, the one with roles, starts at $38 for 10,000 credits",
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
@@ -10251,7 +10251,7 @@
     {
       "id": "artneg:make-com-pricing-credits:432",
       "kind": "negative-claim",
-      "claim": "Zapier\u2019s own pricing page lists triggers and polling for new data as steps that do not use tasks, while Make charges the check.",
+      "claim": "Zapier’s own pricing page lists triggers and polling for new data as steps that do not use tasks, while Make charges the check.",
       "relatedTools": [
         "zapier",
         "make-com"
@@ -10278,7 +10278,7 @@
     {
       "id": "artneg:make-com-pricing-credits:434",
       "kind": "negative-claim",
-      "claim": "Make\u2019s documentation is explicit: \u201cEven when a trigger finds no new data, it still uses 1 credit for checking.\u201c Every poll is a purchase.",
+      "claim": "Make’s documentation is explicit: “Even when a trigger finds no new data, it still uses 1 credit for checking.“ Every poll is a purchase.",
       "relatedTools": [
         "make-com"
       ],
@@ -10304,7 +10304,7 @@
     {
       "id": "artneg:make-com-pricing-credits:435",
       "kind": "negative-claim",
-      "claim": "Zapier\u2019s meter does not work this way, and that is not a footnote.",
+      "claim": "Zapier’s meter does not work this way, and that is not a footnote.",
       "relatedTools": [
         "zapier"
       ],
@@ -10330,7 +10330,7 @@
     {
       "id": "artneg:make-com-pricing-credits:436",
       "kind": "negative-claim",
-      "claim": "Zapier\u2019s pricing page lists triggers, polling for new data, and its built-in tools (Formatter, Paths, Filter, Delay, Looping, Sub-Zap, Digest, Tables) as things that do not count as tasks.",
+      "claim": "Zapier’s pricing page lists triggers, polling for new data, and its built-in tools (Formatter, Paths, Filter, Delay, Looping, Sub-Zap, Digest, Tables) as things that do not count as tasks.",
       "relatedTools": [
         "zapier"
       ],
@@ -12139,7 +12139,7 @@
       "status": "verified",
       "checkMode": "judgement",
       "volatile": true,
-      "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. read in the browser after the page settled; first paint printed 20\u20ac, 50\u20ac, 667\u20ac"
+      "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. read in the browser after the page settled; first paint printed 20€, 50€, 667€"
     },
     {
       "id": "article:n8n-vs-zapier:28",
@@ -13091,7 +13091,7 @@
     {
       "id": "article:what-is-grok-build:patch9",
       "kind": "article-claim",
-      "claim": "Start plan at \u20b9649 a month, tax inclusive, sold in India only",
+      "claim": "Start plan at ₹649 a month, tax inclusive, sold in India only",
       "relatedTools": [
         "grok-build"
       ],
@@ -13102,7 +13102,7 @@
       },
       "expect": {
         "contains": [
-          "\u20b9649"
+          "₹649"
         ]
       },
       "appearsIn": [
@@ -14292,7 +14292,7 @@
     {
       "id": "blog:n8n-vs-zapier:n8n-plans",
       "kind": "plan",
-      "claim": "n8n Cloud pricing as the build-along states it: Starter 20\u20ac/month billed annually for 2.5K executions, Pro 50\u20ac/month billed annually for 10,000.",
+      "claim": "n8n Cloud pricing as the build-along states it: Starter 20€/month billed annually for 2.5K executions, Pro 50€/month billed annually for 10,000.",
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-21",
@@ -14958,6 +14958,657 @@
       "volatile": true,
       "checkMode": "tokens",
       "note": "Rollover and top-ups are documented on the credits page; the pricing page repeats them as \"Credit rollovers\" and \"On-demand credit top-ups\"."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:lindy-free",
+      "kind": "article-claim",
+      "claim": "Lindy Free gives $50 of credits that last 7 days",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.lindy.ai/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$50 in credits",
+          "Free credits last 7 days"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The card reads \"$50 in credits for free\" and \"Free credits last 7 days\"; the hero repeats \"Start with $50 in free credits\"."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:lindy-team",
+      "kind": "article-claim",
+      "claim": "Lindy Team is $49.99 a month per active user with 5,000 credits",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.lindy.ai/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$49.99",
+          "5,000 credits / mo"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Team card prints $49.99/mo with \"5,000 credits / mo\". The page does not print the word \"active\" next to the price; the article takes \"per active user\" from the plan copy."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:lindy-topups",
+      "kind": "article-claim",
+      "claim": "Lindy top-ups are $10 per 1,000 credits",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.lindy.ai/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$10 per 1,000 credits"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Team card: \"Top up anytime, $10 per 1,000 credits\"."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:lindy-credit-ranges",
+      "kind": "article-claim",
+      "claim": "Lindy credits run 2-250 for an everyday ask, 250-1,000 for deep work and 1,000-2,500 for big builds",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.lindy.ai/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "2-250",
+          "250-1,000",
+          "1,000-2,500"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Read from the \"How usage works\" credit bands on the page, which print these ranges with a hyphen."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:lindy-computer-use",
+      "kind": "article-claim",
+      "claim": "Lindy advertises computer use on Pro and Max while selling only Free, Team and Enterprise",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.lindy.ai/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "Computer use on Pro and Max"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "This is an assertion about the vendor contradicting itself, so it is checked as a positive token: the feature list says \"Computer use on Pro and Max\" and the plan cards are Free, Team and Enterprise. If Lindy adds Pro and Max plans or drops that line, this entry fails and the article sentence has to be rewritten."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:fyxer-pro",
+      "kind": "article-claim",
+      "claim": "Fyxer Pro is $37 a month billed annually, $49 billed monthly",
+      "relatedTools": [],
+      "source": {
+        "url": "https://fyxer.com/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$37",
+          "$49",
+          "billed annually"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Pro card prints $37 with $49 struck through and \"billed annually\"; the Monthly/Annual switch sits above the cards."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:fyxer-team",
+      "kind": "article-claim",
+      "claim": "Fyxer Team is $64 a month billed annually, $99 billed monthly",
+      "relatedTools": [],
+      "source": {
+        "url": "https://fyxer.com/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$64",
+          "$99"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Same card shape as Pro: $64 annual, $99 monthly."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:fyxer-launch",
+      "kind": "article-claim",
+      "claim": "Fyxer includes unlimited credits for three months, then 3,000 credits a month",
+      "relatedTools": [],
+      "source": {
+        "url": "https://fyxer.com/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "Unlimited credits, first 3 months",
+          "3,000 credits"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The usage block reads \"Launch offer: Unlimited credits, first 3 months\" then \"Then 3,000 credits / month\"."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:fyxer-free",
+      "kind": "article-claim",
+      "claim": "Fyxer Free is 400 credits",
+      "relatedTools": [],
+      "source": {
+        "url": "https://fyxer.com/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "400 credits"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The free plan card carries the 400-credit allowance."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:motion-pro",
+      "kind": "article-claim",
+      "claim": "Motion Pro AI is $19 per seat a month and Business AI is $29, on the Individuals tab",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.usemotion.com/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$19",
+          "$29"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Prices render as a symbol and a number in separate elements (\"$\" then \"19\"); the checker closes that gap, so the token is the figure as a reader sees it. The Individuals/Teams tabs are on the page and Individuals is the one the article cites."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:motion-annual",
+      "kind": "article-claim",
+      "claim": "Motion annual billing saves 33%",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.usemotion.com/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "Save 33%"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The toggle reads \"Pay annually (Save 33%)\"."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:motion-credits",
+      "kind": "article-claim",
+      "claim": "Motion credits are 7,500 on Pro AI and 15,000 on Business AI, at 25 and 19 cents per 100",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.usemotion.com/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "7,500 credits",
+          "25 cents/100 credits",
+          "15,000 credits",
+          "19 cents/100 credits"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Read from the AI Credits rows of the comparison table, which pair each allowance with its per-100 price."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:manus-free",
+      "kind": "article-claim",
+      "claim": "Manus Free gives 300 credits a day",
+      "relatedTools": [],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "300 credits / day"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Free card reads \"300 credits / day\"."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:manus-pro",
+      "kind": "article-claim",
+      "claim": "Manus Pro is $20 a month for 4,000 credits",
+      "relatedTools": [],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "4,000 credits / month"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The price cannot be tokenised: manus.im renders it as a digit strip (\"$\" followed by every digit 0-9 as separate elements, animated), so no price string exists in the page text even though a reader sees $20. The entry therefore checks the allowance that belongs to the tier, and the price is recorded here from the read on 22 Dec 2026. If Manus changes the price without changing the allowance, this entry will not catch it."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:manus-max",
+      "kind": "article-claim",
+      "claim": "Manus Max is $200 a month for 40,000 credits",
+      "relatedTools": [],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "40,000 credits / month"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Same digit-strip price as Pro: the token is the allowance, and the $200 is recorded from the read on 22 Dec 2026."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:autogpt-pro",
+      "kind": "article-claim",
+      "claim": "AutoGPT Pro is $50 a month after a 7-day trial",
+      "relatedTools": [],
+      "source": {
+        "url": "https://agpt.co/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$50.00",
+          "7-day free trial"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The page prints $50.00/month billed monthly with \"7-day free trial\" on the card."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:autogpt-max",
+      "kind": "article-claim",
+      "claim": "AutoGPT Max is $320 a month for 8.5 times the usage",
+      "relatedTools": [],
+      "source": {
+        "url": "https://agpt.co/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$320",
+          "8.5"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Max card: $320/month, described as 8.5x the usage."
+    },
+    {
+      "id": "article:personal-ai-agents-what-each-one-will-do:openclaw-free",
+      "kind": "article-claim",
+      "claim": "OpenClaw is free and open source, and no model is included",
+      "relatedTools": [],
+      "source": {
+        "url": "https://openclaw.ai",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "Free and open source"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "personal-ai-agents-what-each-one-will-do",
+          "page": "/blog/personal-ai-agents-what-each-one-will-do"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "openclaw.ai states \"Free and open source\" and, in the setup copy, that it uses \"an eligible ChatGPT account or another supported provider\" with their limits and fees applying. The article's \"no model included\" is that sentence in plainer words."
+    },
+    {
+      "id": "article:best-ai-automation-tools-small-business:agents-manus",
+      "kind": "article-claim",
+      "claim": "Manus Free gives 300 credits a day, Pro is $20 for 4,000 credits, Max $200 for 40,000",
+      "relatedTools": [],
+      "source": {
+        "url": "https://manus.im/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "300 credits / day",
+          "4,000 credits / month",
+          "40,000 credits / month"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "best-ai-automation-tools-small-business",
+          "page": "/blog/best-ai-automation-tools-small-business"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Added with the agent table. Prices on manus.im are digit-strip rendered and cannot be tokenised; the allowances are what the page prints, and the prices are recorded from the read on 22 Dec 2026."
+    },
+    {
+      "id": "article:best-ai-automation-tools-small-business:agents-autogpt",
+      "kind": "article-claim",
+      "claim": "AutoGPT Pro is $50 a month after a seven-day trial, Max $320 for 8.5 times the usage",
+      "relatedTools": [],
+      "source": {
+        "url": "https://agpt.co/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$50.00",
+          "7-day free trial",
+          "$320",
+          "8.5"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "best-ai-automation-tools-small-business",
+          "page": "/blog/best-ai-automation-tools-small-business"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Added with the agent table."
+    },
+    {
+      "id": "article:best-ai-automation-tools-small-business:agents-customgpt",
+      "kind": "article-claim",
+      "claim": "CustomGPT.ai Standard is $99 a month or $89 billed annually for 10 agents and 1,000 queries; Premium $499 or $449 for 25 agents",
+      "relatedTools": [],
+      "source": {
+        "url": "https://customgpt.ai/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "$99",
+          "$89",
+          "10 agents",
+          "1,000 queries per month",
+          "5,000 documents per agent",
+          "$499",
+          "$449",
+          "25 agents"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "best-ai-automation-tools-small-business",
+          "page": "/blog/best-ai-automation-tools-small-business"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Added with the agent table. The page prints \"$99/mo\" and the yearly column gives $89; the 10%/save 10% label is the annual discount."
+    },
+    {
+      "id": "article:best-ai-automation-tools-small-business:agents-fireflies",
+      "kind": "article-claim",
+      "claim": "Fireflies Free is unlimited transcription with 400 minutes of storage and 20 AI credits; Pro is $18 a seat, or $10 billed annually, with 8,000 minutes of storage",
+      "relatedTools": [],
+      "source": {
+        "url": "https://fireflies.ai/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "400 mins",
+          "20 AI credits",
+          "$18",
+          "$10",
+          "8,000 mins"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "best-ai-automation-tools-small-business",
+          "page": "/blog/best-ai-automation-tools-small-business"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Added with the agent table. The page writes \"mins\", not \"minutes\", so the tokens follow the page; the article spells the unit out."
+    },
+    {
+      "id": "article:best-ai-automation-tools-small-business:agents-openclaw",
+      "kind": "article-claim",
+      "claim": "OpenClaw is free to self-host, with managed hosting sold by third parties",
+      "relatedTools": [],
+      "source": {
+        "url": "https://openclaw.ai",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page"
+      },
+      "expect": {
+        "contains": [
+          "Free and open source"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "best-ai-automation-tools-small-business",
+          "page": "/blog/best-ai-automation-tools-small-business"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Added with the agent table. The vendor states the software is free and open source; \"managed hosting sold by third parties\" is our summary of the fact that no hosting is sold on their site, so the token is the vendor line and the summary is recorded here rather than asserted as a vendor quote."
     }
   ]
 }

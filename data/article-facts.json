@@ -69,6 +69,54 @@
           "find": "CustomGPT.ai Customer questions on your own documents $99/mo, or $89/mo billed annually Yes",
           "source": "https://customgpt.ai/pricing",
           "readOn": "2026-12-18"
+        },
+        {
+          "find": "Pro is $20 a month for 4,000 credits, 20 tasks at once and 20 automations",
+          "source": "https://manus.im/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Pro is $50 a month after a seven-day trial",
+          "source": "https://agpt.co/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Max is $320 a month for 8.5 times the usage",
+          "source": "https://agpt.co/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Standard is $99 a month for 10 agents, 1,000 queries a month, 5,000 documents per agent",
+          "source": "https://customgpt.ai/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Premium is $499 a month for 25 agents and 5,000 queries",
+          "source": "https://customgpt.ai/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Free is unlimited transcription with limited AI summaries, 400 minutes of storage per team and 20 AI credits",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Pro is $18 a seat a month, or $10 billed annually, with 8,000 minutes of storage per seat",
+          "source": "https://fireflies.ai/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Max is $200 a month for 40,000 credits",
+          "source": "https://manus.im/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
         }
       ]
     },
@@ -3561,6 +3609,89 @@
           "find": "Sources Zapier plans and pricing , including the task FAQ, read 21 December 2026 n8n plans and pricing , including the free trial limits, read 21 December 2026 n8n docs, try free then choose a plan , read 20 December 2026 n8n docs, understand executions , read 18 December 2026 Run logs and screenshots from both builds, 20 and 21 December 2026",
           "source": "https://futureagent.net/blog/n8n-vs-zapier-build-along",
           "readOn": "2026-12-21"
+        }
+      ]
+    },
+    "personal-ai-agents-what-each-one-will-do": {
+      "reviewedOn": "2026-12-22",
+      "claims": [
+        {
+          "find": "Free to start with $50 of credits that last 7 days",
+          "source": "https://www.lindy.ai/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Team is $49.99 a month per active user with 5,000 credits a month, top-ups at $10 per 1,000 credits",
+          "source": "https://www.lindy.ai/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Credits are the meter: 2-250 for an everyday ask, 250-1,000 for deep work, 1,000-2,500 for a big build",
+          "source": "https://www.lindy.ai/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Pro is $37 per person a month billed annually, with $49 shown as the monthly rate",
+          "source": "https://fyxer.com/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Team is $64 per person a month billed annually, with $99 shown as the monthly rate",
+          "source": "https://fyxer.com/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "a launch offer of unlimited credits for three months, then 3,000 credits a month",
+          "source": "https://fyxer.com/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Pro AI is $19 per seat a month and Business AI is $29 per seat a month on the Individuals tab",
+          "source": "https://www.usemotion.com/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "credits are 7,500 and 15,000, priced at 25 cents and 19 cents per 100 credits respectively",
+          "source": "https://www.usemotion.com/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Free gives 300 credits a day. Pro is $20 a month for 4,000 credits",
+          "source": "https://manus.im/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Max is $200 a month for 40,000 credits",
+          "source": "https://manus.im/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "then Pro at $50 a month, with a card required at signup",
+          "source": "https://agpt.co/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "Max is $320 a month for 8.5 times the usage",
+          "source": "https://agpt.co/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
+        },
+        {
+          "find": "monthly billing, with 33% off for annual",
+          "source": "https://www.usemotion.com/pricing",
+          "readOn": "2026-12-22",
+          "volatile": true
         }
       ]
     }

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "node scripts/check-routes.mjs && node scripts/check-content-secrets.mjs --allow-skip && node scripts/check-data.mjs --allow-skip && node scripts/check-comparisons.mjs --allow-skip && node scripts/check-tool-tables.mjs --allow-skip && node scripts/check-vendor-facts.mjs --allow-skip && node scripts/check-article-facts.mjs --allow-skip && node scripts/check-alternatives.mjs --allow-skip && node scripts/check-figures.mjs && next build",
+    "build": "node scripts/check-routes.mjs && node scripts/check-content-secrets.mjs --allow-skip && node scripts/check-data.mjs --allow-skip && node scripts/check-comparisons.mjs --allow-skip && node scripts/check-tool-tables.mjs --allow-skip && node scripts/check-vendor-facts.mjs --allow-skip && node scripts/check-article-facts.mjs --allow-skip && node scripts/check-form-fields.mjs --allow-skip && node scripts/check-alternatives.mjs --allow-skip && node scripts/check-figures.mjs && next build",
     "build:ci": "node scripts/check-routes.mjs && node scripts/check-figures.mjs && next build",
     "verify": "bash scripts/verify.sh",
     "start": "next start",
@@ -14,7 +14,9 @@
     "check:articles": "node scripts/check-article-facts.mjs",
     "check:overflow": "node scripts/check-overflow.mjs",
     "check:overflow:self": "node scripts/check-overflow.mjs --self-test",
-    "check:model-claims": "node scripts/check-model-claims.mjs"
+    "check:model-claims": "node scripts/check-model-claims.mjs",
+    "check:form-fields": "node scripts/check-form-fields.mjs",
+    "check:form-fields:self": "node scripts/check-form-fields.mjs --self-test"
   },
   "dependencies": {
     "@next/third-parties": "^16.5.1",

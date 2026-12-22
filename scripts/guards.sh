@@ -82,6 +82,9 @@ run check-content-secrets node scripts/check-content-secrets.mjs
 run check-data         node scripts/check-data.mjs --allow-skip
 run check-tool-tables  node scripts/check-tool-tables.mjs --allow-skip
 run check-article-facts node scripts/check-article-facts.mjs --allow-skip
+# A post or tool the admin form will not submit cannot be corrected at all, and
+# the browser fails silently: no request, no message, a button that does nothing.
+run check-form-fields node scripts/check-form-fields.mjs --allow-skip
 run check-vendor-facts node scripts/check-vendor-facts.mjs --allow-skip
 run check-figures      node scripts/check-figures.mjs --allow-skip
 run check-comparisons  node scripts/check-comparisons.mjs --allow-skip

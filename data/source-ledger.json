@@ -9724,12 +9724,39 @@
     {
       "id": "article:zapier-alternatives-small-business:29",
       "kind": "article-claim",
-      "claim": "Zapier Professional at 750 tasks is $29.99 monthly and $19.99 yearly, and Make Core is $16 monthly and $12 yearly",
+      "claim": "Zapier Professional at 750 tasks is $29.99 billed monthly",
       "relatedTools": [],
       "source": {
         "url": "https://zapier.com/pricing",
         "readOn": "2026-12-10",
         "method": "vendor pricing page, browser: billing=\"monthly\""
+      },
+      "expect": {
+        "contains": [
+          "$29.99"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "zapier-alternatives-small-business",
+          "page": "/blog/zapier-alternatives-small-business"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The claim named two billing periods in one entry, and one render can only show one of them, so it is split: this half is the monthly price."
+    },
+    {
+      "id": "article:zapier-alternatives-small-business:29-yearly",
+      "kind": "article-claim",
+      "claim": "Zapier Professional at 750 tasks is $19.99 billed yearly",
+      "relatedTools": [],
+      "source": {
+        "url": "https://zapier.com/pricing",
+        "readOn": "2026-12-22",
+        "method": "vendor pricing page, browser: billing=\"yearly\""
       },
       "expect": {
         "contains": [
@@ -9746,7 +9773,7 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "Zapier tier prices sit behind the page's task slider, so a page load only shows the 750-task tier. Read by eye 2026-12-14 with Pay yearly selected: Professional 750 $19.99, 1,500 $39, 2,000 $49, 5,000 $89, 10,000 $129, 20,000 $189, 50,000 $289, 100,000 $489; Team 2,000 $69, 5,000 $119, 10,000 $169, 20,000 $249, 50,000 $399, 100,000 $599."
+      "note": "The yearly half of the split: the default tier is 750 tasks, so the yearly view alone carries $19.99."
     },
     {
       "id": "article:zapier-alternatives-small-business:30",
@@ -13678,12 +13705,12 @@
       ],
       "source": {
         "url": "https://manus.im/pricing",
-        "readOn": "2026-12-19",
+        "readOn": "2026-12-23",
         "method": "vendor pricing page read in a cloud browser session; prices render as animated digits so the figures were read from the rendered page, monthly and annual"
       },
       "expect": {
         "contains": [
-          "$20"
+          "4,000 credits / month"
         ]
       },
       "appearsIn": [
@@ -13695,7 +13722,8 @@
         }
       ],
       "status": "verified",
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "note": "manus.im renders prices as an animated digit strip, so no price string exists in the page text and a $20 token can never match. The entry is anchored on the allowance that belongs to Pro instead. The tool page still shows $20 a month and $17 billed yearly; those are recorded here from the reads on 19 and 23 Dec 2026. Same decision as the article entries for this vendor, 22 Dec 2026: allowance as anchor, price in the note, do not reopen without a reason beyond tidiness."
     },
     {
       "id": "price:manus-ai:f8fff519",

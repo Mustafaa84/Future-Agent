@@ -9,12 +9,15 @@
 #
 # Usage: scripts/seed-page-cache.sh <url> <text-file> [interaction]
 # The text file must be the page's visible text (cloud_browser read-page
-# --format text), not HTML.
+# --format text), not HTML. The cache lives in .page-cache/ inside the repo
+# (gitignored): /tmp does not survive a sandbox restart, and a verdict that
+# depends on a wiped capture turns red for a reason unrelated to the site.
 set -eu
 url=${1:?url}
 text=${2:?text file}
 [ -s "$text" ] || { echo "empty text file: $text" >&2; exit 1; }
-dir=${SL_CACHE_DIR:-/tmp/sl-page-cache}
+root=$(cd "$(dirname "$0")/.." && pwd)
+dir=${SL_CACHE_DIR:-$root/.page-cache}
 mkdir -p "$dir"
 # Optional third argument: the interaction the entry names, in the same
 # vocabulary the checker parses (billing="monthly", slider=2000, ...). The cache

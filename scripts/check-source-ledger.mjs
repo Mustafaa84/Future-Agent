@@ -77,6 +77,7 @@
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
 const args = process.argv.slice(2)
@@ -158,6 +159,13 @@ const ALWAYS_FRESH = new Set(
     .map((e) => String(e.source.url).replace(/\/+$/, ''))
 )
 
+// The page cache lives in the repo's working tree, not /tmp: a sandbox restart
+// wipes /tmp, and a verdict that depends on a wiped capture turns red for a
+// reason that has nothing to do with the site. It is gitignored, so it survives
+// a restart without ever entering a commit.
+const CACHE_DIR = process.env.SL_CACHE_DIR || fileURLToPath(new URL('../.page-cache', import.meta.url))
+mkdirSync(CACHE_DIR, { recursive: true })
+
 // Pages whose capture was seeded from a cloud-browser read (scripts/seed-page-cache.sh
 // writes PROVENANCE.log). A headless re-render of one of these is the render that
 // could not read the page in the first place, so a missing token there must not
@@ -178,8 +186,6 @@ let context = null
 // Rendered pages are cached on disk: a full pass renders sixty-odd pricing
 // pages, which takes longer than one command, and re-rendering them on a second
 // run would make the check tedious to repeat.
-const CACHE_DIR = '/tmp/sl-page-cache'
-mkdirSync(CACHE_DIR, { recursive: true })
 const interactionKey = (interaction) =>
   !interaction || interaction.kind === 'none'
     ? ''
@@ -605,6 +611,7 @@ for (const entry of ledger.entries || []) {
   }
   const perToken = []
   let blocked = null
+  const bodies = new Map()
   for (const t of tokens) {
     if (!t.url) {
       blocked = blocked || { url: null, reason: 'entry has tokens but no source URL' }
@@ -620,6 +627,7 @@ for (const entry of ledger.entries || []) {
       perToken.push({ token: t.token, url: t.url, found: false, unreadable: true })
       continue
     }
+    bodies.set(t.url, page.body)
     perToken.push({ token: t.token, url: t.url, found: hasToken(page.body, t.token) })
   }
   if (blocked) {
@@ -639,7 +647,7 @@ for (const entry of ledger.entries || []) {
         // A skipped retry (seeded capture) is not a page that failed to render:
         // the capture we already read is the one to judge, so hand the original
         // text to the skeleton test instead of an empty string that looks short.
-        if (again.seeded) retryText.set(url, page.body)
+        if (again.seeded && bodies.has(url)) retryText.set(url, bodies.get(url))
         continue
       }
       retryText.set(url, again.body)

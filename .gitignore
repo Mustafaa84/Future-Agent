@@ -46,3 +46,6 @@ playwright-report/
 
 # post-deploy verification output
 .verify-report.txt
+
+# vendor page cache for check-source-ledger (survives a sandbox restart, never committed)
+.page-cache/

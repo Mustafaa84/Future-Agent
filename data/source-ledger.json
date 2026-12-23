@@ -1435,7 +1435,7 @@
       ],
       "status": "verified",
       "checkMode": "tokens",
-      "note": "The Teams tab prints Premium/Super/Ultra with \"/seat/month\" and no figure, and the page carries no per-seat Teams number anywhere in its text (grok.com/pricing, read 21 Dec 2026 after a full scroll). The old $30 was the Personal Premium price, not a Teams seat price, so the plan label no longer carries a number."
+      "note": "grok.com/pricing carries no per-seat number for Teams: the Teams tab says only that seats are priced by tier. The three per-seat prices ($30, $100, $200) and the $120 Teams Premium row are printed on grok.com/help/account-and-billing/pricing, which is where the article's Teams sentences are anchored. Read the pricing page for this entry and the help page for those: do not correct one from the other (23 Dec)."
     },
     {
       "id": "price:grok-build:f9ce83a6",
@@ -7988,13 +7988,13 @@
       "claim": "Teams are priced per seat from $30, with Enterprise quoted custom",
       "relatedTools": [],
       "source": {
-        "url": "https://grok.com/pricing",
+        "url": "https://grok.com/help/account-and-billing/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor help page (the Teams row), not the pricing page"
       },
       "expect": {
         "contains": [
-          "30"
+          "$30"
         ]
       },
       "appearsIn": [
@@ -8006,7 +8006,8 @@
       ],
       "status": "verified",
       "volatile": true,
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "note": "The per-seat prices come from grok.com/help/account-and-billing/pricing, whose Teams row prints three per-seat monthly prices and says each seat is billed at its own tier. grok.com/pricing prints no per-seat figure, so this claim is not checkable there (23 Dec)."
     },
     {
       "id": "article:what-is-grok-build:16",
@@ -13020,7 +13021,8 @@
       ],
       "status": "verified",
       "checkMode": "tokens",
-      "volatile": true
+      "volatile": true,
+      "note": "The per-seat prices come from grok.com/help/account-and-billing/pricing, whose Teams row prints $30, $100 and $200 per seat/mo with a note that each seat matches its tier. This is the vendor's own line, not our arithmetic (23 Dec)."
     },
     {
       "id": "article:what-is-grok-build:patch2",
@@ -13221,7 +13223,8 @@
       ],
       "status": "verified",
       "checkMode": "tokens",
-      "volatile": true
+      "volatile": true,
+      "note": "The $120 is the vendor's Teams Premium row on grok.com/help/account-and-billing/pricing, listed against Teams and Super seats (23 Dec)."
     },
     {
       "id": "article:what-is-grok-build:patch9",

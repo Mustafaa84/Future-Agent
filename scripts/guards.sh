@@ -85,6 +85,10 @@ run check-article-facts node scripts/check-article-facts.mjs --allow-skip
 # A post or tool the admin form will not submit cannot be corrected at all, and
 # the browser fails silently: no request, no message, a button that does nothing.
 run check-form-fields node scripts/check-form-fields.mjs --allow-skip
+# The page's own "Last updated" sentence is prose; the header, dateModified and
+# sitemap all come from updated_at. A sentence that lags the row tells a reader
+# the page is older than the date we give search engines.
+run check-last-updated node scripts/check-last-updated.mjs --allow-skip
 run check-vendor-facts node scripts/check-vendor-facts.mjs --allow-skip
 run check-figures      node scripts/check-figures.mjs --allow-skip
 run check-comparisons  node scripts/check-comparisons.mjs --allow-skip

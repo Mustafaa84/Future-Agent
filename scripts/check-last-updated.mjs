@@ -1,0 +1,163 @@
+#!/usr/bin/env node
+/**
+ * A post's own "Last updated" sentence must agree with the date the row carries.
+ *
+ * Why this exists: the header date, dateModified and the sitemap lastmod all come
+ * from blog_posts.updated_at, which the admin save sets on every save. The
+ * sentence inside the article - "Last updated 18 December 2026" - is prose the
+ * author writes by hand, so it lags every time the page is saved and nobody edits
+ * the sentence. The reader then sees a page whose visible date is older than the
+ * date the page claims to search engines, and the nightly audit is the only thing
+ * that notices.
+ *
+ * This guard does not rewrite the sentence. A pattern match over author prose is
+ * a bad trade: a mangled paragraph is worse than a stale date and is invisible
+ * until a reader finds it. The sentence stays in human hands; the build just
+ * refuses to ship it out of date.
+ *
+ * Rules, both build failures:
+ *   1. The sentence's date is more than a day older than the row's updated_at.
+ *   2. The sentence names a date in the future.
+ * A post with no such sentence passes: not every piece carries one, and that is a
+ * legitimate style. A body date ahead of updated_at but in the past is not
+ * flagged, because the sentence being stale is the failure this exists for.
+ *
+ * Usage:
+ *   node scripts/check-last-updated.mjs
+ *   node scripts/check-last-updated.mjs --self-test
+ *   node scripts/check-last-updated.mjs --from-file dump.json   { posts: [...] }
+ *   node scripts/check-last-updated.mjs --allow-skip
+ *
+ * Exit: 0 every sentence agrees; 1 at least one is stale or in the future;
+ *       2 the posts could not be read (tooling, nothing was checked).
+ */
+
+import { readFileSync } from 'node:fs'
+
+const MONTHS = {
+  january: 0, february: 1, march: 2, april: 3, may: 4, june: 5,
+  july: 6, august: 7, september: 8, october: 9, november: 10, december: 11,
+}
+const DAY_MS = 24 * 60 * 60 * 1000
+
+const args = process.argv.slice(2)
+const SELF_TEST = args.includes('--self-test')
+const ALLOW_SKIP = args.includes('--allow-skip')
+const fromFileIdx = args.indexOf('--from-file')
+const FROM_FILE = fromFileIdx > -1 ? args[fromFileIdx + 1] : null
+
+// "Last updated 18 December 2026" and "Last updated December 18, 2026".
+// Only the page's own sentence uses this wording; vendor copy reads "updated
+// October 2026" without the leading "Last", so it is not caught here.
+const PATTERNS = [
+  /last updated\s+(?:on\s+)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/i,
+  /last updated\s+(?:on\s+)?([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})/i,
+]
+
+function parseBodyDate(content) {
+  for (const rx of PATTERNS) {
+    const m = rx.exec(content || '')
+    if (!m) continue
+    const [, a, b, year] = m
+    const dayFirst = /^\d+$/.test(a)
+    const day = Number(dayFirst ? a : b)
+    const monthName = String(dayFirst ? b : a).toLowerCase()
+    const month = MONTHS[monthName]
+    if (month === undefined || !day) continue
+    return { date: new Date(Date.UTC(Number(year), month, day)), text: m[0].replace(/\s+/g, ' ') }
+  }
+  return null
+}
+
+const dayStart = (d) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
+
+function problemsFor(post, today = new Date()) {
+  const found = parseBodyDate(post.content)
+  if (!found) return []
+  const body = dayStart(found.date)
+  const updated = post.updated_at ? dayStart(new Date(post.updated_at)) : null
+  const out = []
+  if (Number.isNaN(body)) return []
+  if (updated !== null && updated - body > DAY_MS) {
+    out.push({
+      slug: post.slug,
+      reason: `the body says "${found.text}" but the row was last saved ${new Date(updated).toISOString().slice(0, 10)} - the sentence is ${Math.round((updated - body) / DAY_MS)} days behind`,
+    })
+  }
+  if (body - dayStart(today) > 0) {
+    out.push({
+      slug: post.slug,
+      reason: `the body says "${found.text}", which is in the future (today is ${new Date(dayStart(today)).toISOString().slice(0, 10)})`,
+    })
+  }
+  return out
+}
+
+function runSelfTest() {
+  const today = new Date(Date.UTC(2026, 11, 23))
+  const body = (d) => `<p><em>Last updated ${d}. Prices were read that day.</em></p>`
+  const cases = [
+    ['a stale sentence is caught', { slug: 'a', updated_at: '2026-12-22T00:00:00Z', content: body('18 December 2026') }, 1],
+    ['one day behind is tolerated', { slug: 'b', updated_at: '2026-12-22T00:00:00Z', content: body('21 December 2026') }, 0],
+    ['the same day passes', { slug: 'c', updated_at: '2026-12-22T00:00:00Z', content: body('22 December 2026') }, 0],
+    ['no sentence passes', { slug: 'd', updated_at: '2026-12-22T00:00:00Z', content: '<p>No date here.</p>' }, 0],
+    ['a future date is caught', { slug: 'e', updated_at: '2026-12-22T00:00:00Z', content: body('31 December 2026') }, 1],
+    ['the month-first format parses', { slug: 'f', updated_at: '2026-12-18T00:00:00Z', content: body('December 18, 2026') }, 0],
+    ['a vendor phrase is not mistaken for the sentence', { slug: 'g', updated_at: '2026-12-22T00:00:00Z', content: '<p>Their docs were updated October 2026.</p>' }, 0],
+  ]
+  let failed = 0
+  for (const [name, post, want] of cases) {
+    const got = problemsFor(post, today).length
+    const ok = got === want
+    if (!ok) failed++
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${name} (expected ${want}, got ${got})`)
+  }
+  console.log(failed ? `last-updated self-test: FAILED ${failed}` : `last-updated self-test: OK, ${cases.length} cases`)
+  process.exit(failed ? 1 : 0)
+}
+
+async function loadPosts() {
+  if (FROM_FILE) {
+    const parsed = JSON.parse(readFileSync(FROM_FILE, 'utf8'))
+    return Array.isArray(parsed) ? parsed : parsed.posts || []
+  }
+  const URL_BASE = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL
+  const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!URL_BASE || !KEY) {
+    if (ALLOW_SKIP) return null
+    console.error('last-updated check: NOT READ - NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set.')
+    process.exit(2)
+  }
+  const res = await fetch(`${URL_BASE}/rest/v1/blog_posts?select=slug,updated_at,published_date,content`, {
+    headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
+  })
+  if (!res.ok) {
+    console.error(`last-updated check: could not read blog_posts (HTTP ${res.status})`)
+    process.exit(2)
+  }
+  return res.json()
+}
+
+if (SELF_TEST) runSelfTest()
+
+const posts = await loadPosts()
+if (posts === null) {
+  console.log('last-updated check: skipped (no database credentials in this environment)')
+  process.exit(0)
+}
+
+const all = []
+let carrying = 0
+for (const post of posts) {
+  if (parseBodyDate(post.content)) carrying++
+  all.push(...problemsFor(post))
+}
+
+if (!all.length) {
+  console.log(`last-updated: ${posts.length} posts, ${carrying} carry the sentence, every one agrees with its row (tolerance 1 day, no future dates)`)
+  process.exit(0)
+}
+
+console.log(`last-updated: ${all.length} problem${all.length === 1 ? '' : 's'} across ${posts.length} posts (${carrying} carry the sentence)`)
+for (const p of all) console.log(`STALE  ${p.slug}\n       ${p.reason}`)
+process.exit(1)

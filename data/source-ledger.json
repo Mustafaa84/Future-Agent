@@ -5883,12 +5883,12 @@
     {
       "id": "article:make-com-pricing-credits:9",
       "kind": "article-claim",
-      "claim": "Core $12 $16 $1.20",
+      "claim": "Core $12 $1.20 on the annual-billing view; the monthly-billing rate is a separate entry",
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\""
+        "method": "vendor pricing page (annual billing, the default view)"
       },
       "expect": {
         "contains": [
@@ -5909,14 +5909,41 @@
       "note": "Make prints annual prices by default; the $16 is the monthly-billing rate behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected: Core $16, Pro $28, Teams $51."
     },
     {
-      "id": "article:make-com-pricing-credits:10",
+      "id": "article:make-com-pricing-credits:9m",
       "kind": "article-claim",
-      "claim": "Pro $21 $28 $2.10",
+      "claim": "Core $16 with monthly billing selected",
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
         "method": "vendor pricing page, browser: billing=\"monthly\""
+      },
+      "expect": {
+        "contains": [
+          "$16"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "make-com-pricing-credits",
+          "page": "/blog/make-com-pricing-credits"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Split from article:make-com-pricing-credits:9: that entry named the annual figure and the monthly figure together, and no single render of make.com/en/pricing shows both. $16 is behind the Monthly toggle."
+    },
+    {
+      "id": "article:make-com-pricing-credits:10",
+      "kind": "article-claim",
+      "claim": "Pro $21 $2.10 on the annual-billing view; the monthly-billing rate is a separate entry",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.make.com/en/pricing",
+        "readOn": "2026-12-10",
+        "method": "vendor pricing page (annual billing, the default view)"
       },
       "expect": {
         "contains": [
@@ -5937,14 +5964,41 @@
       "note": "Make prints annual prices by default; the $28 is the monthly-billing rate behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected."
     },
     {
-      "id": "article:make-com-pricing-credits:11",
+      "id": "article:make-com-pricing-credits:10m",
       "kind": "article-claim",
-      "claim": "Teams $38 $51 $3.80",
+      "claim": "Pro $28 with monthly billing selected",
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
         "method": "vendor pricing page, browser: billing=\"monthly\""
+      },
+      "expect": {
+        "contains": [
+          "$28"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "make-com-pricing-credits",
+          "page": "/blog/make-com-pricing-credits"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Split from article:make-com-pricing-credits:10: that entry named the annual figure and the monthly figure together, and no single render of make.com/en/pricing shows both. $28 is behind the Monthly toggle."
+    },
+    {
+      "id": "article:make-com-pricing-credits:11",
+      "kind": "article-claim",
+      "claim": "Teams $38 $3.80 on the annual-billing view; the monthly-billing rate is a separate entry",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.make.com/en/pricing",
+        "readOn": "2026-12-10",
+        "method": "vendor pricing page (annual billing, the default view)"
       },
       "expect": {
         "contains": [
@@ -5963,6 +6017,33 @@
       "volatile": true,
       "checkMode": "tokens",
       "note": "Make prints annual prices by default; the $51 is the monthly-billing rate behind the Monthly/Annual toggle. Read by eye 2026-12-14 with monthly billing selected."
+    },
+    {
+      "id": "article:make-com-pricing-credits:11m",
+      "kind": "article-claim",
+      "claim": "Teams $51 with monthly billing selected",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.make.com/en/pricing",
+        "readOn": "2026-12-10",
+        "method": "vendor pricing page, browser: billing=\"monthly\""
+      },
+      "expect": {
+        "contains": [
+          "$51"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "make-com-pricing-credits",
+          "page": "/blog/make-com-pricing-credits"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Split from article:make-com-pricing-credits:11: that entry named the annual figure and the monthly figure together, and no single render of make.com/en/pricing shows both. $51 is behind the Monthly toggle."
     },
     {
       "id": "article:make-com-pricing-credits:12",
@@ -6204,12 +6285,12 @@
     {
       "id": "article:make-com-vs-zapier:1",
       "kind": "article-claim",
-      "claim": "Starting price $12/mo billed annually, or $16/mo month-to-month $19.99/mo billed annually",
+      "claim": "Starting price $12/mo billed annually (the monthly-billing rate is a separate entry; $19.99 is Zapier's price and lives on zapier.com)",
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\""
+        "method": "vendor pricing page (annual billing, the default view)"
       },
       "expect": {
         "contains": [
@@ -6227,6 +6308,33 @@
       "volatile": true,
       "checkMode": "tokens",
       "note": "The $19.99 in this row is Zapier's price, not a Make figure, so make.com cannot confirm it. Read by eye 2026-12-14 against zapier.com/pricing."
+    },
+    {
+      "id": "article:make-com-vs-zapier:1m",
+      "kind": "article-claim",
+      "claim": "Starting price $16/mo month-to-month with monthly billing selected",
+      "relatedTools": [],
+      "source": {
+        "url": "https://www.make.com/en/pricing",
+        "readOn": "2026-12-10",
+        "method": "vendor pricing page, browser: billing=\"monthly\""
+      },
+      "expect": {
+        "contains": [
+          "$16"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "make-com-vs-zapier",
+          "page": "/blog/make-com-vs-zapier"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "Split from article:make-com-vs-zapier:1: that entry named the annual figure and the monthly figure together, and no single render of make.com/en/pricing shows both. $16 is behind the Monthly toggle."
     },
     {
       "id": "article:make-com-vs-zapier:2",

@@ -158,6 +158,19 @@ const ALWAYS_FRESH = new Set(
     .map((e) => String(e.source.url).replace(/\/+$/, ''))
 )
 
+// Pages whose capture was seeded from a cloud-browser read (scripts/seed-page-cache.sh
+// writes PROVENANCE.log). A headless re-render of one of these is the render that
+// could not read the page in the first place, so a missing token there must not
+// replace the deliberate capture with a worse one.
+const SEEDED = new Set()
+try {
+  const prov = readFileSync(`${CACHE_DIR}/PROVENANCE.log`, 'utf8')
+  for (const line of prov.split('\n')) {
+    const url = line.split('\t')[1]
+    if (url) SEEDED.add(url.replace(/\/+$/, ''))
+  }
+} catch {}
+
 const cache = new Map()
 let browser = null
 let context = null
@@ -536,6 +549,12 @@ async function getPage(url, interaction = { kind: 'none' }) {
 // One more render of a page whose capture did not carry the claim, never the
 // same capture replayed. Bounded by the caller to one per URL per run.
 async function retryPage(url, interaction = { kind: 'none' }) {
+  if (SEEDED.has(String(url).replace(/\/+$/, ''))) {
+    // The seeded capture is the read we trust; report the token as missing
+    // rather than replacing it with a render that a 403 or an annual view
+    // would answer.
+    return { ok: false, seeded: true, reason: 'seeded capture did not carry the token; re-render skipped so the seeded read is not replaced' }
+  }
   const again = await renderPage(url, { waitMs: RETRY_WAIT_MS, interaction })
   // Only a successful re-render replaces what we already have. A failed one
   // used to be cached too, so one token missing from a page turned every later

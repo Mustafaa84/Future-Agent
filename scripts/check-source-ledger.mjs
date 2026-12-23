@@ -635,7 +635,13 @@ for (const entry of ledger.entries || []) {
     for (const url of [...new Set(missed.map((t) => t.url).filter(Boolean))]) {
       const again = await retryPage(url, interaction)
       retriedPages++
-      if (!again.ok) continue
+      if (!again.ok) {
+        // A skipped retry (seeded capture) is not a page that failed to render:
+        // the capture we already read is the one to judge, so hand the original
+        // text to the skeleton test instead of an empty string that looks short.
+        if (again.seeded) retryText.set(url, page.body)
+        continue
+      }
       retryText.set(url, again.body)
       for (const t of missed) if (t.url === url) t.found = hasToken(again.body, t.token)
     }

@@ -15748,6 +15748,305 @@
       "volatile": true,
       "checkMode": "tokens",
       "note": "Added with the agent table. The vendor states the software is free and open source; \"managed hosting sold by third parties\" is our summary of the fact that no hosting is sold on their site, so the token is the vendor line and the summary is recorded here rather than asserted as a vendor quote."
+    },
+    {
+      "id": "price:elevenlabs:free",
+      "kind": "tool-claim",
+      "claim": "Free is $0 with 10,000 credits a month",
+      "relatedTools": [
+        "elevenlabs"
+      ],
+      "source": {
+        "url": "https://elevenlabs.io/pricing",
+        "readOn": "2026-12-24",
+        "method": "vendor pricing page (ElevenCreative tab, the default view)"
+      },
+      "expect": {
+        "contains": [
+          "$0",
+          "10k credits"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "elevenlabs",
+          "page": "/tools/elevenlabs"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Free card prints $0/mo and \"10k credits per month\". The FAQ behind the collapsed accordion spells it as 10,000 credits; the card is what a reader and the renderer see, so the card is the token."
+    },
+    {
+      "id": "price:elevenlabs:starter",
+      "kind": "tool-claim",
+      "claim": "Starter is $6 a month with 30,000 credits and a commercial licence",
+      "relatedTools": [
+        "elevenlabs"
+      ],
+      "source": {
+        "url": "https://elevenlabs.io/pricing",
+        "readOn": "2026-12-24",
+        "method": "vendor pricing page (ElevenCreative tab, the default view)"
+      },
+      "expect": {
+        "contains": [
+          "$6",
+          "30k credits",
+          "Commercial License"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "elevenlabs",
+          "page": "/tools/elevenlabs"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Starter card prints \"Then $6 per month\", \"30k credits\" and \"Commercial License\" as what Starter adds. A $1 first-month offer runs alongside and is not the plan price."
+    },
+    {
+      "id": "price:elevenlabs:creator",
+      "kind": "tool-claim",
+      "claim": "Creator is $22 a month with 121,000 credits",
+      "relatedTools": [
+        "elevenlabs"
+      ],
+      "source": {
+        "url": "https://elevenlabs.io/pricing",
+        "readOn": "2026-12-24",
+        "method": "vendor pricing page (ElevenCreative tab, the default view)"
+      },
+      "expect": {
+        "contains": [
+          "$22",
+          "121k credits"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "elevenlabs",
+          "page": "/tools/elevenlabs"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Creator card prints \"Then $22 per month\" and \"121k credits\". A $11 first-month offer and a yearly rate sit beside it; neither is the monthly price."
+    },
+    {
+      "id": "price:elevenlabs:pro",
+      "kind": "tool-claim",
+      "claim": "Pro is $99 a month with 600,000 credits",
+      "relatedTools": [
+        "elevenlabs"
+      ],
+      "source": {
+        "url": "https://elevenlabs.io/pricing",
+        "readOn": "2026-12-24",
+        "method": "vendor pricing page (ElevenCreative tab, the default view)"
+      },
+      "expect": {
+        "contains": [
+          "$99",
+          "600k credits"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "elevenlabs",
+          "page": "/tools/elevenlabs"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Pro card prints \"$99/mo\" and \"600k credits per month\". Yearly billing is a separate figure and is not quoted here."
+    },
+    {
+      "id": "price:elevenlabs:scale",
+      "kind": "tool-claim",
+      "claim": "Scale is $299 a month with 1,800,000 credits",
+      "relatedTools": [
+        "elevenlabs"
+      ],
+      "source": {
+        "url": "https://elevenlabs.io/pricing",
+        "readOn": "2026-12-24",
+        "method": "vendor pricing page (ElevenCreative tab, the default view)"
+      },
+      "expect": {
+        "contains": [
+          "$299",
+          "1.8M credits"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "elevenlabs",
+          "page": "/tools/elevenlabs"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Scale card prints \"$299/mo\" and \"1.8M credits per month\"."
+    },
+    {
+      "id": "price:elevenlabs:business",
+      "kind": "tool-claim",
+      "claim": "Business is $990 a month with 6,000,000 credits",
+      "relatedTools": [
+        "elevenlabs"
+      ],
+      "source": {
+        "url": "https://elevenlabs.io/pricing",
+        "readOn": "2026-12-24",
+        "method": "vendor pricing page (ElevenCreative tab, the default view)"
+      },
+      "expect": {
+        "contains": [
+          "$990",
+          "6M credits",
+          "5c/minute"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "elevenlabs",
+          "page": "/tools/elevenlabs"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Business card prints \"$990/mo\", \"6M credits per month\" and \"Low-latency TTS as low as 5c/minute\"."
+    },
+    {
+      "id": "claim:elevenlabs:seats",
+      "kind": "tool-claim",
+      "claim": "Every plan except Enterprise includes 11 Full seats plus 20 Basic seats",
+      "relatedTools": [
+        "elevenlabs"
+      ],
+      "source": {
+        "url": "https://elevenlabs.io/pricing",
+        "readOn": "2026-12-24",
+        "method": "vendor pricing page (ElevenCreative tab, the default view)"
+      },
+      "expect": {
+        "contains": [
+          "11 Workspace Seats"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "elevenlabs",
+          "page": "/tools/elevenlabs"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Free card prints \"11 Workspace Seats\". The FAQ (collapsed, so not in a render) says \"Every plan except Enterprise includes 11 Full seats, yours among them, plus 20 Basic seats\", and that more than 11 Full seats needs Enterprise. Read 24 Dec; the token proves the seat count on the card, the FAQ line is recorded in this note."
+    },
+    {
+      "id": "claim:elevenlabs:extra-minute",
+      "kind": "tool-claim",
+      "claim": "The extra-minute rate falls to $0.17 by Pro and stays there for Scale and Business",
+      "relatedTools": [
+        "elevenlabs"
+      ],
+      "source": {
+        "url": "https://elevenlabs.io/pricing",
+        "readOn": "2026-12-24",
+        "method": "vendor pricing page (ElevenCreative tab, the default view)"
+      },
+      "expect": {
+        "contains": [
+          "$0.36",
+          "$0.17"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "elevenlabs",
+          "page": "/tools/elevenlabs"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The \"Extra minute\" row in the compare table prints ~$0.36, ~$0.20, ~$0.18, ~$0.17, ~$0.17, ~$0.17 across Free to Business. The two ends are tokens; the ordering that makes the price stop falling at Pro is read from the row itself."
+    },
+    {
+      "id": "claim:elevenlabs:minutes",
+      "kind": "tool-claim",
+      "claim": "The page prints minutes included per plan: 10, 30, 121, 600, 1,800 and 6,000",
+      "relatedTools": [
+        "elevenlabs"
+      ],
+      "source": {
+        "url": "https://elevenlabs.io/pricing",
+        "readOn": "2026-12-24",
+        "method": "vendor pricing page (ElevenCreative tab, the default view)"
+      },
+      "expect": {
+        "contains": []
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "elevenlabs",
+          "page": "/tools/elevenlabs"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "judgement",
+      "note": "The \"Minutes included\" row prints 10 / 30 / 121 / 600 / 1,800 / 6,000, which is where the tool page's \"about ten minutes\" (Free) and its Pro figure come from. Bare numbers in that table are not safe tokens: 600 also matches inside 600,000, so this row is read by eye. The page's \"about ten hours\" for Pro is our conversion of 600 printed minutes, not a printed number."
+    },
+    {
+      "id": "claim:elevenlabs:products",
+      "kind": "tool-claim",
+      "claim": "ElevenLabs sells text to speech, dubbing, music and voice cloning in one credit pool",
+      "relatedTools": [
+        "elevenlabs"
+      ],
+      "source": {
+        "url": "https://elevenlabs.io/pricing",
+        "readOn": "2026-12-24",
+        "method": "vendor pricing page (ElevenCreative tab, the default view)"
+      },
+      "expect": {
+        "contains": [
+          "Dubbing Studio",
+          "Music",
+          "Instant Voice Cloning"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "elevenlabs",
+          "page": "/tools/elevenlabs"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The Starter card lists Dubbing Studio, Music commercial use and Instant Voice Cloning as things the plan adds, and the page says credits are shared across all products. That is what the tool page's product line rests on."
     }
   ]
 }

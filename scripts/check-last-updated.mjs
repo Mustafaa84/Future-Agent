@@ -15,6 +15,15 @@
  * until a reader finds it. The sentence stays in human hands; the build just
  * refuses to ship it out of date.
  *
+ * Which date to write when you fix the sentence: the date the page's content last
+ * changed, not the date of the save that fixed the sentence. The two are usually a
+ * day apart, which is inside the tolerance below, so writing the content date costs
+ * nothing and keeps the sentence honest. If the content really did change, the gap
+ * is larger and the later date is the right one. A date on a page is a claim to the
+ * reader: it should mean "something here changed", not "someone pressed save".
+ * This is a rule for whoever edits the sentence, not a third check: the row keeps no
+ * revision history, so the guard cannot tell a content change from a date-line save.
+ *
  * Rules, both build failures:
  *   1. The sentence's date is more than a day older than the row's updated_at.
  *   2. The sentence names a date in the future.

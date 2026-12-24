@@ -2,7 +2,17 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { checkRateLimit, RateLimitPresets, tooManyRequests, withRateLimitHeaders } from '@/lib/rate-limit';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Built on first use, not at import: a module-scope constructor throws during
+// page-data collection when the key is absent, so `npm run build` failed on any
+// machine without the production secret even though nothing at build time sends
+// mail. The key is still required the moment a request tries to send.
+let resendClient: Resend | null = null;
+function resend() {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) throw new Error('RESEND_API_KEY is not set');
+  if (!resendClient) resendClient = new Resend(key);
+  return resendClient;
+}
 
 // ✅ SECURITY: Escape HTML special characters to prevent email injection
 function escapeHtml(str: string): string {
@@ -48,7 +58,7 @@ export async function POST(request: NextRequest) {
     const safeSubject = escapeHtml(subject)
     const safeMessage = escapeHtml(message)
 
-    await resend.emails.send({
+    await resend().emails.send({
       from: 'Future Agent <onboarding@resend.dev>', // Use resend's domain for testing
       to: 'roayaonline1@gmail.com', // Your email where you want to receive messages
       replyTo: email, // User's email for easy reply

@@ -14352,14 +14352,14 @@
       "claim": "Anthropic's current model lineup: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5. Backs the version the site is allowed to name.",
       "source": {
         "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
-        "readOn": "2026-12-20",
+        "readOn": "2026-12-24",
         "method": "vendor docs page, read as text"
       },
       "expect": {
         "contains": [
           "Fable 5.2",
-          "Opus 5.5",
-          "Sonnet 5.5",
+          "Opus 5.6",
+          "Sonnet 5.6",
           "Haiku 5.5"
         ]
       },
@@ -14371,7 +14371,8 @@
         }
       ],
       "status": "verified",
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "note": "The page lists the current lineup first and keeps older versions further down as legacy, so a token for 5.5 matched the legacy rows and the guard stayed green while the current models moved to 5.6 on 24 Dec. Tokens now name the current versions only."
     },
     {
       "id": "models:google-lineup",
@@ -16047,6 +16048,35 @@
       "volatile": true,
       "checkMode": "tokens",
       "note": "The Starter card lists Dubbing Studio, Music commercial use and Instant Voice Cloning as things the plan adds, and the page says credits are shared across all products. That is what the tool page's product line rests on."
+    },
+    {
+      "id": "claim:perplexity-ai:models-listed",
+      "kind": "article-claim",
+      "claim": "Perplexity's own page lists Anthropic's Claude Sonnet 5.5 among the models it routes to",
+      "relatedTools": [
+        "perplexity-ai"
+      ],
+      "source": {
+        "url": "https://www.perplexity.ai/pro",
+        "readOn": "2026-12-24",
+        "method": "vendor page"
+      },
+      "expect": {
+        "contains": [
+          "Claude Sonnet 5.5"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "blog_posts",
+          "slug": "perplexity-ai-vs-chatgpt",
+          "page": "/blog/perplexity-ai-vs-chatgpt"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "This sentence reports what Perplexity's page lists, not what Anthropic's current model is. On 24 Dec Perplexity still printed Claude Sonnet 5.5 while Anthropic's docs had moved to Sonnet 5.6, so check-model-claims flags the sentence as a contradiction when it is a correct quote of another vendor. This entry is here so the next sweep does not correct it to 5.6."
     }
   ]
 }

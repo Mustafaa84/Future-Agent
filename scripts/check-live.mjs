@@ -61,6 +61,22 @@ async function checkUrl(url, expectType) {
   }
 }
 
+// Sequential fetches made this file take three minutes: longer than the run that
+// calls it can last, so a killed pass reported nothing and the next one checked
+// everything again. Six at a time keeps it inside one run; the site answers a
+// handful of parallel requests, and the problems list does not care what order it
+// fills in.
+async function mapLimit(items, limit, fn) {
+  let i = 0
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (i < items.length) {
+      const item = items[i++]
+      await fn(item)
+    }
+  })
+  await Promise.all(workers)
+}
+
 async function main() {
   // 1. Every URL the sitemap offers a reader has to load.
   const sitemap = await fetch(`${BASE}/sitemap.xml`, { headers: { 'cache-control': 'no-cache' } })
@@ -72,7 +88,7 @@ async function main() {
     toolUrls = urls.filter((u) => /\/tools\/[^/]+$/.test(u) && !u.includes('/tools/category/'))
     sitemapUrls = urls
     blogUrls = urls.filter((u) => /\/blog\/[^/]+$/.test(u) && !u.includes('/blog/category/'))
-    for (const url of urls.slice(0, LIMIT)) await checkUrl(url, 'text/html')
+    await mapLimit(urls.slice(0, LIMIT), 6, (url) => checkUrl(url, 'text/html'))
     console.log(`sitemap: ${urls.length} URLs, ${Math.min(urls.length, LIMIT)} checked`)
   }
 
@@ -95,10 +111,10 @@ async function main() {
   // 2. Every tool page's call to action goes through /go/. A direct vendor link
   //    still works for the reader and records nothing, which is how nine tool
   //    pages shipped with zero clicks. The link is the money; this fails it.
-  for (const url of toolUrls.slice(0, LIMIT)) {
+  await mapLimit(toolUrls.slice(0, LIMIT), 6, async (url) => {
     const res = await fetch(url, { headers: { 'cache-control': 'no-cache' } })
     checked++
-    if (res.status !== 200) { problems.push(`${url} answered ${res.status}`); continue }
+    if (res.status !== 200) { problems.push(`${url} answered ${res.status}`); return }
     const html = await res.text()
     const slug = url.split('/').filter(Boolean).pop() || ''
     const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '')
@@ -122,7 +138,7 @@ async function main() {
 
     const ctas = [...html.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]{0,120}?)<\/a>/g)]
       .filter((m) => /visit/i.test(m[2]))
-    if (!ctas.length) { problems.push(`${url} has no call to action to check`); continue }
+    if (!ctas.length) { problems.push(`${url} has no call to action to check`); return }
     // A page that routes its call to action through /go/ is telling a reader
     // nothing about the commission unless it says so. /how-we-review promises
     // the line on every page that carries one.
@@ -143,16 +159,16 @@ async function main() {
       const img = og[1].startsWith('http') ? og[1] : `${BASE}${og[1]}`
       await checkUrl(img, 'image/')
     }
-  }
+  })
 
   // 2b. The date a post shows a reader must match the date the schema claims.
   //     The visible line is prose in the body, so it drifts the moment the body
   //     is edited and nobody updates it, and the reader sees a page that says it
   //     has not changed when it has.
-  for (const url of blogUrls.slice(0, LIMIT)) {
+  await mapLimit(blogUrls.slice(0, LIMIT), 6, async (url) => {
     const res = await fetch(url, { headers: { 'cache-control': 'no-cache' } })
     checked++
-    if (res.status !== 200) continue
+    if (res.status !== 200) return
     const html = await res.text()
     const postOg = html.match(/property="og:image"\s+content="([^"]+)"/)
     if (!postOg) problems.push(`${url} advertises no og:image`)
@@ -160,13 +176,13 @@ async function main() {
 
     const mod = html.match(/"dateModified"\s*:\s*"([^"]+)"/)
     const shown = html.match(/Last updated (\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/)
-    if (!mod || !shown) continue
+    if (!mod || !shown) return
     const modified = new Date(mod[1])
     const month = ['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(shown[2])
     const visible = new Date(Date.UTC(Number(shown[3]), month, Number(shown[1])))
     const days = Math.abs(modified.getTime() - visible.getTime()) / 86400000
     if (days > 1) problems.push(`${url} tells the reader "Last updated ${shown[1]} ${shown[2]} ${shown[3]}" while its dateModified is ${mod[1].slice(0,10)}`)
-  }
+  })
 
   // 3. Every og:image a page advertises has to resolve, which is the check that
   //    used to stop the build when a tool was published before its card.

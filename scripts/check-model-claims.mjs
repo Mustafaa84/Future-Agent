@@ -84,6 +84,7 @@ function pairedPlans(text, start, end) {
 
 function checkDocs(docs) {
   const problems = []
+  const exempted = []
   const warnings = []
   let checkedModels = 0
   let checkedNumbers = 0
@@ -117,6 +118,15 @@ function checkDocs(docs) {
       }
     }
 
+    // A recorded exemption: this page says this, because another vendor's page says
+    // it, and here is that page and the day a person decided. It lapses the moment
+    // the sentence it names is edited, so it can never cover a claim nobody looked
+    // at. The backing page is re-read by the source ledger (its claim:* entry);
+    // this guard compares pages to our record, and the ledger is what compares our
+    // record to the vendor.
+    const exemptions = (ledger.attributed_elsewhere || []).filter(
+      (x) => x && x.page && x.says && x.sentence && x.source
+    )
     const claude = text.match(/\bClaude\s+(Fable|Opus|Sonnet|Haiku)(?:\s+(\d+(?:\.\d+)?))?/gi) || []
     for (const m of claude) {
       const parts = norm(m).match(/Claude\s+(Fable|Opus|Sonnet|Haiku)(?:\s+(\d+(?:\.\d+)?))?/i)
@@ -126,7 +136,13 @@ function checkDocs(docs) {
       if (!version) continue // a bare family name is a category, not a version claim
       const allowed = anthropicFamilies[family] || []
       if (!allowed.includes(version)) {
-        problems.push(`${page}: says "${family} ${version}"; ${ledger.vendors.anthropic.source} lists ${allowed.join(', ') || 'no version'} (read ${ledger.read})`)
+        const say = `${family} ${version}`
+        const exempt = exemptions.find((x) => page === x.page && x.says === say && text.includes(x.sentence))
+        if (exempt) {
+          exempted.push(`${page}: "${say}" is another vendor's listing, backed by ${exempt.source} (decided ${exempt.decided || 'undated'})`)
+        } else {
+          problems.push(`${page}: says "${say}"; ${ledger.vendors.anthropic.source} lists ${allowed.join(', ') || 'no version'} (read ${ledger.read})`)
+        }
       }
     }
 
@@ -169,7 +185,7 @@ function checkDocs(docs) {
     }
   }
 
-  return { problems: [...new Set(problems)], warnings: [...new Set(warnings)], checkedModels, checkedNumbers, checkedPairs }
+  return { problems: [...new Set(problems)], warnings: [...new Set(warnings)], exempted: [...new Set(exempted)], checkedModels, checkedNumbers, checkedPairs }
 }
 
 // ---- the self-test: each class of error, on a string no token match can pass
@@ -180,14 +196,17 @@ function selfTest() {
     ['Pro includes GPT-5.6 Sol Pro.', false, 'the plan that does sell it'],
     ['GPT-6.3 Astra on Plus, with expanded usage on Pro.', false, 'Astra at Plus and Pro is what the vendor says'],
     ['Claude Sonnet 5 is the coding model.', true, 'a version the vendor no longer sells'],
-    ['Claude Sonnet 5.5 is the coding model.', false, 'the current Sonnet'],
+    ['Claude Sonnet 5.6 is the coding model.', false, 'the current Sonnet'],
+    ['Claude Sonnet 5.5 is the coding model.', true, 'the same stale version on a page with no exemption for that sentence'],
+    ['Before that: ' + ((ledger.attributed_elsewhere || [])[0]?.sentence || 'nothing'), false, "a quote of another vendor's page, covered by a recorded exemption", '/blog/perplexity-ai-vs-chatgpt'],
+    ["Perplexity lists Anthropic's Claude Sonnet 5.5.", true, 'the same page, but a sentence the exemption does not name'],
     ['GPT-7 Nova on Plus.', true, 'a model nobody verified'],
     ['ChatGPT Plus runs a 27,000-token instant context.', true, 'a plan context number the vendor does not publish'],
     ['ChatGPT Plus runs a 54,000-token instant context.', false, 'the number the pricing page prints for Plus'],
   ]
   let failures = 0
-  for (const [text, shouldFail, why] of cases) {
-    const res = checkDocs([['fixture', text]])
+  for (const [text, shouldFail, why, page] of cases) {
+    const res = checkDocs([[page || 'fixture', text]])
     const failed = res.problems.length > 0
     const ok = failed === shouldFail
     if (!ok) failures += 1
@@ -236,8 +255,11 @@ for (const f of faqs) docs.push([`/tools/${toolSlug.get(f.tool_id)}`, `${f.quest
 for (const p of posts) docs.push([`/blog/${p.slug}`, `${p.title || ''} ${p.excerpt || ''} ${(p.content || '').replace(/<[^>]+>/g, ' ')}`])
 for (const c of comparisons) docs.push([`/tools/${toolSlug.get(c.tool_id)} (${c.feature_name})`, [c.this_tool_value, c.competitor_1_value, c.competitor_2_value].filter(Boolean).join(' ')])
 
-const { problems, warnings, checkedModels, checkedNumbers, checkedPairs } = checkDocs(docs)
+const { problems, warnings, exempted, checkedModels, checkedNumbers, checkedPairs } = checkDocs(docs)
 
+// An exemption is printed every run, not only in verbose mode: a page that is
+// allowed to say something the ledger disagrees with should never be invisible.
+for (const e of exempted) console.log(`EXEMPT  ${e}`)
 if (VERBOSE) for (const w of warnings) console.log(`WARN  ${w}`)
 for (const p of problems) console.log(`FAIL  ${p}`)
 
@@ -245,5 +267,5 @@ if (problems.length) {
   console.log(`\nmodel-claims: ${problems.length} claim(s) contradict the ledger. The ledger is the source; fix the page, or re-read the vendor and update the ledger first.`)
   process.exit(1)
 }
-console.log(`OK  model-claims: ${checkedModels} model mentions, ${checkedPairs} model-to-plan pairings and ${checkedNumbers} plan numbers agree with data/model-claims.json (read ${ledger.read})`)
+console.log(`OK  model-claims: ${checkedModels} model mentions, ${checkedPairs} model-to-plan pairings and ${checkedNumbers} plan numbers agree with data/model-claims.json (read ${ledger.read})${exempted.length ? `, ${exempted.length} recorded exemption(s)` : ''}`)
 process.exit(0)

@@ -185,5 +185,16 @@
         ]
       }
     }
-  }
+  },
+  "attributed_elsewhere": [
+    {
+      "page": "/blog/perplexity-ai-vs-chatgpt",
+      "says": "Claude Sonnet 5.5",
+      "sentence": "its pricing page lists GPT-6.2 Sol as \"OpenAI's versatile model\" alongside Google's Gemini 4 models and Anthropic's Claude Sonnet 5.5, and states that it \"orchestrates the best AI model for each task\"",
+      "source": "https://www.perplexity.ai/pro",
+      "reason": "The sentence reports what Perplexity's page lists. On 24 Dec Perplexity still printed Claude Sonnet 5.5 while Anthropic's docs listed Sonnet 5.6, so the sentence is a correct quote of another vendor, not a claim about Anthropic's current model.",
+      "decided": "2026-12-24",
+      "decided_by": "user"
+    }
+  ]
 }

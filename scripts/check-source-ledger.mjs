@@ -539,6 +539,27 @@ async function getPage(url, interaction = { kind: 'none' }) {
   if (cache.has(key)) return cache.get(key)
   const promise = (async () => {
     const cached = cachePath(url, interaction)
+    // A seeded capture exists because a headless render could not be trusted to
+    // produce this view: make.com answers with its annual prices whatever the
+    // toggle says. Re-rendering it after the cache ages out replaces a real
+    // browser read with a wrong one, and the claim then reports as drift that
+    // nobody caused. So for a seeded page read through an interaction, the seed
+    // is the read: it is served at any age and its age is reported, never
+    // silently overwritten.
+    if (SEEDED.has(String(url).replace(/\/+$/, '')) && interaction && interaction.kind !== 'none') {
+      if (existsSync(cached)) {
+        const ageHours = (Date.now() - statSync(cached).mtimeMs) / 3_600_000
+        seededPages++
+        if (ageHours > oldestSeedHours) oldestSeedHours = ageHours
+        return { ok: true, body: readFileSync(cached, 'utf8') }
+      }
+      return {
+        ok: false,
+        reason:
+          `no seeded capture for this view, and a headless render cannot set ${interaction.arg}` +
+          ` - seed it: scripts/seed-page-cache.sh ${url} <text-file> '${interaction.arg}'`,
+      }
+    }
     if (!ALWAYS_FRESH.has(String(url).replace(/\/+$/, '')) && existsSync(cached)) {
       const ageHours = (Date.now() - statSync(cached).mtimeMs) / 3_600_000
       if (!FRESH && ageHours < MAX_CACHE_AGE_HOURS) {
@@ -578,6 +599,8 @@ let found = 0
 let skipped = 0
 let retriedPages = 0
 let unknownInteractions = 0
+let seededPages = 0
+let oldestSeedHours = 0
 
 for (const entry of ledger.entries || []) {
   if (ONLY && !ONLY.has(entry.id)) continue
@@ -691,7 +714,10 @@ for (const entry of ledger.entries || []) {
 // Two different problems, two different sentences, so nobody has to guess which
 // one they are looking at: a claim that no longer matches its page is a
 // publishing problem; a page that could not be read is a tooling problem.
-const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h, ${retriedPages} re-rendered after a missing token, ${unknownInteractions} unknown interaction]`
+const seedLine = seededPages
+  ? `, ${seededPages} from seeded browser captures (oldest ${Math.round(oldestSeedHours)}h)`
+  : ''
+const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h${seedLine}, ${retriedPages} re-rendered after a missing token, ${unknownInteractions} unknown interaction]`
 const summaryLine = unknownInteractions
   ? `source ledger: UNKNOWN INTERACTION - ${unknownInteractions} entr${unknownInteractions === 1 ? 'y' : 'ies'} name an interaction the checker does not implement, so nothing was read there` +
     ` (${found} matched, ${skipped} by eye, ${missing} missing, ${unreadable} unreadable, ${notRendered} not rendered) ${cacheLine}`

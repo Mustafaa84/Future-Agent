@@ -45,6 +45,14 @@ const POST_LIMITS = {
 // type="url" inputs: an empty value is allowed, a relative one is not.
 const POST_URL_FIELDS = ['featured_image']
 const TOOL_URL_FIELDS = ['website_url', 'affiliate_url', 'og_image']
+// ToolForm.tsx puts no maxlength on its meta fields, so the browser will happily
+// save a paragraph where a search-result snippet belongs. A tool page whose meta
+// description runs to thousands of characters is not a style problem: it is a
+// body pasted into the wrong field, and the body is then rendered nowhere.
+// Warned, not failed, while the existing pages are cleaned up; the band above
+// BODY_IN_META is the one that must become a failure once they are.
+const TOOL_META = { meta_title: 60, meta_description: 160 }
+const BODY_IN_META = 1000
 
 const args = process.argv.slice(2)
 const SELF_TEST = args.includes('--self-test')
@@ -134,7 +142,7 @@ async function load() {
     return { posts: parsed.posts || [], tools: parsed.tools || [] }
   }
   const posts = await fetchRows('blog_posts', ['slug', 'title', 'published', 'featured_image', ...Object.keys(POST_LIMITS)])
-  const tools = await fetchRows('ai_tools', ['slug', 'name', ...TOOL_URL_FIELDS])
+  const tools = await fetchRows('ai_tools', ['slug', 'name', ...TOOL_URL_FIELDS, ...Object.keys(TOOL_META)])
   if (posts === null || tools === null) {
     if (ALLOW_SKIP) return null
     console.error('form fields check: NOT READ - NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set.')
@@ -154,6 +162,26 @@ if (data === null) {
 const problems = []
 for (const post of data.posts) problems.push(...postViolations(post))
 for (const tool of data.tools) problems.push(...toolViolations(tool))
+
+// Tool meta lengths: printed every run so the list cannot be forgotten, and so a
+// body in a meta field is visible even on a green build.
+const toolMeta = []
+for (const tool of data.tools) {
+  for (const [field, limit] of Object.entries(TOOL_META)) {
+    const value = (tool[field] || '').trim()
+    if (value.length <= limit) continue
+    toolMeta.push({ slug: tool.slug, field, length: value.length, body: value.length > BODY_IN_META })
+  }
+}
+if (toolMeta.length) {
+  const bodies = toolMeta.filter((m) => m.body)
+  console.log(`tool meta: ${toolMeta.length} field(s) over the search-snippet length across ${data.tools.length} tools` +
+    (bodies.length ? `, ${bodies.length} of them long enough to be a body in the wrong field` : ''))
+  for (const m of toolMeta) {
+    console.log(`WARN     /tools/${m.slug}  ${m.field} is ${m.length} characters` +
+      (m.body ? ' - too long for a meta field: this is a body, and nothing renders it' : ` (search results truncate around ${m.field === 'meta_title' ? 60 : 160})`))
+  }
+}
 
 const limitsLine = `featured_image and tool URLs absolute, ${Object.entries(POST_LIMITS).map(([f, n]) => `${f} <= ${n}`).join(', ')}`
 if (!problems.length) {

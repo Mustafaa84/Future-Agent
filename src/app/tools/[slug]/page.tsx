@@ -292,11 +292,25 @@ export default async function ToolPage({ params }: PageProps) {
 
   const { data: affiliateLink } = await supabase
     .from('affiliate_links')
-    .select('slug')
+    .select('slug, target_url')
     .eq('tool_id', tool.id)
-    .maybeSingle<{ slug: string }>()
+    .maybeSingle<{ slug: string; target_url: string | null }>()
 
   const affiliateSlug = affiliateLink?.slug || null
+
+  // Whether a commission can actually arise on this page: the /go/ row has to
+  // point somewhere other than the vendor's own site, or carry a referral code
+  // in the path. Same test scripts/check-affiliate-links.mjs uses, so the page
+  // and the guard never disagree about which pages earn. A row that resolves to
+  // the plain website records the click and pays nothing, and a disclosure there
+  // tells the reader we may earn on a link that cannot earn.
+  const plainUrl = (u: string | null | undefined) => (u || '').replace(/\/$/, '').toLowerCase()
+  const carriesCode = (u: string | null | undefined) => /\?|\/invite\/|\/ref\/|\/referral/i.test(u || '')
+  const earnsCommission = Boolean(
+    affiliateLink?.target_url &&
+      (carriesCode(affiliateLink.target_url) ||
+        plainUrl(affiliateLink.target_url) !== plainUrl(tool.website_url))
+  )
 
   // Every tool page sends its CTA through /go/<tool slug>, whether or not an
   // affiliate row exists yet. The route resolves the affiliate row when there
@@ -540,11 +554,12 @@ export default async function ToolPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Every call to action on this page goes through /go/, which records
-              the click and may carry a commission, so the disclosure belongs on
-              the page whether or not an affiliate row exists yet. It used to
-              depend on the row, which left nine tracked pages silent. */}
-          {primaryCtaHref.startsWith('/go/') && (
+          {/* The disclosure is a claim about money, so it appears only where a
+              commission can arise: a program link, not the vendor's own page.
+              It used to print on every tool page because every call to action
+              goes through /go/, which made it a false claim on the pages whose
+              /go/ row resolves to the plain website and pays nothing. */}
+          {earnsCommission && (
             <div className="mx-auto mt-6 max-w-5xl">
               <p className="border-l-4 border-green-500 bg-slate-900/40 px-4 py-3 text-sm leading-relaxed text-slate-400">
                 <strong className="text-slate-200">Disclosure:</strong> The

@@ -1,6 +1,17 @@
 // Local, self-hosted brand marks for the tools in the directory.
 // Each file is the vendor's own icon, downloaded from the vendor's domain and
 // normalised to a 256x256 tile in /public/logos. Keyed by tool slug.
+//
+// Two entries are as large as the vendor allows, not as large as 256:
+//   grok-build  xAI publishes no separate Grok Build mark, so this is the Grok
+//               app icon from the App Store listing (seller X Corp.), 1024px
+//               downscaled to 256. The tool keeps "(formerly Cursor)" in its name
+//               so a reader who came for Cursor still knows what they are on.
+//   kit         180px is the ceiling: the brand page offers wordmarks only, and a
+//               wordmark is unreadable at the 40px card. 180 rather than 256 is a
+//               limit of the source, not an oversight.
+// A record whose logo is a path here cannot be changed from the admin: the file
+// wins. Replace the file and keep the name, or the record's own logo shows again.
 export const TOOL_LOGOS: Record<string, string> = {
   'autogpt': '/logos/autogpt.png',
   'bolt-new': '/logos/bolt-new.png',

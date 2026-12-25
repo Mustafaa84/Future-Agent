@@ -4,6 +4,7 @@ import { supabase } from '@/lib/supabase'
 import BlogCard from '@/components/blog/BlogCard'
 import { categoriesWithPublishedPosts } from '@/lib/category-visibility'
 import type { Metadata } from 'next'
+import { REDIRECTED_POST_SLUGS } from '@/lib/redirected-posts'
 
 interface BlogPost {
   id: string
@@ -77,7 +78,12 @@ export default async function BlogPage({
     query = query.eq('category_slug', selectedCategory)
   }
 
-  const { data: posts } = await query
+  const { data: postsRaw } = await query
+
+  // A post whose URL 301s is not a destination: listing it sends a reader to a
+  // redirect, and the live check rightly calls that a link to a page the sitemap
+  // does not offer. The record stays published so the redirect keeps working.
+  const posts = postsRaw?.filter((post) => !REDIRECTED_POST_SLUGS.has(post.slug)) ?? postsRaw
 
   // Add reading time fallback
   const postsWithReadingTime = (posts as BlogPost[])

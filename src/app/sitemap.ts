@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { supabase } from '@/lib/supabase'
 import { tags as knownTags } from '@/lib/tags'
 import { categoriesWithPublishedPosts, categoriesWithPublishedTools } from '@/lib/category-visibility'
+import { REDIRECTED_POST_SLUGS } from '@/lib/redirected-posts'
 
 // A page's lastmod is the later of its review date and its row update: the row
 // update can be older than the date the page was actually reviewed, which left
@@ -20,13 +21,6 @@ const latest = (...dates: (string | null | undefined)[]) => {
 // lastmod that lags the edit, telling a crawler the page has not changed.
 export const revalidate = 300
 
-// A URL that answers a permanent redirect is not a canonical destination, so it
-// does not belong in the sitemap: a crawler that follows a <loc> and lands on a
-// 301 has been told two different things about the same address. next.config.ts
-// is the source of truth for redirects; scripts/check-live.mjs fails if a
-// redirect source appears in this sitemap, so this list cannot quietly fall
-// behind it.
-const REDIRECTED_POST_SLUGS = new Set(['muse-by-meta-review'])
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'

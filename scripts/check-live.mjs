@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readFileSync } from 'node:fs'
 // Checks that can only be answered by the live site, run after a deployment
 // rather than before it.
 //
@@ -87,6 +88,17 @@ async function main() {
     const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
     toolUrls = urls.filter((u) => /\/tools\/[^/]+$/.test(u) && !u.includes('/tools/category/'))
     sitemapUrls = urls
+    // A URL that answers a permanent redirect must not be in the sitemap: the
+    // <loc> and the 301 tell a crawler two different things about one address.
+    // next.config.ts is the source of truth for redirects, read here directly so
+    // the sitemap cannot quietly drift from it.
+    const config = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8')
+    const redirectSources = [...config.matchAll(/source:\s*'([^']+)'/g)].map((m) => m[1])
+    for (const source of redirectSources) {
+      if (urls.includes(`${BASE}${source}`)) {
+        problems.push(`${BASE}${source} answers a redirect but is listed in sitemap.xml`)
+      }
+    }
     blogUrls = urls.filter((u) => /\/blog\/[^/]+$/.test(u) && !u.includes('/blog/category/'))
     await mapLimit(urls.slice(0, LIMIT), 6, (url) => checkUrl(url, 'text/html'))
     console.log(`sitemap: ${urls.length} URLs, ${Math.min(urls.length, LIMIT)} checked`)

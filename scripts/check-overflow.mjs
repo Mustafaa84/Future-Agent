@@ -37,6 +37,11 @@
  *   node scripts/check-overflow.mjs --base http://localhost:3000
  *   node scripts/check-overflow.mjs --self-test          # prove it can fail
  *   node scripts/check-overflow.mjs --widths 390,768,1024
+ *   node scripts/check-overflow.mjs --limit 8    # smoke run: the first 8 targets
+ *
+ * The full list is every page in the sitemap at 390px plus the fixed index pages
+ * at each width asked for, which takes two to three minutes. The phone width is
+ * where layout breaks; the wider widths are for the pages whose layout is shared.
  */
 
 import { chromium } from 'playwright'
@@ -47,6 +52,7 @@ const argOf = (name, fallback) => {
   return i === -1 ? fallback : args[i + 1]
 }
 const BASE = argOf('--base', process.env.BASE_URL || 'https://futureagent.net').replace(/\/$/, '')
+const LIMIT = Number(argOf('--limit', '0')) || 0
 const WIDTHS = argOf('--widths', '390,768').split(',').map((w) => Number(w.trim())).filter(Boolean)
 const TOLERANCE = Number(argOf('--tolerance', '12'))
 const SELF_TEST = args.includes('--self-test')
@@ -124,6 +130,13 @@ function findBreaks(tolerance) {
     if (hidden(parent)) continue
     if (tablePart(el) || tablePart(parent)) continue
     if (insideScroller(el)) continue
+    // A child clipped by its own parent cannot be seen outside it. The closing
+    // card on /about carries a decorative glow 128px wider than the card, and the
+    // card's own overflow-hidden is exactly what makes that harmless; reporting it
+    // would send someone to "fix" a corner that is already clipped.
+    const pcs = getComputedStyle(parent)
+    const clips = (v) => v === 'hidden' || v === 'clip'
+    if (clips(pcs.overflowX) || clips(pcs.overflowY)) continue
     const p = parent.getBoundingClientRect()
     const sides = {
       bottom: Math.round(b.bottom - p.bottom),
@@ -204,29 +217,35 @@ async function main() {
   }
 
   const page = await browser.newPage({ viewport: { width: WIDTHS[0], height: 900 } })
-  const targets = ['/', '/tools', '/tools/category/marketing', '/blog', '/compare?tools=chatgpt,claude-ai']
+  // The fixed set: the pages whose layout is shared by every category and index.
+  // These keep every width the run asked for.
+  const staticTargets = ['/', '/tools', '/tools/category/marketing', '/blog', '/compare?tools=chatgpt,claude-ai']
 
-  // One real tool page and one real post, taken from the live pages so the
-  // list does not rot the moment a slug changes.
+  // Then every published page, from the sitemap. Sampling one tool page and one
+  // post was the old behaviour, and it is why a review paragraph with an
+  // unbreakable URL shipped broken on /tools/muse-ai: the sample happened not to
+  // be that page. A check that misses the page you just published is not
+  // coverage. This list is read from the sitemap on each run, so a new page is
+  // in scope the moment it is published.
+  const allTargets = []
   try {
-    await page.goto(`${BASE}/tools`, { waitUntil: 'domcontentloaded', timeout: 45000 })
-    const slug = await page.evaluate(() => {
-      const a = Array.from(document.querySelectorAll('a[href^="/tools/"]')).find((el) => !el.getAttribute('href').includes('category'))
-      return a ? a.getAttribute('href') : null
-    })
-    if (slug) targets.push(slug)
-  } catch { /* the /tools page itself is already in the list and will report */ }
-  try {
-    await page.goto(`${BASE}/blog`, { waitUntil: 'domcontentloaded', timeout: 45000 })
-    const post = await page.evaluate(() => {
-      const a = Array.from(document.querySelectorAll('a[href^="/blog/"]')).find((el) => {
-        const h = el.getAttribute('href')
-        return h && !h.includes('/category/') && h.split('/').filter(Boolean).length === 2
-      })
-      return a ? a.getAttribute('href') : null
-    })
-    if (post) targets.push(post)
-  } catch { /* /blog is already in the list */ }
+    const res = await fetch(`${BASE}/sitemap.xml`)
+    const xml = await res.text()
+    for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      const path = m[1].trim().replace(/^https?:\/\/[^/]+/, '')
+      if (path && !staticTargets.includes(path)) allTargets.push(path)
+    }
+  } catch (err) {
+    console.log(`overflow: could not read the sitemap (${String(err.message).split('\n')[0]}); checking the fixed pages only`)
+  }
+
+  // Every page at the phone width; the fixed pages at every width asked for. The
+  // full list at three widths takes minutes and would not run on a schedule,
+  // while 390 is the width that broke.
+  const plan = [
+    ...staticTargets.map((path) => ({ path, widths: WIDTHS })),
+    ...allTargets.map((path) => ({ path, widths: [WIDTHS[0]] })),
+  ].slice(0, LIMIT || undefined)
 
   let checked = 0
   let broken = 0
@@ -234,7 +253,8 @@ async function main() {
 
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 })
-    for (const path of targets) {
+    for (const { path, widths } of plan) {
+      if (!widths.includes(width)) continue
       const url = `${BASE}${path}${path.includes('?') ? '&' : '?'}overflow-check=${Date.now()}`
       let res
       try {

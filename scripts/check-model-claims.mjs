@@ -227,6 +227,23 @@ if (!URL_BASE || !KEY) {
   process.exit(2)
 }
 
+// Every vendor recorded here must have at least one entry in the source ledger
+// citing its source page. A record nobody re-reads is how the site ends up green
+// while a vendor moves: the numbers here are only worth having if the sweep is
+// reading the page they came from.
+{
+  const ledgerEntries = JSON.parse(readFileSync(new URL('../data/source-ledger.json', import.meta.url), 'utf8')).entries || []
+  const cited = new Set(ledgerEntries.map((e) => (e?.source?.url || '').replace(/\/+$/, '')))
+  const orphans = Object.entries(ledger.vendors || {})
+    .filter(([, v]) => v?.source)
+    .filter(([, v]) => !cited.has(String(v.source).replace(/\/+$/, '')))
+    .map(([name, v]) => `${name} (${v.source})`)
+  if (orphans.length) {
+    console.log(`model-claims: ${orphans.length} vendor record(s) with no source-ledger entry, so nothing re-reads them: ${orphans.join(', ')}`)
+    process.exit(1)
+  }
+}
+
 async function rows(table, select) {
   const res = await fetch(`${URL_BASE}/rest/v1/${table}?select=${select}`, {
     headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },

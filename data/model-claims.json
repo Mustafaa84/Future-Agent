@@ -3,7 +3,7 @@
   "read": "2026-12-24",
   "vendors": {
     "openai": {
-      "source": "https://openai.com/chatgpt/pricing/",
+      "source": "https://chatgpt.com/pricing",
       "models_source": "https://platform.openai.com/docs/models",
       "plans": [
         "Free",
@@ -142,7 +142,8 @@
         "GPT-6.2 Sol": "1.05M",
         "GPT-6.1 Terra": "1.05M",
         "GPT-6 Luna": "1.05M"
-      }
+      },
+      "note": "The source used to read https://openai.com/chatgpt/pricing/, which now answers 404: the plan page lives at chatgpt.com/pricing, which is the URL data/source-ledger.json's models:openai-plans re-reads each sweep. Aligned to the page that actually answers (25 Dec)."
     },
     "anthropic": {
       "source": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
@@ -184,6 +185,29 @@
           "Helium"
         ]
       }
+    },
+    "muse": {
+      "source": "https://www.meta.com/help/subscriptions/1021145227643680/",
+      "plans": {
+        "Free": {
+          "price": null,
+          "note": "free with a usage limit that refreshes; the vendor prints no figure for the limit"
+        },
+        "Power": {
+          "price": "$20/month",
+          "tokens_per_week": "500M Muse tokens",
+          "calls_per_day": 10
+        },
+        "Maximum": {
+          "price": "$100/month",
+          "tokens_per_week": "3B Muse tokens",
+          "calls_per_day": 20
+        }
+      },
+      "availability": "People 18 and over in the US and Canada, and now Singapore, Japan, Mexico and the UK; connectors and features may differ by market",
+      "availability_source": "https://muse.ai/business",
+      "note": "Muse is an agent, not a model line, but its plan numbers belong in the same record as every other vendor price so one file says what the site believes. data/source-ledger.json carries claim:muse-ai:plans, claim:muse-ai:countries and claim:muse-ai:free-tier, which the weekly sweep re-reads.",
+      "readOn": "2026-12-25"
     }
   },
   "attributed_elsewhere": [

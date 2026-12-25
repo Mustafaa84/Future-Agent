@@ -16078,6 +16078,97 @@
       "volatile": true,
       "checkMode": "tokens",
       "note": "This sentence reports what Perplexity's page lists, not what Anthropic's current model is. On 24 Dec Perplexity still printed Claude Sonnet 5.5 while Anthropic's docs had moved to Sonnet 5.6, so check-model-claims flags the sentence as a contradiction when it is a correct quote of another vendor. This entry is here so the next sweep does not correct it to 5.6."
+    },
+    {
+      "id": "claim:muse-ai:plans",
+      "kind": "tool-claim",
+      "claim": "Power is $20 a month for 500M Muse tokens a week and 10 phone calls a day; Maximum is $100 a month for 3B a week and 20 calls a day",
+      "relatedTools": [
+        "muse-ai"
+      ],
+      "source": {
+        "url": "https://www.meta.com/help/subscriptions/1021145227643680/",
+        "readOn": "2026-12-25",
+        "method": "vendor page"
+      },
+      "expect": {
+        "contains": [
+          "$20",
+          "500M Muse tokens per week",
+          "10 phone calls per day",
+          "$100",
+          "3B Muse tokens per week",
+          "20 phone calls per day"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "muse-ai",
+          "page": "/tools/muse-ai"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The vendor plan rows: \"Power plan ($20/month) - 500M Muse tokens per week - 10 phone calls per day\" and \"Maximum plan ($100/month) - 3B Muse tokens per week - 20 phone calls per day\". This is the page the tool page's prices rest on, and the weekly sweep re-reads it."
+    },
+    {
+      "id": "claim:muse-ai:countries",
+      "kind": "tool-claim",
+      "claim": "Muse is available to people 18 and over in the US and Canada, and now in Singapore, Japan, Mexico and the UK",
+      "relatedTools": [
+        "muse-ai"
+      ],
+      "source": {
+        "url": "https://muse.ai/business",
+        "readOn": "2026-12-25",
+        "method": "vendor page"
+      },
+      "expect": {
+        "contains": [
+          "Available to people 18 and over in the US and Canada",
+          "Singapore, Japan, Mexico and the UK"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "muse-ai",
+          "page": "/tools/muse-ai"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The small-business page names the markets and says the connectors and features may differ by market. The sentence sits inside a collapsed <details> block, so a headless render and a plain browser read both miss it: the capture in .page-cache was taken after opening every details element, and this entry is served from it. If a sweep reports it missing, expand the block and re-seed before touching the page. The subscriptions page says only that Muse is \"in limited testing and aren't available in all locations\", so this list is the only published one and it moves without notice."
+    },
+    {
+      "id": "claim:muse-ai:free-tier",
+      "kind": "tool-claim",
+      "claim": "The free tier has a usage limit that refreshes, and the vendor publishes no number for it",
+      "relatedTools": [
+        "muse-ai"
+      ],
+      "source": {
+        "url": "https://www.meta.com/help/subscriptions/1021145227643680/",
+        "readOn": "2026-12-25",
+        "method": "vendor page"
+      },
+      "expect": {
+        "contains": []
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "slug": "muse-ai",
+          "page": "/tools/muse-ai"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "judgement",
+      "note": "A denial cannot be confirmed by absence, so this is read by eye: the page says Muse is \"available for free with a usage limit\" and that you can \"wait until your free usage limit refreshes\". It prints no figure for that limit, and the tool page says so rather than inventing one. If Meta starts printing a number here, this entry is the one to re-read."
     }
   ]
 }

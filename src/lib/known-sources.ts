@@ -52,6 +52,7 @@ export const KNOWN_SOURCE_HOSTS: ReadonlySet<string> = new Set([
   'powerautomate.microsoft.com',
   'replit.com',
   'research.contrary.com',
+  'techcrunch.com',
   'tidio.com',
   'usemotion.com',
   'zapier.com',

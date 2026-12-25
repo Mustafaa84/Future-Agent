@@ -90,6 +90,8 @@ const FRESH = args.includes('--fresh')
 const MAX_CACHE_AGE_HOURS = Number(process.env.SL_CACHE_HOURS ?? 12)
 let renderedPages = 0
 let cachedPages = 0
+// Pages whose load event never fired and were read at domcontentloaded instead.
+let lateLoadPages = 0
 
 const ledger = JSON.parse(
   readFileSync(new URL('../data/source-ledger.json', import.meta.url), 'utf8')
@@ -503,7 +505,26 @@ async function renderPage(url, { waitMs = 1200, writeCache = true, interaction =
       viewport: { width: 1280, height: 900 },
     })
     const page = await context.newPage()
-    const res = await page.goto(url, { waitUntil: 'load', timeout: TIMEOUT_MS })
+    // `load` first, because that is the reading this checker has always taken.
+    //
+    // Some pages never fire it. A news article with ad and beacon requests open
+    // keeps the load event pending indefinitely: TechCrunch answers 200, prints
+    // its headline and date in under a second, and still times out at 60s on
+    // `load`. Waiting for an event that will not arrive is not a stricter read,
+    // it is no read at all, and it filed a source we cite under "could not be
+    // read" forever. So a load timeout falls back to domcontentloaded and the
+    // page is judged by exactly the same tokens afterwards. Nothing is loosened:
+    // a blocked page still fails on its status or its challenge title, and a body
+    // carrying none of our claims is still NOT RENDERED rather than a pass.
+    let res
+    try {
+      res = await page.goto(url, { waitUntil: 'load', timeout: TIMEOUT_MS })
+    } catch (err) {
+      if (err?.name !== 'TimeoutError') throw err
+      lateLoadPages++
+      res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: TIMEOUT_MS })
+      await page.waitForTimeout(Math.max(waitMs, 1500))
+    }
     if (res && res.status() >= 400) return { ok: false, reason: `HTTP ${res.status()}` }
     await page.waitForTimeout(waitMs)
     let text = ''
@@ -745,7 +766,8 @@ for (const entry of ledger.entries || []) {
 const seedLine = seededPages
   ? `, ${seededPages} from seeded browser captures (oldest ${Math.round(oldestSeedHours)}h)`
   : ''
-const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h${seedLine}, ${retriedPages} re-rendered after a missing token, ${unknownInteractions} unknown interaction]`
+const lateLine = lateLoadPages ? `, ${lateLoadPages} read after a load timeout` : ''
+const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h${seedLine}, ${retriedPages} re-rendered after a missing token, ${unknownInteractions} unknown interaction${lateLine}]`
 const summaryLine = unknownInteractions
   ? `source ledger: UNKNOWN INTERACTION - ${unknownInteractions} entr${unknownInteractions === 1 ? 'y' : 'ies'} name an interaction the checker does not implement, so nothing was read there` +
     ` (${found} matched, ${skipped} by eye, ${missing} missing, ${unreadable} unreadable, ${notRendered} not rendered) ${cacheLine}`

@@ -1,5 +1,5 @@
 {
-  "_note": "Every external factual claim the site makes that has a vendor page behind it. One entry per claim: the URL it came from, the tokens a machine should find on that page, where the claim appears, and the date it was last read. A money token is the currency marker plus the number exactly as the page prints it (\"$9.99\", \"USD 17\"), and a token matches only when the number is not immediately followed by another digit, so 9.99 cannot match inside 19.99 and 20 cannot match inside 200. Add the unit word only where the same figure appears twice on one page with different meanings. Never use a bare number as a token. Annual totals the vendor never prints are our arithmetic and are dropped. A claim whose page prints no price carries no token: it is read by eye and recorded with the date and what the page says. checkMode=tokens means the entry can be decided by looking for those tokens on the page; judgement means it has to be read, because a denial cannot be confirmed by absence. Entries that are opinion, advice or a heading are not in this file at all. A page that renders on some days and not others carries alwaysFresh=true: the checker skips the page cache for it and either reads the vendor that day or reports the claim as unreadable, so a capture taken on a day it half-rendered can never answer for it.",
+  "_note": "Every external factual claim the site makes that has a published page behind it: a vendor page, or a news report where the report is the only public record of the fact. One entry per claim: the URL it came from, the tokens a machine should find on that page, where the claim appears, and the date it was last read. A money token is the currency marker plus the number exactly as the page prints it (\"$9.99\", \"USD 17\"), and a token matches only when the number is not immediately followed by another digit, so 9.99 cannot match inside 19.99 and 20 cannot match inside 200. Add the unit word only where the same figure appears twice on one page with different meanings. Never use a bare number as a token. Annual totals the vendor never prints are our arithmetic and are dropped. A claim whose page prints no price carries no token: it is read by eye and recorded with the date and what the page says. checkMode=tokens means the entry can be decided by looking for those tokens on the page; judgement means it has to be read, because a denial cannot be confirmed by absence. Entries that are opinion, advice or a heading are not in this file at all. A page that renders on some days and not others carries alwaysFresh=true: the checker skips the page cache for it and either reads the vendor that day or reports the claim as unreadable, so a capture taken on a day it half-rendered can never answer for it.",
   "version": 1,
   "builtOn": "2026-12-21",
   "vendors": {
@@ -16169,6 +16169,37 @@
       "volatile": true,
       "checkMode": "judgement",
       "note": "A denial cannot be confirmed by absence, so this is read by eye: the page says Muse is \"available for free with a usage limit\" and that you can \"wait until your free usage limit refreshes\". It prints no figure for that limit, and the tool page says so rather than inventing one. If Meta starts printing a number here, this entry is the one to re-read."
+    },
+    {
+      "id": "claim:muse-ai:launch-date",
+      "kind": "tool-claim",
+      "claim": "Muse launched on 8 September 2026, as TechCrunch reported that day",
+      "relatedTools": [
+        "muse-ai"
+      ],
+      "source": {
+        "url": "https://techcrunch.com/2026/09/08/meta-debuts-its-muse-ai-agent-will-consumers-trust-it/",
+        "readOn": "2026-12-25",
+        "method": "news report read in a browser session; the article, not the vendor"
+      },
+      "expect": {
+        "contains": [
+          "Meta debuts its Muse AI agent",
+          "September 8, 2026"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "tool_review_sections",
+          "id": "9fad7eeb-6304-4b1b-a8b5-16de01007c9b",
+          "field": "content",
+          "title": "What Muse is, in Meta's own words",
+          "page": "/tools/muse-ai"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "note": "This is the only public record of the launch date: Meta's own pages say Muse is in limited testing and print no date, so the tool page attributes the date to TechCrunch in the sentence rather than presenting it as Meta's own. The entry covers the date and nothing else, not the pricing, the markets or the Secure VM quotes, which have their own entries from Meta's pages. The two tokens are of different kinds on purpose: the headline proves the page is this article, and the date proves the article still prints 8 September 2026. The site writes the date as \"8 September 2026\" and the token follows the page's own wording, \"September 8, 2026\". A 404 here comes back as NOT READ rather than DRIFT, because the checker cannot tell a page that vanished from a page that blocked it: that is the signal to re-read the article in a browser before touching the page."
     }
   ]
 }

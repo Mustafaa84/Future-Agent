@@ -135,6 +135,34 @@ const RETRY_WAIT_MS = Number(process.env.SL_RETRY_WAIT_MS ?? 2500)
 // skeleton rather than a page that changed its mind about a number.
 const SKELETON_MAX_CHARS = 3000
 
+// src/lib/known-sources.ts is generated from this ledger, and review text only
+// links a URL whose host is in it. If the file falls behind, a source we cite
+// stops being linkable and - worse - the set of domains a reader can be sent to
+// is no longer the set we have vetted. Fail loudly rather than serve that.
+{
+  const hosts = new Set()
+  for (const entry of ledger.entries || []) {
+    const url = entry?.source?.url
+    if (!url) continue
+    try {
+      hosts.add(new URL(url).hostname.replace(/^www\./, '').toLowerCase())
+    } catch {}
+  }
+  const file = readFileSync(new URL('../src/lib/known-sources.ts', import.meta.url), 'utf8')
+  const listed = new Set([...file.matchAll(/'([^']+)'/g)].map((m) => m[1]))
+  const missing = [...hosts].filter((h) => !listed.has(h))
+  const extra = [...listed].filter((h) => !hosts.has(h))
+  if (missing.length || extra.length) {
+    console.error(
+      'known sources: STALE - src/lib/known-sources.ts does not match data/source-ledger.json' +
+        (missing.length ? ` (missing ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ', ...' : ''})` : '') +
+        (extra.length ? ` (no longer cited: ${extra.slice(0, 5).join(', ')}${extra.length > 5 ? ', ...' : ''})` : '') +
+        ' - run node scripts/sync-known-sources.mjs'
+    )
+    process.exit(1)
+  }
+}
+
 // Every token this ledger expects from a URL. A page that carries none of them
 // was not seen; a page that carries some of them was read, and the missing one
 // is a real change.

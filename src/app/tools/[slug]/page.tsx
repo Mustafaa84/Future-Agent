@@ -27,6 +27,7 @@ import CommentsSection from '@/components/CommentsSection'
 import { summarizeRatings, formatAverage } from '@/lib/ratings'
 import { previewImagePath } from '@/lib/previewImage'
 import FAQAccordion from '@/components/FAQAccordion'
+import { linkify } from '@/lib/linkify'
 
 // Review bodies are moved out of blog posts, where the price table lives in the
 // page's own plan table. A table that came across as text ("Billed monthly$0")
@@ -72,7 +73,7 @@ function ReviewParagraphs({
             key={i}
             className={`${className}${i > 0 ? ' mt-4' : ''}${isVerdict && verdictClassName ? ` ${verdictClassName}` : ''}`}
           >
-            {block}
+            {linkify(block)}
           </p>
         )
       })}

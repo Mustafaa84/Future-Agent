@@ -173,13 +173,24 @@ for (const tool of data.tools) {
     toolMeta.push({ slug: tool.slug, field, length: value.length, body: value.length > BODY_IN_META })
   }
 }
+// A meta field holding a body is a failure, not a warning: the text is rendered
+// nowhere, so a page ships with content nobody can read. The band just over the
+// snippet length stays a warning while the older pages are trimmed - it costs a
+// truncated search result, not a lost paragraph.
+const bodyInMeta = toolMeta.filter((m) => m.body)
+for (const m of bodyInMeta) {
+  problems.push({
+    slug: m.slug,
+    field: m.field,
+    reason: `${m.length} characters - this is a body in a meta field, not a description, so nothing renders it`,
+  })
+}
 if (toolMeta.length) {
-  const bodies = toolMeta.filter((m) => m.body)
+  const trimmed = toolMeta.filter((m) => !m.body)
   console.log(`tool meta: ${toolMeta.length} field(s) over the search-snippet length across ${data.tools.length} tools` +
-    (bodies.length ? `, ${bodies.length} of them long enough to be a body in the wrong field` : ''))
-  for (const m of toolMeta) {
-    console.log(`WARN     /tools/${m.slug}  ${m.field} is ${m.length} characters` +
-      (m.body ? ' - too long for a meta field: this is a body, and nothing renders it' : ` (search results truncate around ${m.field === 'meta_title' ? 60 : 160})`))
+    (bodyInMeta.length ? `, ${bodyInMeta.length} of them long enough to be a body in the wrong field` : ''))
+  for (const m of trimmed) {
+    console.log(`WARN     /tools/${m.slug}  ${m.field} is ${m.length} characters (search results truncate around ${m.field === 'meta_title' ? 60 : 160})`)
   }
 }
 

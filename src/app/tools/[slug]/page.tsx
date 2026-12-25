@@ -71,7 +71,14 @@ function ReviewParagraphs({
         return (
           <p
             key={i}
-            className={`${className}${i > 0 ? ' mt-4' : ''}${isVerdict && verdictClassName ? ` ${verdictClassName}` : ''}`}
+            // A review sentence can carry a URL or another long unbroken token -
+            // the Meta help-centre addresses are 40 characters with no space in
+            // them - and a paragraph that cannot break one grows wider than the
+            // column. On a phone that pushes the whole page sideways and the text
+            // is clipped at the left edge, which is what a reader reported on
+            // /tools/muse-ai. break-words lets the token wrap inside the column
+            // instead of dragging the layout with it.
+            className={`${className} break-words${i > 0 ? ' mt-4' : ''}${isVerdict && verdictClassName ? ` ${verdictClassName}` : ''}`}
           >
             {linkify(block)}
           </p>

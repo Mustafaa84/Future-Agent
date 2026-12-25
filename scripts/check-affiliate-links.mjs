@@ -49,6 +49,36 @@ try {
     else notEarning.push([tool, 'no program link yet: /go/ resolves to the plain website and records the click; the affiliate row waits for a link the vendor issues'])
   }
 
+  // The disclosure on a tool page is a claim about money, and the page now prints
+  // it only where a commission can arise. That is a pairing between the affiliate
+  // row and the served page, so it is checked here, where both are visible: a page
+  // that earns without the line is a compliance gap, and a page that prints the
+  // line without earning is the false claim this replaced.
+  const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
+  const disclosure = /links on this page are tracked/i
+  const earningSlugs = new Set(earning.map(([t]) => t.slug))
+  const mismatches = []
+  let i = 0
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (i < tools.length) {
+      const tool = tools[i++]
+      let html = ''
+      try {
+        const res = await fetch('https://futureagent.net/tools/' + tool.slug, { headers: { 'user-agent': UA } })
+        if (!res.ok) continue
+        html = await res.text()
+      } catch { continue }
+      const printed = disclosure.test(html)
+      const earns = earningSlugs.has(tool.slug)
+      if (earns && !printed) mismatches.push(tool.slug + ': earns, but the page prints no disclosure')
+      if (!earns && printed) mismatches.push(tool.slug + ': prints the disclosure, but its /go/ row earns nothing')
+    }
+  }))
+  if (mismatches.length) {
+    console.log('affiliate links: ' + mismatches.length + ' page(s) whose disclosure does not match what the link earns')
+    for (const m of mismatches) console.log('WARN      /tools/' + m.split(':')[0] + '  ' + m.slice(m.indexOf(':') + 2))
+  }
+
   console.log(`affiliate links: ${earning.length} of ${tools.length} published tool pages earn`)
   for (const [tool, reason] of notEarning) console.log(`WARN      /tools/${tool.slug}  ${reason}`)
   if (notEarning.length) {

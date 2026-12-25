@@ -3692,6 +3692,12 @@
           "source": "https://www.usemotion.com/pricing",
           "readOn": "2026-12-22",
           "volatile": true
+        },
+        {
+          "find": "Meta publishes the plans on its help centre rather than a pricing page: free with a usage limit that refreshes, Power at $20 a month for 500 million Muse tokens a week and 10 phone calls a day, and Maximum at $100 a month for 3 billion tokens a week and 20 phone calls a day",
+          "source": "https://www.meta.com/help/subscriptions/1021145227643680/",
+          "readOn": "2026-12-25",
+          "note": "The Meta Help Center page: Power plan ($20/month) 500M Muse tokens per week and 10 phone calls per day; Maximum plan ($100/month) 3B per week and 20 calls per day; free with a usage limit that refreshes. The vendor writes 500M and 3B; the article spells them out."
         }
       ]
     },
@@ -3715,12 +3721,6 @@
           "source": "https://www.meta.com/help/subscriptions/1021145227643680/",
           "readOn": "2026-12-25",
           "note": "The same two plan rows, restated. The vendor writes 500M and 3B; the article spells them out."
-        },
-        {
-          "find": "First, the meter is weekly, not monthly: the Power plan's 500 million tokens reset every week, so the monthly figure is roughly 2.17 billion by our arithmetic, not 500 million.",
-          "source": "https://www.meta.com/help/subscriptions/1021145227643680/",
-          "readOn": "2026-12-25",
-          "note": "The 500 million is the vendor's weekly allowance. The 2.17 billion is our multiplication of it, and the sentence says so (\"by our arithmetic\"); the page prints no monthly figure."
         },
         {
           "find": "Any review that tells you 500 million tokens is a certain number of tasks is guessing.",

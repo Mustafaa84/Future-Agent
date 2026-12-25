@@ -11,6 +11,12 @@
 # NODE_OPTIONS="--require /tmp/dnsshim.js" for the database guards. The runner
 # refuses to start without the two credentials rather than let a skip pass.
 #
+# The database half of this suite is owned by the accuracy agent, not by the
+# nightly audit. Two runners on one suite is how two verdicts that disagree get
+# born, so the audit reports "database half: owned by the accuracy agent" and
+# never runs these itself. It follows that the hash below matters: a verdict is
+# only ever about the tree it ran on.
+#
 # check-source-ledger ignores its page cache once a page is 12 hours old, so a
 # first run after a quiet spell renders about forty vendor pages and can take
 # several minutes. If the call times out, run it again: it resumes from the
@@ -30,6 +36,21 @@ if [ -z "${NEXT_PUBLIC_SUPABASE_URL:-}" ] || [ -z "${SUPABASE_SERVICE_ROLE_KEY:-
   echo "  Most guards would skip and report PASS, so no verdict was taken. Nothing was checked."
   exit 2
 fi
+
+# The hash is part of the verdict. A guard run on a tree that is not origin/main
+# is a statement about that tree, and a run that never says which tree it was on
+# cannot be told apart from a current one - which is exactly how a nightly audit
+# reported clean results for a week on a checkout thirty-two commits behind.
+tree_head=$(git rev-parse --short HEAD 2>/dev/null || echo unknown)
+tree_origin=$(git rev-parse --short origin/main 2>/dev/null || echo unknown)
+if [ "$tree_origin" = "unknown" ]; then
+  tree_line="tree: HEAD ${tree_head}, origin/main not fetched - this verdict is about HEAD only"
+elif [ "$tree_head" = "$tree_origin" ]; then
+  tree_line="tree: HEAD ${tree_head}, origin/main ${tree_origin}"
+else
+  tree_line="tree: HEAD ${tree_head} but origin/main is ${tree_origin} - THIS VERDICT IS ABOUT A STALE TREE"
+fi
+echo "$tree_line"
 
 fail=0
 passed=0
@@ -131,7 +152,7 @@ elif [ "$aff_code" -eq 2 ]; then
 fi
 
 echo
-summary="guards: ${passed} passed, ${drift} drifted, ${unread} not read, ${unrendered} not rendered, ${fail} failed"
+summary="guards: ${passed} passed, ${drift} drifted, ${unread} not read, ${unrendered} not rendered, ${fail} failed  [${tree_line}]"
 echo "$summary"
 if [ "$drift" -gt 0 ] || [ "$fail" -gt 0 ]; then
   echo "  drifted or failed: a claim no longer matches its page, or a guard broke. Publish-side."

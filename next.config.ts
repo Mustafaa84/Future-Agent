@@ -113,6 +113,24 @@ const nextConfig: NextConfig = {
         destination: '/tools/kit',
         statusCode: 301,
       },
+      // The Muse review lives on its tool page for the same reason the Kit one
+      // does: one tool, one canonical page, so the review and the tool page do
+      // not compete for the same queries. This went live only once the tool page
+      // printed the full review: a 301 to a page without it would have been worse
+      // for a reader than no redirect at all.
+      {
+        source: '/blog/muse-by-meta-review',
+        destination: '/tools/muse-ai',
+        statusCode: 301,
+      },
+      // The tool was briefly published under the slug "muse" before settling on
+      // "muse-ai". The row is deleted, so this catches any link already made to
+      // the old address instead of answering 404.
+      {
+        source: '/tools/muse',
+        destination: '/tools/muse-ai',
+        statusCode: 301,
+      },
       // The Cursor record is now Grok Build. Old links and search results keep
       // working. statusCode is set explicitly because `permanent: true` answers
       // 308, and a plain 301 is what was asked for here.

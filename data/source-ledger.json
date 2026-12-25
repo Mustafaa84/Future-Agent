@@ -14625,13 +14625,14 @@
       "relatedTools": [],
       "source": {
         "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-21",
+        "readOn": "2026-12-25",
         "method": "vendor pricing page"
       },
       "expect": {
         "contains": [
           "$25",
-          "10M tokens/month with rollover"
+          "10M tokens per month",
+          "roll over"
         ]
       },
       "appearsIn": [
@@ -14644,7 +14645,7 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "bolt.new/pricing carries a YEARLY/MONTHLY switch and Pro reads $25 in both positions on 21 Dec 2026, so the price is not a billing-period figure. \"Billed monthly\" appears on some variants of the page and not others, so it is not used as a token: a guard that fails on a variant difference reports drift that is not there."
+      "note": "The Pro card now reads \"Start at 10M tokens per month\" and \"Unused tokens roll over to next month\"; on 21 Dec it read \"10M tokens/month with rollover\". Same figure, same terms, new wording, so the token follows the page. $25 is unchanged and reads the same on both the monthly and yearly switch."
     },
     {
       "id": "article:bolt-new-vs-lovable:bolt-free",
@@ -14653,14 +14654,14 @@
       "relatedTools": [],
       "source": {
         "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-21",
+        "readOn": "2026-12-25",
         "method": "vendor pricing page"
       },
       "expect": {
         "contains": [
           "$0",
-          "1M tokens/month",
-          "300K daily token limit"
+          "1M tokens per month",
+          "300K tokens daily limit"
         ]
       },
       "appearsIn": [
@@ -14673,7 +14674,7 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "The vendor itself glosses the daily cap: \"300K daily token limit (~3 prompts)\"."
+      "note": "The Free card now reads \"1M tokens per month\" and \"300K tokens daily limit\" where it read \"1M tokens/month\" and \"300K daily token limit\" on 21 Dec. Same two numbers; the wording moved, so the tokens follow it."
     },
     {
       "id": "article:bolt-new-vs-lovable:bolt-pro-limits",
@@ -14682,13 +14683,13 @@
       "relatedTools": [],
       "source": {
         "url": "https://bolt.new/pricing",
-        "readOn": "2026-12-21",
+        "readOn": "2026-12-25",
         "method": "vendor pricing page"
       },
       "expect": {
         "contains": [
           "No daily token limit",
-          "Custom domains",
+          "Custom domain support",
           "Unlimited collaborators"
         ]
       },
@@ -14702,7 +14703,7 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "These are the three lines that separate Pro from Free on the card, not our reading of it."
+      "note": "The three lines that separate Pro from Free now read \"No daily token limit\", \"Custom domain support\" and \"Unlimited collaborators\"; the custom-domain line used to read \"Custom domains\". The article says \"custom domains\", which is the same feature, so the page is not corrected and the token follows the card."
     },
     {
       "id": "article:bolt-new-vs-lovable:bolt-teams",

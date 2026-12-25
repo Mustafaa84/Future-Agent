@@ -18,7 +18,8 @@
     "check:form-fields": "node scripts/check-form-fields.mjs",
     "check:form-fields:self": "node scripts/check-form-fields.mjs --self-test",
     "check:last-updated": "node scripts/check-last-updated.mjs",
-    "check:last-updated:self": "node scripts/check-last-updated.mjs --self-test"
+    "check:last-updated:self": "node scripts/check-last-updated.mjs --self-test",
+    "test:linkify": "node --experimental-strip-types scripts/test-linkify.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.5.1",

@@ -1,6 +1,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { cardHref } from '@/lib/card-targets'
 
 interface BlogPost {
     id: string
@@ -23,7 +24,7 @@ interface BlogCardProps {
 export default function BlogCard({ post, className = '' }: BlogCardProps) {
     return (
         <Link
-            href={`/blog/${post.slug}`}
+            href={cardHref(post)}
             className={`group bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-cyan-500 transition-all flex flex-col h-full ${className}`}
         >
             {/* Image Section */}

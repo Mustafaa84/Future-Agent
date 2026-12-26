@@ -3,6 +3,7 @@
 
 export const revalidate = 3600 // ISR: cache for 1 hour — content changes infrequently
 
+import { cardHref } from '@/lib/card-targets'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
@@ -625,7 +626,7 @@ export default async function BlogPostPage({
                   return (
                     <Link
                       key={relatedPost.slug}
-                      href={`/blog/${relatedPost.slug}`}
+                      href={cardHref(relatedPost)}
                       className="group bg-slate-900/60 border border-slate-800 hover:border-cyan-500/50 rounded-xl p-6 transition-all hover:scale-[1.02]"
                     >
                       <div className="flex items-center gap-2 mb-2">

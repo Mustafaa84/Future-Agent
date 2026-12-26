@@ -137,3 +137,17 @@ body {
     content: none;
   }
 }
+
+/* A table that could not be reflowed into cards: it scrolls sideways instead of
+   being clipped by the article. The scrollbar stays visible on purpose - a hidden
+   one is how a reader concludes the columns are missing rather than off-screen. */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.25rem 0;
+  border: 1px solid #1e293b;
+  border-radius: 0.75rem;
+}
+.table-scroll > table {
+  margin: 0;
+}

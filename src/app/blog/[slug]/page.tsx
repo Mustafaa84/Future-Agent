@@ -508,6 +508,15 @@ export default async function BlogPostPage({
                             />
                           )
                         }
+                        // A table the parser cannot turn into cards still must not be
+                        // clipped: it goes into a horizontal scroll container, which a
+                        // reader can see is scrollable because the scrollbar is visible.
+                        const parsedRaw = new Set(tables.map((t) => t.raw))
+                        const wrapLooseTables = (fragment: string) =>
+                          fragment.replace(/<table[\s\S]*?<\/table>/gi, (m) =>
+                            parsedRaw.has(m) ? m : `<div class="table-scroll">${m}</div>`
+                          )
+
                         const parts: React.ReactNode[] = []
                         let cursor = 0
                         tables.forEach((table, i) => {
@@ -518,7 +527,7 @@ export default async function BlogPostPage({
                             parts.push(
                               <div
                                 key={`${keyPrefix}-before-${i}`}
-                                dangerouslySetInnerHTML={{ __html: before }}
+                                dangerouslySetInnerHTML={{ __html: wrapLooseTables(before) }}
                                 className={proseClass}
                               />
                             )
@@ -531,7 +540,7 @@ export default async function BlogPostPage({
                           parts.push(
                             <div
                               key={`${keyPrefix}-tail`}
-                              dangerouslySetInnerHTML={{ __html: rest }}
+                              dangerouslySetInnerHTML={{ __html: wrapLooseTables(rest) }}
                               className={proseClass}
                             />
                           )

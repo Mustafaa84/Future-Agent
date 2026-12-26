@@ -47,15 +47,33 @@ function parseTable(raw: string): { raw: string; data: ContentTableData } | null
       .replace(/\s+/g, ' ')
       .trim();
 
-  const rows = [...match[0].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) =>
-    [...row[1].matchAll(/<t([dh])[^>]*>([\s\S]*?)<\/t\1>/gi)].map((cell) => decode(cell[2]))
-  );
+  // A cell that spans two columns is still one value under two headings, and a
+  // table containing one used to fail the width test below and fall through to the
+  // raw HTML - which is how the n8n hosting pricing table shipped with rows
+  // hundreds of pixels tall and its last column clipped at 390. The merged cell is
+  // expanded into its own column and the columns it covers are left blank, so the
+  // row keeps the header's width and the labels stay aligned.
+  const rows = [...match[0].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) => {
+    const cells: string[] = []
+    for (const cell of row[1].matchAll(/<t([dh])([^>]*)>([\s\S]*?)<\/t\1>/gi)) {
+      const span = /colspan\s*=\s*"?\s*(\d+)/i.exec(cell[2] || '')
+      const spanWidth = span ? Math.max(1, Math.min(Number(span[1]), 12)) : 1
+      cells.push(decode(cell[3]))
+      for (let i = 1; i < spanWidth; i++) cells.push('')
+    }
+    return cells
+  });
 
   const cleaned = rows.filter((r) => r.length > 1);
   if (cleaned.length < 3) return null;
 
-  const width = cleaned[0].length;
-  if (cleaned.some((r) => r.length !== width)) return null;
+  // Pad rather than reject: a row short by one cell is a blank cell, not a reason
+  // to hand the reader a table that cannot be read on a phone. A rowspan cannot be
+  // turned into cards honestly, so such a table stays raw and the renderer puts it
+  // in a scroll container instead.
+  if (/rowspan\s*=/i.test(match[0])) return null;
+  const width = Math.max(...cleaned.map((r) => r.length));
+  for (const row of cleaned) while (row.length < width) row.push('');
 
   return {
     raw: match[0],

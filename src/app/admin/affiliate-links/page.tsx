@@ -47,12 +47,38 @@ export default async function AffiliateLinksPage({ searchParams }: AffiliateLink
     (links || []).map((link) => [link.tool_id, link])
   )
 
-  // 3. Fetch affiliate clicks (for stats)
-  const { data: clickRows, error: clickStatsError } = await supabase
-    .from('affiliate_clicks')
-    .select('tool_id, created_at')
-    // Failed redirects live in this table with a null tool_id; they are not clicks.
-    .not('tool_id', 'is', null)
+  // 3. Fetch affiliate clicks (for stats), in pages.
+  //
+  // This used to be one unbounded select. PostgREST answers with at most 1000
+  // rows, so the page aggregated the first page of the table and printed it as
+  // the total: on 26 December the card read 1000 while the table held 3050 click
+  // rows, the slice ended on 8 December, and every tool showed 0 for the last
+  // seven days because nothing in that page was recent. A number that is really
+  // a page size is worse than no number, because it looks like an answer.
+  // src/lib/real-clicks.ts already reads the same table in pages; this is the
+  // same loop, bounded the same way.
+  const CLICK_PAGE_SIZE = 1000
+  const CLICK_MAX_ROWS = 50000
+  const clickRows: { tool_id: string | null; created_at: string }[] = []
+  let clickStatsError: { message?: string } | null = null
+
+  for (let from = 0; from < CLICK_MAX_ROWS; from += CLICK_PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from('affiliate_clicks')
+      .select('tool_id, created_at')
+      // Failed redirects live in this table with a null tool_id; they are not clicks.
+      .not('tool_id', 'is', null)
+      .order('created_at', { ascending: true })
+      .range(from, from + CLICK_PAGE_SIZE - 1)
+
+    if (error) {
+      clickStatsError = error
+      break
+    }
+    const page = (data ?? []) as { tool_id: string | null; created_at: string }[]
+    clickRows.push(...page)
+    if (page.length < CLICK_PAGE_SIZE) break
+  }
 
   if (clickStatsError) {
     console.error('Error loading affiliate clicks stats:', clickStatsError)
@@ -147,7 +173,9 @@ export default async function AffiliateLinksPage({ searchParams }: AffiliateLink
         <div className="rounded-lg border border-slate-800 bg-slate-900/50 px-6 py-4">
           <div className="text-xs text-slate-400 uppercase tracking-wide font-semibold">Total Clicks</div>
           <div className="text-3xl font-bold text-emerald-400 mt-2">{totalClicks}</div>
-          <div className="text-xs text-slate-500 mt-1">{toolsWithClicks} tools active</div>
+          <div className="text-xs text-slate-500 mt-1">
+            every row in the click table, {toolsWithClicks} tools active
+          </div>
         </div>
 
         <div className="rounded-lg border border-slate-800 bg-slate-900/50 px-6 py-4">

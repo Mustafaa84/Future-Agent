@@ -14,6 +14,8 @@
     "check:articles": "node scripts/check-article-facts.mjs",
     "check:overflow": "node scripts/check-overflow.mjs",
     "check:overflow:self": "node scripts/check-overflow.mjs --self-test",
+    "check:tables": "node scripts/check-tables.mjs",
+    "check:tables:self": "node scripts/check-tables.mjs --self-test",
     "check:model-claims": "node scripts/check-model-claims.mjs",
     "check:form-fields": "node scripts/check-form-fields.mjs",
     "check:form-fields:self": "node scripts/check-form-fields.mjs --self-test",

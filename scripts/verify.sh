@@ -45,17 +45,30 @@ live=${PIPESTATUS[0]}
 node scripts/check-overflow.mjs "$@" 2>&1 | tee -a "$REPORT"
 layout=${PIPESTATUS[0]}
 
+{
+  echo
+  echo "== tables: can a reader read the columns at phone width =="
+} >> "$REPORT"
+# check-overflow cannot see this one: a table wider than the article is clipped by
+# the article, so the document never grows and nothing is "outside its parent". On
+# 26 Dec /blog/n8n-hosting-cost shipped a four-column pricing table at 390 where
+# every row was hundreds of pixels tall and the last column was cut off, and the
+# layout check was green. This measures the table itself: treatment, right edge, row height.
+node scripts/check-tables.mjs "$@" 2>&1 | tee -a "$REPORT"
+tables=${PIPESTATUS[0]}
+
 verdict=0
 [ "$guards" -ne 0 ] && verdict=$guards
 [ "$live" -ne 0 ] && [ "$verdict" -eq 0 ] && verdict=$live
 [ "$layout" -ne 0 ] && [ "$verdict" -eq 0 ] && verdict=$layout
+[ "$tables" -ne 0 ] && [ "$verdict" -eq 0 ] && verdict=$tables
 
 {
   echo
   case "$verdict" in
-    0) echo "verify: PASS  guards exit ${guards}, live exit ${live}, layout exit ${layout}" ;;
-    1) echo "verify: RED   guards exit ${guards}, live exit ${live}, layout exit ${layout}  publish-side: fix the claim, page, layout or guard named above" ;;
-    *) echo "verify: NOT CHECKED  guards exit ${guards}, live exit ${live}, layout exit ${layout}  tooling-side: a page could not be read or was not rendered, so nothing was compared there, see above" ;;
+    0) echo "verify: PASS  guards exit ${guards}, live exit ${live}, layout exit ${layout}, tables exit ${tables}" ;;
+    1) echo "verify: RED   guards exit ${guards}, live exit ${live}, layout exit ${layout}, tables exit ${tables}  publish-side: fix the claim, page, layout or guard named above" ;;
+    *) echo "verify: NOT CHECKED  guards exit ${guards}, live exit ${live}, layout exit ${layout}, tables exit ${tables}  tooling-side: a page could not be read or was not rendered, so nothing was compared there, see above" ;;
   esac
 } | tee -a "$REPORT"
 

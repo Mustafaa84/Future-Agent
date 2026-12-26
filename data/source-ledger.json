@@ -13805,7 +13805,8 @@
       ],
       "status": "verified",
       "checkMode": "by-eye",
-      "note": "Price read from the rendered plan card in a browser screenshot; the page animates each digit as a separate element, so the figure cannot be matched as a token."
+      "note": "Price read from the rendered plan card in a browser screenshot; the page animates each digit as a separate element, so the figure cannot be matched as a token. The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days.",
+      "seededCapture": true
     },
     {
       "id": "price:manus-ai:af596b6b",
@@ -13834,7 +13835,8 @@
       ],
       "status": "verified",
       "checkMode": "tokens",
-      "note": "manus.im renders prices as an animated digit strip, so no price string exists in the page text and a $20 token can never match. The entry is anchored on the allowance that belongs to Pro instead. The tool page still shows $20 a month and $17 billed yearly; those are recorded here from the reads on 19 and 23 Dec 2026. Same decision as the article entries for this vendor, 22 Dec 2026: allowance as anchor, price in the note, do not reopen without a reason beyond tidiness."
+      "note": "manus.im renders prices as an animated digit strip, so no price string exists in the page text and a $20 token can never match. The entry is anchored on the allowance that belongs to Pro instead. The tool page still shows $20 a month and $17 billed yearly; those are recorded here from the reads on 19 and 23 Dec 2026. Same decision as the article entries for this vendor, 22 Dec 2026: allowance as anchor, price in the note, do not reopen without a reason beyond tidiness. The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days.",
+      "seededCapture": true
     },
     {
       "id": "price:manus-ai:f8fff519",
@@ -13861,7 +13863,8 @@
       ],
       "status": "verified",
       "checkMode": "by-eye",
-      "note": "Price read from the rendered plan card in a browser screenshot; the page animates each digit as a separate element, so the figure cannot be matched as a token."
+      "note": "Price read from the rendered plan card in a browser screenshot; the page animates each digit as a separate element, so the figure cannot be matched as a token. The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days.",
+      "seededCapture": true
     },
     {
       "id": "price:manus-ai:41ebc7ae",
@@ -13888,7 +13891,8 @@
       ],
       "status": "verified",
       "checkMode": "by-eye",
-      "note": "Price read from the rendered plan card in a browser screenshot; the page animates each digit as a separate element, so the figure cannot be matched as a token."
+      "note": "Price read from the rendered plan card in a browser screenshot; the page animates each digit as a separate element, so the figure cannot be matched as a token. The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days.",
+      "seededCapture": true
     },
     {
       "id": "claim:manus-ai:2e82d4d5",
@@ -13916,7 +13920,9 @@
         }
       ],
       "status": "verified",
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "seededCapture": true,
+      "note": " The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days."
     },
     {
       "id": "claim:manus-ai:6a0be658",
@@ -13944,7 +13950,9 @@
         }
       ],
       "status": "verified",
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "seededCapture": true,
+      "note": " The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days."
     },
     {
       "id": "claim:manus-ai:e2cd3d1b",
@@ -13972,7 +13980,9 @@
         }
       ],
       "status": "verified",
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "seededCapture": true,
+      "note": " The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days."
     },
     {
       "id": "claim:manus-ai:6167059a",
@@ -14000,7 +14010,9 @@
         }
       ],
       "status": "verified",
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "seededCapture": true,
+      "note": " The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days."
     },
     {
       "id": "claim:manus-ai:5fa7196f",
@@ -15461,7 +15473,8 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "The Free card reads \"300 credits / day\"."
+      "note": "The Free card reads \"300 credits / day\". The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days.",
+      "seededCapture": true
     },
     {
       "id": "article:personal-ai-agents-what-each-one-will-do:manus-pro",
@@ -15488,7 +15501,8 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "The price cannot be tokenised: manus.im renders it as a digit strip (\"$\" followed by every digit 0-9 as separate elements, animated), so no price string exists in the page text even though a reader sees $20. The entry therefore checks the allowance that belongs to the tier, and the price is recorded here from the read on 22 Dec 2026. If Manus changes the price without changing the allowance, this entry will not catch it. Why the price is not read in a browser every sweep: manus.im renders the price as an animated digit strip, so a price token cannot match, and a cloud-browser read of one page per run costs more than the check is worth. The allowance is the anchor instead, on the reasoning that a plan's price and its allowance move together. Decided 22 Dec 2026 with the parent; do not reopen without a reason beyond tidiness."
+      "note": "The price cannot be tokenised: manus.im renders it as a digit strip (\"$\" followed by every digit 0-9 as separate elements, animated), so no price string exists in the page text even though a reader sees $20. The entry therefore checks the allowance that belongs to the tier, and the price is recorded here from the read on 22 Dec 2026. If Manus changes the price without changing the allowance, this entry will not catch it. Why the price is not read in a browser every sweep: manus.im renders the price as an animated digit strip, so a price token cannot match, and a cloud-browser read of one page per run costs more than the check is worth. The allowance is the anchor instead, on the reasoning that a plan's price and its allowance move together. Decided 22 Dec 2026 with the parent; do not reopen without a reason beyond tidiness. The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days.",
+      "seededCapture": true
     },
     {
       "id": "article:personal-ai-agents-what-each-one-will-do:manus-max",
@@ -15515,7 +15529,8 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "Same digit-strip price as Pro: the token is the allowance, and the $200 is recorded from the read on 22 Dec 2026. Why the price is not read in a browser every sweep: manus.im renders the price as an animated digit strip, so a price token cannot match, and a cloud-browser read of one page per run costs more than the check is worth. The allowance is the anchor instead, on the reasoning that a plan's price and its allowance move together. Decided 22 Dec 2026 with the parent; do not reopen without a reason beyond tidiness."
+      "note": "Same digit-strip price as Pro: the token is the allowance, and the $200 is recorded from the read on 22 Dec 2026. Why the price is not read in a browser every sweep: manus.im renders the price as an animated digit strip, so a price token cannot match, and a cloud-browser read of one page per run costs more than the check is worth. The allowance is the anchor instead, on the reasoning that a plan's price and its allowance move together. Decided 22 Dec 2026 with the parent; do not reopen without a reason beyond tidiness. The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days.",
+      "seededCapture": true
     },
     {
       "id": "article:personal-ai-agents-what-each-one-will-do:autogpt-pro",
@@ -15627,7 +15642,8 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "Added with the agent table. Prices on manus.im are digit-strip rendered and cannot be tokenised; the allowances are what the page prints, and the prices are recorded from the read on 22 Dec 2026. Why the price is not read in a browser every sweep: manus.im renders the price as an animated digit strip, so a price token cannot match, and a cloud-browser read of one page per run costs more than the check is worth. The allowance is the anchor instead, on the reasoning that a plan's price and its allowance move together. Decided 22 Dec 2026 with the parent; do not reopen without a reason beyond tidiness."
+      "note": "Added with the agent table. Prices on manus.im are digit-strip rendered and cannot be tokenised; the allowances are what the page prints, and the prices are recorded from the read on 22 Dec 2026. Why the price is not read in a browser every sweep: manus.im renders the price as an animated digit strip, so a price token cannot match, and a cloud-browser read of one page per run costs more than the check is worth. The allowance is the anchor instead, on the reasoning that a plan's price and its allowance move together. Decided 22 Dec 2026 with the parent; do not reopen without a reason beyond tidiness. The pricing page paints three skeleton cards and fills them about ten seconds later, longer than the checker waits, so this entry carries seededCapture: true: the capture is the read, taken after the cards filled, and it must be re-seeded when it passes seven days.",
+      "seededCapture": true
     },
     {
       "id": "article:best-ai-automation-tools-small-business:agents-autogpt",

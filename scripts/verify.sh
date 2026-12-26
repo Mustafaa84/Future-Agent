@@ -54,7 +54,40 @@ layout=${PIPESTATUS[0]}
 # 26 Dec /blog/n8n-hosting-cost shipped a four-column pricing table at 390 where
 # every row was hundreds of pixels tall and the last column was cut off, and the
 # layout check was green. This measures the table itself: treatment, right edge, row height.
-node scripts/check-tables.mjs "$@" 2>&1 | tee -a "$REPORT"
+#
+# It samples rather than sweeping: the full sitemap pass is ~70 pages and two
+# minutes, which is the sort of cost that gets a check switched off the first time
+# someone is in a hurry. It checks the pages this commit touched; when the commit
+# touches a shared renderer or stylesheet instead, every table on the site could
+# have moved, so it checks the standing sample in data/table-sample.json. Either
+# way it prints which pages it sampled, so a skip is visible rather than assumed.
+# The full pass runs in the scheduled sweep: node scripts/check-tables.mjs
+table_sample=""
+table_shared=0
+for f in $(git diff --name-only "${commit}~1" "${commit}" 2>/dev/null); do
+  case "$f" in
+    src/app/page.tsx) table_sample="$table_sample,/" ;;
+    src/app/*/page.tsx)
+      route=$(printf '%s' "$f" | sed -e 's#^src/app##' -e 's#/page\.tsx$##')
+      case "$route" in
+        *'['*) table_shared=1 ;;
+        *) table_sample="$table_sample,$route" ;;
+      esac
+      ;;
+    src/app/globals.css|src/app/*.css|src/app/layout.tsx|src/components/*|src/lib/*|src/middleware.ts|tailwind.config.*)
+      table_shared=1
+      ;;
+  esac
+done
+table_sample=$(printf '%s' "$table_sample" | sed 's/^,//')
+if [ "$table_shared" -eq 1 ] || [ -z "$table_sample" ]; then
+  table_sample=$(node -e "console.log(require('./data/table-sample.json').pages.join(','))")
+  table_reason="a shared renderer or stylesheet changed (or no page of its own), so the standing table sample"
+else
+  table_reason="the pages this commit touched"
+fi
+echo "tables: sampling ${table_sample}  [${table_reason}; the full pass is the scheduled sweep]" | tee -a "$REPORT"
+node scripts/check-tables.mjs "$@" --only "$table_sample" 2>&1 | tee -a "$REPORT"
 tables=${PIPESTATUS[0]}
 
 verdict=0

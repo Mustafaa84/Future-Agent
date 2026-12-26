@@ -514,7 +514,7 @@ export default async function BlogPostPage({
                         const parsedRaw = new Set(tables.map((t) => t.raw))
                         const wrapLooseTables = (fragment: string) =>
                           fragment.replace(/<table[\s\S]*?<\/table>/gi, (m) =>
-                            parsedRaw.has(m) ? m : `<div class="table-scroll">${m}</div>`
+                            parsedRaw.has(m) ? m : `<div class="table-scroll table-fallback">${m}</div>`
                           )
 
                         const parts: React.ReactNode[] = []

@@ -1,0 +1,10 @@
+{
+  "_why": "verify.sh samples the pages a commit touched. When the commit touches a shared renderer or stylesheet, any table on the site can have moved, so it checks these instead - the pages with the most tables and the ones that broke before. The full sitemap pass belongs in the scheduled sweep, not in every deploy.",
+  "pages": [
+    "/blog/make-com-pricing-credits",
+    "/blog/n8n-hosting-cost",
+    "/blog/ai-receptionist-small-business-cost",
+    "/blog/n8n-workflows",
+    "/tools/n8n"
+  ]
+}

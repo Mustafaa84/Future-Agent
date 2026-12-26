@@ -20,6 +20,15 @@
  * desktop matrix in `hidden lg:block` beside the mobile cards; it is not on screen
  * at 390 and is not a defect.
  *
+ * What it counts separately: a fallback. The defect class here is "a table our
+ * parser refuses" - a colspan produced it on 26 Dec, a rowspan produces it today,
+ * a cell shape we have not seen yet will produce it later. When parseTable gives
+ * up, the page wraps the table in .table-scroll.table-fallback: the reader can
+ * swipe it, so it is readable, but they get a raw table where every other table
+ * gets labelled cards. That is a signal worth counting, so FALLBACK lines are
+ * printed on every run. They do not set the exit code - a fallback is readable,
+ * and a guard that goes red on a shape we accept on purpose gets switched off.
+ *
  * Usage:
  *   node scripts/check-tables.mjs                 # every page in the sitemap
  *   node scripts/check-tables.mjs --only /blog/x  # one page
@@ -81,6 +90,8 @@ const MEASURE = ({ maxRow }) => {
       return {
         width: Math.round(rect.width),
         tallestRow: rowH,
+        // the page marks a table it could not parse; see the header
+        fallback: !!t.closest('.table-fallback'),
         problems: [
           !t.className.includes('reflow-table') && !inScroller(t) ? 'no mobile treatment and not in a scroller' : null,
           // Only a table that is NOT in a scroller has to fit: inside one, being
@@ -106,15 +117,24 @@ async function selfTest(browser) {
         <tbody><tr><td>Pro</td><td>$60</td><td>50</td><td>Long description that wraps</td></tr></tbody></table>
     </div>
     <table id="reflow" class="reflow-table" style="width:356px"><tbody><tr><td>fine</td><td>x</td></tr></tbody></table>
+    <div class="table-scroll table-fallback"><table id="fallback" style="width:700px"><tbody><tr><td>a</td><td>b</td></tr></tbody></table></div>
     <div style="display:none"><table id="hidden" style="width:900px"><tbody><tr><td>desktop only</td></tr></tbody></table></div>
   </body></html>`)
   await page.waitForTimeout(100)
   const rows = await page.evaluate(MEASURE, { maxRow: MAX_ROW_HEIGHT })
   await page.close()
   const flagged = rows.filter((r) => r.problems.length).length
-  const ok = flagged === 1
-  console.log(`self-test: visible tables=${rows.length} flagged=${flagged} (expected 1: the raw wide table)`)
-  console.log(ok ? 'self-test PASS: it fails on a raw wide table and stays quiet on a reflow table and a hidden one' : 'self-test FAIL')
+  const fallbacks = rows.filter((r) => r.fallback).length
+  const ok = flagged === 1 && fallbacks === 1
+  console.log(
+    `self-test: visible tables=${rows.length} flagged=${flagged} fallbacks=${fallbacks} ` +
+      '(expected 1 flagged: the raw wide table; 1 fallback: the wrapped one)'
+  )
+  console.log(
+    ok
+      ? 'self-test PASS: it fails on a raw wide table, counts a wrapped fallback, and stays quiet on a reflow table and a hidden one'
+      : 'self-test FAIL'
+  )
   return ok
 }
 
@@ -143,6 +163,7 @@ const list = await targets()
 let checked = 0
 let withTables = 0
 let broken = 0
+let fallbacks = 0
 const unreadable = []
 
 for (const path of list) {
@@ -160,6 +181,11 @@ for (const path of list) {
   checked++
   if (!tables.length) continue
   withTables++
+  const fell = tables.filter((t) => t.fallback).length
+  if (fell) {
+    fallbacks += fell
+    console.log(`FALLBACK ${path} - ${fell} table(s) our parser refused: scrollable, but cards would be better`)
+  }
   const bad = tables.filter((t) => t.problems.length)
   if (bad.length) {
     broken++
@@ -171,7 +197,8 @@ for (const path of list) {
 await browser.close()
 console.log(
   `tables: ${checked} page(s) checked at ${WIDTH}px, ${withTables} with a visible table, ` +
-    `${broken} with a table a reader cannot read, ${unreadable.length} unreadable`
+    `${broken} with a table a reader cannot read, ${fallbacks} fallen back to a scroll container, ` +
+    `${unreadable.length} unreadable`
 )
 if (unreadable.length) {
   for (const u of unreadable) console.log(`unreadable: ${u}`)

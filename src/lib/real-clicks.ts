@@ -18,7 +18,19 @@ type Client = ReturnType<typeof createAdminClient>
  *   1. its address is not a Cloudflare edge range (so it can be a person),
  *   2. its address is not loopback or private space (so it is not this server),
  *   3. its user agent is not a crawler, curl, a link preview or our test suite,
- *   4. it is among the first five clicks from that address that day.
+ *   4. it is among the first three clicks on that same page from that address
+ *      that day, and among the first twenty-five from that address that day.
+ *
+ * Why the cap changed on 26 December. It used to be five clicks per address per
+ * day, and that was the wrong instrument: mobile carriers put many real people
+ * behind one address, so the sixth person to click from a shared address was
+ * silently deleted, and a reader who compared four tools and clicked each one
+ * was deleted too. On the last seven days it removed 177 of 439 rows, and it
+ * could not say which of them were people. A per-page cap catches what the flat
+ * one was for (a refresh loop or a script hammering one link) without punishing
+ * a reader for browsing; the flat cap stays only as a burst guard set far above
+ * any human session. The number this produces is still a floor, not a count:
+ * nothing here can prove a person was there.
  *
  * A click means somebody followed a link off the site. It does not mean they
  * signed up or paid: that happens on the affiliate's side and is invisible here.
@@ -60,7 +72,8 @@ const LOCAL_V6 = new Set(['::1', '::'])
 const BOT_UA =
   /bot|crawl|spider|slurp|curl\/|wget|python-|headless|preview|facebookexternalhit|monitor|uptime|playwright|futureagent-e2e|serpstat|ahrefs|semrush/i
 
-const MAX_CLICKS_PER_ADDRESS_PER_DAY = 5
+const MAX_CLICKS_PER_ADDRESS_PER_PAGE_PER_DAY = 3
+const MAX_CLICKS_PER_ADDRESS_PER_DAY = 25
 const PAGE_SIZE = 1000
 const MAX_ROWS = 50000
 
@@ -156,6 +169,7 @@ export async function countRealClicks(client: Client, now: Date = new Date()): P
   }
 
   const perAddressPerDay = new Map<string, number>()
+  const perAddressPagePerDay = new Map<string, number>()
   const counted: ClickRow[] = []
 
   for (const row of rows) {
@@ -165,11 +179,15 @@ export async function countRealClicks(client: Client, now: Date = new Date()): P
     if (isLocalOrPrivate(ip)) continue
     if (isCrawler(row.user_agent)) continue
 
-    // UTC day, so the cap does not move with the reader's timezone.
+    // UTC day, so the caps do not move with the reader's timezone.
     const day = row.created_at.slice(0, 10)
+    const pageKey = `${ip}|${day}|${row.tool_slug ?? ''}`
+    const onPage = perAddressPagePerDay.get(pageKey) ?? 0
+    if (onPage >= MAX_CLICKS_PER_ADDRESS_PER_PAGE_PER_DAY) continue
     const key = `${ip}|${day}`
     const seen = perAddressPerDay.get(key) ?? 0
     if (seen >= MAX_CLICKS_PER_ADDRESS_PER_DAY) continue
+    perAddressPagePerDay.set(pageKey, onPage + 1)
     perAddressPerDay.set(key, seen + 1)
     counted.push(row)
   }
@@ -202,4 +220,4 @@ export async function countRealClicks(client: Client, now: Date = new Date()): P
 
 /** Shown under the card so nobody has to ask what the number means. */
 export const REAL_CLICK_DEFINITION =
-  'People only: crawlers, curl, Cloudflare edge addresses and anything over 5 clicks from one address in a day are left out.'
+  'Clicks we can defend: crawlers, curl, Cloudflare edge addresses, more than 3 clicks on one page from one address in a day, and bursts over 25 from one address in a day are left out. A shared address does not disqualify a reader, so this is a floor, not a count.'

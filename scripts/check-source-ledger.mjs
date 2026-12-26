@@ -111,6 +111,8 @@ let cachedPages = 0
 let lateLoadPages = 0
 // Chromium deaths mid-run, each followed by one relaunch and one retry.
 let browserRestarts = 0
+// Extra reads bought by a page that looked half-painted on the first one.
+let slowPages = 0
 
 const ledger = JSON.parse(
   readFileSync(new URL('../data/source-ledger.json', import.meta.url), 'utf8')
@@ -139,6 +141,24 @@ const squash = (v) =>
   v
     .replace(/[\s\u00a0]+/g, ' ')
     .replace(/([$\u20ac\u00a3])\s+(?=\d)/g, '$1')
+
+// Is this page still painting? A skeleton and a finished page are the same URL
+// and the same status, and from one read they look identical: manus.im/pricing
+// serves three placeholder cards and fills them about ten seconds later, which is
+// how eleven rows were reported NOT RENDERED for weeks and then called unreadable
+// by a person who read it too early. The signal is not a fixed wait - most pages
+// are ready in one - but what came back: text far shorter than the last capture we
+// have for the entry, or a body that is short and says it is loading.
+function looksUnfinished(text, previousText) {
+  const t = (text || '').replace(/\s+/g, ' ').trim()
+  if (!t) return true
+  if (previousText) {
+    const p = previousText.replace(/\s+/g, ' ').trim()
+    if (p.length > 600 && t.length < p.length * 0.6) return true
+  }
+  if (t.length < 400 && /loading|preparing|please wait|skeleton|just a moment/i.test(t)) return true
+  return false
+}
 
 function hasToken(pageText, token) {
   const escaped = squash(token).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -540,7 +560,7 @@ async function restartBrowser() {
   context = null
 }
 
-async function renderPage(url, { waitMs = 1200, writeCache = true, interaction = { kind: 'none' }, isRetry = false } = {}) {
+async function renderPage(url, { waitMs = 1200, writeCache = true, interaction = { kind: 'none' }, isRetry = false, previousText = '' } = {}) {
   renderedPages++
   try {
     if (!browser) {
@@ -621,6 +641,15 @@ async function renderPage(url, { waitMs = 1200, writeCache = true, interaction =
       }
     } else {
       text = await page.evaluate(() => document.body?.innerText || '')
+      // Patience that costs nothing on a fast page: the first read is unchanged,
+      // and only a page that looks half-painted buys two more, at five seconds and
+      // ten. Each is a read of the same page, never a reload of a block page.
+      for (const wait of [5000, 10000]) {
+        if (!looksUnfinished(text, previousText)) break
+        await page.waitForTimeout(wait - waitMs)
+        text = await page.evaluate(() => document.body?.innerText || '')
+        slowPages++
+      }
     }
     const title = await page.title()
     if (/just a moment|attention required|access denied|verify you are human/i.test(title)) {
@@ -705,7 +734,15 @@ async function getPage(url, interaction = { kind: 'none' }) {
         return { ok: true, body: readFileSync(cached, 'utf8') }
       }
     }
-    return renderPage(url, { interaction })
+    // The last capture we hold for this URL is the yardstick for "is this page
+    // finished": a render much shorter than it is a skeleton, not a change.
+    let previousText = ''
+    if (existsSync(cached)) {
+      try {
+        previousText = readFileSync(cached, 'utf8')
+      } catch {}
+    }
+    return renderPage(url, { interaction, previousText })
   })()
   cache.set(key, promise)
   return promise
@@ -893,10 +930,11 @@ const seedLine = seededPages
   : ''
 const lateLine = lateLoadPages ? `, ${lateLoadPages} read after a load timeout` : ''
 const restartLine = browserRestarts ? `, ${browserRestarts} browser relaunch${browserRestarts === 1 ? '' : 'es'}` : ''
+const slowLine = slowPages ? `, ${slowPages} slow-paint re-read${slowPages === 1 ? '' : 's'}` : ''
 const flaggedLine = flaggedCapturePages
   ? `, ${flaggedCapturePages} from flagged captures (oldest ${Math.round(oldestFlaggedCaptureHours / 24 * 10) / 10}d, limit ${SEED_MAX_AGE_DAYS}d)`
   : ''
-const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h${seedLine}, ${retriedPages} re-rendered after a missing token, ${unknownInteractions} unknown interaction${lateLine}${restartLine}${flaggedLine}]`
+const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h${seedLine}, ${retriedPages} re-rendered after a missing token, ${unknownInteractions} unknown interaction${lateLine}${restartLine}${slowLine}${flaggedLine}]`
 const summaryLine = unknownInteractions
   ? `source ledger: UNKNOWN INTERACTION - ${unknownInteractions} entr${unknownInteractions === 1 ? 'y' : 'ies'} name an interaction the checker does not implement, so nothing was read there` +
     ` (${found} matched, ${skipped} by eye, ${missing} missing, ${goneSources} gone, ${unreadable} unreadable, ${notRendered} not rendered) ${cacheLine}`

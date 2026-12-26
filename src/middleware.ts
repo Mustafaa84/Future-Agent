@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { ADMIN_TOKEN_COOKIE } from '@/lib/admin-cookie'
 import { ADMIN_USER_ID } from '@/lib/admin-access'
+import { INTERNAL_COOKIE, requestIsInternal } from '@/lib/internal-visit'
 
 // The admin area is closed on the server, before any admin markup is sent.
 //
@@ -18,8 +19,12 @@ import { ADMIN_USER_ID } from '@/lib/admin-access'
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
+// Pages as well as the admin area, because the internal marker has to be turned
+// into a cookie on the page response itself: the header our checks send is
+// invisible to the browser, and GA4 can only see what the browser sends. Static
+// assets are excluded so this never runs for an image.
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|logos/|.*\\..*).*)'],
 }
 
 async function isOwnerSession(token: string): Promise<boolean> {
@@ -42,6 +47,26 @@ async function isOwnerSession(token: string): Promise<boolean> {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  // Our own traffic, marked once and remembered for the session. No network call:
+  // this runs on every page, so it stays cheap, and the admin check below only
+  // runs for admin paths.
+  const markedInternal = requestIsInternal(request.headers, request.nextUrl.searchParams)
+  const alreadyInternal = request.cookies.get(INTERNAL_COOKIE)?.value === '1'
+  const withInternalCookie = (response: NextResponse) => {
+    if (markedInternal && !alreadyInternal) {
+      response.cookies.set(INTERNAL_COOKIE, '1', {
+        path: '/',
+        sameSite: 'lax',
+        maxAge: 60 * 60 * 24 * 365,
+      })
+    }
+    return response
+  }
+
+  const isAdminPath = pathname.startsWith('/admin') || pathname.startsWith('/api/admin')
+  if (!isAdminPath) return withInternalCookie(NextResponse.next())
+
   const isApi = pathname.startsWith('/api/admin')
   const isLogin = pathname === '/admin/login'
 
@@ -49,7 +74,7 @@ export async function middleware(request: NextRequest) {
   const authorized = await isOwnerSession(token)
 
   if (isApi) {
-    if (authorized) return NextResponse.next()
+    if (authorized) return withInternalCookie(NextResponse.next())
     return NextResponse.json(
       { error: 'Unauthorized: admin session required' },
       { status: 401, headers: { 'Cache-Control': 'no-store' } }
@@ -62,6 +87,6 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
-  if (isLogin) return NextResponse.next()
+  if (isLogin) return withInternalCookie(NextResponse.next())
   return NextResponse.redirect(new URL('/admin/login', request.url))
 }

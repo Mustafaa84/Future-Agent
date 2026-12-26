@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { fetchCategories, fetchPublishedTools } from "@/lib/data-fetching";
 import { categoriesWithPublishedTools } from "@/lib/category-visibility";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import GoogleTag from "@/components/GoogleTag";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -47,7 +47,7 @@ export default async function RootLayout({
         <Header categories={categories} />
         {children}
         <Footer categories={categories} />
-        <GoogleAnalytics gaId="G-29T82L88EK" />
+        <GoogleTag />
       </body>
     </html>
   );

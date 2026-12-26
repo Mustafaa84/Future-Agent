@@ -84,6 +84,13 @@
  * URL in review prose becomes a link; it is a list of hosts we cite, not of hosts
  * we vouch for.
  *
+ * seededCapture lives on the URL, not on the entry. Flagging one entry flags
+ * every entry that cites the same page, because there is one capture per URL and
+ * it either is the read or it is not. That is right for a page a headless render
+ * cannot see, and it means an entry cannot opt out of a flag another entry set on
+ * the same page - so flag a page only when every claim on it needs the same
+ * treatment.
+ *
  * Not in the build chain on purpose: a network hiccup must never fail a deploy.
  *
  * Usage: node scripts/check-source-ledger.mjs [--json] [--only <entry-id>] [--fresh]
@@ -96,6 +103,10 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'no
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+// The "is this page finished" test lives on its own so it can be tested with
+// fixtures: the retry decision is a predicate, and a predicate can be proven
+// without waiting for a slow vendor to load.
+import { looksUnfinished } from './lib/page-readiness.mjs'
 
 const args = process.argv.slice(2)
 const JSON_OUT = args.includes('--json')
@@ -141,24 +152,6 @@ const squash = (v) =>
   v
     .replace(/[\s\u00a0]+/g, ' ')
     .replace(/([$\u20ac\u00a3])\s+(?=\d)/g, '$1')
-
-// Is this page still painting? A skeleton and a finished page are the same URL
-// and the same status, and from one read they look identical: manus.im/pricing
-// serves three placeholder cards and fills them about ten seconds later, which is
-// how eleven rows were reported NOT RENDERED for weeks and then called unreadable
-// by a person who read it too early. The signal is not a fixed wait - most pages
-// are ready in one - but what came back: text far shorter than the last capture we
-// have for the entry, or a body that is short and says it is loading.
-function looksUnfinished(text, previousText) {
-  const t = (text || '').replace(/\s+/g, ' ').trim()
-  if (!t) return true
-  if (previousText) {
-    const p = previousText.replace(/\s+/g, ' ').trim()
-    if (p.length > 600 && t.length < p.length * 0.6) return true
-  }
-  if (t.length < 400 && /loading|preparing|please wait|skeleton|just a moment/i.test(t)) return true
-  return false
-}
 
 function hasToken(pageText, token) {
   const escaped = squash(token).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

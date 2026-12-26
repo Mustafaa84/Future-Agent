@@ -130,6 +130,10 @@ run check-model-claims node scripts/check-model-claims.mjs
 # Review text is plain text that the page turns into links for two shapes only.
 # The external branch has no live instance yet, so its fixtures are the proof.
 run check-linkify      node --experimental-strip-types scripts/test-linkify.mjs
+# The retry decision inside check-source-ledger: whether a page that came back
+# short is still painting or simply short. It is a predicate, so it is tested with
+# fixtures rather than by waiting for the next slow vendor.
+run check-readiness    node scripts/test-page-readiness.mjs
 
 # A category's text and its list describe the same thing, or they do not. This
 # warns, never fails: a clumsy sentence is not a reason to block a publish, but

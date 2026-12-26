@@ -742,6 +742,17 @@ let goneSources = 0
 let seededPages = 0
 let oldestSeedHours = 0
 
+// Progress, one line per entry, on stderr so stdout keeps its shape (summary
+// first, then the detail). A pass over 584 entries takes minutes; without this
+// the run prints nothing until it ends, which means a timeout leaves no trace of
+// where it got to and the pass has to be split by hand to be observed at all.
+const totalEntries = (ledger.entries || []).filter((e) => !ONLY || ONLY.has(e.id)).length
+let seenEntries = 0
+const progress = (status, id, extra = '') => {
+  seenEntries += 1
+  process.stderr.write(`[${seenEntries}/${totalEntries}] ${status.padEnd(12)} ${id}${extra ? ' ' + extra : ''}\n`)
+}
+
 for (const entry of ledger.entries || []) {
   if (ONLY && !ONLY.has(entry.id)) continue
   const declared = entry?.expect?.contains ?? []
@@ -754,6 +765,7 @@ for (const entry of ledger.entries || []) {
     )
     .filter((t) => t.token)
   if (!tokens.length) {
+    progress('SKIP', entry.id)
     skipped++
     results.push({ id: entry.id, status: 'skip', url, detail: 'no tokens: read by eye' })
     continue
@@ -799,6 +811,7 @@ for (const entry of ledger.entries || []) {
     perToken.push({ token: t.token, url: t.url, found: hasToken(page.body, t.token) })
   }
   if (goneSource) {
+    progress('GONE', entry.id, goneSource.url)
     goneSources++
     results.push({
       id: entry.id,
@@ -811,6 +824,7 @@ for (const entry of ledger.entries || []) {
     continue
   }
   if (blocked) {
+    progress('NOT READ', entry.id, blocked.reason || '')
     unreadable++
     results.push({ id: entry.id, status: 'unreadable', url: blocked.url, detail: blocked.reason })
     continue
@@ -835,6 +849,7 @@ for (const entry of ledger.entries || []) {
     }
   }
   const stillMissed = perToken.filter((t) => !t.found)
+  if (!stillMissed.length) progress('FOUND', entry.id)
   if (stillMissed.length) {
     // After the retry, which of the two problems is this? A page that carries
     // some other claim of ours was read, so the missing token is a real change.
@@ -847,6 +862,7 @@ for (const entry of ledger.entries || []) {
       return !anyClaim && text.replace(/\s+/g, ' ').trim().length < SKELETON_MAX_CHARS
     })
     if (unseen.length === urls.length && urls.length > 0) {
+      progress('NOT RENDERED', entry.id, urls[0])
       notRendered += stillMissed.length
       results.push({
         id: entry.id,
@@ -860,6 +876,7 @@ for (const entry of ledger.entries || []) {
       })
       continue
     }
+    progress('MISSING', entry.id, stillMissed.map((t) => t.token).join(', ').slice(0, 80))
     missing += stillMissed.length
     results.push({ id: entry.id, status: 'missing', url, tokens: perToken })
   } else {

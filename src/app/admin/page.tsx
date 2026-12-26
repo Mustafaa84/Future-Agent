@@ -330,6 +330,18 @@ export default async function AdminDashboard() {
               <div className="text-emerald-400 text-sm font-semibold">
                 {pageviewsThisWeek || 0} pageviews this week · {visitorsThisWeek || 0} visitors
               </div>
+              {/* What the number is, in the words the owner uses for it. It is
+                  page views written by a script in a reader's browser, and since
+                  26 December 2026 our own traffic is not written at all, so the
+                  all-time figure spans a boundary: the part before that date
+                  still holds our checking runs. */}
+              <div className="text-xs text-slate-400 mt-2 leading-relaxed">
+                Page views written by a script in the visitor&apos;s browser. Our own checking and
+                cloud-browser traffic is not recorded from 26 December 2026 onward, so the all-time
+                figure is mixed: before that date it includes our visits, after it does not. This
+                counts visits that were not ours and did not look like a crawler. It is not proof
+                that a person was there.
+              </div>
             </div>
           </div>
 

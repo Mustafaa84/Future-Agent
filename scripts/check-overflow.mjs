@@ -57,6 +57,10 @@ const LIMIT = Number(argOf('--limit', '0')) || 0
 const WIDTHS = argOf('--widths', '390,768').split(',').map((w) => Number(w.trim())).filter(Boolean)
 const TOLERANCE = Number(argOf('--tolerance', '12'))
 const SELF_TEST = args.includes('--self-test')
+// Every page this script opens is our checking, not a reader. The site drops a
+// page view that carries this header, so a sweep cannot inflate the numbers it
+// is meant to be checking.
+const INTERNAL_HEADER = { 'x-futureagent-internal': '1' }
 // Re-check one page on its own: a guard that names a path should be able to be
 // pointed at that path, or proving a fix means re-rendering the whole site.
 const ONLY = (argOf('--only', '') || '').split(',').map((x) => x.trim()).filter(Boolean)
@@ -210,6 +214,7 @@ async function selfTest(browser) {
     </div>
   </body></html>`
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } })
+  await page.setExtraHTTPHeaders(INTERNAL_HEADER)
   await page.setContent(fixture)
   await page.waitForTimeout(200)
   const { breaks } = await page.evaluate(findBreaks, TOLERANCE)
@@ -243,6 +248,7 @@ async function main() {
   }
 
   const page = await browser.newPage({ viewport: { width: WIDTHS[0], height: 900 } })
+  await page.setExtraHTTPHeaders(INTERNAL_HEADER)
   // The fixed set: the pages whose layout is shared by every category and index.
   // These keep every width the run asked for.
   const staticTargets = ['/', '/tools', '/tools/category/marketing', '/blog', '/compare?tools=chatgpt,claude-ai']

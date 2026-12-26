@@ -22,6 +22,9 @@ export default defineConfig({
     // Named so the /go/ route does not count the suite's clicks as visitors.
     userAgent:
       'futureagent-e2e/1.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+    // Same reason, one layer up: a page view the suite triggers is our checking,
+    // not a reader, and the site drops a view carrying this header.
+    extraHTTPHeaders: { 'x-futureagent-internal': '1' },
     screenshot: 'only-on-failure',
     trace: 'off',
   },

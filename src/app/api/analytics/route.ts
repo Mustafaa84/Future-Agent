@@ -33,8 +33,38 @@ export async function POST(request: NextRequest) {
             return tooManyRequests(limit);
         }
 
-        const { path, referrer } = await request.json();
+        const { path, referrer, internal } = await request.json();
         const userAgent = request.headers.get('user-agent');
+
+        // Our own traffic is not a visit and is not written.
+        //
+        // The dashboard used to be mostly us: on 26 December, 271 of the 293
+        // non-admin rows in a day carried a headless user agent, and the rest
+        // included the cloud browser, which presents an ordinary Chrome string.
+        // Filtering that at read time was guesswork, and marking rows with a
+        // boolean column needed a migration the site did not need: the rows
+        // have no use. So the write is skipped when the request says it is ours.
+        //
+        // Three ways a request says so, because the three clients differ:
+        //   - x-futureagent-internal: 1 header, which every Playwright check sets
+        //   - internal: true in the body, which the tracker sends when the page
+        //     was opened with ?internal=1 - the cloud browser cannot set headers
+        //     on a navigation, but we choose the URL it opens
+        //   - a user agent carrying our token, for curl and one-off scripts
+        // A reader's browser has none of these, so a reader's row is written
+        // exactly as before.
+        const INTERNAL_UA = /futureagent-check|instinctcheck/i
+        const markedInternal =
+            request.headers.get('x-futureagent-internal') === '1' ||
+            internal === true ||
+            INTERNAL_UA.test(userAgent || '')
+
+        if (markedInternal) {
+            return withRateLimitHeaders(
+                NextResponse.json({ success: true, recorded: false, reason: 'internal traffic' }),
+                limit
+            );
+        }
 
         // ✅ GDPR Compliant: Hash IP address instead of storing raw IP
         const rawIP = visitorIp(request);

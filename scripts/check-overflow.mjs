@@ -38,6 +38,7 @@
  *   node scripts/check-overflow.mjs --self-test          # prove it can fail
  *   node scripts/check-overflow.mjs --widths 390,768,1024
  *   node scripts/check-overflow.mjs --limit 8    # smoke run: the first 8 targets
+ *   node scripts/check-overflow.mjs --only /blog/some-post   # re-check one page
  *
  * The full list is every page in the sitemap at 390px plus the fixed index pages
  * at each width asked for, which takes two to three minutes. The phone width is
@@ -56,6 +57,9 @@ const LIMIT = Number(argOf('--limit', '0')) || 0
 const WIDTHS = argOf('--widths', '390,768').split(',').map((w) => Number(w.trim())).filter(Boolean)
 const TOLERANCE = Number(argOf('--tolerance', '12'))
 const SELF_TEST = args.includes('--self-test')
+// Re-check one page on its own: a guard that names a path should be able to be
+// pointed at that path, or proving a fix means re-rendering the whole site.
+const ONLY = (argOf('--only', '') || '').split(',').map((x) => x.trim()).filter(Boolean)
 const VERBOSE = args.includes('--verbose')
 
 // Runs in the page.
@@ -82,6 +86,20 @@ function findBreaks(tolerance) {
     const id = el.id ? '#' + el.id : ''
     return el.tagName.toLowerCase() + id + (cls ? '.' + cls : '')
   }
+  // An element clipped to nothing paints nothing, so it cannot show a reader a
+  // break, whatever its box says. This is the sr-only case: the "Related reading"
+  // paragraph is absolutely positioned, so its 1x1 box lands wherever its static
+  // position fell, and on a long article that is tens of pixels below the
+  // paragraph that owns it. Nothing is visible there and the page does not scroll
+  // sideways, so the numbers were the only thing wrong. Judged by what it can
+  // paint, not by its class name, because the shape arrives under several names:
+  // Tailwind's older sr-only uses clip, the newer one uses clip-path.
+  const clippedToNothing = (el, cs) => {
+    if (/inset\(\s*50%\s*\)/.test(cs.clipPath || 'none')) return true
+    if (/rect\(\s*0(px)?[,\s]/.test(cs.clip || '')) return true
+    const r = el.getBoundingClientRect()
+    return r.width <= 1 && r.height <= 1 && /hidden|clip/.test(cs.overflow)
+  }
   const hidden = (el) => {
     const cs = getComputedStyle(el)
     if (cs.display === 'none' || cs.visibility === 'hidden') return true
@@ -89,6 +107,7 @@ function findBreaks(tolerance) {
     if (cs.pointerEvents === 'none') return true
     if (el.getAttribute('aria-hidden') === 'true') return true
     if (cs.position === 'fixed') return true
+    if (clippedToNothing(el, cs)) return true
     // Inside a closed <details> the answer is not on screen: Chrome keeps it
     // laid out with content-visibility, so its box still overflows the summary.
     if (el.closest('details:not([open])')) return true
@@ -185,6 +204,10 @@ async function selfTest(browser) {
     <div id="rail" style="overflow-x:auto;width:320px;margin:0 auto">
       <div id="wide" style="width:1200px;height:40px;background:#222"></div>
     </div>
+    <div id="prose" style="position:relative;width:320px;height:80px;margin:20px auto;background:#111">
+      <p id="srclip" style="position:absolute;top:calc(100% + 24px);left:0;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Related reading: Cursor review | GitHub Copilot review</p>
+      <p id="srrect" style="position:absolute;top:calc(100% + 24px);left:0;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0px,0px,0px,0px);white-space:nowrap">Related reading: Claude AI review</p>
+    </div>
   </body></html>`
   const page = await browser.newPage({ viewport: { width: 390, height: 800 } })
   await page.setContent(fixture)
@@ -193,10 +216,13 @@ async function selfTest(browser) {
   const caught = breaks.some((b) => b.el.startsWith('div#escapee') || b.el.includes('escapee'))
   const flaggedGlow = breaks.some((b) => b.el.includes('glow') || b.el.includes('ghost'))
   const flaggedRail = breaks.some((b) => b.el.includes('wide'))
+  // A screen-reader-only paragraph whose box sits below its parent must stay
+  // quiet: it is clipped to a single pixel and paints nothing.
+  const flaggedSrOnly = breaks.some((b) => b.el.includes('srclip') || b.el.includes('srrect'))
   await page.close()
-  const ok = caught && !flaggedGlow && !flaggedRail
-  console.log(`self-test: escapee caught=${caught} glow flagged=${flaggedGlow} rail flagged=${flaggedRail}`)
-  console.log(ok ? 'self-test PASS: the check fails on a real break and stays quiet on a scroller' : 'self-test FAIL')
+  const ok = caught && !flaggedGlow && !flaggedRail && !flaggedSrOnly
+  console.log(`self-test: escapee caught=${caught} glow flagged=${flaggedGlow} rail flagged=${flaggedRail} sr-only flagged=${flaggedSrOnly}`)
+  console.log(ok ? 'self-test PASS: the check fails on a real break and stays quiet on a scroller and on an sr-only paragraph' : 'self-test FAIL')
   return ok ? 0 : 1
 }
 
@@ -242,10 +268,12 @@ async function main() {
   // Every page at the phone width; the fixed pages at every width asked for. The
   // full list at three widths takes minutes and would not run on a schedule,
   // while 390 is the width that broke.
-  const plan = [
-    ...staticTargets.map((path) => ({ path, widths: WIDTHS })),
-    ...allTargets.map((path) => ({ path, widths: [WIDTHS[0]] })),
-  ].slice(0, LIMIT || undefined)
+  const plan = ONLY.length
+    ? ONLY.map((path) => ({ path, widths: WIDTHS }))
+    : [
+        ...staticTargets.map((path) => ({ path, widths: WIDTHS })),
+        ...allTargets.map((path) => ({ path, widths: [WIDTHS[0]] })),
+      ].slice(0, LIMIT || undefined)
 
   let checked = 0
   let broken = 0

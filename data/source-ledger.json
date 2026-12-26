@@ -478,7 +478,7 @@
     {
       "id": "price:lovable:15e724c2",
       "kind": "price",
-      "claim": "Lovable Pro: $25/month \u2014 unlimited members, 100 Pro credits a month (price 25.0, period month)",
+      "claim": "Lovable Pro: $25/month — unlimited members, 100 Pro credits a month (price 25.0, period month)",
       "relatedTools": [
         "lovable"
       ],
@@ -795,7 +795,7 @@
     {
       "id": "price:claude-ai:3ed3ebe7",
       "kind": "price",
-      "claim": "Claude AI Team: $20/seat/mo billed annually, $25 monthly \u2014 teams of 2 to 150 (9 Dec 2026) (price 20.0, period month)",
+      "claim": "Claude AI Team: $20/seat/mo billed annually, $25 monthly — teams of 2 to 150 (9 Dec 2026) (price 20.0, period month)",
       "relatedTools": [
         "claude-ai"
       ],
@@ -908,7 +908,7 @@
     {
       "id": "price:lovable:b37614f8",
       "kind": "price",
-      "claim": "Lovable Enterprise: Custom pricing \u2014 book a demo",
+      "claim": "Lovable Enterprise: Custom pricing — book a demo",
       "relatedTools": [
         "lovable"
       ],
@@ -1048,7 +1048,7 @@
     {
       "id": "price:lovable:8043ef7d",
       "kind": "price",
-      "claim": "Lovable Business: $50/month \u2014 unlimited members, 100 Business credits a month (price 50.0, period month)",
+      "claim": "Lovable Business: $50/month — unlimited members, 100 Business credits a month (price 50.0, period month)",
       "relatedTools": [
         "lovable"
       ],
@@ -1186,7 +1186,7 @@
     {
       "id": "price:make-com:0a77f020",
       "kind": "price",
-      "claim": "Make Core: $12/mo billed annually \u2014 or $16/mo month-to-month (price 12.0, period month)",
+      "claim": "Make Core: $12/mo billed annually — or $16/mo month-to-month (price 12.0, period month)",
       "relatedTools": [
         "make-com"
       ],
@@ -1214,7 +1214,7 @@
     {
       "id": "price:make-com:9be9a490",
       "kind": "price",
-      "claim": "Make Teams: $51/mo month-to-month \u2014 or $38/mo billed annually (price 38.0, period month)",
+      "claim": "Make Teams: $51/mo month-to-month — or $38/mo billed annually (price 38.0, period month)",
       "relatedTools": [
         "make-com"
       ],
@@ -1496,7 +1496,7 @@
     {
       "id": "price:make-com:c5455279",
       "kind": "price",
-      "claim": "Make Pro: $28/mo month-to-month \u2014 or $21/mo billed annually (price 21.0, period month)",
+      "claim": "Make Pro: $28/mo month-to-month — or $21/mo billed annually (price 21.0, period month)",
       "relatedTools": [
         "make-com"
       ],
@@ -1524,7 +1524,7 @@
     {
       "id": "price:make-com:a8f99f3b",
       "kind": "price",
-      "claim": "Make Enterprise: Custom pricing \u2014 contact sales",
+      "claim": "Make Enterprise: Custom pricing — contact sales",
       "relatedTools": [
         "make-com"
       ],
@@ -3624,7 +3624,7 @@
     {
       "id": "cmpneg:google-gemini:6d9f774a:1",
       "kind": "negative-claim",
-      "claim": "Google Gemini page, 'Video Generation' row says ChatGPT: No \u2014 video generation was discontinued in April 2026",
+      "claim": "Google Gemini page, 'Video Generation' row says ChatGPT: No — video generation was discontinued in April 2026",
       "relatedTools": [
         "chatgpt"
       ],
@@ -3635,7 +3635,7 @@
       },
       "expect": {
         "absent": [
-          "No \u2014 video generation was discontinued in April 2026"
+          "No — video generation was discontinued in April 2026"
         ]
       },
       "appearsIn": [
@@ -3736,7 +3736,7 @@
     {
       "id": "cmpneg:microsoft-copilot:8cc3ebd7:1",
       "kind": "negative-claim",
-      "claim": "Microsoft Copilot page, 'Microsoft 365 Integration' row says ChatGPT: Limited \u2014 via plugins only",
+      "claim": "Microsoft Copilot page, 'Microsoft 365 Integration' row says ChatGPT: Limited — via plugins only",
       "relatedTools": [
         "chatgpt"
       ],
@@ -3747,7 +3747,7 @@
       },
       "expect": {
         "absent": [
-          "Limited \u2014 via plugins only"
+          "Limited — via plugins only"
         ]
       },
       "appearsIn": [
@@ -3792,7 +3792,7 @@
     {
       "id": "cmpneg:customgptai:86573adc:2",
       "kind": "negative-claim",
-      "claim": "CustomGPT.ai page, 'Hallucination Risk' row says n8n: N/A \u2014 not a knowledge tool",
+      "claim": "CustomGPT.ai page, 'Hallucination Risk' row says n8n: N/A — not a knowledge tool",
       "relatedTools": [
         "n8n"
       ],
@@ -3803,7 +3803,7 @@
       },
       "expect": {
         "absent": [
-          "N/A \u2014 not a knowledge tool"
+          "N/A — not a knowledge tool"
         ]
       },
       "appearsIn": [
@@ -3820,7 +3820,7 @@
     {
       "id": "cmpneg:bolt-new:63e7c42c:2",
       "kind": "negative-claim",
-      "claim": "Bolt.new page, 'Code Export' row says Grok Build: N/A \u2014 local editor",
+      "claim": "Bolt.new page, 'Code Export' row says Grok Build: N/A — local editor",
       "relatedTools": [
         "grok-build"
       ],
@@ -3831,7 +3831,7 @@
       },
       "expect": {
         "absent": [
-          "N/A \u2014 local editor"
+          "N/A — local editor"
         ]
       },
       "appearsIn": [
@@ -3876,7 +3876,7 @@
     {
       "id": "cmpneg:customgptai:8faea75e:2",
       "kind": "negative-claim",
-      "claim": "CustomGPT.ai page, 'Source Citations' row says n8n: N/A \u2014 not a knowledge tool",
+      "claim": "CustomGPT.ai page, 'Source Citations' row says n8n: N/A — not a knowledge tool",
       "relatedTools": [
         "n8n"
       ],
@@ -3887,7 +3887,7 @@
       },
       "expect": {
         "absent": [
-          "N/A \u2014 not a knowledge tool"
+          "N/A — not a knowledge tool"
         ]
       },
       "appearsIn": [
@@ -5702,7 +5702,7 @@
     {
       "id": "article:make-com-pricing-credits:2",
       "kind": "article-claim",
-      "claim": "at Core\u2019s rate of $1.20 per 1,000, that is about $52 a month",
+      "claim": "at Core’s rate of $1.20 per 1,000, that is about $52 a month",
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
@@ -5779,7 +5779,7 @@
     {
       "id": "article:make-com-pricing-credits:5",
       "kind": "article-claim",
-      "claim": "comfortably inside Core\u2019s 10,000 at $12 a month billed annually",
+      "claim": "comfortably inside Core’s 10,000 at $12 a month billed annually",
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
@@ -6154,7 +6154,7 @@
     {
       "id": "article:make-com-pricing-credits:16",
       "kind": "article-claim",
-      "claim": "Make\u2019s Teams plan, the one with roles, starts at $38 for 10,000 credits",
+      "claim": "Make’s Teams plan, the one with roles, starts at $38 for 10,000 credits",
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
@@ -10387,7 +10387,7 @@
     {
       "id": "artneg:make-com-pricing-credits:432",
       "kind": "negative-claim",
-      "claim": "Zapier\u2019s own pricing page lists triggers and polling for new data as steps that do not use tasks, while Make charges the check.",
+      "claim": "Zapier’s own pricing page lists triggers and polling for new data as steps that do not use tasks, while Make charges the check.",
       "relatedTools": [
         "zapier",
         "make-com"
@@ -10414,7 +10414,7 @@
     {
       "id": "artneg:make-com-pricing-credits:434",
       "kind": "negative-claim",
-      "claim": "Make\u2019s documentation is explicit: \u201cEven when a trigger finds no new data, it still uses 1 credit for checking.\u201c Every poll is a purchase.",
+      "claim": "Make’s documentation is explicit: “Even when a trigger finds no new data, it still uses 1 credit for checking.“ Every poll is a purchase.",
       "relatedTools": [
         "make-com"
       ],
@@ -10440,7 +10440,7 @@
     {
       "id": "artneg:make-com-pricing-credits:435",
       "kind": "negative-claim",
-      "claim": "Zapier\u2019s meter does not work this way, and that is not a footnote.",
+      "claim": "Zapier’s meter does not work this way, and that is not a footnote.",
       "relatedTools": [
         "zapier"
       ],
@@ -10466,7 +10466,7 @@
     {
       "id": "artneg:make-com-pricing-credits:436",
       "kind": "negative-claim",
-      "claim": "Zapier\u2019s pricing page lists triggers, polling for new data, and its built-in tools (Formatter, Paths, Filter, Delay, Looping, Sub-Zap, Digest, Tables) as things that do not count as tasks.",
+      "claim": "Zapier’s pricing page lists triggers, polling for new data, and its built-in tools (Formatter, Paths, Filter, Delay, Looping, Sub-Zap, Digest, Tables) as things that do not count as tasks.",
       "relatedTools": [
         "zapier"
       ],
@@ -12275,7 +12275,7 @@
       "status": "verified",
       "checkMode": "judgement",
       "volatile": true,
-      "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. read in the browser after the page settled; first paint printed 20\u20ac, 50\u20ac, 667\u20ac"
+      "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. read in the browser after the page settled; first paint printed 20€, 50€, 667€"
     },
     {
       "id": "article:n8n-vs-zapier:28",
@@ -13229,7 +13229,7 @@
     {
       "id": "article:what-is-grok-build:patch9",
       "kind": "article-claim",
-      "claim": "Start plan at \u20b9649 a month, tax inclusive, sold in India only",
+      "claim": "Start plan at ₹649 a month, tax inclusive, sold in India only",
       "relatedTools": [
         "grok-build"
       ],
@@ -13240,7 +13240,7 @@
       },
       "expect": {
         "contains": [
-          "\u20b9649"
+          "₹649"
         ]
       },
       "appearsIn": [
@@ -14432,7 +14432,7 @@
     {
       "id": "blog:n8n-vs-zapier:n8n-plans",
       "kind": "plan",
-      "claim": "n8n Cloud pricing as the build-along states it: Starter 20\u20ac/month billed annually for 2.5K executions, Pro 50\u20ac/month billed annually for 10,000.",
+      "claim": "n8n Cloud pricing as the build-along states it: Starter 20€/month billed annually for 2.5K executions, Pro 50€/month billed annually for 10,000.",
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-21",
@@ -16141,7 +16141,8 @@
       "status": "verified",
       "volatile": true,
       "checkMode": "tokens",
-      "note": "The small-business page names the markets and says the connectors and features may differ by market. The sentence sits inside a collapsed <details> block, so a headless render and a plain browser read both miss it: the capture in .page-cache was taken after opening every details element, and this entry is served from it. If a sweep reports it missing, expand the block and re-seed before touching the page. The subscriptions page says only that Muse is \"in limited testing and aren't available in all locations\", so this list is the only published one and it moves without notice."
+      "note": "The small-business page names the markets and says the connectors and features may differ by market. The sentence sits inside a collapsed <details> block, so a headless render and a plain browser read both miss it: the capture in .page-cache was taken after opening every details element, and this entry is served from it. If a sweep reports it missing, expand the block and re-seed before touching the page. The subscriptions page says only that Muse is \"in limited testing and aren't available in all locations\", so this list is the only published one and it moves without notice. This entry carries seededCapture: true, so the capture IS the read: a headless render cannot see inside the collapsed block, and the checker serves the capture at any age up to seven days, then reports NOT READ with the re-seed command rather than passing on a stale one.",
+      "seededCapture": true
     },
     {
       "id": "claim:muse-ai:free-tier",

@@ -228,6 +228,22 @@ try {
   }
 } catch {}
 
+// Entries that say "the seeded capture is the read", for pages a headless render
+// can never verify: muse.ai/business keeps its market list inside a collapsed
+// <details>, so a fresh render misses it and the row reports DRIFT that nobody
+// caused. Those entries name seededCapture: true, the capture is served at any
+// age, and its age is printed in the summary. The flag does not make a capture
+// immortal: past SEED_MAX_AGE_DAYS the entry reports NOT READ with the re-seed
+// command, so a flagged row cannot drift into a month-old capture and pass.
+const SEED_MAX_AGE_DAYS = 7
+const CAPTURE_IS_THE_READ = new Set(
+  (ledger.entries || [])
+    .filter((e) => e?.seededCapture && e?.source?.url)
+    .map((e) => String(e.source.url).replace(/\/+$/, ''))
+)
+let flaggedCapturePages = 0
+let oldestFlaggedCaptureHours = 0
+
 const cache = new Map()
 let browser = null
 let context = null
@@ -645,7 +661,30 @@ async function getPage(url, interaction = { kind: 'none' }) {
     // nobody caused. So for a seeded page read through an interaction, the seed
     // is the read: it is served at any age and its age is reported, never
     // silently overwritten.
-    if (SEEDED.has(String(url).replace(/\/+$/, '')) && interaction && interaction.kind !== 'none') {
+    const bare = String(url).replace(/\/+$/, '')
+    if (CAPTURE_IS_THE_READ.has(bare)) {
+      if (!existsSync(cached)) {
+        return {
+          ok: false,
+          reason: `this entry says its seeded capture is the read, and there is none - seed it: scripts/seed-page-cache.sh ${url} <text-file>`,
+        }
+      }
+      const ageHours = (Date.now() - statSync(cached).mtimeMs) / 3_600_000
+      if (ageHours > SEED_MAX_AGE_DAYS * 24) {
+        // Not a pass and not a drift: the capture is stale and has to be taken
+        // again, so the entry reports NOT READ rather than answering from it.
+        return {
+          ok: false,
+          reason:
+            `seeded capture is ${Math.round(ageHours / 24)} days old (limit ${SEED_MAX_AGE_DAYS}) - ` +
+            `re-seed it: scripts/seed-page-cache.sh ${url} <text-file>`,
+        }
+      }
+      flaggedCapturePages++
+      if (ageHours > oldestFlaggedCaptureHours) oldestFlaggedCaptureHours = ageHours
+      return { ok: true, body: readFileSync(cached, 'utf8') }
+    }
+    if (SEEDED.has(bare) && interaction && interaction.kind !== 'none') {
       if (existsSync(cached)) {
         const ageHours = (Date.now() - statSync(cached).mtimeMs) / 3_600_000
         seededPages++
@@ -837,7 +876,10 @@ const seedLine = seededPages
   : ''
 const lateLine = lateLoadPages ? `, ${lateLoadPages} read after a load timeout` : ''
 const restartLine = browserRestarts ? `, ${browserRestarts} browser relaunch${browserRestarts === 1 ? '' : 'es'}` : ''
-const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h${seedLine}, ${retriedPages} re-rendered after a missing token, ${unknownInteractions} unknown interaction${lateLine}${restartLine}]`
+const flaggedLine = flaggedCapturePages
+  ? `, ${flaggedCapturePages} from flagged captures (oldest ${Math.round(oldestFlaggedCaptureHours / 24 * 10) / 10}d, limit ${SEED_MAX_AGE_DAYS}d)`
+  : ''
+const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h${seedLine}, ${retriedPages} re-rendered after a missing token, ${unknownInteractions} unknown interaction${lateLine}${restartLine}${flaggedLine}]`
 const summaryLine = unknownInteractions
   ? `source ledger: UNKNOWN INTERACTION - ${unknownInteractions} entr${unknownInteractions === 1 ? 'y' : 'ies'} name an interaction the checker does not implement, so nothing was read there` +
     ` (${found} matched, ${skipped} by eye, ${missing} missing, ${goneSources} gone, ${unreadable} unreadable, ${notRendered} not rendered) ${cacheLine}`

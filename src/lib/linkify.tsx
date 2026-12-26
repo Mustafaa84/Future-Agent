@@ -13,14 +13,14 @@ export function linkify(text: string): ReactNode[] {
     if (token.type === 'internal') {
       return (
         <Link key={i} href={token.value} className="text-blue-300 underline hover:text-blue-200">
-          {token.value}
+          {token.label ?? token.value}
         </Link>
       )
     }
     if (token.type === 'external') {
       return (
         <a key={i} href={token.value} target="_blank" rel="noopener noreferrer nofollow" className="text-blue-300 underline hover:text-blue-200">
-          {token.value}
+          {token.label ?? token.value}
         </a>
       )
     }

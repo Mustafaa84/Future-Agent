@@ -66,6 +66,55 @@ check(
   ]
 )
 
+// Markdown-style anchor text: [what the reader sees](where it goes). The gates are
+// the same as for a bare URL - an internal path, or a host the ledger cites - and
+// anything that does not match those stays the characters the writer typed.
+check(
+  'link text on a vetted host renders the text and keeps the href',
+  tokenize('reported by [TechCrunch](https://techcrunch.com/2026/09/08/x/) that day', known),
+  [
+    { type: 'text', value: 'reported by ' },
+    { type: 'external', value: 'https://techcrunch.com/2026/09/08/x/', host: 'techcrunch.com', label: 'TechCrunch' },
+    { type: 'text', value: ' that day' },
+  ]
+)
+check(
+  'link text on an unvetted host stays literal',
+  tokenize('see [this](https://not-in-our-ledger.example/x) please', known),
+  [
+    { type: 'text', value: 'see ' },
+    { type: 'blocked', value: '[this](https://not-in-our-ledger.example/x)' },
+    { type: 'text', value: ' please' },
+  ]
+)
+// A malformed sequence must not become an anchor with link text. The brackets
+// stay characters; a bare URL inside them is still a bare URL, which is what it
+// was before this feature existed, so the invariant is "no label was formed".
+check(
+  'a nested or unclosed bracket never becomes an anchor with link text',
+  tokenize('[[nested]](https://techcrunch.com/a) and [open(https://techcrunch.com/b)', known).some((t) => t.label),
+  false
+)
+check(
+  'the brackets in a malformed sequence stay as characters',
+  tokenize('[[nested]](https://techcrunch.com/a)', known).filter((t) => t.type === 'text').map((t) => t.value).join(''),
+  '[[nested]]()'
+)
+check(
+  'link text with angle brackets is text inside the anchor, not markup',
+  tokenize('[<script>alert(1)</script>](https://techcrunch.com/c)', known),
+  [{ type: 'external', value: 'https://techcrunch.com/c', host: 'techcrunch.com', label: '<script>alert(1)</script>' }]
+)
+check(
+  'link text on an internal path renders the text',
+  tokenize('read [the Muse review](/tools/muse-ai) next', known),
+  [
+    { type: 'text', value: 'read ' },
+    { type: 'internal', value: '/tools/muse-ai', label: 'the Muse review' },
+    { type: 'text', value: ' next' },
+  ]
+)
+
 check('the allowlist carries a host the site cites', KNOWN_SOURCE_HOSTS.has('elevenlabs.io'), true)
 check('the allowlist is not empty', KNOWN_SOURCE_HOSTS.size > 20, true)
 

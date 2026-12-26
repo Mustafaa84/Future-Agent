@@ -34,6 +34,10 @@
  *                plan cards or the price block had not arrived when we read it.
  *                A tooling problem, not a drift, and reported as its own word
  *   UNREADABLE   the page could not be loaded (blocked, timed out), so nothing was checked
+ *   GONE         the page answered 404 or 410: the source no longer exists. This is
+ *                publish-side, not tooling - no re-read brings it back, so the claim
+ *                needs another source or the sentence needs to change - and it has
+ *                its own exit code (4) so it cannot sit in the tooling bucket forever
  *   UNKNOWN      the entry names an interaction this script does not implement, so
  *                nothing was read there. Never a pass: an instruction the checker
  *                cannot carry out must not quietly become a plain render.
@@ -67,6 +71,19 @@
  * is present, the page was read and the missing token is a real change, so it
  * stays DRIFT.
  *
+ * The rule for adding a source, which is what keeps this file from becoming a
+ * list of domains we vouch for when all we mean is "this page said this on this
+ * date":
+ *   1. you add a page, never a host. One entry, one URL, the tokens a machine
+ *      should find on that page, where the claim appears, and the date it was read;
+ *   2. every row carries a token that identifies the page, not only the figure, so
+ *      a different article at the same URL cannot satisfy the row;
+ *   3. the note says what kind of page it is - a vendor's own statement, or a report
+ *      by someone else - so nobody reads a news report as the vendor's word.
+ * src/lib/known-sources.ts is generated from these URLs and exists only so a bare
+ * URL in review prose becomes a link; it is a list of hosts we cite, not of hosts
+ * we vouch for.
+ *
  * Not in the build chain on purpose: a network hiccup must never fail a deploy.
  *
  * Usage: node scripts/check-source-ledger.mjs [--json] [--only <entry-id>] [--fresh]
@@ -92,6 +109,8 @@ let renderedPages = 0
 let cachedPages = 0
 // Pages whose load event never fired and were read at domcontentloaded instead.
 let lateLoadPages = 0
+// Chromium deaths mid-run, each followed by one relaunch and one retry.
+let browserRestarts = 0
 
 const ledger = JSON.parse(
   readFileSync(new URL('../data/source-ledger.json', import.meta.url), 'utf8')
@@ -489,7 +508,23 @@ async function applyInteraction(page, interaction) {
   return { ok: false, reason: 'unknown interaction "' + interaction.arg + '"' }
 }
 
-async function renderPage(url, { waitMs = 1200, writeCache = true, interaction = { kind: 'none' } } = {}) {
+// A chromium process that dies mid-run used to poison everything after it:
+// every later page answered "Target page, context or browser has been closed",
+// which was recorded as "could not be read", so one crash turned ninety verified
+// claims into NOT CHECKED and read like a tooling hiccup rather than a lost
+// verdict. The browser is relaunched once, the page is retried once, and the
+// summary counts how many pages needed it. Bounded: one relaunch attempt per
+// page, never a loop.
+const BROWSER_DEAD = /browser has been closed|Target closed|Target\.createTarget|crash/i
+
+async function restartBrowser() {
+  try { if (context) await context.close().catch(() => {}) } catch {}
+  try { if (browser) await browser.close().catch(() => {}) } catch {}
+  browser = null
+  context = null
+}
+
+async function renderPage(url, { waitMs = 1200, writeCache = true, interaction = { kind: 'none' }, isRetry = false } = {}) {
   renderedPages++
   try {
     if (!browser) {
@@ -524,6 +559,14 @@ async function renderPage(url, { waitMs = 1200, writeCache = true, interaction =
       lateLoadPages++
       res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: TIMEOUT_MS })
       await page.waitForTimeout(Math.max(waitMs, 1500))
+    }
+    // 404 and 410 are not a tooling problem and not a drift in the figure: the
+    // page we cited is gone. The claim behind it needs a new source, or the
+    // sentence needs to change, and no amount of re-reading will fix it. It gets
+    // its own state and its own exit code so it cannot sit in the tooling bucket
+    // every sweep for the rest of the year.
+    if (res && (res.status() === 404 || res.status() === 410)) {
+      return { ok: false, gone: true, reason: `HTTP ${res.status()}: the source page no longer exists` }
     }
     if (res && res.status() >= 400) return { ok: false, reason: `HTTP ${res.status()}` }
     await page.waitForTimeout(waitMs)
@@ -573,6 +616,13 @@ async function renderPage(url, { waitMs = 1200, writeCache = true, interaction =
     return { ok: true, body: text }
   } catch (err) {
     const reason = err?.name === 'TimeoutError' ? `timed out after ${TIMEOUT_MS / 1000}s` : String(err?.message || err).split('\n')[0]
+    if (!isRetry && BROWSER_DEAD.test(reason)) {
+      // The browser is gone, not the page. Put a new one up and read this page
+      // once more; a page that really cannot be read still reports unreadable.
+      browserRestarts++
+      await restartBrowser()
+      return renderPage(url, { waitMs, writeCache, interaction, isRetry: true })
+    }
     return { ok: false, reason }
   } finally {
     if (context) {
@@ -648,6 +698,8 @@ let found = 0
 let skipped = 0
 let retriedPages = 0
 let unknownInteractions = 0
+// Sources whose page no longer exists. Publish-side, like drift, with its own exit code.
+let goneSources = 0
 let seededPages = 0
 let oldestSeedHours = 0
 
@@ -683,6 +735,7 @@ for (const entry of ledger.entries || []) {
   }
   const perToken = []
   let blocked = null
+  let goneSource = null
   const bodies = new Map()
   for (const t of tokens) {
     if (!t.url) {
@@ -691,6 +744,10 @@ for (const entry of ledger.entries || []) {
       continue
     }
     const page = await getPage(t.url, interaction)
+    if (!page.ok && page.gone) {
+      goneSource = { url: t.url, reason: page.reason }
+      break
+    }
     if (!page.ok) {
       const reason = BROWSER_ONLY.has(t.url.replace(/\/+$/, ''))
         ? `${page.reason}; known browser-only page, needs a cloud-browser read: scripts/seed-page-cache.sh ${t.url} <text-file>`
@@ -701,6 +758,18 @@ for (const entry of ledger.entries || []) {
     }
     bodies.set(t.url, page.body)
     perToken.push({ token: t.token, url: t.url, found: hasToken(page.body, t.token) })
+  }
+  if (goneSource) {
+    goneSources++
+    results.push({
+      id: entry.id,
+      status: 'gone',
+      url: goneSource.url,
+      detail:
+        `${goneSource.reason}. This claim now rests on a page that does not exist: find another ` +
+        `source for it, or change the sentence that makes it. Re-reading will not help.`,
+    })
+    continue
   }
   if (blocked) {
     unreadable++
@@ -767,14 +836,19 @@ const seedLine = seededPages
   ? `, ${seededPages} from seeded browser captures (oldest ${Math.round(oldestSeedHours)}h)`
   : ''
 const lateLine = lateLoadPages ? `, ${lateLoadPages} read after a load timeout` : ''
-const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h${seedLine}, ${retriedPages} re-rendered after a missing token, ${unknownInteractions} unknown interaction${lateLine}]`
+const restartLine = browserRestarts ? `, ${browserRestarts} browser relaunch${browserRestarts === 1 ? '' : 'es'}` : ''
+const cacheLine = `[${renderedPages} pages rendered now, ${cachedPages} from cache under ${MAX_CACHE_AGE_HOURS}h${seedLine}, ${retriedPages} re-rendered after a missing token, ${unknownInteractions} unknown interaction${lateLine}${restartLine}]`
 const summaryLine = unknownInteractions
   ? `source ledger: UNKNOWN INTERACTION - ${unknownInteractions} entr${unknownInteractions === 1 ? 'y' : 'ies'} name an interaction the checker does not implement, so nothing was read there` +
-    ` (${found} matched, ${skipped} by eye, ${missing} missing, ${unreadable} unreadable, ${notRendered} not rendered) ${cacheLine}`
+    ` (${found} matched, ${skipped} by eye, ${missing} missing, ${goneSources} gone, ${unreadable} unreadable, ${notRendered} not rendered) ${cacheLine}`
   : missing
   ? `source ledger: DRIFT - ${missing} token${missing === 1 ? '' : 's'} no longer on the page` +
     ` (${found} matched, ${skipped} by eye, ${unreadable} could not be read, ${notRendered} not rendered) ${cacheLine}`
-  : unreadable
+  : goneSources
+    ? `source ledger: SOURCE GONE - ${goneSources} claim${goneSources === 1 ? '' : 's'} rest on a page that no longer exists,` +
+      ` which needs a new source or a changed sentence rather than a re-read` +
+      ` (${found} matched, ${skipped} by eye, ${notRendered} not rendered) ${cacheLine}`
+    : unreadable
     ? `source ledger: NOT CHECKED - ${unreadable} claim${unreadable === 1 ? '' : 's'} could not be read,` +
       ` which is a tooling problem and not a drift (${found} matched, ${skipped} by eye, ${notRendered} not rendered) ${cacheLine}`
     : notRendered
@@ -792,6 +866,8 @@ if (JSON_OUT) {
   for (const r of results) {
     if (r.status === 'skip') {
       console.log(`SKIP       ${r.id}\n           ${r.detail}`)
+    } else if (r.status === 'gone') {
+      console.log(`GONE       ${r.id}\n           ${r.url}\n           ${r.detail}`)
     } else if (r.status === 'unreadable') {
       console.log(`NOT READ   ${r.id}\n           ${r.url}\n           ${r.detail}`)
     } else if (r.status === 'notRendered') {
@@ -811,8 +887,19 @@ if (JSON_OUT) {
   console.log('exit 1 = a claim no longer matches its page (drift, publish-side).')
   console.log('exit 2 = a page could not be read (tooling, nothing was checked).')
   console.log('exit 3 = a page loaded but its text never carried the claim (tooling, NOT RENDERED, not a drift).')
+  console.log('exit 4 = a source page no longer exists (publish-side: find a new source, or change the sentence).')
   console.log(summaryLine)
 }
 
 if (browser) await browser.close().catch(() => {})
-process.exit(missing > 0 || unknownInteractions > 0 ? 1 : unreadable > 0 ? 2 : notRendered > 0 ? 3 : 0)
+process.exit(
+  missing > 0 || unknownInteractions > 0
+    ? 1
+    : unreadable > 0
+      ? 2
+      : notRendered > 0
+        ? 3
+        : goneSources > 0
+          ? 4
+          : 0
+)

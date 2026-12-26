@@ -82,6 +82,13 @@ run() {
       printf 'NOT READ   %-22s exit 2  nothing was checked, needs a browser read\n' "$name"
       printf '%s\n' "$out" | grep -E "NOT READ|needs a cloud-browser read|HTTP 4|blocked|timed out" | head -25 | sed 's/^/           /'
       ;;
+    4)
+      # The source page itself is gone. Not tooling: no re-read will bring it
+      # back, so the claim needs a new source or the sentence needs to change.
+      drift=$((drift + 1))
+      printf 'GONE       %-22s exit 4  a cited source page no longer exists\n' "$name"
+      printf '%s\n' "$out" | grep -E "GONE|SOURCE GONE|no longer exists" | head -25 | sed 's/^/           /'
+      ;;
     3)
       # The page loaded, but its text never carried the claim: the plan cards had
       # not rendered. Tooling-side like exit 2, and deliberately a different word,

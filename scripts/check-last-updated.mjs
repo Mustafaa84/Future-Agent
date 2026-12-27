@@ -24,6 +24,13 @@
  * This is a rule for whoever edits the sentence, not a third check: the row keeps no
  * revision history, so the guard cannot tell a content change from a date-line save.
  *
+ * A row whose updated_at was moved by hand carries midday UTC on the real content
+ * date - chatgpt-vs-gemini reads 2026-12-23T12:00:00Z, restored on 27 December after
+ * a save that changed nothing moved it to the 26th. Midday keeps the date the same
+ * in every timezone, and 12:00:00Z is not an edit time: read the date, not the
+ * clock. The admin sets a real timestamp on every save, so this applies only to rows
+ * patched directly, and the same sentence is in data/source-ledger.json.
+ *
  * Rules, both build failures:
  *   1. The sentence's date is more than a day older than the row's updated_at.
  *   2. The sentence names a date in the future.

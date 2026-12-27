@@ -30,7 +30,14 @@
  *   node scripts/check-inner-overflow.mjs --widths 390     # one width
  *   node scripts/check-inner-overflow.mjs --prefix /tools   # one section
  *   node scripts/check-inner-overflow.mjs --self-test      # prove it can fail
- * Exit: 0 nothing overflows; 1 at least one figure container does; 2 nothing checked.
+ * What fails the run: a figure - an svg or an img - wider than its box, at any
+ * size, because an image can always be drawn to fit. A table wrapper that scrolls
+ * is reported and does not fail: a pricing table has columns, and the site's
+ * pattern for it is a swipe box, which is what the blog tables use too. A table
+ * wrapper that clips without scrolling does fail, because then the columns are
+ * simply gone.
+ *
+ * Exit: 0 every figure fits and no table is clipped; 1 one does not; 2 nothing checked.
  */
 import { chromium } from 'playwright'
 
@@ -97,6 +104,7 @@ const MEASURE = ({ tolerance }) => {
     containers.push({
       selector: describe(node),
       holds: childOf(node),
+      isFigure: Boolean(node.querySelector('svg, img')),
       scrollWidth: node.scrollWidth,
       clientWidth: node.clientWidth,
       overflow: node.scrollWidth - node.clientWidth,
@@ -198,8 +206,9 @@ for (const width of WIDTHS) {
       pageScrolls.push(`${width} ${path} document ${doc.scrollWidth}/${doc.clientWidth}`)
     }
     if (containers.length) {
-      failing++
-      console.log(`FIGURES ${width} ${path}`)
+      const bad = containers.filter((c) => c.isFigure || !c.scrollable)
+      if (bad.length) failing++
+      console.log(`${bad.length ? 'FIGURES' : 'TABLES '} ${width} ${path}`)
       for (const c of containers) {
         console.log(
           `  ${c.selector} holds ${c.holds} (${c.depth} level(s) up): scrollWidth ${c.scrollWidth} vs ` +
@@ -212,7 +221,7 @@ for (const width of WIDTHS) {
 
 await browser.close()
 console.log(
-  `inner-overflow: ${checked} page-width(s) checked, ${failing} with a figure wider than its box, ` +
+  `inner-overflow: ${checked} page-width(s) checked, ${failing} with a figure (or a clipped table) wider than its box, ` +
     `${measured} overflowing container(s), ${pageScrolls.length} page(s) scrolling sideways, ${unreadable.length} unreadable`
 )
 for (const p of pageScrolls) console.log(`  PAGE SCROLLS ${p}`)

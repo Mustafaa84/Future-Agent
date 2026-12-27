@@ -1,0 +1,29 @@
+{
+  "_why": "Fields that print a money amount with no ledger entry behind them, found when the rule was written on 27 December. This is a debt list, not an allowlist: each line is a price a reader and a crawler see first and nothing re-reads. It is here so the guard can fail on the NEXT one without turning every deploy red for the twenty-four that came before it. To clear one, register a claim for that page and field in data/source-ledger.json with the vendor's own tokens, then delete the line - never delete a line without registering the claim, and never add one: a new unregistered price is a failure, which is the whole point.",
+  "uncovered": [
+    "/tools/autogpt meta_description",
+    "/tools/fireflies-ai meta_description",
+    "/tools/make-com meta_description",
+    "/tools/manus-ai meta_title",
+    "/tools/manus-ai meta_description",
+    "/tools/microsoft-copilot meta_title",
+    "/tools/microsoft-copilot meta_description",
+    "/tools/customgptai meta_description",
+    "/tools/grok-build meta_title",
+    "/tools/grok-build meta_description",
+    "/tools/muse-ai meta_description",
+    "/tools/github-copilot meta_description",
+    "/blog/how-to-use-n8n-to-automate-basic-daily-tasks meta_description",
+    "/blog/chatgpt-vs-claude-comparison meta_description",
+    "/blog/make-com-vs-zapier meta_description",
+    "/blog/make-com-pricing-credits meta_description",
+    "/blog/bolt-new-vs-lovable meta_description",
+    "/blog/muse-by-meta-review meta_description",
+    "/blog/ai-receptionist-small-business-cost meta_description",
+    "/blog/n8n-hosting-cost meta_description",
+    "/blog/chatgpt-vs-gemini meta_title",
+    "/blog/chatgpt-vs-gemini meta_description",
+    "/blog/what-is-grok-build meta_title",
+    "/blog/what-is-grok-build meta_description"
+  ]
+}

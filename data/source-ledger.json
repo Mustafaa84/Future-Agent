@@ -16217,6 +16217,62 @@
       "status": "verified",
       "checkMode": "tokens",
       "note": "This is the only public record of the launch date: Meta's own pages say Muse is in limited testing and print no date, so the tool page attributes the date to TechCrunch in the sentence rather than presenting it as Meta's own. The entry covers the date and nothing else, not the pricing, the markets or the Secure VM quotes, which have their own entries from Meta's pages. The two tokens are of different kinds on purpose: the headline proves the page is this article, and the date proves the article still prints 8 September 2026. The site writes the date as \"8 September 2026\" and the token follows the page's own wording, \"September 8, 2026\". A 404 here comes back as NOT READ rather than DRIFT, because the checker cannot tell a page that vanished from a page that blocked it: that is the signal to re-read the article in a browser before touching the page."
+    },
+    {
+      "id": "price:se-ranking:meta-title",
+      "kind": "price",
+      "claim": "/tools/se-ranking title: Core is $129.00 a month, 10 projects, 1 manager seat",
+      "relatedTools": [
+        "se-ranking"
+      ],
+      "source": {
+        "url": "https://seranking.com/pricing.html",
+        "readOn": "2026-12-27",
+        "method": "vendor pricing page, read in the cloud browser. The page opens on its annual view, which prints $103.20/month and $1238.4 a year; the monthly figure needs the toggle. browser: billing=\"monthly\""
+      },
+      "expect": {
+        "contains": [
+          "$129.00"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "field": "meta_title",
+          "page": "/tools/se-ranking"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "note": "A price in a page title is read by search engines and by a reader before anything else on the page, and until 27 December no ledger entry covered a title or a description on any page. The monthly view also prints $279.00 for Growth; that is the description's claim, registered separately."
+    },
+    {
+      "id": "price:se-ranking:meta-description",
+      "kind": "price",
+      "claim": "/tools/se-ranking description: Core $129 a month, Growth $279, and the $103.20 annual rate needs a year paid upfront",
+      "relatedTools": [
+        "se-ranking"
+      ],
+      "source": {
+        "url": "https://seranking.com/pricing.html",
+        "readOn": "2026-12-27",
+        "method": "vendor pricing page, read in the cloud browser in its default annual view, which prints $103.20/month and Annually: $1238.4 for Core"
+      },
+      "expect": {
+        "contains": [
+          "$103.20"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "ai_tools",
+          "field": "meta_description",
+          "page": "/tools/se-ranking"
+        }
+      ],
+      "status": "verified",
+      "checkMode": "tokens",
+      "note": "$129.00 and $279.00 are the monthly-view prices for the same two plans, read on 27 December with the page's Monthly toggle on; the token here is the annual rate because that is what the default view prints, and it is the number the description calls a caveat."
     }
   ]
 }

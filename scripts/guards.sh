@@ -117,6 +117,12 @@ run check-form-fields node scripts/check-form-fields.mjs --allow-skip
 # sitemap all come from updated_at. A sentence that lags the row tells a reader
 # the page is older than the date we give search engines.
 run check-last-updated node scripts/check-last-updated.mjs --allow-skip
+# A price in a title or a description is the first thing a reader and a crawler see,
+# and the ledger used to cover body copy only: /tools/se-ranking's title carried $129
+# with nothing re-reading it. This fails when a price appears in a title or
+# description that no ledger entry names, with the existing twenty-four fields on a
+# written-down baseline so a new one cannot hide behind them.
+run check-title-prices node scripts/check-title-prices.mjs --allow-skip
 run check-vendor-facts node scripts/check-vendor-facts.mjs --allow-skip
 run check-figures      node scripts/check-figures.mjs --allow-skip
 run check-comparisons  node scripts/check-comparisons.mjs --allow-skip

@@ -21,8 +21,16 @@
  * descriptions. Failing on all of them today would block every deploy for a
  * content job nobody has done yet, so they are written down in
  * data/title-price-baseline.json and reported on every run. A field on the
- * baseline is a debt, not a pass: the only way to clear one is to register a claim
- * for it, and the only way a new one appears in the report is as a failure.
+ * baseline is a debt, not a pass.
+ *
+ * The baseline may only shrink, and that is enforced here, not left to memory:
+ *   - more unregistered fields than the file lists is a failure, so nobody adds a
+ *     price and quietly grows the list;
+ *   - the count is printed on every run, so the debt is visible instead of resting
+ *     at the bottom of a log;
+ *   - a baseline line whose field is now covered, or no longer carries a price, is
+ *     printed as CLEARED, because a debt that is paid and still listed turns the
+ *     list into an allowlist.
  *
  * Usage:
  *   node scripts/check-title-prices.mjs
@@ -127,6 +135,12 @@ for (const p of posts) {
 const baseline = new Set(BASELINE.uncovered || [])
 const { uncovered, covered, baselined } = judge(fields, LEDGER.entries || [], baseline)
 
+const listed = baseline.size
+const unregistered = uncovered.length + baselined.length
+const cleared = [...baseline].filter((k) => !baselined.some((b) => b.key === k))
+for (const k of cleared) {
+  console.log(`CLEARED   ${k}  - covered or no longer priced: delete this line from data/title-price-baseline.json`)
+}
 for (const b of baselined) {
   console.log(`BASELINE  ${b.key}  ${b.prices.join(' ')}  - no ledger entry; registered debt, not a pass`)
 }
@@ -135,7 +149,14 @@ for (const u of uncovered) {
   console.log('           a price a reader and a crawler see first, with no ledger entry behind it')
 }
 console.log(
-  `title-prices: ${covered.length} field(s) covered by the ledger, ${baselined.length} on the baseline, ` +
-    `${uncovered.length} unverified`
+  `title-prices: ${baselined.length} registered debt, ${covered.length} covered by the ledger, ` +
+    `${uncovered.length} unverified (baseline lists ${listed}; it may only shrink)`
 )
+if (unregistered > listed) {
+  console.log(
+    `  the baseline grew: ${unregistered} unregistered field(s) found, ${listed} listed. ` +
+      `Register a claim for the new one - do not add it to the file.`
+  )
+  process.exit(1)
+}
 process.exit(uncovered.length ? 1 : 0)

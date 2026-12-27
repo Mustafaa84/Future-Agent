@@ -127,7 +127,11 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
             'Search': '🔍',
             'Video': '🎥',
             'Image': '🖼️',
-            'MessageSquare': '💬'
+            'MessageSquare': '💬',
+            // The two categories added after this map was written: without them a
+            // row that has an icon shows a plain folder next to categories that do not.
+            'Bot': '🤖',
+            'Swap': '🔀'
         }
         return iconName ? (icons[iconName] || '📁') : '📁'
     }

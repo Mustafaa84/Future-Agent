@@ -223,6 +223,35 @@ export async function createBlogPost(
 }
 
 // SERVER ACTION: Update existing blog post
+// The "Last updated 23 December 2026" line inside a post is prose. The date in the
+// header, in dateModified and in the sitemap all come from blog_posts.updated_at.
+// On 26 Dec an admin save that replaced nothing in the body still moved three
+// posts' dates forward, and two saves that did change the body left the sentence
+// three days behind - so the reader saw a date the crawler disagreed with.
+//
+// This is the save-time half of scripts/check-last-updated.mjs, which runs over the
+// whole table when the sweep runs and cannot stop a save. Keep the two rules in
+// step: one day of tolerance, and no date in the future.
+const DAY_MS = 24 * 60 * 60 * 1000
+const MONTH_NAMES = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+]
+
+function lastUpdatedSentenceDate(html: string): { raw: string; date: Date } | null {
+  const m = html.match(/(?:Last updated|Updated on)\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/i)
+  if (!m) return null
+  const month = MONTH_NAMES.findIndex((name) => name.toLowerCase() === m[2].toLowerCase())
+  if (month < 0) return null
+  const date = new Date(Date.UTC(Number(m[3]), month, Number(m[1])))
+  if (Number.isNaN(date.getTime())) return null
+  return { raw: m[0], date }
+}
+
+function sentenceStyleDate(date: Date): string {
+  return `${date.getUTCDate()} ${MONTH_NAMES[date.getUTCMonth()]} ${date.getUTCFullYear()}`
+}
+
 export async function updateBlogPost(
   id: string,
   formData: FormData
@@ -316,6 +345,34 @@ export async function updateBlogPost(
       if (blocked) return { success: false, error: blocked }
     }
 
+    // A save is not a content change. updated_at drives the header date,
+    // dateModified and the sitemap lastmod, so it only moves when the body does.
+    const { data: stored } = await supabase
+      .from('blog_posts')
+      .select('content, updated_at')
+      .eq('id', id)
+      .single<{ content: string | null; updated_at: string | null }>()
+
+    const contentChanged = (stored?.content ?? '') !== content
+    const now = new Date()
+
+    if (contentChanged) {
+      const sentence = lastUpdatedSentenceDate(content)
+      const stale = sentence && now.getTime() - sentence.date.getTime() > DAY_MS
+      const ahead = sentence && sentence.date.getTime() - now.getTime() > DAY_MS
+      if (sentence && (stale || ahead)) {
+        return {
+          success: false,
+          error:
+            `Nothing was saved. The article's own line still says "${sentence.raw}", ` +
+            `and this save would move the page's date to ${sentenceStyleDate(now)}. ` +
+            `Change that line inside the article to the date the content last changed, ` +
+            `then save again: the date the reader sees and the date we give search ` +
+            `engines have to agree.`,
+        }
+      }
+    }
+
     // Update blog post (matching YOUR exact schema)
     const { data, error } = await supabase
       .from('blog_posts')
@@ -335,7 +392,8 @@ export async function updateBlogPost(
         meta_description,
         tags,
         reading_time,
-        updated_at: new Date().toISOString(),
+        // kept when the body did not change; see the gate above
+        updated_at: contentChanged ? now.toISOString() : (stored?.updated_at ?? now.toISOString()),
       } as BlogPostUpdateData)
       .eq('id', id)
       .select()

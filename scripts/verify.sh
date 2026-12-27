@@ -90,18 +90,31 @@ echo "tables: sampling ${table_sample}  [${table_reason}; the full pass is the s
 node scripts/check-tables.mjs "$@" --only "$table_sample" 2>&1 | tee -a "$REPORT"
 tables=${PIPESTATUS[0]}
 
+{
+  echo
+  echo "== figures: does a figure fit the box that holds it =="
+} >> "$REPORT"
+# check-overflow compares a child with its parent, so a figure wider than the box
+# that holds it passes as long as the box itself sits inside the article. That is
+# how three 680px figure blocks lived on tool pages at 390 with their headlines cut.
+# This measures scrollWidth against clientWidth inside the container, on every tool
+# page at both widths, and fails if any figure is wider than the box a reader sees.
+node scripts/check-inner-overflow.mjs "$@" --prefix /tools --widths 390,768 2>&1 | tee -a "$REPORT"
+figures=${PIPESTATUS[0]}
+
 verdict=0
 [ "$guards" -ne 0 ] && verdict=$guards
 [ "$live" -ne 0 ] && [ "$verdict" -eq 0 ] && verdict=$live
 [ "$layout" -ne 0 ] && [ "$verdict" -eq 0 ] && verdict=$layout
 [ "$tables" -ne 0 ] && [ "$verdict" -eq 0 ] && verdict=$tables
+[ "$figures" -ne 0 ] && [ "$verdict" -eq 0 ] && verdict=$figures
 
 {
   echo
   case "$verdict" in
-    0) echo "verify: PASS  guards exit ${guards}, live exit ${live}, layout exit ${layout}, tables exit ${tables}" ;;
-    1) echo "verify: RED   guards exit ${guards}, live exit ${live}, layout exit ${layout}, tables exit ${tables}  publish-side: fix the claim, page, layout or guard named above" ;;
-    *) echo "verify: NOT CHECKED  guards exit ${guards}, live exit ${live}, layout exit ${layout}, tables exit ${tables}  tooling-side: a page could not be read or was not rendered, so nothing was compared there, see above" ;;
+    0) echo "verify: PASS  guards exit ${guards}, live exit ${live}, layout exit ${layout}, tables exit ${tables}, figures exit ${figures}" ;;
+    1) echo "verify: RED   guards exit ${guards}, live exit ${live}, layout exit ${layout}, tables exit ${tables}, figures exit ${figures}  publish-side: fix the claim, page, layout or guard named above" ;;
+    *) echo "verify: NOT CHECKED  guards exit ${guards}, live exit ${live}, layout exit ${layout}, tables exit ${tables}, figures exit ${figures}  tooling-side: a page could not be read or was not rendered, so nothing was compared there, see above" ;;
   esac
 } | tee -a "$REPORT"
 

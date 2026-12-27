@@ -783,12 +783,17 @@ export default async function ToolPage({ params }: PageProps) {
                             {/* Section Image */}
                             {section.image_url && (
                               <div className="w-full mb-6 rounded-xl overflow-hidden border border-slate-800">
-                                {/* A 760px figure squeezed into a 390px column puts
-                                    its own labels at about 8px. It keeps its
-                                    designed size and scrolls, with the same fade
-                                    and swipe cue the comparison tables use. */}
+                                {/* The figure is fluid. A fixed 680px floor here made
+                                    the box wider than the column, so on a phone the
+                                    reader saw the left edge of a hard 680px block with
+                                    the figure's headline cut mid-sentence, and no figure
+                                    could ever be responsive. A 760px SVG now scales to
+                                    the column, which is only legible while the figure is
+                                    built to survive the scale-down - the charts are being
+                                    rebuilt as HTML for that reason. ScrollableTable stays
+                                    for the tables, which do need to scroll. */}
                                 <ScrollableTable hint="Swipe to see the whole figure" className="bg-slate-950/40">
-                                  <div className="min-w-[680px]">
+                                  <div className="min-w-0">
                                     <Image
                                       src={section.image_url}
                                       alt={section.title}
@@ -808,7 +813,7 @@ export default async function ToolPage({ params }: PageProps) {
                             {figuresAfter(tool.slug, i + 1).map((figure) => (
                               <div key={figure.src} className="mt-6 w-full rounded-xl overflow-hidden border border-slate-800">
                                 <ScrollableTable hint="Swipe to see the whole figure" className="bg-slate-950/40">
-                                  <div className="min-w-[680px]">
+                                  <div className="min-w-0">
                                     <Image
                                       src={figure.src}
                                       alt={figure.alt}

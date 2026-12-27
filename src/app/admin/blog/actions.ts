@@ -358,15 +358,21 @@ export async function updateBlogPost(
 
     if (contentChanged) {
       const sentence = lastUpdatedSentenceDate(content)
-      const stale = sentence && now.getTime() - sentence.date.getTime() > DAY_MS
+      // Compare the sentence with the page's own last recorded change, not with
+      // today: an honest fix ("the body changed on the 26th, so write the 26th")
+      // is made the next morning and must not be refused for being a day old.
+      // What this refuses is a line that was ALREADY behind the page before this
+      // save: that is the defect - 23 December left standing while the row said 26.
+      const previous = stored?.updated_at ? new Date(stored.updated_at) : null
+      const behind = sentence && previous && previous.getTime() - sentence.date.getTime() > DAY_MS
       const ahead = sentence && sentence.date.getTime() - now.getTime() > DAY_MS
-      if (sentence && (stale || ahead)) {
+      if (sentence && (behind || ahead)) {
         return {
           success: false,
           error:
-            `Nothing was saved. The article's own line still says "${sentence.raw}", ` +
-            `and this save would move the page's date to ${sentenceStyleDate(now)}. ` +
-            `Change that line inside the article to the date the content last changed, ` +
+            `Nothing was saved. The article's own line says "${sentence.raw}"` +
+            (behind && previous ? `, but this page last changed on ${sentenceStyleDate(previous)}` : '') +
+            `. Change that line inside the article to the date the content last changed, ` +
             `then save again: the date the reader sees and the date we give search ` +
             `engines have to agree.`,
         }

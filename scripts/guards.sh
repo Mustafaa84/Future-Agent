@@ -117,6 +117,7 @@ run check-form-fields node scripts/check-form-fields.mjs --allow-skip
 # sitemap all come from updated_at. A sentence that lags the row tells a reader
 # the page is older than the date we give search engines.
 run check-last-updated node scripts/check-last-updated.mjs --allow-skip
+run check-mobile-table-copies node scripts/check-mobile-table-copies.mjs --allow-skip
 # A price in a title or a description is the first thing a reader and a crawler see,
 # and the ledger used to cover body copy only: /tools/se-ranking's title carried $129
 # with nothing re-reading it. This fails when a price appears in a title or

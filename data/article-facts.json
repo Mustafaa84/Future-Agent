@@ -15,7 +15,7 @@
           "readOn": "2026-12-18"
         },
         {
-          "find": "Same four workflows, same month: Make $12, n8n Cloud 20\u20ac, Zapier $49, n8n self-hosted nothing but the server. On Make the month is 2,196 credits, inside Core's 10,000. On Zapier it is 1,622 tasks, which needs the 2,000-task tier at $49 billed annually, or $73.50 billed monthly. On n8n it is 574 executions, inside Starter's 2,500 at 20\u20ac billed annually. The platforms do not quote in the same currency: n8n showed euros to our location, Make and Zapier showed dollars, and we have not converted either.",
+          "find": "Same four workflows, same month: Make $12, n8n Cloud 20€, Zapier $49, n8n self-hosted nothing but the server. On Make the month is 2,196 credits, inside Core's 10,000. On Zapier it is 1,622 tasks, which needs the 2,000-task tier at $49 billed annually, or $73.50 billed monthly. On n8n it is 574 executions, inside Starter's 2,500 at 20€ billed annually. The platforms do not quote in the same currency: n8n showed euros to our location, Make and Zapier showed dollars, and we have not converted either.",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-18"
         },
@@ -117,6 +117,13 @@
           "source": "https://manus.im/pricing",
           "readOn": "2026-12-22",
           "volatile": true
+        },
+        {
+          "find": "our AI receptionist cost comparison prices five services from $49 to $399 a month",
+          "source": "https://slang.ai/pricing",
+          "readOn": "2026-12-28",
+          "volatile": true,
+          "note": "$399 is Slang.ai's Core plan per location, read today; $49 is Rosie Professional."
         }
       ]
     },
@@ -297,7 +304,7 @@
           "volatile": true
         },
         {
-          "find": "Team $20/seat/mo billed annually, $25 monthly \u2014 teams of 2 to 150",
+          "find": "Team $20/seat/mo billed annually, $25 monthly — teams of 2 to 150",
           "source": "https://claude.com/pricing",
           "readOn": "2026-12-14",
           "volatile": true
@@ -421,7 +428,7 @@
           "source": "https://docs.github.com/en/copilot/get-started/plans",
           "readOn": "2026-12-14",
           "volatile": true,
-          "note": "GitHub states Pro+ at $39 a month with 7,000 monthly AI credits, 3,900 base and 3,100 flex; at $0.01 a credit that is the $39 and $31 split, our arithmetic on the vendor\u2019s own numbers"
+          "note": "GitHub states Pro+ at $39 a month with 7,000 monthly AI credits, 3,900 base and 3,100 flex; at $0.01 a credit that is the $39 and $31 split, our arithmetic on the vendor’s own numbers"
         },
         {
           "find": "for a $22 step",
@@ -442,7 +449,7 @@
           "volatile": true
         },
         {
-          "find": "Starter plan at $20 a month billed annually, or 20\u20ac where n8n prices in euros and 24\u20ac if you pay month to month, gives 2,500 workflow executions",
+          "find": "Starter plan at $20 a month billed annually, or 20€ where n8n prices in euros and 24€ if you pay month to month, gives 2,500 workflow executions",
           "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-19",
           "volatile": true
@@ -571,7 +578,7 @@
           "volatile": true
         },
         {
-          "find": "at Core\u2019s rate of $1.20 per 1,000, that is about $52 a month",
+          "find": "at Core’s rate of $1.20 per 1,000, that is about $52 a month",
           "kind": "arithmetic",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-10",
@@ -591,7 +598,7 @@
           "volatile": true
         },
         {
-          "find": "comfortably inside Core\u2019s 10,000 at $12 a month billed annually",
+          "find": "comfortably inside Core’s 10,000 at $12 a month billed annually",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-10",
           "volatile": true
@@ -658,7 +665,7 @@
           "volatile": true
         },
         {
-          "find": "Make\u2019s Teams plan, the one with roles, starts at $38 for 10,000 credits",
+          "find": "Make’s Teams plan, the one with roles, starts at $38 for 10,000 credits",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-10",
           "volatile": true
@@ -881,13 +888,13 @@
           "note": "credit selector, annual billing: 10,000/$12, 19,780/$21, 39,598/$38, 79,066/$71, 148,527/$128, 296,446/$234"
         },
         {
-          "find": "Core $12/mo billed annually \u2014 or $16/mo month-to-month",
+          "find": "Core $12/mo billed annually — or $16/mo month-to-month",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-14",
           "volatile": true
         },
         {
-          "find": "Teams $51/mo month-to-month \u2014 or $38/mo billed annually",
+          "find": "Teams $51/mo month-to-month — or $38/mo billed annually",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-14",
           "volatile": true
@@ -911,11 +918,11 @@
           "volatile": true
         },
         {
-          "find": "10,000\u20138M+ credits/month",
+          "find": "10,000–8M+ credits/month",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-10",
           "volatile": true,
-          "note": "the 10,000 is printed on make.com/pricing and was re-read on 14 December 2026; the 8M+ is the top of that page\u2019s credit selector, which would not open for a read on 14 December, so the range keeps its 10 December date rather than pretending to a clean read today"
+          "note": "the 10,000 is printed on make.com/pricing and was re-read on 14 December 2026; the 8M+ is the top of that page’s credit selector, which would not open for a read on 14 December, so the range keeps its 10 December date rather than pretending to a clean read today"
         }
       ]
     },
@@ -995,7 +1002,7 @@
           "volatile": true
         },
         {
-          "find": "at $20 a month billed annually (20\u20ac in euros), or $240 a year",
+          "find": "at $20 a month billed annually (20€ in euros), or $240 a year",
           "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-19",
           "volatile": true
@@ -1250,7 +1257,7 @@
           "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-19",
           "volatile": true,
-          "note": "read in the browser after the page settled; first paint printed 20\u20ac, 50\u20ac, 667\u20ac"
+          "note": "read in the browser after the page settled; first paint printed 20€, 50€, 667€"
         },
         {
           "find": "Its comparison page for MuleSoft prints $20, $50 and $800",
@@ -1312,25 +1319,25 @@
           "note": "the monthly-billing toggle on zapier.com/pricing, read by eye on 11 December 2026"
         },
         {
-          "find": "Professional $19.99/mo billed yearly (750 tasks) \u00b7 Team $69/mo billed yearly",
+          "find": "Professional $19.99/mo billed yearly (750 tasks) · Team $69/mo billed yearly",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-14",
           "volatile": true
         },
         {
-          "find": "billed annually \u00b7 50\u20ac in euros",
+          "find": "billed annually · 50€ in euros",
           "source": "https://n8n.io/pricing",
           "readOn": "2026-12-19",
           "volatile": true
         },
         {
-          "find": "billed annually \u00b7 20\u20ac in euros",
+          "find": "billed annually · 20€ in euros",
           "source": "https://n8n.io/pricing",
           "readOn": "2026-12-19",
           "volatile": true
         },
         {
-          "find": "billed annually \u00b7 667\u20ac in euros",
+          "find": "billed annually · 667€ in euros",
           "source": "https://n8n.io/pricing",
           "readOn": "2026-12-19",
           "volatile": true
@@ -1666,7 +1673,7 @@
           "volatile": true
         },
         {
-          "find": "Start plan at \u20b9649 a month, tax inclusive, sold in India only",
+          "find": "Start plan at ₹649 a month, tax inclusive, sold in India only",
           "source": "https://grok.com/help/account-and-billing/pricing",
           "readOn": "2026-12-14",
           "volatile": true
@@ -3140,12 +3147,12 @@
           "readOn": "2026-12-18"
         },
         {
-          "find": "Pro 10,000 60\u20ac 50\u20ac 600\u20ac",
+          "find": "Pro 10,000 60€ 50€ 600€",
           "source": "https://n8n.io/pricing",
           "readOn": "2026-12-18"
         },
         {
-          "find": "Business, self-hosted only 40,000 800\u20ac 667\u20ac 8,004\u20ac",
+          "find": "Business, self-hosted only 40,000 800€ 667€ 8,004€",
           "source": "https://n8n.io/pricing",
           "readOn": "2026-12-18"
         },
@@ -3176,7 +3183,7 @@
           "readOn": "2026-12-18"
         },
         {
-          "find": "Starter 2,500 24\u20ac 20\u20ac 240\u20ac",
+          "find": "Starter 2,500 24€ 20€ 240€",
           "source": "https://n8n.io/pricing",
           "readOn": "2026-12-18"
         },
@@ -3271,7 +3278,7 @@
           "readOn": "2026-12-18"
         },
         {
-          "find": "Short answer. An n8n workflow is a trigger plus a chain of nodes, and n8n bills a whole run as one execution however many nodes sit inside it. That is the number to plan with. A workflow that runs once a day costs 30 executions a month, one that runs hourly costs 720, and one that checks something every 15 minutes costs 2,880, which is more than the 2,500 executions on n8n's entry plan. Starter is 24\u20ac a month billed monthly or 20\u20ac a month billed annually ($20 in dollars). The eleven workflows below use about 900 executions a month between them; the twelfth uses 2,880 on its own, which is more than the whole entry plan.",
+          "find": "Short answer. An n8n workflow is a trigger plus a chain of nodes, and n8n bills a whole run as one execution however many nodes sit inside it. That is the number to plan with. A workflow that runs once a day costs 30 executions a month, one that runs hourly costs 720, and one that checks something every 15 minutes costs 2,880, which is more than the 2,500 executions on n8n's entry plan. Starter is 24€ a month billed monthly or 20€ a month billed annually ($20 in dollars). The eleven workflows below use about 900 executions a month between them; the twelfth uses 2,880 on its own, which is more than the whole entry plan.",
           "source": "https://docs.n8n.io/workflows/executions/",
           "readOn": "2026-12-19",
           "volatile": false,
@@ -3335,7 +3342,7 @@
           "readOn": "2026-12-18"
         },
         {
-          "find": "Platform What it counts Entry paid plan Monthly billing Make.com Credits, one per module, routers and error handlers free Core, $12 a month billed annually at 10,000 credits ($1.20 per 1,000) $16 Zapier Tasks, one per completed action Professional billed annually: $19.99 at 750 tasks, $49 at 2,000, $129 at 10,000; Team $69 at 2,000 and $169 at 10,000 (task-count selector on the pricing page) not quoted n8n Cloud Executions, one per whole run however many steps Starter, 20\u20ac a month billed annually at 2,500 executions ($20 in dollars) 24\u20ac billed monthly",
+          "find": "Platform What it counts Entry paid plan Monthly billing Make.com Credits, one per module, routers and error handlers free Core, $12 a month billed annually at 10,000 credits ($1.20 per 1,000) $16 Zapier Tasks, one per completed action Professional billed annually: $19.99 at 750 tasks, $49 at 2,000, $129 at 10,000; Team $69 at 2,000 and $169 at 10,000 (task-count selector on the pricing page) not quoted n8n Cloud Executions, one per whole run however many steps Starter, 20€ a month billed annually at 2,500 executions ($20 in dollars) 24€ billed monthly",
           "source": "https://www.make.com/en/pricing, https://zapier.com/pricing, https://n8n.io/pricing",
           "readOn": "2026-12-19",
           "volatile": true
@@ -3366,6 +3373,13 @@
           "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-19",
           "volatile": true
+        },
+        {
+          "find": "the AI receptionist cost comparison prices five vendors from $49 to $399 a month",
+          "source": "https://slang.ai/pricing",
+          "readOn": "2026-12-28",
+          "volatile": true,
+          "note": "$399 is Slang.ai's Core plan per location, read today; $49 is Rosie Professional. The sentence points at the comparison rather than repeating either vendor's terms."
         }
       ]
     },
@@ -3556,7 +3570,7 @@
           "readOn": "2026-12-21"
         },
         {
-          "find": "Starter is 20\u20ac a month billed annually for 2,500 executions; Pro is 50\u20ac for 10,000.",
+          "find": "Starter is 20€ a month billed annually for 2,500 executions; Pro is 50€ for 10,000.",
           "source": "https://n8n.io/pricing/",
           "readOn": "2026-12-21"
         },
@@ -3566,7 +3580,7 @@
           "readOn": "2026-12-21"
         },
         {
-          "find": "So at a hundred rows a month this job costs nothing on Zapier's free plan and 20\u20ac a month on n8n, and the comparison only starts to favour n8n when the volume is real enough that Zapier's task allowance is the constraint.",
+          "find": "So at a hundred rows a month this job costs nothing on Zapier's free plan and 20€ a month on n8n, and the comparison only starts to favour n8n when the volume is real enough that Zapier's task allowance is the constraint.",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-21"
         },
@@ -3591,7 +3605,7 @@
           "readOn": "2026-12-21"
         },
         {
-          "find": "n8n's Starter plan is 20\u20ac a month billed annually for 2,500 executions, which is more capacity than that job needs.",
+          "find": "n8n's Starter plan is 20€ a month billed annually for 2,500 executions, which is more capacity than that job needs.",
           "source": "https://n8n.io/pricing/",
           "readOn": "2026-12-21"
         },
@@ -3745,6 +3759,75 @@
           "source": "https://www.meta.com/help/subscriptions/1021145227643680/",
           "readOn": "2026-12-25",
           "note": "The Power plan price on the same page; the sentence names the entry price of the paid tier."
+        }
+      ]
+    },
+    "ai-receptionist-small-business-cost": {
+      "reviewedOn": "2026-12-28",
+      "claims": [
+        {
+          "find": "Professional is $49 a month for 250 minutes, Scale is $149 for 1,000, Growth is $299 for 2,000, and annual billing gives two months free",
+          "source": "https://heyrosie.com/pricing",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "Phonely's plan cards say Starter is $50 a month for 200 minutes and Professional $150 for 650, with annual billing at $33 and $100",
+          "source": "https://phonely.ai/pricing",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "The overage is $0.25 a minute on Starter and $0.30 on Professional",
+          "source": "https://phonely.ai/pricing",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "Starter is $79 a month for 100 unique customers, then 79¢ for each one over; Growth is $129 for 500, then 26¢; Scale is $299 for 2,000, then 15¢",
+          "source": "https://goodcall.com/pricing",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "Goodcall states that a live answering service runs about $1.50 to $1.90 a minute and that its Starter plan works out to about 13¢ a minute at four-minute calls",
+          "source": "https://goodcall.com/pricing",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "$300 a month for 30 calls, $810 for 90, $2,100 for 300, with overage at $11.50, $10.50 and $8.50 a call respectively",
+          "source": "https://smith.ai/pricing",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "Core starts at $399 a month per location and Premium at $599, with annual billing at $379 and $539",
+          "source": "https://slang.ai/pricing",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "a 30-day money-back guarantee up to $1,000",
+          "source": "https://slang.ai/pricing",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "That is $10, $9 and $7 a call at the bundle rates",
+          "kind": "arithmetic",
+          "source": "https://smith.ai/pricing",
+          "readOn": "2026-12-28",
+          "volatile": true,
+          "note": "Smith.ai prints the bundles ($300/30, $810/90, $2,100/300); $10, $9 and $7 a call are our division of them, which is what the sentence says."
+        },
+        {
+          "find": "If one answered call books a $2,000 job, $10 is nothing",
+          "kind": "arithmetic",
+          "source": "https://smith.ai/pricing",
+          "readOn": "2026-12-28",
+          "volatile": false,
+          "note": "$2,000 is a hypothetical job value in an illustration, not a vendor figure; the $10 beside it is Smith.ai's entry bundle divided by its calls."
         }
       ]
     }

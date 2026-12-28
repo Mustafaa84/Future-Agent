@@ -3,6 +3,7 @@ import { supabase } from '@/lib/supabase'
 import { tags as knownTags } from '@/lib/tags'
 import { categoriesWithPublishedPosts, categoriesWithPublishedTools } from '@/lib/category-visibility'
 import { REDIRECTED_POST_SLUGS } from '@/lib/redirected-posts'
+import { listMonths } from '@/lib/price-index'
 
 // A page's lastmod is the later of its review date and its row update: the row
 // update can be older than the date the page was actually reviewed, which left
@@ -191,12 +192,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }))
 
+  // The pricing index: the hub and one page per frozen month. A month's lastmod
+  // is its own as-of date, because a frozen entry never changes after that.
+  const priceMonths = listMonths()
+  const priceIndexPages = [
+    {
+      url: `${siteUrl}/ai-tool-pricing-index`,
+      lastModified: priceMonths[0] ? new Date(`${priceMonths[0].asOf}T00:00:00Z`) : new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    ...priceMonths.map((m) => ({
+      url: `${siteUrl}/ai-tool-pricing-index/${m.month}`,
+      lastModified: new Date(`${m.asOf}T00:00:00Z`),
+      changeFrequency: 'yearly' as const,
+      priority: 0.7,
+    })),
+  ]
+
   return [
     ...staticPages,
     ...toolPages,
     ...blogPages,
     ...toolCategoryPages,
     ...blogCategoryPages,
-    ...tagPages
+    ...tagPages,
+    ...priceIndexPages
   ]
 }

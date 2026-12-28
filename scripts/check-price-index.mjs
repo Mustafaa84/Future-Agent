@@ -101,6 +101,55 @@ function monthOf(dateStr) {
 }
 
 /**
+ * Month over month: a row's currency view or billing basis may not change
+ * without the row saying why.
+ *
+ * Why this exists. n8n.io served EUR to our location on 16 and 19 December and
+ * USD on 28 December, from the same URL. In a monthly dataset that flip would
+ * publish as a price change when nothing changed but the view, and a citable
+ * dataset that publishes one false month-over-month move stops being citable.
+ * So when a vendor and plan appear in the previous month's file, a changed
+ * currencyView or billingPeriod has to carry a note on the row explaining it.
+ */
+export function driftProblems(previous, next) {
+  const problems = []
+  if (!previous || !next || !Array.isArray(previous.rows) || !Array.isArray(next.rows)) return problems
+
+  const group = (file) => {
+    const map = new Map()
+    for (const row of file.rows) {
+      const key = `${row.vendor}::${row.plan}`
+      const entry = map.get(key) || { vendor: row.vendor, plan: row.plan, views: new Set(), periods: new Set(), notes: [] }
+      entry.views.add(row.currencyView)
+      entry.periods.add(row.billingPeriod)
+      if (row.notes) entry.notes.push(row.notes)
+      map.set(key, entry)
+    }
+    return map
+  }
+
+  const before = group(previous)
+  const after = group(next)
+
+  for (const [key, now] of after) {
+    const then = before.get(key)
+    if (!then) continue
+    const viewsChanged = [...then.views].sort().join('|') !== [...now.views].sort().join('|')
+    const periodsChanged = [...then.periods].sort().join('|') !== [...now.periods].sort().join('|')
+    if (!viewsChanged && !periodsChanged) continue
+    if (now.notes.length > 0) continue
+    const what = []
+    if (viewsChanged) what.push(`currency view ${[...then.views].join(', ')} -> ${[...now.views].join(', ')}`)
+    if (periodsChanged) what.push(`billing basis ${[...then.periods].join(', ')} -> ${[...now.periods].join(', ')}`)
+    problems.push(
+      `${now.vendor} ${now.plan}: ${what.join('; ')} since ${previous.month} with no note on the row. ` +
+        `A view or a basis change is not a price change: say so in the row's notes, or the month publishes a move that did not happen.`
+    )
+  }
+  return problems
+}
+
+/**
  * Everything wrong with one month file, as strings a person can act on.
  * @param {any} file
  * @param {{ today?: string, nowMonth?: string }} [opts]
@@ -343,6 +392,22 @@ function runSelfTest() {
     ['a free tier in a different unit fails', () => fileProblems(withRow({ freeTier: { unit: 'runs', size: 100 } }), opts).length, 1],
     ['ranking language fails', () => fileProblems(withRow({ unitDefinition: 'The cheapest way to buy tasks.' }), opts).length, 1],
     ['a month in the future fails', () => fileProblems({ ...file, month: '2027-01' }, opts).length > 0, true],
+    ['a currency view that flips with no note fails', () => driftProblems(
+      { month: '2026-11', rows: [{ ...zapierTier, currencyView: 'EUR, as served' }] },
+      { month: '2026-12', rows: [{ ...zapierTier, currencyView: 'USD, US list' }] }
+    ).length, 1],
+    ['the same flip with a note on the row passes', () => driftProblems(
+      { month: '2026-11', rows: [{ ...zapierTier, currencyView: 'EUR, as served' }] },
+      { month: '2026-12', rows: [{ ...zapierTier, currencyView: 'USD, US list', notes: 'n8n.io served EUR on 16 December, USD on 28 December' }] }
+    ).length, 0],
+    ['an unchanged view does not trip the rule', () => driftProblems(
+      { month: '2026-11', rows: [{ ...zapierTier }] },
+      { month: '2026-12', rows: [{ ...zapierTier, headlinePrice: 139 }] }
+    ).length, 0],
+    ['a billing basis that changes with no note fails', () => driftProblems(
+      { month: '2026-11', rows: [{ ...zapierTier, billingPeriod: 'monthly' }] },
+      { month: '2026-12', rows: [{ ...zapierTier, billingPeriod: 'annual' }] }
+    ).length, 1],
     ['canonical JSON ignores key order', () => canonical({ a: 1, b: 2 }) === canonical({ b: 2, a: 1 }), true],
     ['canonical JSON ignores whitespace differences', () => hashOf({ a: [1, 2], b: { c: 3 } }) === hashOf({ b: { c: 3 }, a: [1, 2] }), true],
   ]
@@ -395,6 +460,13 @@ for (const { month, data, file } of files) {
   } else if (month < nowMonth) {
     problems.push(`${file}: ${month} is in the past and has no manifest entry, so nobody can tell whether it was edited after publication`)
   }
+}
+
+// Month over month, newest file against the one before it.
+for (let i = 1; i < files.length; i++) {
+  const newer = files[i]
+  const older = files[i - 1]
+  for (const p of driftProblems(older.data, newer.data)) problems.push(`${newer.file}: ${p}`)
 }
 
 if (PUBLISH) {

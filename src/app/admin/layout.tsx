@@ -104,12 +104,16 @@ export default function AdminLayout({
       {/* Admin Header */}
       <header className="bg-slate-900 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-8">
+          {/* At 768 the five tabs plus the email and Logout ran past the right edge
+              and the header scrolled sideways. Wrapping keeps every control on
+              screen at tablet width, and at 390 the tabs fold onto their own lines
+              instead of disappearing under the edge. */}
+          <div className="flex flex-wrap items-center justify-between gap-y-3">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
               <Link href="/admin" className="text-xl font-bold text-white">
                 Admin Panel
               </Link>
-              <nav className="flex items-center gap-4">
+              <nav className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <Link
                   href="/admin/tools"
                   className="text-slate-300 hover:text-white transition-colors"
@@ -142,7 +146,7 @@ export default function AdminLayout({
                 </Link>
               </nav>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               {user && (
                 <span className="text-sm text-slate-400">{user.email}</span>
               )}

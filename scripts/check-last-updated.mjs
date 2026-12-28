@@ -38,6 +38,16 @@
  * legitimate style. A body date ahead of updated_at but in the past is not
  * flagged, because the sentence being stale is the failure this exists for.
  *
+ * What it looks at, and why the number is printed. On 27 December this check said
+ * "28 posts, 13 carry the sentence" and the next morning the nightly audit said
+ * "23 posts, 10 carry the sentence". Both were clean, and both were right about
+ * what they read: this reads every row in blog_posts, the audit reads the pages in
+ * the sitemap, and five rows are not live pages - four drafts and one published row
+ * whose URL redirects to a tool page. A clean run over 23 of 28 reads exactly like
+ * a clean run over all of them, which is how a subset becomes reassuring. So the
+ * summary now says which population it counted, and how the rest was classified,
+ * without changing the rule.
+ *
  * Usage:
  *   node scripts/check-last-updated.mjs
  *   node scripts/check-last-updated.mjs --self-test
@@ -144,7 +154,7 @@ async function loadPosts() {
     console.error('last-updated check: NOT READ - NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set.')
     process.exit(2)
   }
-  const res = await fetch(`${URL_BASE}/rest/v1/blog_posts?select=slug,updated_at,published_date,content`, {
+  const res = await fetch(`${URL_BASE}/rest/v1/blog_posts?select=slug,updated_at,published_date,content,published`, {
     headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
   })
   if (!res.ok) {
@@ -162,18 +172,55 @@ if (posts === null) {
   process.exit(0)
 }
 
+// Which rows are live pages, so the summary cannot be mistaken for the audit's
+// smaller population. A sitemap that cannot be read does not fail the check: the
+// rule is about dates, and this is reporting.
+async function liveSlugs() {
+  const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net').replace(/\/$/, '')
+  try {
+    const res = await fetch(`${site}/sitemap.xml`)
+    if (!res.ok) return null
+    const xml = await res.text()
+    return new Set(
+      [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+        .map((m) => m[1].trim().replace(/^https?:\/\/[^/]+/, ''))
+        .filter((path) => path.startsWith('/blog/') && !path.startsWith('/blog/category/'))
+        .map((path) => path.replace(/^\/blog\//, ''))
+    )
+  } catch {
+    return null
+  }
+}
+
+const live = await liveSlugs()
+const drafts = posts.filter((post) => !post.published)
+const published = posts.filter((post) => post.published)
+const notLive = live ? published.filter((post) => !live.has(post.slug)) : []
+const population = live
+  ? `${posts.length} rows in blog_posts (${published.length} published, ${drafts.length} draft; ` +
+    `${live.size} live in the sitemap, ${notLive.length} published but not in it)`
+  : `${posts.length} rows in blog_posts (sitemap not read, so live vs not-live is unknown)`
+
 const all = []
 let carrying = 0
+let carryingLive = 0
 for (const post of posts) {
-  if (parseBodyDate(post.content)) carrying++
+  if (parseBodyDate(post.content)) {
+    carrying++
+    if (!live || live.has(post.slug)) carryingLive++
+  }
   all.push(...problemsFor(post))
 }
 
 if (!all.length) {
-  console.log(`last-updated: ${posts.length} posts, ${carrying} carry the sentence, every one agrees with its row (tolerance 1 day, no future dates)`)
+  console.log(
+    `last-updated: ${population}; ${carrying} carry the sentence` +
+      (live ? ` (${carryingLive} on live pages)` : '') +
+      `, every one agrees with its row (tolerance 1 day, no future dates)`
+  )
   process.exit(0)
 }
 
-console.log(`last-updated: ${all.length} problem${all.length === 1 ? '' : 's'} across ${posts.length} posts (${carrying} carry the sentence)`)
+console.log(`last-updated: ${all.length} problem${all.length === 1 ? '' : 's'} across ${population} (${carrying} carry the sentence${live ? `, ${carryingLive} of them live` : ''})`)
 for (const p of all) console.log(`STALE  ${p.slug}\n       ${p.reason}`)
 process.exit(1)

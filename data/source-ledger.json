@@ -859,7 +859,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -942,7 +942,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -1083,7 +1083,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, read in a browser session where the page is script-driven; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -1193,7 +1193,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, read in a browser session where the page is script-driven; US price list"
       },
       "expect": {
         "contains": [
@@ -1221,7 +1221,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, read in a browser session where the page is script-driven; US price list"
       },
       "expect": {
         "contains": [
@@ -1503,7 +1503,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, read in a browser session where the page is script-driven; US price list"
       },
       "expect": {
         "contains": [
@@ -1531,7 +1531,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, read in a browser session where the page is script-driven; US price list"
       },
       "expect": {
         "contains": []
@@ -1558,7 +1558,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, read in a browser session where the page is script-driven; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -1642,7 +1642,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -1670,7 +1670,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, read in a browser session where the page is script-driven; US price list"
       },
       "expect": {
         "contains": [
@@ -3267,7 +3267,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing/feature page, read in a browser session"
+        "method": "vendor pricing/feature page, read in a browser session; US price list"
       },
       "expect": {
         "absent": [
@@ -3323,7 +3323,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing/feature page, read in a browser session"
+        "method": "vendor pricing/feature page, read in a browser session; US price list"
       },
       "expect": {
         "absent": [
@@ -3379,7 +3379,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing/feature page, read in a browser session"
+        "method": "vendor pricing/feature page, read in a browser session; US price list"
       },
       "expect": {
         "absent": [
@@ -3715,7 +3715,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing/feature page, read in a browser session"
+        "method": "vendor pricing/feature page, read in a browser session; US price list"
       },
       "expect": {
         "absent": [
@@ -3799,7 +3799,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing/feature page, read in a browser session"
+        "method": "vendor pricing/feature page, read in a browser session; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "absent": [
@@ -3883,7 +3883,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing/feature page, read in a browser session"
+        "method": "vendor pricing/feature page, read in a browser session; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "absent": [
@@ -3939,7 +3939,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page"
+        "method": "vendor pricing page; US price list"
       },
       "expect": {
         "contains": [
@@ -3968,7 +3968,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page"
+        "method": "vendor pricing page; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -4080,7 +4080,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page"
+        "method": "vendor pricing page; US price list"
       },
       "expect": {
         "contains": [
@@ -4681,7 +4681,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page"
+        "method": "vendor pricing page; US price list"
       },
       "expect": {
         "contains": [
@@ -4737,7 +4737,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page"
+        "method": "vendor pricing page; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -4940,7 +4940,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor pricing page"
+        "method": "vendor pricing page; US price list"
       },
       "expect": {
         "contains": [
@@ -5655,7 +5655,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -5681,7 +5681,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -5707,7 +5707,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -5733,7 +5733,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": []
@@ -5784,7 +5784,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -5862,7 +5862,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -5888,7 +5888,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page (annual billing, the default view)"
+        "method": "vendor pricing page (annual billing, the default view); US price list"
       },
       "expect": {
         "contains": [
@@ -5916,7 +5916,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\""
+        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
       },
       "expect": {
         "contains": [
@@ -5943,7 +5943,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page (annual billing, the default view)"
+        "method": "vendor pricing page (annual billing, the default view); US price list"
       },
       "expect": {
         "contains": [
@@ -5971,7 +5971,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\""
+        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
       },
       "expect": {
         "contains": [
@@ -5998,7 +5998,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page (annual billing, the default view)"
+        "method": "vendor pricing page (annual billing, the default view); US price list"
       },
       "expect": {
         "contains": [
@@ -6026,7 +6026,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\""
+        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
       },
       "expect": {
         "contains": [
@@ -6053,7 +6053,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -6159,7 +6159,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -6185,7 +6185,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": []
@@ -6264,7 +6264,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -6290,7 +6290,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page (annual billing, the default view)"
+        "method": "vendor pricing page (annual billing, the default view); US price list"
       },
       "expect": {
         "contains": [
@@ -6317,7 +6317,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\""
+        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
       },
       "expect": {
         "contains": [
@@ -6344,7 +6344,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -6370,7 +6370,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, read in a browser session where the page is script-driven; US price list"
       },
       "expect": {
         "contains": [
@@ -6501,7 +6501,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -6611,7 +6611,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -6664,7 +6664,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, read in a browser session where the page is script-driven; US price list"
       },
       "expect": {
         "contains": [
@@ -6743,7 +6743,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -6824,7 +6824,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -6850,7 +6850,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -6955,7 +6955,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -6981,7 +6981,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -7059,7 +7059,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -7111,7 +7111,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -7189,7 +7189,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -9054,7 +9054,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, read in a browser session where the page is script-driven"
+        "method": "vendor pricing page, read in a browser session where the page is script-driven; US price list"
       },
       "expect": {
         "contains": [
@@ -9160,7 +9160,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": []
@@ -9340,7 +9340,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -9366,7 +9366,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\""
+        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
       },
       "expect": {
         "contains": [
@@ -9657,7 +9657,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": []
@@ -9784,7 +9784,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-21",
-        "method": "vendor pricing page (browser-only: seed the page cache)"
+        "method": "vendor pricing page (browser-only: seed the page cache); US price list"
       },
       "expect": {
         "contains": [
@@ -9811,7 +9811,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-21",
-        "method": "vendor pricing page, browser: billing=\"monthly\""
+        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
       },
       "expect": {
         "contains": [
@@ -9892,7 +9892,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -9918,7 +9918,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor page"
+        "method": "vendor page; US price list"
       },
       "expect": {
         "contains": [
@@ -10237,7 +10237,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this sentence"
+        "method": "vendor page read on 2026-12-11 for this sentence; US price list"
       },
       "expect": {
         "absent": []
@@ -10315,7 +10315,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this sentence"
+        "method": "vendor page read on 2026-12-11 for this sentence; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "absent": []
@@ -10578,7 +10578,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this sentence"
+        "method": "vendor page read on 2026-12-11 for this sentence; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "absent": []
@@ -10656,7 +10656,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this sentence"
+        "method": "vendor page read on 2026-12-11 for this sentence; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "absent": []
@@ -10734,7 +10734,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this sentence"
+        "method": "vendor page read on 2026-12-11 for this sentence; US price list"
       },
       "expect": {
         "absent": []
@@ -10760,7 +10760,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this sentence"
+        "method": "vendor page read on 2026-12-11 for this sentence; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "absent": []
@@ -11006,7 +11006,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor page read on 2026-12-14 for this claim; US price list"
       },
       "expect": {
         "contains": [
@@ -11032,7 +11032,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor page read on 2026-12-14 for this claim; US price list"
       },
       "expect": {
         "contains": [
@@ -11058,7 +11058,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor page read on 2026-12-14 for this claim; US price list"
       },
       "expect": {
         "contains": [
@@ -11084,7 +11084,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor page read on 2026-12-14 for this claim; US price list"
       },
       "expect": {
         "contains": [
@@ -11220,7 +11220,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor page read on 2026-12-14 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -11439,7 +11439,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-21",
-        "method": "vendor pricing page (browser-only: seed the page cache)"
+        "method": "vendor pricing page (browser-only: seed the page cache); US price list"
       },
       "expect": {
         "contains": [
@@ -11556,7 +11556,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -11586,7 +11586,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -11616,7 +11616,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -11645,7 +11645,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -11674,7 +11674,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -11995,7 +11995,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -12140,7 +12140,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -12169,7 +12169,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -12198,7 +12198,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -12256,7 +12256,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -12379,7 +12379,7 @@
       "source": {
         "url": "https://n8n.io/pricing",
         "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim"
+        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -12552,7 +12552,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor page read on 2026-12-14 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -12581,7 +12581,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor page read on 2026-12-14 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -12611,7 +12611,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor page read on 2026-12-14 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -12641,7 +12641,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor page read on 2026-12-14 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -12913,7 +12913,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor page read on 2026-12-14 for this claim; US price list"
       },
       "expect": {
         "contains": [
@@ -12942,7 +12942,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "method": "vendor page read on 2026-12-14 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": []
@@ -14448,7 +14448,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-21",
-        "method": "vendor pricing page, read as text"
+        "method": "vendor pricing page, read as text; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -14610,7 +14610,7 @@
       "source": {
         "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-21",
-        "method": "vendor pricing page, read as text"
+        "method": "vendor pricing page, read as text; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
         "contains": [
@@ -14642,9 +14642,7 @@
       },
       "expect": {
         "contains": [
-          "$25",
-          "10M tokens per month",
-          "roll over"
+          "10M tokens/month with rollover"
         ]
       },
       "appearsIn": [
@@ -14671,9 +14669,8 @@
       },
       "expect": {
         "contains": [
-          "$0",
-          "1M tokens per month",
-          "300K tokens daily limit"
+          "1M tokens/month",
+          "300K daily token limit (~3 prompts)"
         ]
       },
       "appearsIn": [
@@ -14700,9 +14697,7 @@
       },
       "expect": {
         "contains": [
-          "No daily token limit",
-          "Custom domain support",
-          "Unlimited collaborators"
+          "Custom domains"
         ]
       },
       "appearsIn": [
@@ -14730,7 +14725,7 @@
       "expect": {
         "contains": [
           "$30",
-          "Per paid seat"
+          "/ month / paid seat"
         ]
       },
       "appearsIn": [

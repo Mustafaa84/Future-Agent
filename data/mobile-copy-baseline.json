@@ -1,12 +1,5 @@
 {
-  "_note": "Hand-built mobile copies of a table, counted on 28 December 2026. Each one is a lg:hidden card block repeating a sibling table that the page renderer already reflows into cards at phone width, so the reader sees the table twice. The page renderer is the mobile layout; these blocks are duplicates. This baseline may only shrink: clear a page's blocks and lower its number here, never raise one. New copies fail the build. See scripts/check-mobile-table-copies.mjs.",
-  "counts": {
-    "best-ai-chatbot-small-business": 2,
-    "how-to-compare-ai-automation-tools": 3,
-    "how-to-use-n8n-to-automate-basic-daily-tasks": 3,
-    "make-com-vs-zapier": 1,
-    "n8n-workflows": 4,
-    "zapier-alternatives-small-business": 2
-  },
-  "total": 15
+  "_note": "Hand-built mobile copies of a table. The renderer already reflows every table into cards at phone width, so these blocks duplicate the table. Cleared page by page on 28 December 2026; this file may only shrink. New copies fail the build. See scripts/check-mobile-table-copies.mjs.",
+  "counts": {},
+  "total": 0
 }

@@ -1,4 +1,5 @@
 import { createAdminClient } from '@/lib/supabase'
+import { filterRealClicks, REAL_CLICK_DEFINITION, type ClickRow } from '@/lib/real-clicks'
 import { AffiliateLinksTable } from './AffiliateLinksTable'
 
 
@@ -59,13 +60,16 @@ export default async function AffiliateLinksPage({ searchParams }: AffiliateLink
   // same loop, bounded the same way.
   const CLICK_PAGE_SIZE = 1000
   const CLICK_MAX_ROWS = 50000
-  const clickRows: { tool_id: string | null; created_at: string }[] = []
+  // Every field the real-click rule needs, not just the two this page used to
+  // read. Counting raw rows here is what printed bot hits and our own tests as
+  // clicks on the page a vendor would be quoted from.
+  const clickRows: (ClickRow & { tool_id: string | null })[] = []
   let clickStatsError: { message?: string } | null = null
 
   for (let from = 0; from < CLICK_MAX_ROWS; from += CLICK_PAGE_SIZE) {
     const { data, error } = await supabase
       .from('affiliate_clicks')
-      .select('tool_id, created_at')
+      .select('tool_id, created_at, user_ip, user_agent, tool_slug')
       // Failed redirects live in this table with a null tool_id; they are not clicks.
       .not('tool_id', 'is', null)
       .order('created_at', { ascending: true })
@@ -75,7 +79,7 @@ export default async function AffiliateLinksPage({ searchParams }: AffiliateLink
       clickStatsError = error
       break
     }
-    const page = (data ?? []) as { tool_id: string | null; created_at: string }[]
+    const page = (data ?? []) as (ClickRow & { tool_id: string | null })[]
     clickRows.push(...page)
     if (page.length < CLICK_PAGE_SIZE) break
   }
@@ -84,7 +88,14 @@ export default async function AffiliateLinksPage({ searchParams }: AffiliateLink
     console.error('Error loading affiliate clicks stats:', clickStatsError)
   }
 
-  // 4. Aggregate stats in memory by tool_id (respecting range preset)
+  // 4. Apply the site's own real-click rule once for the whole page, then
+  // aggregate. The rule is a per-address-per-day cap, so it has to run over all
+  // rows together: filtering per tool would let one address's ten clicks on ten
+  // tools count ten times.
+  const rawRows = clickRows.length
+  const realRows = filterRealClicks(clickRows)
+
+  // 5. Aggregate stats in memory by tool_id (respecting range preset)
   const statsByToolId = new Map<string, ToolClickStats>()
 
   const now = new Date()
@@ -96,7 +107,7 @@ export default async function AffiliateLinksPage({ searchParams }: AffiliateLink
 
   const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1)
 
-  for (const row of clickRows || []) {
+  for (const row of realRows) {
     const toolId = row.tool_id as string
     const createdAt = new Date(row.created_at as string)
 
@@ -168,26 +179,29 @@ export default async function AffiliateLinksPage({ searchParams }: AffiliateLink
         </p>
       </div>
 
+      <p className="text-xs text-slate-500 max-w-4xl">{REAL_CLICK_DEFINITION}</p>
+
       {/* Summary Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-lg border border-slate-800 bg-slate-900/50 px-6 py-4">
-          <div className="text-xs text-slate-400 uppercase tracking-wide font-semibold">Total Clicks</div>
+          <div className="text-xs text-slate-400 uppercase tracking-wide font-semibold">Real clicks</div>
           <div className="text-3xl font-bold text-emerald-400 mt-2">{totalClicks}</div>
           <div className="text-xs text-slate-500 mt-1">
-            every row in the click table, {toolsWithClicks} tools active
+            {toolsWithClicks} tools active. Raw rows in the table: {rawRows} - not shown as clicks, because
+            that number includes bots, our own tests and repeat loads.
           </div>
         </div>
 
         <div className="rounded-lg border border-slate-800 bg-slate-900/50 px-6 py-4">
           <div className="text-xs text-slate-400 uppercase tracking-wide font-semibold">Top Tool</div>
           <div className="text-lg font-bold text-white mt-2">{topToolName || '—'}</div>
-          <div className="text-xs text-emerald-400 mt-1">{topToolClicks > 0 ? `${topToolClicks} clicks` : 'No data'}</div>
+          <div className="text-xs text-emerald-400 mt-1">{topToolClicks > 0 ? `${topToolClicks} real clicks` : 'No data'}</div>
         </div>
 
         <div className="rounded-lg border border-slate-800 bg-slate-900/50 px-6 py-4">
           <div className="text-xs text-slate-400 uppercase tracking-wide font-semibold">Avg per Tool</div>
           <div className="text-3xl font-bold text-cyan-400 mt-2">{avgClicks}</div>
-          <div className="text-xs text-slate-500 mt-1">Among active tools</div>
+          <div className="text-xs text-slate-500 mt-1">Real clicks, among active tools</div>
         </div>
       </div>
 

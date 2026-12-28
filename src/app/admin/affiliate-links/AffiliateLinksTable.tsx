@@ -144,10 +144,10 @@ export function AffiliateLinksTable({ rows }: AffiliateLinksTableProps) {
                 Affiliate URL &amp; Slug
               </th>
               <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide cursor-pointer hover:text-slate-300 transition-colors" onClick={() => handleSort('total')}>
-                Total clicks <SortIcon column="total" sortColumn={sortColumn} sortDirection={sortDirection} />
+                Real clicks <SortIcon column="total" sortColumn={sortColumn} sortDirection={sortDirection} />
               </th>
               <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide cursor-pointer hover:text-slate-300 transition-colors" onClick={() => handleSort('last7')}>
-                Last 7 days <SortIcon column="last7" sortColumn={sortColumn} sortDirection={sortDirection} />
+                Real clicks, 7d <SortIcon column="last7" sortColumn={sortColumn} sortDirection={sortDirection} />
               </th>
               <th className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide cursor-pointer hover:text-slate-300 transition-colors" onClick={() => handleSort('thisMonth')}>
                 This month <SortIcon column="thisMonth" sortColumn={sortColumn} sortDirection={sortDirection} />

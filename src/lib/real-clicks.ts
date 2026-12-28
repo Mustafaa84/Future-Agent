@@ -131,11 +131,48 @@ export interface RealClickStats {
   scannedRows: number
 }
 
-interface ClickRow {
+export interface ClickRow {
   user_ip: string | null
   user_agent: string | null
   created_at: string
   tool_slug: string | null
+  tool_id?: string | null
+}
+
+/**
+ * The rule itself, as one function, so every surface that shows a click number
+ * calls the same code. The dashboard card used it and /admin/affiliate-links did
+ * not: that page counted raw rows and printed them as clicks, which is how a
+ * vendor was told "28 clicks a week, 127 total" on 27 December when those were
+ * link loads with bots and our own tests in them.
+ *
+ * Rows must be ordered oldest first: the caps count the first N of a day.
+ */
+export function filterRealClicks<T extends ClickRow>(rows: T[]): T[] {
+  const perAddressPerDay = new Map<string, number>()
+  const perAddressPagePerDay = new Map<string, number>()
+  const counted: T[] = []
+
+  for (const row of rows) {
+    const ip = (row.user_ip ?? '').trim()
+    if (!ip) continue
+    if (isCloudflareEdge(ip)) continue
+    if (isLocalOrPrivate(ip)) continue
+    if (isCrawler(row.user_agent)) continue
+
+    // UTC day, so the caps do not move with the reader's timezone.
+    const day = row.created_at.slice(0, 10)
+    const pageKey = `${ip}|${day}|${row.tool_slug ?? ''}`
+    const onPage = perAddressPagePerDay.get(pageKey) ?? 0
+    if (onPage >= MAX_CLICKS_PER_ADDRESS_PER_PAGE_PER_DAY) continue
+    const key = `${ip}|${day}`
+    const seen = perAddressPerDay.get(key) ?? 0
+    if (seen >= MAX_CLICKS_PER_ADDRESS_PER_DAY) continue
+    perAddressPagePerDay.set(pageKey, onPage + 1)
+    perAddressPerDay.set(key, seen + 1)
+    counted.push(row)
+  }
+  return counted
 }
 
 /**
@@ -168,29 +205,7 @@ export async function countRealClicks(client: Client, now: Date = new Date()): P
     if (page.length < PAGE_SIZE) break
   }
 
-  const perAddressPerDay = new Map<string, number>()
-  const perAddressPagePerDay = new Map<string, number>()
-  const counted: ClickRow[] = []
-
-  for (const row of rows) {
-    const ip = (row.user_ip ?? '').trim()
-    if (!ip) continue
-    if (isCloudflareEdge(ip)) continue
-    if (isLocalOrPrivate(ip)) continue
-    if (isCrawler(row.user_agent)) continue
-
-    // UTC day, so the caps do not move with the reader's timezone.
-    const day = row.created_at.slice(0, 10)
-    const pageKey = `${ip}|${day}|${row.tool_slug ?? ''}`
-    const onPage = perAddressPagePerDay.get(pageKey) ?? 0
-    if (onPage >= MAX_CLICKS_PER_ADDRESS_PER_PAGE_PER_DAY) continue
-    const key = `${ip}|${day}`
-    const seen = perAddressPerDay.get(key) ?? 0
-    if (seen >= MAX_CLICKS_PER_ADDRESS_PER_DAY) continue
-    perAddressPagePerDay.set(pageKey, onPage + 1)
-    perAddressPerDay.set(key, seen + 1)
-    counted.push(row)
-  }
+  const counted = filterRealClicks(rows)
 
   const addresses = new Set<string>()
   let total = 0

@@ -132,6 +132,15 @@ export default function BlogPostForm({
 
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // The banner renders above a long form. A save refused by a server check used
+  // to look like nothing happened from the Update button at the bottom, so the
+  // person clicking it assumed the save worked. Bring the reason into view.
+  const errorRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (error && errorRef.current) {
+      errorRef.current.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    }
+  }, [error])
   const [success, setSuccess] = useState(false)
   const [successMessage, setSuccessMessage] = useState('')
   const [isEdit, setIsEdit] = useState(false)
@@ -560,7 +569,7 @@ ${JSON.stringify(comparisonData, null, 2)}
 
       {/* Error Message */}
       {error && (
-        <div className="mb-6 p-4 bg-red-900/50 border border-red-700 rounded-lg text-red-300">
+        <div ref={errorRef} className="mb-6 p-4 bg-red-900/50 border border-red-700 rounded-lg text-red-300">
           ❌ {error}
         </div>
       )}

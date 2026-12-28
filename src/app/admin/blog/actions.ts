@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { sanitizeHtml } from '@/lib/sanitize'
 import { requireAdmin } from '@/lib/admin-action-guard'
 import { credentialMessage, formFields } from '@/lib/content-guard'
+import { readingDateReport } from '@/lib/reading-dates.mjs'
 
 interface BlogPostInsertData {
   slug: string
@@ -148,6 +149,16 @@ export async function createBlogPost(
       const blocked = credentialMessage(formFields(formData), 'this post')
       if (blocked) return { success: false, error: blocked }
     }
+
+    // The meta description and the article both claim a reading date. Until now
+    // nothing compared them: on 28 December four published pages carried a meta
+    // naming an earlier pass than the body. Same rule as the sweep script; see
+    // src/lib/reading-dates.mjs.
+    if (published) {
+      const readingIssue = readingDateReport({ content, metaDescription: meta_description }).message
+      if (readingIssue) return { success: false, error: readingIssue }
+    }
+
 
     // Check if slug already exists
     const { data: existingPost } = await supabase
@@ -344,6 +355,16 @@ export async function updateBlogPost(
       const blocked = credentialMessage(formFields(formData), 'this post')
       if (blocked) return { success: false, error: blocked }
     }
+
+    // The meta description and the article both claim a reading date. Until now
+    // nothing compared them: on 28 December four published pages carried a meta
+    // naming an earlier pass than the body. Same rule as the sweep script; see
+    // src/lib/reading-dates.mjs.
+    if (published) {
+      const readingIssue = readingDateReport({ content, metaDescription: meta_description }).message
+      if (readingIssue) return { success: false, error: readingIssue }
+    }
+
 
     // A save is not a content change. updated_at drives the header date,
     // dateModified and the sitemap lastmod, so it only moves when the body does.

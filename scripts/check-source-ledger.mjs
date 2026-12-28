@@ -197,6 +197,36 @@ const SKELETON_MAX_CHARS = 3000
   }
 }
 
+// A guard that cannot fail on the bug it was written for is decoration. The bug
+// here is a method string that reads as an instruction and parses as none: an
+// empty clause, or a note appended after the steps ("billing=\"monthly\"; US price
+// list" made six entries unreadable on 28 December). Fixtures, because the
+// vocabulary is the part that goes wrong, not the reading of any page.
+if (process.argv.includes('--self-test')) {
+  const cases = [
+    { method: 'vendor pricing page, browser: none', want: 'none' },
+    { method: 'vendor pricing page', want: 'none' },
+    { method: 'vendor pricing page, browser:', want: 'unknown' },
+    { method: 'vendor pricing page, browser: billing="monthly"', want: 'chain' },
+    { method: 'vendor pricing page, browser: tab="Teams"', want: 'chain' },
+    { method: 'vendor pricing page, browser: billing="monthly"; US price list', want: 'unknown' },
+    { method: 'vendor pricing page, browser: slider=2000; slider=5000', want: 'chain' },
+  ]
+  let failed = 0
+  for (const c of cases) {
+    const got = parseInteraction(c.method).kind
+    const ok = got === c.want
+    if (!ok) failed += 1
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${JSON.stringify(c.method)} -> ${got} (expected ${c.want})`)
+  }
+  console.log(
+    failed
+      ? `interaction self-test: ${failed} of ${cases.length} wrong`
+      : `interaction self-test: OK, ${cases.length} cases - "none" means none, an empty clause and a note after the steps are unknown`
+  )
+  process.exit(failed ? 1 : 0)
+}
+
 // Every token this ledger expects from a URL. A page that carries none of them
 // was not seen; a page that carries some of them was read, and the missing one
 // is a real change.
@@ -303,7 +333,12 @@ function parseInteraction(method) {
     .slice(at + 'browser:'.length)
     .split(/\.\s|\n/)[0]
     .trim()
-  if (!spec || /^none$/i.test(spec)) return { kind: 'none', steps: [] }
+  // "browser: none" is a deliberate instruction: this page needs no interaction.
+  // "browser:" with nothing after it is a typo, and treating a typo as "no
+  // interaction" is how an entry ends up looking verified and never being read.
+  // It returns unknown, which the run reports by id and exits non-zero on.
+  if (/^none$/i.test(spec)) return { kind: 'none', steps: [] }
+  if (!spec) return { kind: 'unknown', arg: 'empty browser: clause - write browser: none if no interaction is needed' }
   const steps = []
   for (const part of spec.split(';').map((x) => x.trim()).filter(Boolean)) {
     let m

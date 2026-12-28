@@ -140,6 +140,12 @@ run check-linkify      node --experimental-strip-types scripts/test-linkify.mjs
 # short is still painting or simply short. It is a predicate, so it is tested with
 # fixtures rather than by waiting for the next slow vendor.
 run check-readiness    node scripts/test-page-readiness.mjs
+# The ledger's source.method is two things at once: a note for a person and an
+# instruction for the checker. A note appended after the steps ("billing=\"monthly\";
+# US price list") made six entries unreadable on 28 December, and an empty
+# "browser:" clause used to mean "no interaction" - a typo that looked verified.
+# The vocabulary is what goes wrong, so it is tested with fixtures.
+run check-ledger-steps node scripts/check-source-ledger.mjs --self-test
 
 # A category's text and its list describe the same thing, or they do not. This
 # warns, never fails: a clumsy sentence is not a reason to block a publish, but

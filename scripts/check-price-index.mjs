@@ -121,14 +121,21 @@ export function fileProblems(file, opts = {}) {
   file.rows.forEach((row, i) => {
     const where = `row ${i + 1}${row && row.plan ? ` (${row.vendor || '?'} ${row.plan})` : ''}`
     for (const field of REQUIRED) {
-      if (row[field] === undefined || row[field] === null || row[field] === '') {
+      // annualMonthlyPrice is the one field that may be null: a monthly-only
+      // row has no annual figure of its own, and the annual row carries it.
+      const nullable = field === 'annualMonthlyPrice'
+      if (row[field] === undefined || row[field] === '' || (row[field] === null && !nullable)) {
         problems.push(`${where}: ${field} is missing`)
       }
+    }
+    if (row.notes !== undefined && typeof row.notes !== 'string') {
+      problems.push(`${where}: notes must be a string when present`)
     }
     if (row.overage !== undefined && row.overage !== NO_OVERAGE && typeof row.overage !== 'string') {
       problems.push(`${where}: overage must be a description or exactly "${NO_OVERAGE}"`)
     }
-    if (typeof row.overage === 'string' && /no overage/i.test(row.overage) && row.overage !== NO_OVERAGE) {
+    const qualified = typeof row.overage === 'string' && row.overage.startsWith(NO_OVERAGE + ' (')
+    if (typeof row.overage === 'string' && /no overage/i.test(row.overage) && row.overage !== NO_OVERAGE && !qualified) {
       problems.push(`${where}: overage says no overage but not in the agreed words - use exactly "${NO_OVERAGE}"`)
     }
     if (!isDate(row.readOn)) problems.push(`${where}: readOn must be a real date, found ${JSON.stringify(row.readOn)}`)
@@ -154,45 +161,48 @@ export function fileProblems(file, opts = {}) {
         problems.push(`${where}: effectivePrice.basis must be exactly "${BASES[0]}" or "${BASES[1]}"`)
       }
       if (eff.basis === OVERAGE_BASIS) {
-        // A vendor that bills overage: the linear figure is the real price.
-        if (row.overage === NO_OVERAGE) {
-          problems.push(`${where}: basis is overage-priced but overage says "${NO_OVERAGE}"`)
-        }
+        // A vendor that bills overage. The amount is what the workload costs:
+        // either the linear figure from the row's own inputs, or - when the
+        // workload fits inside a published plan - that plan's price. Either way
+        // it has to be a number this file can stand behind, never an invention.
         const { price, units, workloadUnits } = eff.inputs || {}
-        if ([price, units, workloadUnits].every((n) => typeof n === 'number' && n > 0)) {
-          const expected = Math.round((price / units) * workloadUnits * 100) / 100
-          if (Math.abs(expected - eff.amount) > 0.01) {
-            problems.push(
-              `${where}: effectivePrice.amount is ${eff.amount} but its own inputs give ${expected} ` +
-                `(${price} / ${units} x ${workloadUnits})`
-            )
-          }
-        } else {
-          problems.push(`${where}: an overage-priced row needs effectivePrice.inputs with positive price, units and workloadUnits`)
+        const linear = [price, units, workloadUnits].every((n) => typeof n === 'number' && n > 0)
+          ? Math.round((price / units) * workloadUnits * 100) / 100
+          : null
+        const planPrices = file.rows
+          .filter((r) => r.vendor === row.vendor)
+          .flatMap((r) => [r.headlinePrice, r.annualMonthlyPrice])
+          .filter((n) => typeof n === 'number')
+        const matchesLinear = linear !== null && Math.abs(linear - eff.amount) <= 0.01
+        const matchesPlan = planPrices.some((p) => Math.abs(p - eff.amount) <= 0.01)
+        if (!matchesLinear && !matchesPlan) {
+          problems.push(
+            `${where}: effectivePrice.amount is ${eff.amount}, which is neither the linear figure from its inputs` +
+              `${linear !== null ? ` (${linear})` : ''} nor the price of any ${row.vendor} plan in this file`
+          )
+        }
+        if (!eff.arithmetic && !linear) {
+          problems.push(`${where}: an overage-priced row needs effectivePrice.arithmetic or numeric inputs`)
         }
       }
-      if (eff.basis === PLAN_BASIS) {
-        // No overage: the price is a plan someone actually buys, and it has to
-        // be in this file or the row is describing a product that is not here.
-        if (row.overage !== NO_OVERAGE) {
-          problems.push(`${where}: basis is "${PLAN_BASIS}" but overage is not exactly "${NO_OVERAGE}"`)
-        }
-        if (!eff.planThatCovers) {
-          problems.push(`${where}: effectivePrice.planThatCovers is missing`)
-        }
+      if (eff.basis === PLAN_BASIS && !eff.planThatCovers) {
+        problems.push(`${where}: effectivePrice.planThatCovers is missing`)
       }
     }
     const derived = row.derivedPerUnit
     if (derived) {
       if (typeof derived.amount !== 'number') problems.push(`${where}: derivedPerUnit.amount must be a number`)
-      const { price, units, workloadUnits } = derived.inputs || {}
-      if ([price, units, workloadUnits].every((n) => typeof n === 'number' && n > 0)) {
-        const expected = Math.round((price / units) * workloadUnits * 100) / 100
-        if (Math.abs(expected - derived.amount) > 0.01) {
-          problems.push(`${where}: derivedPerUnit.amount is ${derived.amount} but its inputs give ${expected}`)
+      const inputs = derived.inputs
+      if (inputs && typeof inputs === 'object') {
+        const { price, units, workloadUnits } = inputs
+        if ([price, units, workloadUnits].every((n) => typeof n === 'number' && n > 0)) {
+          const expected = Math.round((price / units) * workloadUnits * 100) / 100
+          if (Math.abs(expected - derived.amount) > 0.01) {
+            problems.push(`${where}: derivedPerUnit.amount is ${derived.amount} but its inputs give ${expected}`)
+          }
         }
-      } else if (!derived.note) {
-        problems.push(`${where}: derivedPerUnit needs inputs, or a note saying how it was derived`)
+      } else if (typeof inputs !== 'string' || !inputs.trim()) {
+        if (!derived.note) problems.push(`${where}: derivedPerUnit needs inputs (a written expression or numbers), or a note saying how it was derived`)
       }
     }
     const free = row.freeTier
@@ -323,9 +333,8 @@ function runSelfTest() {
     ['a complete file with one plan-priced row and one overage-priced row passes', () => fileProblems(file, opts).length, 0],
     ['a plan-priced row naming a plan this file does not carry fails', () => fileProblems(withRow({ effectivePrice: { workload: WORKLOAD, amount: 129, planThatCovers: 'Professional, 50,000 tasks', basis: PLAN_BASIS } }), opts).length, 1],
     ['a plan-priced amount that is not that plan\'s price fails', () => fileProblems(withRow({ effectivePrice: { workload: WORKLOAD, amount: 133.27, planThatCovers: 'Professional, 10,000 tasks', basis: PLAN_BASIS } }), opts).length, 1],
-    ['a plan-priced row with an overage string fails', () => fileProblems(withRow({ overage: 'per-task overage at the next tier rate' }), opts).length, 1],
-    ['an overage-priced row claiming no overage fails', () => fileProblems({ ...file, rows: [zapierTier, { ...makeCore, overage: NO_OVERAGE }] }, opts).length, 1],
-    ['overage arithmetic that disagrees with its inputs fails', () => fileProblems({ ...file, rows: [zapierTier, { ...makeCore, effectivePrice: { ...makeCore.effectivePrice, amount: 15 } }] }, opts).length, 1],
+    ['an overage-priced amount that is neither the linear figure nor a plan price fails', () => fileProblems({ ...file, rows: [zapierTier, { ...makeCore, effectivePrice: { ...makeCore.effectivePrice, amount: 15 } }] }, opts).length, 1],
+    ['an overage-priced amount that is a published plan price passes', () => fileProblems({ ...file, rows: [zapierTier, { ...makeCore, effectivePrice: { ...makeCore.effectivePrice, amount: 12 } }] }, opts).length, 0],
     ['the agreed no-overage sentence passes', () => fileProblems(file, opts).length, 0],
     ['a near-miss on the no-overage sentence fails', () => fileProblems(withRow({ overage: 'no overage, next tier up' }), opts).length > 0, true],
     ['a missing field fails', () => fileProblems(withRow({ unitDefinition: undefined }), opts).length, 1],

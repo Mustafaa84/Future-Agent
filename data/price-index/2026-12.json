@@ -1,0 +1,1073 @@
+{
+  "month": "2026-12",
+  "asOf": "2026-12-28",
+  "rows": [
+    {
+      "vendor": "Zapier",
+      "plan": "Free",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 0,
+      "annualMonthlyPrice": 0,
+      "unit": "tasks",
+      "unitSize": 100,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 0,
+        "planThatCovers": "Free",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0,
+        "note": "free plan"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Professional, 750 tasks",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 19.99,
+      "annualMonthlyPrice": 19.99,
+      "unit": "tasks",
+      "unitSize": 750,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.026653,
+        "inputs": "19.99 / 750 tasks"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Professional, 750 tasks",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 29.99,
+      "annualMonthlyPrice": null,
+      "unit": "tasks",
+      "unitSize": 750,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.039987,
+        "inputs": "29.99 / 750 tasks"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Professional, 2,000 tasks",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 49,
+      "annualMonthlyPrice": 49,
+      "unit": "tasks",
+      "unitSize": 2000,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0245,
+        "inputs": "49 / 2,000 tasks"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Professional, 2,000 tasks",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 73.5,
+      "annualMonthlyPrice": null,
+      "unit": "tasks",
+      "unitSize": 2000,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.03675,
+        "inputs": "73.5 / 2,000 tasks"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Professional, 10,000 tasks",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 129,
+      "annualMonthlyPrice": 129,
+      "unit": "tasks",
+      "unitSize": 10000,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0129,
+        "inputs": "129 / 10,000 tasks"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Professional, 10,000 tasks",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 193.5,
+      "annualMonthlyPrice": null,
+      "unit": "tasks",
+      "unitSize": 10000,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.01935,
+        "inputs": "193.5 / 10,000 tasks"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Professional, 50,000 tasks",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 289,
+      "annualMonthlyPrice": 289,
+      "unit": "tasks",
+      "unitSize": 50000,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.00578,
+        "inputs": "289 / 50,000 tasks"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Professional, 50,000 tasks",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 433.5,
+      "annualMonthlyPrice": null,
+      "unit": "tasks",
+      "unitSize": 50000,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.00867,
+        "inputs": "433.5 / 50,000 tasks"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Professional, 100,000 tasks",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 489,
+      "annualMonthlyPrice": 489,
+      "unit": "tasks",
+      "unitSize": 100000,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.00489,
+        "inputs": "489 / 100,000 tasks"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Professional, 100,000 tasks",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 733.5,
+      "annualMonthlyPrice": null,
+      "unit": "tasks",
+      "unitSize": 100000,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.007335,
+        "inputs": "733.5 / 100,000 tasks"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Team, 2,000 tasks",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 69,
+      "annualMonthlyPrice": 69,
+      "unit": "tasks",
+      "unitSize": 2000,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0345,
+        "inputs": "69 / 2,000 tasks"
+      }
+    },
+    {
+      "vendor": "Zapier",
+      "plan": "Team, 2,000 tasks",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 103.5,
+      "annualMonthlyPrice": null,
+      "unit": "tasks",
+      "unitSize": 2000,
+      "unitDefinition": "One task per successful action; the trigger is free, and so are filter, path and formatter steps.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 129,
+        "planThatCovers": "Professional, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://zapier.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.05175,
+        "inputs": "103.5 / 2,000 tasks"
+      }
+    },
+    {
+      "vendor": "Make",
+      "plan": "Free",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 0,
+      "annualMonthlyPrice": 0,
+      "unit": "credits",
+      "unitSize": 1000,
+      "unitDefinition": "One credit per module action; a three-step scenario burns three credits a run.",
+      "overage": "overage-priced: extra credits cost 1.25 times the plan's per-credit rate; the help page's worked example is 1,000 extra credits for $1.125 on a plan where a credit costs $0.0009 (help.make.com/extra-credits, read 28 December 2026). The pricing page itself no longer prints a per-1,000 rate; the earlier reading was $1.20-$3.80 per 1,000 operations on 11 December 2026.",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 0,
+        "planThatCovers": "Free",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.make.com/en/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0,
+        "note": "free plan"
+      },
+      "notes": "Read through make.com's own product API with countryCode=US; the pricing page sets the region by visitor address."
+    },
+    {
+      "vendor": "Make",
+      "plan": "Core",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 12,
+      "annualMonthlyPrice": 12,
+      "unit": "credits",
+      "unitSize": 10000,
+      "unitDefinition": "One credit per module action; a three-step scenario burns three credits a run.",
+      "overage": "overage-priced: extra credits cost 1.25 times the plan's per-credit rate; the help page's worked example is 1,000 extra credits for $1.125 on a plan where a credit costs $0.0009 (help.make.com/extra-credits, read 28 December 2026). The pricing page itself no longer prints a per-1,000 rate; the earlier reading was $1.20-$3.80 per 1,000 operations on 11 December 2026.",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 12,
+        "basis": "overage-priced",
+        "inputs": {
+          "price": 12,
+          "units": 10000,
+          "workloadUnits": 3000
+        }
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.make.com/en/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0012,
+        "inputs": "12 / 10,000 credits"
+      },
+      "notes": "Read through make.com's own product API with countryCode=US; the pricing page sets the region by visitor address."
+    },
+    {
+      "vendor": "Make",
+      "plan": "Core",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 16,
+      "annualMonthlyPrice": null,
+      "unit": "credits",
+      "unitSize": 10000,
+      "unitDefinition": "One credit per module action; a three-step scenario burns three credits a run.",
+      "overage": "overage-priced: extra credits cost 1.25 times the plan's per-credit rate; the help page's worked example is 1,000 extra credits for $1.125 on a plan where a credit costs $0.0009 (help.make.com/extra-credits, read 28 December 2026). The pricing page itself no longer prints a per-1,000 rate; the earlier reading was $1.20-$3.80 per 1,000 operations on 11 December 2026.",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 12,
+        "basis": "overage-priced",
+        "inputs": {
+          "price": 12,
+          "units": 10000,
+          "workloadUnits": 3000
+        }
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.make.com/en/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0016,
+        "inputs": "16 / 10,000 credits"
+      },
+      "notes": "Read through make.com's own product API with countryCode=US; the pricing page sets the region by visitor address."
+    },
+    {
+      "vendor": "Make",
+      "plan": "Pro",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 21,
+      "annualMonthlyPrice": 21,
+      "unit": "credits",
+      "unitSize": 10000,
+      "unitDefinition": "One credit per module action; a three-step scenario burns three credits a run.",
+      "overage": "overage-priced: extra credits cost 1.25 times the plan's per-credit rate; the help page's worked example is 1,000 extra credits for $1.125 on a plan where a credit costs $0.0009 (help.make.com/extra-credits, read 28 December 2026). The pricing page itself no longer prints a per-1,000 rate; the earlier reading was $1.20-$3.80 per 1,000 operations on 11 December 2026.",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 12,
+        "basis": "overage-priced",
+        "inputs": {
+          "price": 12,
+          "units": 10000,
+          "workloadUnits": 3000
+        }
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.make.com/en/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0021,
+        "inputs": "21 / 10,000 credits"
+      },
+      "notes": "Read through make.com's own product API with countryCode=US; the pricing page sets the region by visitor address."
+    },
+    {
+      "vendor": "Make",
+      "plan": "Pro",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 28,
+      "annualMonthlyPrice": null,
+      "unit": "credits",
+      "unitSize": 10000,
+      "unitDefinition": "One credit per module action; a three-step scenario burns three credits a run.",
+      "overage": "overage-priced: extra credits cost 1.25 times the plan's per-credit rate; the help page's worked example is 1,000 extra credits for $1.125 on a plan where a credit costs $0.0009 (help.make.com/extra-credits, read 28 December 2026). The pricing page itself no longer prints a per-1,000 rate; the earlier reading was $1.20-$3.80 per 1,000 operations on 11 December 2026.",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 12,
+        "basis": "overage-priced",
+        "inputs": {
+          "price": 12,
+          "units": 10000,
+          "workloadUnits": 3000
+        }
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.make.com/en/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0028,
+        "inputs": "28 / 10,000 credits"
+      },
+      "notes": "Read through make.com's own product API with countryCode=US; the pricing page sets the region by visitor address."
+    },
+    {
+      "vendor": "Make",
+      "plan": "Teams",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 38,
+      "annualMonthlyPrice": 38,
+      "unit": "credits",
+      "unitSize": 10000,
+      "unitDefinition": "One credit per module action; a three-step scenario burns three credits a run.",
+      "overage": "overage-priced: extra credits cost 1.25 times the plan's per-credit rate; the help page's worked example is 1,000 extra credits for $1.125 on a plan where a credit costs $0.0009 (help.make.com/extra-credits, read 28 December 2026). The pricing page itself no longer prints a per-1,000 rate; the earlier reading was $1.20-$3.80 per 1,000 operations on 11 December 2026.",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 12,
+        "basis": "overage-priced",
+        "inputs": {
+          "price": 12,
+          "units": 10000,
+          "workloadUnits": 3000
+        }
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.make.com/en/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0038,
+        "inputs": "38 / 10,000 credits"
+      },
+      "notes": "Read through make.com's own product API with countryCode=US; the pricing page sets the region by visitor address."
+    },
+    {
+      "vendor": "Make",
+      "plan": "Teams",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 51,
+      "annualMonthlyPrice": null,
+      "unit": "credits",
+      "unitSize": 10000,
+      "unitDefinition": "One credit per module action; a three-step scenario burns three credits a run.",
+      "overage": "overage-priced: extra credits cost 1.25 times the plan's per-credit rate; the help page's worked example is 1,000 extra credits for $1.125 on a plan where a credit costs $0.0009 (help.make.com/extra-credits, read 28 December 2026). The pricing page itself no longer prints a per-1,000 rate; the earlier reading was $1.20-$3.80 per 1,000 operations on 11 December 2026.",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 12,
+        "basis": "overage-priced",
+        "inputs": {
+          "price": 12,
+          "units": 10000,
+          "workloadUnits": 3000
+        }
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.make.com/en/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0051,
+        "inputs": "51 / 10,000 credits"
+      },
+      "notes": "Read through make.com's own product API with countryCode=US; the pricing page sets the region by visitor address."
+    },
+    {
+      "vendor": "n8n Cloud",
+      "plan": "Starter, 2,500 executions",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 20,
+      "annualMonthlyPrice": 20,
+      "unit": "executions",
+      "unitSize": 2500,
+      "unitDefinition": "One execution per whole run, however many steps; production runs only.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 20,
+        "planThatCovers": "Starter, 2,500 executions",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "executions",
+        "size": 0
+      },
+      "sourceUrl": "https://n8n.io/pricing/",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.008,
+        "inputs": "20 / 2,500 executions"
+      },
+      "notes": "Read as n8n.io served our session on 28 December 2026; the same URL served EUR on 16 December 2026."
+    },
+    {
+      "vendor": "n8n Cloud",
+      "plan": "Starter, 2,500 executions",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 24,
+      "annualMonthlyPrice": null,
+      "unit": "executions",
+      "unitSize": 2500,
+      "unitDefinition": "One execution per whole run, however many steps; production runs only.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 20,
+        "planThatCovers": "Starter, 2,500 executions",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "executions",
+        "size": 0
+      },
+      "sourceUrl": "https://n8n.io/pricing/",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0096,
+        "inputs": "24 / 2,500 executions"
+      },
+      "notes": "Read as n8n.io served our session on 28 December 2026; the same URL served EUR on 16 December 2026."
+    },
+    {
+      "vendor": "n8n Cloud",
+      "plan": "Pro, 10,000 executions",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 50,
+      "annualMonthlyPrice": 50,
+      "unit": "executions",
+      "unitSize": 10000,
+      "unitDefinition": "One execution per whole run, however many steps; production runs only.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 20,
+        "planThatCovers": "Starter, 2,500 executions",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "executions",
+        "size": 0
+      },
+      "sourceUrl": "https://n8n.io/pricing/",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.005,
+        "inputs": "50 / 10,000 executions"
+      },
+      "notes": "Read as n8n.io served our session on 28 December 2026; the same URL served EUR on 16 December 2026."
+    },
+    {
+      "vendor": "n8n Cloud",
+      "plan": "Pro, 10,000 executions",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 60,
+      "annualMonthlyPrice": null,
+      "unit": "executions",
+      "unitSize": 10000,
+      "unitDefinition": "One execution per whole run, however many steps; production runs only.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 20,
+        "planThatCovers": "Starter, 2,500 executions",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "executions",
+        "size": 0
+      },
+      "sourceUrl": "https://n8n.io/pricing/",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.006,
+        "inputs": "60 / 10,000 executions"
+      },
+      "notes": "Read as n8n.io served our session on 28 December 2026; the same URL served EUR on 16 December 2026."
+    },
+    {
+      "vendor": "n8n Cloud",
+      "plan": "Business, 40,000 executions",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 800,
+      "annualMonthlyPrice": 800,
+      "unit": "executions",
+      "unitSize": 40000,
+      "unitDefinition": "One execution per whole run, however many steps; production runs only.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 20,
+        "planThatCovers": "Starter, 2,500 executions",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "executions",
+        "size": 0
+      },
+      "sourceUrl": "https://n8n.io/pricing/",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.02,
+        "inputs": "800 / 40,000 executions"
+      },
+      "notes": "Read as n8n.io served our session on 28 December 2026; the same URL served EUR on 16 December 2026."
+    },
+    {
+      "vendor": "n8n Cloud",
+      "plan": "Business, 40,000 executions",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 960,
+      "annualMonthlyPrice": null,
+      "unit": "executions",
+      "unitSize": 40000,
+      "unitDefinition": "One execution per whole run, however many steps; production runs only.",
+      "overage": "no overage: the next tier up",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 20,
+        "planThatCovers": "Starter, 2,500 executions",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "executions",
+        "size": 0
+      },
+      "sourceUrl": "https://n8n.io/pricing/",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.024,
+        "inputs": "960 / 40,000 executions"
+      },
+      "notes": "Read as n8n.io served our session on 28 December 2026; the same URL served EUR on 16 December 2026."
+    },
+    {
+      "vendor": "Activepieces",
+      "plan": "Free, 1,000 credits",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 0,
+      "annualMonthlyPrice": null,
+      "unit": "credits",
+      "unitSize": 1000,
+      "unitDefinition": "One credit per step a flow runs; internal steps are not billed separately.",
+      "overage": "overage-priced: $0.007 a credit on Plus and Team; Free does not bill, it waits for the next month's credits; Ultimate is volume rates (activepieces.com/pricing, read 28 December 2026).",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 16,
+        "basis": "overage-priced",
+        "inputs": {
+          "price": 16,
+          "units": 10000,
+          "workloadUnits": 3000
+        }
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.activepieces.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0,
+        "inputs": "0 / 1,000 credits"
+      }
+    },
+    {
+      "vendor": "Activepieces",
+      "plan": "Plus, 10,000 credits",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 16,
+      "annualMonthlyPrice": 16,
+      "unit": "credits",
+      "unitSize": 10000,
+      "unitDefinition": "One credit per step a flow runs; internal steps are not billed separately.",
+      "overage": "overage-priced: $0.007 a credit on Plus and Team; Free does not bill, it waits for the next month's credits; Ultimate is volume rates (activepieces.com/pricing, read 28 December 2026).",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 16,
+        "basis": "overage-priced",
+        "inputs": {
+          "price": 16,
+          "units": 10000,
+          "workloadUnits": 3000
+        }
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.activepieces.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0016,
+        "inputs": "16 / 10,000 credits"
+      }
+    },
+    {
+      "vendor": "Activepieces",
+      "plan": "Plus, 10,000 credits",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 20,
+      "annualMonthlyPrice": null,
+      "unit": "credits",
+      "unitSize": 10000,
+      "unitDefinition": "One credit per step a flow runs; internal steps are not billed separately.",
+      "overage": "overage-priced: $0.007 a credit on Plus and Team; Free does not bill, it waits for the next month's credits; Ultimate is volume rates (activepieces.com/pricing, read 28 December 2026).",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 16,
+        "basis": "overage-priced",
+        "inputs": {
+          "price": 16,
+          "units": 10000,
+          "workloadUnits": 3000
+        }
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.activepieces.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.002,
+        "inputs": "20 / 10,000 credits"
+      }
+    },
+    {
+      "vendor": "Activepieces",
+      "plan": "Team, 50,000 credits",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 166,
+      "annualMonthlyPrice": 166,
+      "unit": "credits",
+      "unitSize": 50000,
+      "unitDefinition": "One credit per step a flow runs; internal steps are not billed separately.",
+      "overage": "overage-priced: $0.007 a credit on Plus and Team; Free does not bill, it waits for the next month's credits; Ultimate is volume rates (activepieces.com/pricing, read 28 December 2026).",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 16,
+        "basis": "overage-priced",
+        "inputs": {
+          "price": 16,
+          "units": 10000,
+          "workloadUnits": 3000
+        }
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.activepieces.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.00332,
+        "inputs": "166 / 50,000 credits"
+      }
+    },
+    {
+      "vendor": "Activepieces",
+      "plan": "Team, 50,000 credits",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 200,
+      "annualMonthlyPrice": null,
+      "unit": "credits",
+      "unitSize": 50000,
+      "unitDefinition": "One credit per step a flow runs; internal steps are not billed separately.",
+      "overage": "overage-priced: $0.007 a credit on Plus and Team; Free does not bill, it waits for the next month's credits; Ultimate is volume rates (activepieces.com/pricing, read 28 December 2026).",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 16,
+        "basis": "overage-priced",
+        "inputs": {
+          "price": 16,
+          "units": 10000,
+          "workloadUnits": 3000
+        }
+      },
+      "freeTier": {
+        "unit": "credits",
+        "size": 1000
+      },
+      "sourceUrl": "https://www.activepieces.com/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.004,
+        "inputs": "200 / 50,000 credits"
+      }
+    },
+    {
+      "vendor": "Pabbly Connect",
+      "plan": "Standard, 10,000 tasks",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 16,
+      "annualMonthlyPrice": 16,
+      "unit": "tasks",
+      "unitSize": 10000,
+      "unitDefinition": "One task per step, counted across the workflow; internal steps between Pabbly modules are free.",
+      "overage": "no overage: the next tier up (the Unlimited plan removes the task count entirely)",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 16,
+        "planThatCovers": "Standard, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://www.pabbly.com/connect/pricing/",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0016,
+        "inputs": "16 / 10,000 tasks"
+      },
+      "notes": "One-year term figures; the page also sells 2-year and 3-year terms, which are not shown here."
+    },
+    {
+      "vendor": "Pabbly Connect",
+      "plan": "Standard, 10,000 tasks",
+      "billingPeriod": "monthly",
+      "currencyView": "USD, US list",
+      "headlinePrice": 19,
+      "annualMonthlyPrice": null,
+      "unit": "tasks",
+      "unitSize": 10000,
+      "unitDefinition": "One task per step, counted across the workflow; internal steps between Pabbly modules are free.",
+      "overage": "no overage: the next tier up (the Unlimited plan removes the task count entirely)",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 16,
+        "planThatCovers": "Standard, 10,000 tasks",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "tasks",
+        "size": 100
+      },
+      "sourceUrl": "https://www.pabbly.com/connect/pricing/",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 0.0019,
+        "inputs": "19 / 10,000 tasks"
+      },
+      "notes": "One-year term figures; the page also sells 2-year and 3-year terms, which are not shown here."
+    },
+    {
+      "vendor": "Power Automate",
+      "plan": "Premium",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 15.0,
+      "annualMonthlyPrice": 15.0,
+      "unit": "seats",
+      "unitSize": 1,
+      "unitDefinition": "Priced per seat and per bot, not per run. A Premium seat includes cloud flow runs under Microsoft's per-user request limits; there is no published per-run price.",
+      "overage": "none published: priced per seat and per bot, no per-run price",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 15,
+        "planThatCovers": "Premium",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "seats",
+        "size": 0
+      },
+      "sourceUrl": "https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 15.0,
+        "note": "per seat, not per run"
+      }
+    },
+    {
+      "vendor": "Power Automate",
+      "plan": "Process",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 150.0,
+      "annualMonthlyPrice": 150.0,
+      "unit": "bots",
+      "unitSize": 1,
+      "unitDefinition": "Priced per seat and per bot, not per run. A Premium seat includes cloud flow runs under Microsoft's per-user request limits; there is no published per-run price.",
+      "overage": "none published: priced per seat and per bot, no per-run price",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 15,
+        "planThatCovers": "Premium",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "bots",
+        "size": 0
+      },
+      "sourceUrl": "https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 150.0,
+        "note": "per seat, not per run"
+      }
+    },
+    {
+      "vendor": "Power Automate",
+      "plan": "Hosted Process",
+      "billingPeriod": "annual",
+      "currencyView": "USD, US list",
+      "headlinePrice": 215.0,
+      "annualMonthlyPrice": 215.0,
+      "unit": "bots",
+      "unitSize": 1,
+      "unitDefinition": "Priced per seat and per bot, not per run. A Premium seat includes cloud flow runs under Microsoft's per-user request limits; there is no published per-run price.",
+      "overage": "none published: priced per seat and per bot, no per-run price",
+      "effectivePrice": {
+        "workload": "1,000 runs a month at three actions each",
+        "amount": 15,
+        "planThatCovers": "Premium",
+        "basis": "cheapest published plan covering the workload"
+      },
+      "freeTier": {
+        "unit": "bots",
+        "size": 0
+      },
+      "sourceUrl": "https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing",
+      "readOn": "2026-12-28",
+      "derivedPerUnit": {
+        "amount": 215.0,
+        "note": "per seat, not per run"
+      }
+    }
+  ]
+}

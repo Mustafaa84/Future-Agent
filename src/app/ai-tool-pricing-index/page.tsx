@@ -69,7 +69,7 @@ export default function PriceIndexPage() {
                     <tr className="border-b border-slate-700 text-left text-xs font-black uppercase tracking-widest text-slate-400">
                       <th className="p-3">Vendor</th>
                       <th className="p-3">Plan</th>
-                      <th className="p-3">Headline price</th>
+                      <th className="p-3"><span className="hidden sm:inline">Headline </span>Price</th>
                       <th className="p-3">Per month, billed annually</th>
                       <th className="p-3">Unit</th>
                       <th className="p-3">Read</th>
@@ -93,7 +93,7 @@ export default function PriceIndexPage() {
                         <td className="p-3 text-sm tabular-nums text-slate-200">{money(row.headlinePrice)}</td>
                         <td className="p-3 text-sm tabular-nums text-slate-300">{money(row.annualMonthlyPrice)}</td>
                         <td className="p-3 text-sm text-slate-300">{units(row)}</td>
-                        <td className="p-3 text-sm tabular-nums text-slate-400">{row.readOn}</td>
+                        <td className="whitespace-nowrap p-3 text-sm tabular-nums text-slate-400">{row.readOn}</td>
                       </tr>
                     ))}
                   </tbody>

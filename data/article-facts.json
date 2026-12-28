@@ -3402,6 +3402,31 @@
           "readOn": "2026-12-28",
           "volatile": true,
           "note": "$399 is Slang.ai's Core plan per location, read today; $49 is Rosie Professional. The sentence points at the comparison rather than repeating either vendor's terms."
+        },
+        {
+          "find": "From $190 a package; single workflows listed at $450 and $590; monitoring $29 a month, maintenance $79 a month",
+          "source": "https://getskavio.com/automation-packages/",
+          "readOn": "2026-12-28",
+          "volatile": true,
+          "note": "Skavio labels its package prices introductory, for its first five clients; the section says so"
+        },
+        {
+          "find": "From $750; production tier $1,500 fixed; complex scopes from $2,500; care from $299 a month",
+          "source": "https://octacer.com/services/automation-sprint",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "Audit $500; builds from $2,500, most between $3,000 and $8,000; care from $600 a month; rescue $400",
+          "source": "https://mehadi.me/pricing/",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "$250 an hour; rescue $250 for one hour; $2,500 for 10 hours; $6,250 for 25 hours; 20% off for nonprofits",
+          "source": "https://connex.digital/zapier-packages/",
+          "readOn": "2026-12-28",
+          "volatile": true
         }
       ]
     },

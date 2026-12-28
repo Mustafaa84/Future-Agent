@@ -12,8 +12,17 @@
  *      headline price, the per-month price when billed annually, the unit and
  *      its size, what counts as one unit in the vendor's own terms, the overage
  *      or the exact sentence "no overage: the next tier up", the effective price
- *      at a common workload with its arithmetic, the free tier in the same unit,
- *      the source URL and the date read.
+ *      at a common workload, the free tier in the same unit, the source URL and
+ *      the date read.
+ *
+ *      The effective price is the honest figure, not a linear extrapolation.
+ *      Where the vendor has no overage - Zapier, n8n - the answer is the
+ *      cheapest published plan that covers the workload, and the row names that
+ *      plan; the check refuses a name that is not in the file. Where the vendor
+ *      does bill overage - Make - the linear arithmetic is the right answer and
+ *      the check recomputes it from the row's own inputs. A per-unit derived
+ *      figure may sit alongside as derivedPerUnit, labelled as derived, because
+ *      it is useful for the ratio and it is not a price anyone pays.
  *
  *   2. The dates are true. The hub's "as of" date is the newest read date in the
  *      table, never older and never in the future. A pricing index whose own date
@@ -48,6 +57,9 @@ const dirIdx = args.indexOf('--dir')
 const DIR = dirIdx > -1 ? args[dirIdx + 1] : fileURLToPath(new URL('../data/price-index', import.meta.url))
 
 const NO_OVERAGE = 'no overage: the next tier up'
+const PLAN_BASIS = 'cheapest published plan covering the workload'
+const OVERAGE_BASIS = 'overage-priced'
+const BASES = [PLAN_BASIS, OVERAGE_BASIS]
 const RANKING_WORDS = [
   'cheapest', 'best value', 'best-value', 'most affordable', 'lowest price',
   'winner', 'ranked', 'ranking', '#1', 'number one', 'beats on price',
@@ -134,13 +146,19 @@ export function fileProblems(file, opts = {}) {
     }
     const eff = row.effectivePrice
     if (!eff || typeof eff !== 'object') {
-      problems.push(`${where}: effectivePrice must be an object with workload, amount and arithmetic`)
+      problems.push(`${where}: effectivePrice must be an object with workload, amount and basis`)
     } else {
       if (!eff.workload) problems.push(`${where}: effectivePrice.workload is missing`)
       if (typeof eff.amount !== 'number') problems.push(`${where}: effectivePrice.amount must be a number`)
-      if (!eff.arithmetic) problems.push(`${where}: effectivePrice.arithmetic is missing`)
-      if (eff.inputs) {
-        const { price, units, workloadUnits } = eff.inputs
+      if (!BASES.includes(eff.basis)) {
+        problems.push(`${where}: effectivePrice.basis must be exactly "${BASES[0]}" or "${BASES[1]}"`)
+      }
+      if (eff.basis === OVERAGE_BASIS) {
+        // A vendor that bills overage: the linear figure is the real price.
+        if (row.overage === NO_OVERAGE) {
+          problems.push(`${where}: basis is overage-priced but overage says "${NO_OVERAGE}"`)
+        }
+        const { price, units, workloadUnits } = eff.inputs || {}
         if ([price, units, workloadUnits].every((n) => typeof n === 'number' && n > 0)) {
           const expected = Math.round((price / units) * workloadUnits * 100) / 100
           if (Math.abs(expected - eff.amount) > 0.01) {
@@ -150,10 +168,31 @@ export function fileProblems(file, opts = {}) {
             )
           }
         } else {
-          problems.push(`${where}: effectivePrice.inputs must carry positive numbers price, units and workloadUnits`)
+          problems.push(`${where}: an overage-priced row needs effectivePrice.inputs with positive price, units and workloadUnits`)
         }
-      } else if (typeof eff.amount === 'number' && typeof eff.arithmetic === 'string' && !eff.arithmetic.includes(String(eff.amount))) {
-        problems.push(`${where}: effectivePrice.arithmetic does not show the amount ${eff.amount}; give inputs so it can be recomputed`)
+      }
+      if (eff.basis === PLAN_BASIS) {
+        // No overage: the price is a plan someone actually buys, and it has to
+        // be in this file or the row is describing a product that is not here.
+        if (row.overage !== NO_OVERAGE) {
+          problems.push(`${where}: basis is "${PLAN_BASIS}" but overage is not exactly "${NO_OVERAGE}"`)
+        }
+        if (!eff.planThatCovers) {
+          problems.push(`${where}: effectivePrice.planThatCovers is missing`)
+        }
+      }
+    }
+    const derived = row.derivedPerUnit
+    if (derived) {
+      if (typeof derived.amount !== 'number') problems.push(`${where}: derivedPerUnit.amount must be a number`)
+      const { price, units, workloadUnits } = derived.inputs || {}
+      if ([price, units, workloadUnits].every((n) => typeof n === 'number' && n > 0)) {
+        const expected = Math.round((price / units) * workloadUnits * 100) / 100
+        if (Math.abs(expected - derived.amount) > 0.01) {
+          problems.push(`${where}: derivedPerUnit.amount is ${derived.amount} but its inputs give ${expected}`)
+        }
+      } else if (!derived.note) {
+        problems.push(`${where}: derivedPerUnit needs inputs, or a note saying how it was derived`)
       }
     }
     const free = row.freeTier
@@ -162,6 +201,31 @@ export function fileProblems(file, opts = {}) {
     } else {
       if (typeof free.size !== 'number' || free.size < 0) problems.push(`${where}: freeTier.size must be a number`)
       if (free.unit !== row.unit) problems.push(`${where}: freeTier.unit must be the same unit as the row (${row.unit})`)
+    }
+  })
+
+  // A row whose effective price is a plan must name a plan this file carries,
+  // and the amount must be that plan's own price: the index may not point at a
+  // product it does not show.
+  file.rows.forEach((row, i) => {
+    const eff = row.effectivePrice
+    if (!eff || eff.basis !== PLAN_BASIS || !eff.planThatCovers) return
+    // The covering plan may be the row itself: at a workload one tier covers,
+    // that tier's own row is the price.
+    const match = file.rows.find(
+      (r) => r.vendor === row.vendor && r.plan === eff.planThatCovers
+    )
+    const where = `row ${i + 1} (${row.vendor} ${row.plan})`
+    if (!match) {
+      problems.push(`${where}: effectivePrice names the plan "${eff.planThatCovers}" but this file has no ${row.vendor} ${eff.planThatCovers} row`)
+      return
+    }
+    const prices = [match.headlinePrice, match.annualMonthlyPrice].filter((n) => typeof n === 'number')
+    if (prices.length && !prices.some((p) => Math.abs(p - eff.amount) < 0.01)) {
+      problems.push(
+        `${where}: effectivePrice.amount is ${eff.amount} but ${row.vendor} ${eff.planThatCovers} is priced at ` +
+          `${prices.join(' / ')} in this file`
+      )
     }
   })
 
@@ -185,7 +249,10 @@ export function fileProblems(file, opts = {}) {
   }
 
   // No ranking anywhere: a price index that also ranks reads as an affiliate page.
-  const text = canonical(file).toLowerCase()
+  // The agreed basis string contains the word "cheapest" by design, so it is
+  // removed before the scan: the ban is on ranking vendors against each other,
+  // not on the sentence that says which single plan covers the workload.
+  const text = canonical(file).toLowerCase().split(PLAN_BASIS.toLowerCase()).join(' ')
   for (const word of RANKING_WORDS) {
     if (text.includes(word)) problems.push(`the file contains ranking language ("${word}"); the index may not rank vendors by price`)
   }
@@ -211,35 +278,62 @@ function loadManifest(dir) {
 }
 
 function runSelfTest() {
-  const row = {
+  const WORKLOAD = '1,000 runs a month at three actions each'
+  const zapierTier = {
     vendor: 'Zapier',
-    plan: 'Professional',
+    plan: 'Professional, 10,000 tasks',
     billingPeriod: 'annual',
     currencyView: 'USD, US list',
-    headlinePrice: 19.99,
-    annualMonthlyPrice: 19.99,
+    headlinePrice: 129,
+    annualMonthlyPrice: 129,
     unit: 'tasks',
-    unitSize: 750,
+    unitSize: 10000,
     unitDefinition: 'One task per successful action; the trigger is free.',
-    overage: 'per-task overage billed at the next tier rate',
-    effectivePrice: { workload: '5,000 tasks a month', amount: 133.27, arithmetic: '19.99 / 750 x 5,000', inputs: { price: 19.99, units: 750, workloadUnits: 5000 } },
+    overage: NO_OVERAGE,
+    effectivePrice: { workload: WORKLOAD, amount: 129, planThatCovers: 'Professional, 10,000 tasks', basis: PLAN_BASIS },
     freeTier: { unit: 'tasks', size: 100 },
     sourceUrl: 'https://zapier.com/pricing',
     readOn: '2026-12-28',
   }
-  const file = { month: '2026-12', asOf: '2026-12-28', rows: [row] }
+  const makeCore = {
+    vendor: 'Make',
+    plan: 'Core',
+    billingPeriod: 'annual',
+    currencyView: 'USD, US list',
+    headlinePrice: 12,
+    annualMonthlyPrice: 12,
+    unit: 'credits',
+    unitSize: 10000,
+    unitDefinition: 'One credit per module action; the trigger is a module.',
+    overage: 'extra operations billed at the plan rate, $1.20 per 1,000 credits',
+    effectivePrice: {
+      workload: WORKLOAD,
+      amount: 12,
+      basis: OVERAGE_BASIS,
+      inputs: { price: 12, units: 10000, workloadUnits: 10000 },
+    },
+    freeTier: { unit: 'credits', size: 1000 },
+    sourceUrl: 'https://www.make.com/en/pricing',
+    readOn: '2026-12-28',
+  }
+  const file = { month: '2026-12', asOf: '2026-12-28', rows: [zapierTier, makeCore] }
   const opts = { today: '2026-12-28', nowMonth: '2026-12' }
+  const withRow = (patch) => ({ ...file, rows: [{ ...zapierTier, ...patch }, makeCore] })
   const cases = [
-    ['a complete, dated row passes', () => fileProblems(file, opts).length, 0],
-    ['the agreed no-overage sentence passes', () => fileProblems({ ...file, rows: [{ ...row, overage: NO_OVERAGE }] }, opts).length, 0],
-    ['a near-miss on the no-overage sentence fails', () => fileProblems({ ...file, rows: [{ ...row, overage: 'no overage, next tier up' }] }, opts).length, 1],
-    ['a missing field fails', () => fileProblems({ ...file, rows: [{ ...row, unitDefinition: undefined }] }, opts).length, 1],
+    ['a complete file with one plan-priced row and one overage-priced row passes', () => fileProblems(file, opts).length, 0],
+    ['a plan-priced row naming a plan this file does not carry fails', () => fileProblems(withRow({ effectivePrice: { workload: WORKLOAD, amount: 129, planThatCovers: 'Professional, 50,000 tasks', basis: PLAN_BASIS } }), opts).length, 1],
+    ['a plan-priced amount that is not that plan\'s price fails', () => fileProblems(withRow({ effectivePrice: { workload: WORKLOAD, amount: 133.27, planThatCovers: 'Professional, 10,000 tasks', basis: PLAN_BASIS } }), opts).length, 1],
+    ['a plan-priced row with an overage string fails', () => fileProblems(withRow({ overage: 'per-task overage at the next tier rate' }), opts).length, 1],
+    ['an overage-priced row claiming no overage fails', () => fileProblems({ ...file, rows: [zapierTier, { ...makeCore, overage: NO_OVERAGE }] }, opts).length, 1],
+    ['overage arithmetic that disagrees with its inputs fails', () => fileProblems({ ...file, rows: [zapierTier, { ...makeCore, effectivePrice: { ...makeCore.effectivePrice, amount: 15 } }] }, opts).length, 1],
+    ['the agreed no-overage sentence passes', () => fileProblems(file, opts).length, 0],
+    ['a near-miss on the no-overage sentence fails', () => fileProblems(withRow({ overage: 'no overage, next tier up' }), opts).length > 0, true],
+    ['a missing field fails', () => fileProblems(withRow({ unitDefinition: undefined }), opts).length, 1],
     ['an as-of older than the newest read fails', () => fileProblems({ ...file, asOf: '2026-12-20' }, opts).length, 1],
     ['an as-of in the future fails', () => fileProblems({ ...file, asOf: '2026-12-29' }, opts).length, 1],
-    ['arithmetic that disagrees with its inputs fails', () => fileProblems({ ...file, rows: [{ ...row, effectivePrice: { ...row.effectivePrice, amount: 100 } }] }, opts).length, 1],
-    ['ranking language fails', () => fileProblems({ ...file, rows: [{ ...row, unitDefinition: 'The cheapest way to buy tasks.' }] }, opts).length, 1],
-    ['a free tier in a different unit fails', () => fileProblems({ ...file, rows: [{ ...row, freeTier: { unit: 'runs', size: 100 } }] }, opts).length, 1],
-    ['a month in the future fails', () => fileProblems({ ...file, month: '2027-01', asOf: '2026-12-28' }, opts).length > 0, true],
+    ['a free tier in a different unit fails', () => fileProblems(withRow({ freeTier: { unit: 'runs', size: 100 } }), opts).length, 1],
+    ['ranking language fails', () => fileProblems(withRow({ unitDefinition: 'The cheapest way to buy tasks.' }), opts).length, 1],
+    ['a month in the future fails', () => fileProblems({ ...file, month: '2027-01' }, opts).length > 0, true],
     ['canonical JSON ignores key order', () => canonical({ a: 1, b: 2 }) === canonical({ b: 2, a: 1 }), true],
     ['canonical JSON ignores whitespace differences', () => hashOf({ a: [1, 2], b: { c: 3 } }) === hashOf({ b: { c: 3 }, a: [1, 2] }), true],
   ]

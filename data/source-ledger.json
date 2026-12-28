@@ -5603,7 +5603,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://n8n.io/vs/mulesoft/",
-        "readOn": "2026-12-10",
+        "readOn": "2026-12-19",
         "method": "vendor page"
       },
       "expect": {
@@ -6928,7 +6928,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://n8n.io/vs/mulesoft/",
-        "readOn": "2026-12-10",
+        "readOn": "2026-12-19",
         "method": "vendor page"
       },
       "expect": {
@@ -11005,7 +11005,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
-        "readOn": "2026-12-14",
+        "readOn": "2026-12-18",
         "method": "vendor page read on 2026-12-14 for this claim; US price list"
       },
       "expect": {
@@ -11031,7 +11031,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
-        "readOn": "2026-12-14",
+        "readOn": "2026-12-18",
         "method": "vendor page read on 2026-12-14 for this claim; US price list"
       },
       "expect": {
@@ -11057,7 +11057,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
-        "readOn": "2026-12-14",
+        "readOn": "2026-12-18",
         "method": "vendor page read on 2026-12-14 for this claim; US price list"
       },
       "expect": {
@@ -11083,7 +11083,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://www.make.com/en/pricing",
-        "readOn": "2026-12-14",
+        "readOn": "2026-12-18",
         "method": "vendor page read on 2026-12-14 for this claim; US price list"
       },
       "expect": {
@@ -11110,7 +11110,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-14",
+        "readOn": "2026-12-18",
         "method": "vendor page read on 2026-12-14 for this claim"
       },
       "expect": {
@@ -11138,7 +11138,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-14",
+        "readOn": "2026-12-18",
         "method": "vendor pricing page, browser: billing=\"yearly\"; slider=750; slider=2000; slider=10000"
       },
       "expect": {
@@ -11165,7 +11165,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-14",
+        "readOn": "2026-12-18",
         "method": "vendor pricing page, browser: billing=\"yearly\"; slider=2000; slider=10000"
       },
       "expect": {
@@ -11192,7 +11192,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-14",
+        "readOn": "2026-12-18",
         "method": "vendor pricing page, browser: billing=\"monthly\""
       },
       "expect": {
@@ -11274,7 +11274,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://customgpt.ai/pricing/",
-        "readOn": "2026-12-14",
+        "readOn": "2026-12-18",
         "method": "vendor page read on 2026-12-14 for this claim"
       },
       "expect": {
@@ -11302,7 +11302,7 @@
       "claim": "a free trial, Premium at $15 a user a month paid yearly, and Process at $150 a bot a month",
       "relatedTools": [],
       "source": {
-        "url": "https://powerautomate.microsoft.com/en-us/pricing/",
+        "url": "https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing",
         "readOn": "2026-12-14",
         "method": "vendor page read on 2026-12-14 for this claim"
       },
@@ -11330,7 +11330,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://www.airtable.com/pricing",
-        "readOn": "2026-12-14",
+        "readOn": "2026-12-18",
         "method": "vendor page read on 2026-12-14 for this claim"
       },
       "expect": {
@@ -11356,7 +11356,7 @@
       "claim": "free for two users, Starter from $7 a seat a month billed yearly, and the marketing automation tier at $800 a month billed yearly for three core seats",
       "relatedTools": [],
       "source": {
-        "url": "https://www.hubspot.com/pricing",
+        "url": "https://www.hubspot.com/pricing/marketing",
         "readOn": "2026-12-14",
         "method": "vendor page read on 2026-12-14 for this claim"
       },
@@ -11384,7 +11384,7 @@
       "relatedTools": [],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-14",
+        "readOn": "2026-12-18",
         "method": "vendor pricing page, browser: billing=\"yearly\"; slider=10000"
       },
       "expect": {
@@ -11468,7 +11468,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -11497,7 +11497,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -11526,7 +11526,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -11555,7 +11555,7 @@
       ],
       "source": {
         "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
@@ -11585,7 +11585,7 @@
       ],
       "source": {
         "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
@@ -11615,7 +11615,7 @@
       ],
       "source": {
         "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
@@ -11644,7 +11644,7 @@
       ],
       "source": {
         "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
@@ -11673,7 +11673,7 @@
       ],
       "source": {
         "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
@@ -11702,7 +11702,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -11732,7 +11732,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -11762,7 +11762,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -11791,7 +11791,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -11849,7 +11849,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -11907,7 +11907,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -11936,7 +11936,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -11965,7 +11965,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -11994,7 +11994,7 @@
       ],
       "source": {
         "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
@@ -12139,7 +12139,7 @@
       ],
       "source": {
         "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
@@ -12168,7 +12168,7 @@
       ],
       "source": {
         "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
@@ -12197,7 +12197,7 @@
       ],
       "source": {
         "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
@@ -12255,7 +12255,7 @@
       ],
       "source": {
         "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
@@ -12287,7 +12287,7 @@
       ],
       "source": {
         "url": "https://n8n.io/vs/mulesoft/",
-        "readOn": "2026-12-10",
+        "readOn": "2026-12-19",
         "method": "vendor page read on 2026-12-10 for this claim"
       },
       "expect": {
@@ -12319,7 +12319,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -12349,7 +12349,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -12378,7 +12378,7 @@
       ],
       "source": {
         "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
       },
       "expect": {
@@ -12436,7 +12436,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -12465,7 +12465,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -12494,7 +12494,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {
@@ -12523,7 +12523,7 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-11",
+        "readOn": "2026-12-16",
         "method": "vendor page read on 2026-12-11 for this claim"
       },
       "expect": {

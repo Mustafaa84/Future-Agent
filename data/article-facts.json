@@ -566,7 +566,7 @@
       "reviewedOn": "2026-12-19",
       "claims": [
         {
-          "find": "The sticker price is easy, $12 a month billed annually",
+          "find": "The sticker price is easy: $12 a month billed annually for Core on the US price list",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-10",
           "volatile": true
@@ -930,13 +930,13 @@
       "reviewedOn": "2026-12-19",
       "claims": [
         {
-          "find": "Make, starting on Core at $12 a month billed annually for 10,000 credits, and moving to Teams at $38",
+          "find": "Make, starting on Core at $12 a month billed annually on the US price list, for 10,000 credits, and moving to Teams at $38",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-10",
           "volatile": true
         },
         {
-          "find": "n8n Cloud Pro at $50 a month for 10,000 executions",
+          "find": "n8n Cloud Pro at $50 a month on the US price list for 10,000 executions",
           "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-10",
           "volatile": true
@@ -1082,7 +1082,7 @@
       ]
     },
     "n8n-vs-zapier": {
-      "reviewedOn": "2026-12-19",
+      "reviewedOn": "2026-12-28",
       "claims": [
         {
           "find": "Professional, $39 a month",
@@ -1359,6 +1359,55 @@
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-14",
           "volatile": true
+        },
+        {
+          "find": "n8n Cloud Starter, billed annually $20.00",
+          "source": "https://n8n.io/pricing",
+          "readOn": "2026-12-16",
+          "volatile": true,
+          "note": "US list; n8n.io prints EUR in its annual view, so the dollar figure is the US price list the page's own basis sentence names"
+        },
+        {
+          "find": "2 GiB RAM / 1 vCPU Droplet $12.00 plus your time",
+          "source": "https://www.digitalocean.com/pricing/droplets",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "4 GiB RAM / 2 vCPU Droplet $24.00 plus your time",
+          "source": "https://www.digitalocean.com/pricing/droplets",
+          "readOn": "2026-12-28",
+          "volatile": true
+        },
+        {
+          "find": "$12 or the $24 above",
+          "kind": "derived",
+          "note": "restates the two DigitalOcean rows above; 2 GiB Droplet $12.00 and 4 GiB Droplet $24.00, digitalocean.com/pricing/droplets, read 2026-12-28"
+        },
+        {
+          "find": "cheaper in cash by about $8 a month",
+          "kind": "derived",
+          "note": "19.99 minus 12.00 = 7.99, rounded to about $8. Inputs: Zapier Professional $19.99 billed annually (zapier.com/pricing, read 2026-12-16) and DigitalOcean 2 GiB / 1 vCPU Droplet $12.00 (digitalocean.com/pricing/droplets, read 2026-12-28)"
+        },
+        {
+          "find": "83% zapier.com/pricing, read 16 December 2026",
+          "kind": "derived",
+          "note": "19.99 divided by 24.00 = 83.3%. The denominator is the largest bill in the set, the 4 GiB Droplet at $24.00, not a vendor figure"
+        },
+        {
+          "find": "83% n8n.io/pricing, read 16 December 2026",
+          "kind": "derived",
+          "note": "20.00 divided by 24.00 = 83.3%. Same denominator as above"
+        },
+        {
+          "find": "50% digitalocean.com/pricing/droplets, read 28 December 2026",
+          "kind": "derived",
+          "note": "12.00 divided by 24.00 = 50%"
+        },
+        {
+          "find": "100% digitalocean.com/pricing/droplets, read 28 December 2026",
+          "kind": "derived",
+          "note": "24.00 divided by 24.00: the largest bill in the set is the scale's 100%"
         }
       ]
     },
@@ -3476,7 +3525,7 @@
           "volatile": true
         },
         {
-          "find": "At $20, ChatGPT Plus sells models and tools while Google AI Pro sells Gemini inside Docs and a 1M context. What each plan includes, read 19 December 2026.",
+          "find": "At $20, ChatGPT Plus sells models and tools while Google AI Pro sells Gemini inside Docs and a 1M context. What each plan includes, read 23 December 2026.",
           "source": "https://chatgpt.com/pricing",
           "readOn": "2026-12-19",
           "volatile": true

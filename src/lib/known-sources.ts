@@ -49,7 +49,6 @@ export const KNOWN_SOURCE_HOSTS: ReadonlySet<string> = new Set([
   'openclaw.ai',
   'perplexity.ai',
   'platform.openai.com',
-  'powerautomate.microsoft.com',
   'replit.com',
   'research.contrary.com',
   'seranking.com',

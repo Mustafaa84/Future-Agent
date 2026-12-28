@@ -72,12 +72,14 @@ const ALLOW_SKIP = args.includes('--allow-skip')
 const fromFileIdx = args.indexOf('--from-file')
 const FROM_FILE = fromFileIdx > -1 ? args[fromFileIdx + 1] : null
 
-// "Last updated 18 December 2026" and "Last updated December 18, 2026".
-// Only the page's own sentence uses this wording; vendor copy reads "updated
-// October 2026" without the leading "Last", so it is not caught here.
+// "Last updated 18 December 2026", "Last updated December 18, 2026" and the
+// "Updated on 18 December 2026" variant the admin save gate also accepts. The
+// two must read the same sentence: a save the gate refuses and a sweep that
+// cannot see the line leave a page nothing checks. Vendor copy reads "updated
+// October 2026" with no leading "Last" and no "on", so it stays out of scope.
 const PATTERNS = [
-  /last updated\s+(?:on\s+)?(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/i,
-  /last updated\s+(?:on\s+)?([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})/i,
+  /(?:last updated|updated on)\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/i,
+  /(?:last updated|updated on)\s+([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})/i,
 ]
 
 function parseBodyDate(content) {
@@ -130,6 +132,7 @@ function runSelfTest() {
     ['a future date is caught', { slug: 'e', updated_at: '2026-12-22T00:00:00Z', content: body('31 December 2026') }, 1],
     ['the month-first format parses', { slug: 'f', updated_at: '2026-12-18T00:00:00Z', content: body('December 18, 2026') }, 0],
     ['a vendor phrase is not mistaken for the sentence', { slug: 'g', updated_at: '2026-12-22T00:00:00Z', content: '<p>Their docs were updated October 2026.</p>' }, 0],
+    ['the "Updated on" wording is read like the save gate reads it', { slug: 'h', updated_at: '2026-12-22T00:00:00Z', content: '<p><em>Updated on 18 December 2026.</em></p>' }, 1],
   ]
   let failed = 0
   for (const [name, post, want] of cases) {

@@ -5916,7 +5916,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
+        "method": "vendor pricing page; US price list. browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -5971,7 +5971,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
+        "method": "vendor pricing page; US price list. browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -6026,7 +6026,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
+        "method": "vendor pricing page; US price list. browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -6317,7 +6317,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
+        "method": "vendor pricing page; US price list. browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -9366,7 +9366,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-10",
-        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
+        "method": "vendor pricing page; US price list. browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [
@@ -9811,7 +9811,7 @@
       "source": {
         "url": "https://www.make.com/en/pricing",
         "readOn": "2026-12-21",
-        "method": "vendor pricing page, browser: billing=\"monthly\"; US price list"
+        "method": "vendor pricing page; US price list. browser: billing=\"monthly\""
       },
       "expect": {
         "contains": [

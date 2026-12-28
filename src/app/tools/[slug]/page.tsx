@@ -59,6 +59,50 @@ function ReviewParagraphs({
   className: string
   verdictClassName?: string
 }) {
+  // A block is a paragraph, unless its lines are bullets. The stored copy writes
+  // lists as lines beginning "- " or "• " inside the same block, and rendering the
+  // block as one <p> ran them together: SE Ranking's three "decide in three
+  // checks" and its Sources list arrived as a single paragraph with the bullet
+  // characters in the middle of it, which is not scannable and does not read as a
+  // list to anything. Split on the marker instead, and let a wrapped bullet line
+  // (one with no marker of its own) continue the item above it.
+  type Block = { kind: 'p'; text: string } | { kind: 'ul'; items: string[] }
+
+  const splitBlock = (block: string): Block[] => {
+    const lines = block
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+    const out: Block[] = []
+    let prose: string[] = []
+    let items: string[] | null = null
+    const flushProse = () => {
+      if (prose.length) {
+        out.push({ kind: 'p', text: prose.join(' ') })
+        prose = []
+      }
+    }
+    const flushList = () => {
+      if (items && items.length) out.push({ kind: 'ul', items })
+      items = null
+    }
+    for (const line of lines) {
+      const bullet = /^[-•]\s+(.*)$/.exec(line)
+      if (bullet) {
+        flushProse()
+        if (!items) items = []
+        items.push(bullet[1].trim())
+      } else if (items) {
+        items[items.length - 1] = `${items[items.length - 1]} ${line}`
+      } else {
+        prose.push(line)
+      }
+    }
+    flushProse()
+    flushList()
+    return out
+  }
+
   const blocks = text
     .split(/\n\s*\n/)
     .map((block) => block.trim())
@@ -68,20 +112,31 @@ function ReviewParagraphs({
     <>
       {blocks.map((block, i) => {
         const isVerdict = /^verdict:/i.test(block)
+        const pieces = splitBlock(block)
         return (
-          <p
-            key={i}
-            // A review sentence can carry a URL or another long unbroken token -
-            // the Meta help-centre addresses are 40 characters with no space in
-            // them - and a paragraph that cannot break one grows wider than the
-            // column. On a phone that pushes the whole page sideways and the text
-            // is clipped at the left edge, which is what a reader reported on
-            // /tools/muse-ai. break-words lets the token wrap inside the column
-            // instead of dragging the layout with it.
-            className={`${className} break-words${i > 0 ? ' mt-4' : ''}${isVerdict && verdictClassName ? ` ${verdictClassName}` : ''}`}
-          >
-            {linkify(block)}
-          </p>
+          <div key={i} className={i > 0 ? 'mt-4' : undefined}>
+            {pieces.map((piece, j) =>
+              piece.kind === 'ul' ? (
+                <ul
+                  key={j}
+                  className={`${className} list-disc pl-5 space-y-1${j > 0 ? ' mt-3' : ''}`}
+                >
+                  {piece.items.map((item, k) => (
+                    <li key={k} className="break-words">
+                      {linkify(item)}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p
+                  key={j}
+                  className={`${className} break-words${isVerdict && verdictClassName ? ` ${verdictClassName}` : ''}`}
+                >
+                  {linkify(piece.text)}
+                </p>
+              )
+            )}
+          </div>
         )
       })}
     </>

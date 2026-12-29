@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import ScrollableTable from '@/components/ScrollableTable'
+import { socialMetadata } from '@/lib/seo/social'
 import {
   LICENCE,
   LICENCE_URL,
@@ -16,20 +17,14 @@ import {
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 
+const HUB_TITLE = 'AI tool pricing index: every price, with the date we read it'
+const HUB_DESCRIPTION =
+  "What Zapier, Make, n8n, Activepieces, Pabbly and Power Automate charge, read from each vendor's own page, with the date of every reading and a frozen monthly record of what changed."
+
 export const metadata: Metadata = {
-  title: 'AI tool pricing index: every price, with the date we read it',
-  description:
-    'What Zapier, Make, n8n, Activepieces, Pabbly and Power Automate charge, read from each vendor\'s own page, with the date of every reading and a frozen monthly record of what changed.',
-  alternates: { canonical: `${siteUrl}/ai-tool-pricing-index` },
-  openGraph: {
-    title: 'AI tool pricing index',
-    description:
-      'Every price read from the vendor\'s own page, dated, and frozen by month. Free to cite under CC BY 4.0.',
-    url: `${siteUrl}/ai-tool-pricing-index`,
-    siteName: 'Future Agent',
-    locale: 'en_US',
-    type: 'website',
-  },
+  title: HUB_TITLE,
+  description: HUB_DESCRIPTION,
+  ...socialMetadata({ title: HUB_TITLE, description: HUB_DESCRIPTION, path: '/ai-tool-pricing-index' }),
 }
 
 export default function PriceIndexPage() {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { LICENCE, LICENCE_URL, anchorFor, getMonth, humanDate, listMonths, money, monthLabel, units } from '@/lib/price-index'
+import { socialMetadata } from '@/lib/seo/social'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 
@@ -14,10 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<{ month: st
   const data = getMonth(month)
   if (!data) return {}
   const title = `AI tool pricing, ${monthLabel(data.month)}: what each vendor charged as of ${humanDate(data.asOf)}`
+  const description = `${data.rows.length} plans from ${new Set(data.rows.map((r) => r.vendor)).size} vendors, each read from the vendor's own page on the date shown. Frozen entry: it does not change after publication.`
   return {
     title,
-    description: `${data.rows.length} plans from ${new Set(data.rows.map((r) => r.vendor)).size} vendors, each read from the vendor's own page on the date shown. Frozen entry: it does not change after publication.`,
-    alternates: { canonical: `${siteUrl}/ai-tool-pricing-index/${data.month}` },
+    description,
+    ...socialMetadata({ title, description, path: `/ai-tool-pricing-index/${data.month}` }),
   }
 }
 

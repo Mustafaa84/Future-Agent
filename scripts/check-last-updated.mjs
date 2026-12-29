@@ -32,6 +32,14 @@
  * patched directly, and the same sentence is in data/source-ledger.json.
  *
  * Rules, both build failures:
+ * The rule underneath, in one line: when a page's content changes, its visible
+ * date line moves that same day. The one-day tolerance below exists for clock
+ * skew and timezone edges, not for a content change whose line nobody updated -
+ * on 29 December the audit found a page whose buyer's section landed on the 28th
+ * while its line still said the 27th, and the tolerance passed it. The tolerance
+ * stays, because tightening it would refuse honest pages written the next
+ * morning; the rule is what a writer is held to.
+ *
  *   1. The sentence's date is more than a day older than the row's updated_at.
  *   2. The sentence names a date in the future.
  * A post with no such sentence passes: not every piece carries one, and that is a

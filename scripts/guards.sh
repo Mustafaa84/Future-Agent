@@ -119,6 +119,7 @@ run check-form-fields node scripts/check-form-fields.mjs --allow-skip
 run check-last-updated node scripts/check-last-updated.mjs --allow-skip
 run check-mobile-table-copies node scripts/check-mobile-table-copies.mjs --allow-skip
 run check-price-index   node scripts/check-price-index.mjs
+run check-backlink-registry node scripts/check-backlink-registry.mjs
 # A price in a title or a description is the first thing a reader and a crawler see,
 # and the ledger used to cover body copy only: /tools/se-ranking's title carried $129
 # with nothing re-reading it. This fails when a price appears in a title or
@@ -149,6 +150,7 @@ run check-readiness    node scripts/test-page-readiness.mjs
 # The vocabulary is what goes wrong, so it is tested with fixtures.
 run check-ledger-steps node scripts/check-source-ledger.mjs --self-test
 run check-price-index-steps node scripts/check-price-index.mjs --self-test
+run check-backlink-steps node scripts/check-backlink-registry.mjs --self-test
 
 # A category's text and its list describe the same thing, or they do not. This
 # warns, never fails: a clumsy sentence is not a reason to block a publish, but

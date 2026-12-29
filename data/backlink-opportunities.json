@@ -2,21 +2,24 @@
   "meta": {
     "site": "futureagent.net",
     "purpose": "Registry of directories, listings and link opportunities for futureagent.net. Record only. Nothing here is submitted, registered, paid for or contacted without the owner's explicit approval.",
-    "updated": "2026-12-16",
+    "updated": "2026-12-29",
     "maintained_by": "backlinks task agent",
-    "owner_instruction": "Mustafa, 16 Dec 2026: record all these opportunities and sources, do not act on them now.",
+    "owner_rules": [
+      "2026-12-16: record every opportunity, do not act on them without approval.",
+      "2026-12-28: no paid links, no paid directories, no freemium tier that can turn into a bill, until the site shows income. Standing rule."
+    ],
     "reading_notes": [
       "checked = the date this agent last loaded the page or listing and read it. A price or traffic figure without a checked date is prior research, not a fresh read.",
-      "Traffic figures quoted from a directory's own marketing page are the vendor's claim, not an independent measurement; they are labelled as such.",
-      "Link type was read from the live page's rel attribute where marked verified. Where it is unknown, it has not been observed yet.",
-      "link_power context at 2026-12-11: Ahrefs free checker showed DR 4.2, 696 backlinks, 643 linking websites, 9% dofollow. The followed profile is one directory link plus a spam cloud; treat DR as noise for now."
+      "Traffic figures quoted from a directory's own marketing page are the vendor's claim, not an independent measurement.",
+      "link_type is read from the served page's rel attribute where a verification date is given.",
+      "Profile at 2026-12-29: two real dofollow directory listings (Twelve Tools, SaaSearch), Product Hunt ugc, SaaSHub and the rest nofollow, one dev.to post dofollow but from an account with no authority. DR 6.0 with 673 backlinks and 617 linking websites measured 2026-12-28, of which the visible top 20 are a spam network."
     ]
   },
   "opportunities": [
     {
       "name": "Twelve Tools",
       "url": "https://twelve.tools/futureagent-net",
-      "what_it_is": "Curated AI tool directory listing twelve tools per category; publishes a profile page with a screenshot and description.",
+      "what_it_is": "Curated AI tool directory listing twelve tools per category, with a profile page and screenshot.",
       "audience": "Not stated on the listing page.",
       "cost": "free",
       "price": null,
@@ -25,7 +28,21 @@
       "reciprocal_required": false,
       "status": "live",
       "checked": "2026-12-11",
-      "notes": "Outbound link carries rel=\"noopener\" only, so it passes link equity. Published December 2026. Currently the only followed link the site has."
+      "notes": "Outbound link carries rel=\"noopener\" only. Published December 2026. One of the two followed links the site has."
+    },
+    {
+      "name": "SaaSearch",
+      "url": "https://saasearch.io/product/futureagent",
+      "what_it_is": "SaaS and AI tool directory; listings can be claimed by the maker to become verified.",
+      "audience": "Not stated on the listing page.",
+      "cost": "free",
+      "price": null,
+      "link_type": "dofollow",
+      "link_type_verified": "2026-12-29",
+      "reciprocal_required": false,
+      "status": "live_claimed",
+      "checked": "2026-12-29",
+      "notes": "Was an unclaimed listing with nofollow links. Claimed 29 Dec 2026 by proving domain ownership with a one-time link sent to info@futureagent.net; now reads Verified Listing and every link to futureagent.net carries rel=\"noopener\" with no nofollow, verified in the served HTML. Their submit flow preselects an $8.90 Boost tier with a Pay Now button: the free claim is a separate button. Do not use the boost."
     },
     {
       "name": "Product Hunt",
@@ -39,22 +56,36 @@
       "reciprocal_required": false,
       "status": "live",
       "checked": "2026-12-11",
-      "notes": "Launched 10 Dec 2026, 10:01 EET. Both 'Visit website' links carry rel=\"noreferrer noopener ugc\"; ugc is treated like nofollow by Google. Value is referrals and the launch page, not ranking. Showed 2 followers on 11 Dec. One launch per product, so the page cannot be re-spent."
+      "notes": "Launched 10 Dec 2026, 10:01 EET. Links carry rel=\"noreferrer noopener ugc\"; ugc is treated like nofollow by Google. Value is referrals and the launch page. One launch per product."
     },
     {
       "name": "SaaSHub",
       "url": "https://www.saashub.com/services/submit",
       "listing_url": "https://www.saashub.com/future-agent",
-      "what_it_is": "Software directory with alternatives pages and competitor lists.",
+      "what_it_is": "Software directory with alternatives pages.",
       "audience": "Not stated on the page.",
       "cost": "free",
       "price": null,
       "link_type": "nofollow",
       "link_type_verified": "2026-12-11",
       "reciprocal_required": false,
-      "status": "live",
+      "status": "live_unclaimed_look",
       "checked": "2026-12-11",
-      "notes": "A listing page exists but looks auto-generated rather than submitted; every outbound link on it is nofollow. Their submission guidelines say the owner should submit and explicitly tell agents not to. Verification fast-track needs an email on the product's domain, which we do not have. A SaaSHub login already exists in the vault."
+      "notes": "Listing exists but looks auto-generated; every outbound link is nofollow. Their guidelines say the owner should submit and tell agents not to. Verification fast-track needs an email on the product domain; info@futureagent.net now exists, so that route is open if he wants it."
+    },
+    {
+      "name": "SaaSCity",
+      "url": "https://saascity.io/pricing",
+      "what_it_is": "SaaS and AI tool directory with a map, launch weeks and an editorial review pool.",
+      "audience": "91.6K monthly visits, Similarweb estimate published on their pricing page; 6,048 registered users (vendor claim). Read 2026-12-28.",
+      "cost": "freemium",
+      "price": "Free Editorial Pool (nofollow, 4-8 weeks if approved); Basic $19.99 one-time (dofollow); Premium $29.99",
+      "link_type": "nofollow",
+      "link_type_verified": "2026-12-28",
+      "reciprocal_required": false,
+      "status": "in_free_pool_review",
+      "checked": "2026-12-28",
+      "notes": "Submission landed in the free Editorial Pool: status Editorial review, link labelled Standard link (nofollow), 4-8 weeks if approved. The paid Basic checkout was abandoned at the owner's instruction and nothing was charged: the dashboard shows No purchases yet. Paid route is closed by the standing rule."
     },
     {
       "name": "Uneed",
@@ -68,25 +99,25 @@
       "reciprocal_required": false,
       "status": "queued",
       "checked": "2026-12-11",
-      "notes": "Listing reads 'Launching Soon', so it is in the queue but not live. Earlier research (9 Dec) said free submissions reopen on 1 January; not re-verified. No account needed to start a submission. A Uneed login exists in the vault."
+      "notes": "Listing reads Launching Soon with no date assigned. Free queue reported to reopen 1 January (prior research, not re-verified)."
     },
     {
       "name": "Fazier",
       "url": "https://fazier.com/submit",
-      "what_it_is": "Product launch directory; free Basic tier reviewed and listed within 30 days, paid pinning on the front page.",
+      "what_it_is": "Product launch directory; free Basic tier reviewed within 30 days, paid pinning.",
       "audience": "Not stated on the page.",
       "cost": "freemium",
-      "price": "free Basic tier; $29 pinned placement (page showed $39 struck to $29)",
+      "price": "free Basic tier; $29 pinned placement",
       "link_type": "unknown",
       "reciprocal_required": false,
       "status": "account_exists_no_listing",
       "checked": "2026-12-11",
-      "notes": "Page states 'No backlink required'. A Fazier login exists in the vault, but a site search on 11 Dec found no Future Agent listing."
+      "notes": "Page states No backlink required. A Fazier login exists in the vault but no listing was found on 11 Dec."
     },
     {
       "name": "FutureTools",
       "url": "https://www.futuretools.io/submit-a-tool",
-      "what_it_is": "AI tool database run by Matt Wolfe; free submission form with human review.",
+      "what_it_is": "AI tool database run by Matt Wolfe; free form, human review.",
       "audience": "Not stated on the page.",
       "cost": "free",
       "price": null,
@@ -94,79 +125,65 @@
       "reciprocal_required": false,
       "status": "not_submitted",
       "checked": "2026-12-11",
-      "notes": "Form is self-serve; acceptance is a human decision. It is a tools database, so a review publication may not fit its inclusion rules."
+      "notes": "Tools database rather than a publications list, so a review site may not fit their inclusion rules."
     },
     {
       "name": "Dang.ai",
       "url": "https://dang.ai/submit",
-      "what_it_is": "AI tool directory with paid listing packages and a free tier gated on backlink verification.",
-      "audience": "590K+ monthly visitors, 7,000+ published AI tools (vendor's claim, attributed to Google Analytics November 2026, read 2026-12-11).",
+      "what_it_is": "AI tool directory with a free tier gated on a reciprocal backlink.",
+      "audience": "590K+ monthly visitors, 7,000+ published tools (vendor claim, Google Analytics November 2026, read 2026-12-11).",
       "cost": "freemium",
-      "price": "free only with a reciprocal backlink; Basic $49",
+      "price": "free only with a reciprocal badge or backlink; Basic $49",
       "link_type": "unknown",
       "reciprocal_required": true,
-      "status": "not_submitted",
+      "status": "rejected_on_principle",
       "checked": "2026-12-11",
-      "notes": "The free route is a link exchange: we would have to place their badge or backlink on futureagent.net. Low value for a review site."
+      "notes": "Free route is a link exchange. Excluded by the standing rule and by not recommending badge-for-link swaps."
     },
     {
       "name": "TopAI.tools",
       "url": "https://topai.tools/submit",
       "what_it_is": "AI tool directory with paid fast-track and featured listings.",
-      "audience": "Claims 1M+ qualified users a month and 3M+ monthly page views (vendor's claim, read 2026-12-11).",
+      "audience": "Claims 1M+ users a month and 3M+ monthly page views (vendor claim, read 2026-12-11).",
       "cost": "paid",
-      "price": "$47 one-time fast track (live within 48h); $229 featured for 7 days",
+      "price": "$47 one-time fast track; $229 featured",
       "link_type": "unknown",
       "reciprocal_required": false,
-      "status": "not_submitted",
+      "status": "closed_paid",
       "checked": "2026-12-11",
-      "notes": "Editorial review with refund if not accepted. No free tier shown on the page."
+      "notes": "No free tier shown. Closed by the standing rule."
     },
     {
       "name": "There's An AI For That",
       "url": "https://theresanaiforthat.com/submit/",
-      "what_it_is": "Large AI tool directory; paid listing only.",
-      "audience": "Claims 4.8M+ monthly visitors and 500K+ daily page views (vendor's claim, sourced to Ahrefs on the page, read 2026-12-11).",
+      "what_it_is": "Large AI tool directory, paid listing only.",
+      "audience": "Claims 4.8M+ monthly visitors (vendor claim sourced to Ahrefs on the page, read 2026-12-11).",
       "cost": "paid",
-      "price": "$49 per earlier research (2026-12-09); price not shown on the page read on 2026-12-11",
+      "price": "$49 per prior research (2026-12-09); not shown on the page read 2026-12-11",
       "link_type": "unknown",
       "reciprocal_required": false,
-      "status": "not_submitted",
+      "status": "closed_paid",
       "checked": "2026-12-11",
-      "notes": "The page sells guaranteed traffic; no free route observed."
+      "notes": "Closed by the standing rule."
     },
     {
       "name": "Toolify",
       "url": "https://www.toolify.ai/submit",
-      "what_it_is": "AI tool directory with dofollow listings and guest-post options.",
-      "audience": "Claims 5.1M+ monthly visits, 8M+ page views (vendor's claim, read 2026-12-16).",
+      "what_it_is": "AI tool directory advertising dofollow listings.",
+      "audience": "Claims 5.1M+ monthly visits (vendor claim, read 2026-12-16).",
       "cost": "paid",
-      "price": "$99 one-time, no queue, listed within 48 hours",
+      "price": "$99 one-time",
       "link_type": "dofollow",
       "link_type_verified": null,
       "reciprocal_required": false,
-      "status": "not_submitted",
+      "status": "closed_paid",
       "checked": "2026-12-16",
-      "notes": "The page advertises 'Dofollow backlink' and permanent listing. Link type is the vendor's claim, not yet observed on a live listing page."
-    },
-    {
-      "name": "SaaSCity",
-      "url": "https://saascity.io/pricing",
-      "what_it_is": "SaaS and AI tool directory and launch platform with a permanent map entry and indexable listing page.",
-      "audience": "91.6K monthly visits (Similarweb estimate, as published on their pricing page, read 2026-12-16); 6,048 registered users (vendor's claim).",
-      "cost": "freemium",
-      "price": "Basic $19.99 one-time (24-hour entry, permanent listing); Premium $39.99 one-time (30-day homepage pin)",
-      "link_type": "dofollow",
-      "link_type_verified": null,
-      "reciprocal_required": false,
-      "status": "not_submitted",
-      "checked": "2026-12-16",
-      "notes": "Free route is an application to their curated 'Editorial Pool', reported full on 2026-12-16 (main's note, not re-verified here). Page states DR 72 and 'no SPAM label in Ahrefs'. Paid route is a one-time fee, refunded if guidelines are not met. The badge-on-our-site alternative is not recommended."
+      "notes": "Dofollow is the vendor's claim, not observed. Closed by the standing rule."
     },
     {
       "name": "Insidr.ai",
       "url": "https://insidr.ai/submit-tool/",
-      "what_it_is": "AI tools directory with editorial review of every submission and paid sponsor options.",
+      "what_it_is": "AI tools directory with editorial review of submissions and sponsor options.",
       "audience": "Not stated on the page.",
       "cost": "free",
       "price": null,
@@ -174,33 +191,33 @@
       "reciprocal_required": false,
       "status": "not_submitted",
       "checked": "2026-12-16",
-      "notes": "Free form asking for two or three sentences on what the tool does and who it is for; they reply by email about inclusion and sponsorship."
+      "notes": "Free form asking for two or three sentences; they reply by email about inclusion and sponsorship."
     },
     {
       "name": "Startup Stash",
       "url": "https://startupstash.com/add-your-startup/",
-      "what_it_is": "Startup and tool directory; generates a page draft from the site URL, then charges per plan.",
-      "audience": "Claims 80,000+ monthly search visits and 5,000+ AI citations (vendor's claim, read 2026-12-11).",
+      "what_it_is": "Startup and tool directory that drafts a page from the site URL, then charges per plan.",
+      "audience": "Claims 80,000+ monthly search visits (vendor claim, read 2026-12-11).",
       "cost": "paid",
       "price": "paid plans; free draft preview only",
       "link_type": "unknown",
       "reciprocal_required": false,
-      "status": "not_submitted",
+      "status": "closed_paid",
       "checked": "2026-12-11",
       "notes": "No free listing observed."
     },
     {
       "name": "Indie Hackers",
       "url": "https://www.indiehackers.com/products",
-      "what_it_is": "Founder community with public product pages and revenue profiles.",
-      "audience": "Community site; no traffic figure stated.",
+      "what_it_is": "Founder community with public product pages.",
+      "audience": "Founder audience, not tool buyers.",
       "cost": "free",
       "price": null,
       "link_type": "unknown",
       "reciprocal_required": false,
       "status": "not_submitted",
       "checked": "2026-12-11",
-      "notes": "Free product page with an account. The audience is founders, not people shopping for AI tools, so expect community value more than search value."
+      "notes": "Free product page with an account. Community value more than search value."
     },
     {
       "name": "AlternativeTo",
@@ -213,7 +230,7 @@
       "reciprocal_required": false,
       "status": "rejected_by_their_rules",
       "checked": "2026-12-09",
-      "notes": "Their rules explicitly exclude review and comparison sites, so a review publication is not eligible. An account already exists in the vault and is unused. Do not pursue."
+      "notes": "Their rules exclude review and comparison sites. An account exists in the vault, unused. Do not retry."
     },
     {
       "name": "BetaList",
@@ -221,12 +238,12 @@
       "what_it_is": "Early-stage startup directory with an agent-assisted submission flow.",
       "audience": "Not stated on the page.",
       "cost": "paid",
-      "price": "plan chosen at the claim link after review; price not shown on the submission page",
+      "price": "plan chosen at the claim link; not shown on the page",
       "link_type": "unknown",
       "reciprocal_required": false,
-      "status": "not_submitted",
+      "status": "closed_paid",
       "checked": "2026-12-16",
-      "notes": "Built for pre-launch startups; a live review site is a weaker fit."
+      "notes": "Built for pre-launch startups; a live review site is a weak fit."
     },
     {
       "name": "MicroLaunch",
@@ -234,12 +251,12 @@
       "what_it_is": "Product launch directory.",
       "audience": "Unknown.",
       "cost": "paid",
-      "price": "$39 per earlier research (2026-12-09); site did not respond on 2026-12-16",
+      "price": "$39 per prior research (2026-12-09); site did not respond 2026-12-16",
       "link_type": "unknown",
       "reciprocal_required": false,
       "status": "unverified",
       "checked": "2026-12-16",
-      "notes": "Earlier research judged it not worth the fee. The site failed to load on the last check, so treat the price as stale."
+      "notes": "Earlier research judged it not worth the fee. Closed by the standing rule anyway."
     },
     {
       "name": "ToolPilot",
@@ -252,40 +269,40 @@
       "reciprocal_required": false,
       "status": "no_listing",
       "checked": "2026-12-11",
-      "notes": "Earlier research had it pending activation; a site search on 11 Dec found no Future Agent listing. Low priority."
+      "notes": "No Future Agent listing found on 11 Dec. Low priority."
     },
     {
       "name": "dev.to",
-      "url": "https://dev.to/",
-      "what_it_is": "Developer publishing platform; posts can link out and are indexed.",
-      "audience": "Large developer audience.",
+      "url": "https://dev.to/futureagentnet",
+      "what_it_is": "Developer publishing platform.",
+      "audience": "Developer audience; the account has no following.",
       "cost": "free",
       "price": null,
       "link_type": "dofollow",
-      "link_type_verified": null,
+      "link_type_verified": "2026-12-28",
       "reciprocal_required": false,
-      "status": "not_used",
-      "checked": "2026-12-09",
-      "notes": "Reported dofollow in earlier research; not re-verified here. Needs a genuine technical article, not a product post, or the account gets treated as spam."
+      "status": "published_no_effect",
+      "checked": "2026-12-28",
+      "notes": "One post published 21 Dec; links carry rel=\"noopener noreferrer\" and the canonical now points at the site's article. Zero comments, zero referrals. A second account exists at dev.to/futureagent_lab. No more of this pattern."
     },
     {
       "name": "Hashnode",
       "url": "https://hashnode.com/",
-      "what_it_is": "Developer blogging platform with custom domains.",
+      "what_it_is": "Developer blogging platform.",
       "audience": "Developer audience.",
       "cost": "free",
       "price": null,
       "link_type": "dofollow",
       "link_type_verified": null,
       "reciprocal_required": false,
-      "status": "not_used",
-      "checked": "2026-12-09",
-      "notes": "Same caveat as dev.to: reported dofollow, not re-verified, and needs a real article."
+      "status": "no_post_found",
+      "checked": "2026-12-28",
+      "notes": "A post was reportedly published 21 Dec but could not be found in search on 28 Dec, so it is doing nothing."
     },
     {
       "name": "Hacker News",
       "url": "https://news.ycombinator.com/submit",
-      "what_it_is": "Show HN launch post; free, one shot per project.",
+      "what_it_is": "Show HN launch post.",
       "audience": "Large technical audience; a front-page post brings real visits.",
       "cost": "free",
       "price": null,
@@ -293,46 +310,46 @@
       "reciprocal_required": false,
       "status": "not_used",
       "checked": "2026-12-09",
-      "notes": "Nofollow, so no link equity; the value is visits. A Show HN post that reads like marketing gets flagged, so the draft must be plain and invite criticism."
+      "notes": "One shot per project. Nofollow, so value is visits only."
     },
     {
-      "name": "Reddit (r/n8n, r/Zapier, r/automation, r/SideProject)",
+      "name": "Reddit",
       "url": "https://www.reddit.com/",
-      "what_it_is": "Automation and side-project communities.",
-      "audience": "Subreddit sizes not checked.",
+      "what_it_is": "Automation and side-project communities: r/n8n, r/Zapier, r/automation, r/SideProject.",
+      "audience": "r/n8n 267k, r/automation 248k, r/Zapier 19.7k, r/SideProject 960k members (read 2026-12-28).",
       "cost": "free",
       "price": null,
       "link_type": "nofollow",
       "reciprocal_required": false,
-      "status": "not_used",
-      "checked": "2026-12-11",
-      "notes": "Reddit blocked automated access on 2026-12-11, so the posting rules of each subreddit have not been checked. All four punish self-promotion; only a genuinely useful post with the link in a comment where rules allow is viable."
+      "status": "closed_by_rules",
+      "checked": "2026-12-28",
+      "notes": "r/n8n bans self-promotion and business or pricing posts outright; r/Zapier removes recommendations of other tools; all four restrict posting to approved users. Do not attempt."
     },
     {
       "name": "GitHub awesome lists",
       "url": "https://github.com/topics/awesome",
-      "what_it_is": "Curated 'awesome' lists, including AI tools and automation lists, that accept pull requests.",
-      "audience": "Small direct traffic; the maintainers are the people who write roundups.",
+      "what_it_is": "Curated lists that accept pull requests.",
+      "audience": "Small direct traffic; maintainers are the people who write roundups.",
       "cost": "free",
       "price": null,
       "link_type": "nofollow",
       "reciprocal_required": false,
       "status": "not_used",
       "checked": "2026-12-16",
-      "notes": "Most lists take submissions by pull request and reject anything that reads as self-promotion. Links are nofollow, so the value is the relationship and referral traffic."
+      "notes": "Nofollow; value is the relationship and referrals."
     },
     {
-      "name": "FutureAgent profiles (X, Bluesky)",
+      "name": "FutureAgent social profiles",
       "url": "https://bsky.app/",
-      "what_it_is": "Social profiles carrying the site link.",
-      "audience": "Own audience; negligible today.",
+      "what_it_is": "X and Bluesky profiles carrying the site link.",
+      "audience": "Own audience; negligible.",
       "cost": "free",
       "price": null,
       "link_type": "nofollow",
       "reciprocal_required": false,
       "status": "account_exists",
       "checked": "2026-12-16",
-      "notes": "Logins exist in the vault for X and Bluesky. Profiles are brand presence, not link building; they matter only once there is something worth posting."
+      "notes": "Logins in the vault. Brand presence, not link building."
     }
   ]
 }

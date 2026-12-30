@@ -2125,7 +2125,7 @@
           "find": "Zapier's Free plan polls every 15 minutes",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-10",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "$12 billed yearly against $129 billed yearly",
@@ -2258,7 +2258,7 @@
           "find": "polling every 15 minutes",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-16",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Classic Zaps are capped at 100 steps",
@@ -2321,13 +2321,13 @@
           "find": "The Make Code app uses 2 credits per second of execution",
           "source": "https://help.make.com/how-features-use-credits",
           "readOn": "2026-12-16",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Make Free Scenarios run no more often than every 15 minutes.",
           "source": "https://www.make.com/pricing",
           "readOn": "2026-12-16",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Unlimited active scenarios start at Core.",
@@ -2339,19 +2339,19 @@
           "find": "On Free, Core, Pro and Teams, going past the limit means buying extra credits at 25% more than the plan rate, which expire at the end of the billing cycle, or at each monthly reset on Core billed annually.",
           "source": "https://help.make.com/extra-credits",
           "readOn": "2026-12-16",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "On Free, Core, Pro and Teams, going past the limit means buying extra credits at 25% more than the plan rate, which expire at the end of the billing cycle, or at each monthly reset on Core billed annually.",
           "source": "https://help.make.com/extra-credits",
           "readOn": "2026-12-16",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Overage protection, which keeps scenarios running once the credit limit is reached, is listed as an Enterprise feature.",
           "source": "https://www.make.com/pricing",
           "readOn": "2026-12-16",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Make exports a scenario as a blueprint, a .json file carrying the modules, their settings and the mapped values.",
@@ -2381,19 +2381,19 @@
           "find": "5 concurrent executions, and a single execution is capped at 5 minutes.",
           "source": "https://n8n.io/pricing",
           "readOn": "2026-12-16",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Pro raises the cap to 40 minutes.",
           "source": "https://n8n.io/pricing",
           "readOn": "2026-12-16",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "2.5 GB of saved-execution storage and 7 days of log retention.",
           "source": "https://n8n.io/pricing",
           "readOn": "2026-12-16",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "n8n Cloud lists capped overage fees",
@@ -2411,14 +2411,14 @@
           "find": "A three-action job that runs 500 times a month is 1,500 tasks on Zapier and 2,000 credits on Make, because Make charges for the trigger.",
           "source": "https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier",
           "readOn": "2026-12-16",
-          "volatile": false,
+          "volatile": true,
           "note": "our arithmetic: 3x500, 4x500 including the trigger, 1x500"
         },
         {
           "find": "The same schedule is 8,640 executions in a 30-day month on n8n Cloud, and 8,640 credits on a paid Make plan",
           "source": "https://docs.n8n.io/workflows/executions/",
           "readOn": "2026-12-16",
-          "volatile": false,
+          "volatile": true,
           "note": "our arithmetic: 12 fires an hour x 24 x 30"
         }
       ]
@@ -2915,31 +2915,31 @@
           "find": "Text to speech costs 1 credit per character on the website; Turbo, Flash and v3 Conversational cost 0.5 through the API",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "A single web generation is capped at 10,000 characters on Eleven v4 and 5,000 on other models",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Speech to text 330 credits a minute, music about 900, voice changer and isolator 1,000, dubbing 2,000 to 13,500",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Paid-plan credits roll over for up to two months, balance capped at three times the quota; Free does not roll over; top-ups expire after 12 months",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Every plan except Enterprise includes 11 full seats and 20 basic seats; more than 11 full seats needs Enterprise",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Starter includes the commercial licence and instant voice cloning; professional cloning starts on Creator",
@@ -2957,7 +2957,7 @@
           "find": "Murf Free: 10 minutes of voice generation, no commercial rights",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Murf Creator: $19 a month, $228 a year, 24 hours of voice generation a year, 200+ voices, commercial rights, 1 editor",
@@ -2981,7 +2981,7 @@
           "find": "About 1,000 credits per minute of text to speech",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false,
+          "volatile": true,
           "note": "our reading of the page's own minutes column: 10,000 credits, about 10 minutes"
         },
         {
@@ -2995,10 +2995,12 @@
           "find": "24 hours a year is 120 minutes a month",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false,
+          "volatile": true,
           "note": "our arithmetic: 24x60/12"
         }
-      ]
+      ],
+      "movedTo": "/tools/elevenlabs",
+      "movedOn": "2026-12-18"
     },
     "murf-review": {
       "reviewedOn": "2026-12-18",
@@ -3007,7 +3009,7 @@
           "find": "Free plan: 10 minutes of voice generation, 1 editor, no commercial rights",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Creator: $19 a month, $228 a year, 24 hours of generation a year, 100 projects, 1 editor",
@@ -3025,7 +3027,7 @@
           "find": "Maximum editor seats: 1 on Creator and Business, custom 5+ on Enterprise",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Commercial rights on all paid plans, not including broadcast rights",
@@ -3099,7 +3101,7 @@
           "find": "24 hours a year is 1,440 minutes a year, about 120 a month",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false,
+          "volatile": true,
           "note": "our arithmetic"
         },
         {
@@ -3115,7 +3117,9 @@
           "readOn": "2026-12-18",
           "volatile": true
         }
-      ]
+      ],
+      "movedTo": "/tools/murf",
+      "movedOn": "2026-12-18"
     },
     "se-ranking-pricing": {
       "reviewedOn": "2026-12-18",
@@ -3136,13 +3140,13 @@
           "find": "Core includes 10 projects, 1 manager seat, 2,000 keywords tracked daily",
           "source": "https://seranking.com/pricing.html",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Growth includes 30 projects, 3 manager seats, 5,000 keywords tracked daily",
           "source": "https://seranking.com/pricing.html",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Extra manager seats from $16 a month",
@@ -3160,13 +3164,13 @@
           "find": "Audit: 250,000 pages a month on Core, 2,000,000 on Growth, with per-project caps of 250,000 and 1,000,000",
           "source": "https://seranking.com/pricing.html",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "API credits: 25,000 on Core, 100,000 on Growth",
           "source": "https://seranking.com/pricing.html",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Historical data: 6 months on Core, all time on Growth",
@@ -3178,7 +3182,7 @@
           "find": "AI visibility tracking on both plans: 25 prompts a day, 5 engines, 1 project",
           "source": "https://seranking.com/pricing.html",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Guest links start on Growth",
@@ -3190,7 +3194,7 @@
           "find": "Ten projects at 2,000 keywords average 200 keywords each",
           "source": "https://seranking.com/pricing.html",
           "readOn": "2026-12-18",
-          "volatile": false,
+          "volatile": true,
           "note": "our arithmetic: 2000/10"
         },
         {
@@ -3200,7 +3204,9 @@
           "volatile": true,
           "note": "our arithmetic: 129 + 2 x 16"
         }
-      ]
+      ],
+      "movedTo": "/tools/se-ranking",
+      "movedOn": "2026-12-18"
     },
     "n8n-workflows": {
       "reviewedOn": "2026-12-19",
@@ -3227,27 +3233,31 @@
           "find": "All three paid plans include unlimited users, unlimited workflows and every integration.",
           "source": "https://n8n.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "All three paid plans include unlimited users, unlimited workflows and every integration. The differences that bite are the caps around the execution allowance: saved executions are 2,500 on Starter, 25,000 on Pro and 50,000 on Business, the execution log is kept for 7 days on Starter and 30 on Pro, and a single execution is cut off at 5 minutes on Starter against 40 minutes on Pro and Business. Co",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "All three paid plans include unlimited users, unlimited workflows and every integration. The differences that bite are the caps around the execution allowance: saved executions are 2,500 on Starter, 25,000 on Pro and 50,000 on Business, the execution log is kept for 7 days on Starter and 30 on Pro, and a single execution is cut off at 5 minutes on Starter against 40 minutes on Pro and Business. Co",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "All three paid plans include unlimited users, unlimited workflows and every integration. The differences that bite are the caps around the execution allowance: saved executions are 2,500 on Starter, 25,000 on Pro and 50,000 on Business, the execution log is kept for 7 days on Starter and 30 on Pro, and a single execution is cut off at 5 minutes on Starter against 40 minutes on Pro and Business. Co",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "All three paid plans include unlimited users, unlimited workflows and every integration. The differences that bite are the caps around the execution allowance: saved executions are 2,500 on Starter, 25,000 on Pro and 50,000 on Business, the execution log is kept for 7 days on Starter and 30 on Pro, and a single execution is cut off at 5 minutes on Starter against 40 minutes on Pro and Business. Co",
           "source": "https://n8n.io/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Starter 2,500 $20 $240",
@@ -3312,7 +3322,8 @@
         {
           "find": "Each row is a workflow you can build or adapt from a template, with the nodes it needs and what it costs in executions at a stated volume. n8n's public library held 14,337 community templates on 18 December 2026, and the editor's Templates button opens it from inside the app.",
           "source": "https://n8n.io/workflows/",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "The comparison that matters is what each tool counts. n8n counts a whole run. Zapier counts a task each time it completes an action, so its entry paid plan, Professional, starts from $19.99 a month billed annually for 750 tasks, and Team from $69 a month billed annually for 2,000 tasks, both read from Zapier's page on 18 December 2026. Make counts credits per operation instead. Neither number can ",
@@ -3656,7 +3667,8 @@
         {
           "find": "The Cloud trial runs 14 days with Pro features and a limit of 1,000 executions, and if it is not upgraded the instance is deleted, with 90 days to download your workflows.",
           "source": "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial",
-          "readOn": "2026-12-21"
+          "readOn": "2026-12-21",
+          "volatile": true
         },
         {
           "find": "So at a hundred rows a month this job costs nothing on Zapier's free plan and $20 a month on n8n, and the comparison only starts to favour n8n when the volume is real enough that Zapier's task allowance is the constraint.",
@@ -3673,12 +3685,14 @@
         {
           "find": "Zapier's free plan can, at 100 tasks a month with two-step Zaps.",
           "source": "https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan",
-          "readOn": "2026-12-21"
+          "readOn": "2026-12-21",
+          "volatile": true
         },
         {
           "find": "n8n has no free Cloud plan: its trial is 14 days and 1,000 executions, and the instance is deleted if you do not upgrade.",
           "source": "https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial",
-          "readOn": "2026-12-21"
+          "readOn": "2026-12-21",
+          "volatile": true
         },
         {
           "find": "Zapier, at $0 on the free plan.",

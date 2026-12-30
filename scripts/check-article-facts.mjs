@@ -205,7 +205,28 @@ async function load() {
   return res.json()
 }
 
+/**
+ * Every slug the database has, published or not. The orphan check needs this:
+ * an unpublished draft is not an orphan, it is an article waiting, and calling
+ * it an orphan would teach everyone to ignore the check.
+ */
+async function loadAllSlugs() {
+  if (FROM_FILE) {
+    const dump = JSON.parse(readFileSync(FROM_FILE, 'utf8'))
+    return new Set((dump.posts || []).map((p) => p.slug))
+  }
+  const URL_BASE = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL
+  const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!URL_BASE || !KEY) return null
+  const res = await fetch(`${URL_BASE}/rest/v1/blog_posts?select=slug`, {
+    headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
+  })
+  if (!res.ok) throw new Error(`blog_posts slugs: HTTP ${res.status}`)
+  return new Set((await res.json()).map((r) => r.slug))
+}
+
 const posts = await load()
+const ALL_SLUGS = posts ? await loadAllSlugs() : null
 const TOOL_TEXT = posts ? await loadToolText() : new Map()
 
 if (posts) {
@@ -287,6 +308,35 @@ if (posts) {
     }
   }
 
+  // The other direction, which nothing checked until 30 December: a record in
+  // data/article-facts.json with no published article behind it. Three records
+  // (elevenlabs-review, murf-review, se-ranking-pricing) were written for drafts
+  // that went onto tool pages on 18 December and never were blog posts, and
+  // nobody noticed for twelve days: the guard only ever walked posts, so an
+  // orphan was invisible and quietly inflated the counts on /how-we-check.
+  // A record that has moved says so with movedTo, and that is the only shape
+  // allowed to have no article.
+  const knownSlugs = ALL_SLUGS || new Set(posts.map((p) => p.slug))
+  const orphans = []
+  const movedRecords = []
+  for (const [slug, entry] of Object.entries(LEDGER)) {
+    if (knownSlugs.has(slug)) continue
+    if (entry.movedTo) {
+      movedRecords.push(`${slug} -> ${entry.movedTo}`)
+      continue
+    }
+    orphans.push(slug)
+  }
+  if (movedRecords.length) {
+    console.log(`\nrecords whose review now lives on a tool page (${movedRecords.length}):`)
+    for (const r of movedRecords) console.log(`  ${r}`)
+  }
+  if (orphans.length) {
+    console.error(`\n${orphans.length} record(s) in data/article-facts.json with no published article and no movedTo:`)
+    for (const o of orphans) console.error(`  ${o}`)
+    console.error('  Either the article exists and should be published, or the record describes content that now lives elsewhere: add "movedTo": "/tools/<slug>" to say where.')
+  }
+
   if (unrecorded.length) {
     console.error(`\n${unrecorded.length} fact(s) with no source in data/article-facts.json:\n`)
     for (const u of unrecorded) console.error('  ' + u.text)
@@ -320,7 +370,7 @@ if (posts) {
     for (const r of show) console.log(`  ${r.slug}  ${r.readOn}  ${r.source || 'no source'}\n    ${r.find.slice(0, 110)}`)
   }
 
-  if (failures.length || unrecorded.length) {
+  if (failures.length || unrecorded.length || orphans.length) {
     console.error(`\narticle facts: FAILED (${facts} figures checked, ${ledgerClaims} ledger claims)`)
     process.exit(1)
   }

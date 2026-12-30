@@ -27,7 +27,7 @@ export default function HowWeCheckPage() {
 
   const counts: { value: string; label: string }[] = [
     { value: String(t.entries), label: `sourced entries in the ledger, across ${t.pages} pages` },
-    { value: String(t.claims), label: `claims recorded against ${t.articles} articles` },
+    { value: String(t.claims), label: `claims recorded against ${t.articles} published articles` },
     { value: String(t.verified), label: 'entries verified against the vendor page' },
     { value: String(t.scripted), label: 're-found on the page by a script' },
     { value: String(t.human), label: 'needed a person to read the page' },
@@ -135,7 +135,10 @@ export default function HowWeCheckPage() {
           </dl>
           <p className="mt-5 text-xs text-slate-500">
             Counted from data/article-facts.json and data/source-ledger.json when this page was built. A figure that
-            cannot be counted from those two files is not printed here.
+            cannot be counted from those two files is not printed here.{' '}
+            {t.movedRecords > 0
+              ? `${t.movedRecords} further records (${t.movedClaims} claims) describe reviews that now live on a tool page rather than an article; they are counted in that page's ledger entries, not here.`
+              : ''}
           </p>
         </section>
 

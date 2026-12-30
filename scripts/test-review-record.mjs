@@ -46,6 +46,12 @@ const articles = {
     claims: [{ find: 'The free plan allows 10,000 credits', source: 'https://elevenlabs.io/pricing', readOn: '2026-12-18' }],
   },
   'no-record': { reviewedOn: '2026-12-18', claims: [] },
+  'moved-review': {
+    reviewedOn: '2026-12-18',
+    movedTo: '/tools/elevenlabs',
+    movedOn: '2026-12-18',
+    claims: [{ find: 'Free plan allows 10,000 credits', source: 'https://elevenlabs.io/pricing', readOn: '2026-12-18' }],
+  },
 }
 
 const entries = [
@@ -133,7 +139,12 @@ check('a tool page with no entries has no record', toolRecord({ entries, slug: '
 const totals = siteTotals({ articles, entries })
 check('totals count entries', totals.entries, 5)
 check('totals count distinct pages', totals.pages, 3)
-check('totals count articles and their claims', [totals.articles, totals.claims], [3, 5])
+check('totals count live article records and their claims', [totals.articles, totals.claims], [3, 5])
+check(
+  'a record whose review moved to a tool page is counted apart, not as an article',
+  [totals.movedRecords, totals.movedClaims],
+  [1, 1]
+)
 check('totals count statuses', [totals.verified, totals.unsettled, totals.fixed], [4, 1, 0])
 check('totals count check modes', [totals.scripted, totals.human, totals.byEye], [2, 2, 1])
 check('totals count refuted claims', totals.refuted, 1)
@@ -179,7 +190,16 @@ const realTotals = siteTotals({ articles: realArticles, entries: realEntries })
 
 check('every recorded article produces a record', Object.keys(realArticles).every((s) => articleRecord({ articles: realArticles, entries: realEntries, slug: s }) !== null), true)
 check('the total entries equals the ledger length', realTotals.entries, realEntries.length)
-check('the total claims equals every claim in the file', realTotals.claims, Object.values(realArticles).reduce((n, a) => n + a.claims.length, 0))
+check(
+  'live claims plus moved claims are every claim in the file',
+  realTotals.claims + realTotals.movedClaims,
+  Object.values(realArticles).reduce((n, a) => n + a.claims.length, 0)
+)
+check(
+  'every record is either a live article or marked as moved',
+  realTotals.articles + realTotals.movedRecords,
+  Object.keys(realArticles).length
+)
 check('every claim is sourced or recorded as our arithmetic', realTotals.unsourcedClaims, 0)
 check(
   'every published article is on a page the site can render',

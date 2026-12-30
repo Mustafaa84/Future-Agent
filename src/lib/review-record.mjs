@@ -141,7 +141,14 @@ export function toolRecord({ entries, slug }) {
 
 /** The site-wide totals, for /how-we-check. */
 export function siteTotals({ articles, entries }) {
-  const art = Object.values(articles || {})
+  // A record with movedTo describes a review that now lives on a tool page: the
+  // three drafts of 18 December were written straight onto /tools/elevenlabs,
+  // /tools/murf and /tools/se-ranking and never were blog posts. Counting their
+  // claims here would double-count them against the ledger entries for those
+  // tool pages, and would claim more live article pages than exist.
+  const all = Object.values(articles || {})
+  const art = all.filter((a) => !a.movedTo)
+  const moved = all.filter((a) => a.movedTo)
   const claims = art.flatMap((a) => a.claims || [])
   const pages = new Set()
   for (const e of entries || []) {
@@ -153,6 +160,8 @@ export function siteTotals({ articles, entries }) {
     pages: pages.size,
     articles: art.length,
     claims: claims.length,
+    movedRecords: moved.length,
+    movedClaims: moved.flatMap((a) => a.claims || []).length,
     verified: (entries || []).filter((e) => e.status === 'verified').length,
     unsettled: (entries || []).filter((e) => e.status === 'unsettled').length,
     fixed: (entries || []).filter((e) => e.status === 'fixed').length,

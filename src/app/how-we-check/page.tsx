@@ -27,7 +27,10 @@ export default function HowWeCheckPage() {
 
   const counts: { value: string; label: string }[] = [
     { value: String(t.entries), label: `sourced entries in the ledger, across ${t.pages} pages` },
-    { value: String(t.claims), label: `claims recorded against ${t.articles} published articles` },
+    // "articles", not "published articles": 27 records have a post behind them,
+    // and four of those posts are still drafts. The number that can be counted
+    // from the files is how many articles exist, not how many are live.
+    { value: String(t.claims), label: `claims recorded against ${t.articles} articles` },
     { value: String(t.verified), label: 'entries verified against the vendor page' },
     { value: String(t.scripted), label: 're-found on the page by a script' },
     { value: String(t.human), label: 'needed a person to read the page' },

@@ -139,6 +139,11 @@ run check-model-claims node scripts/check-model-claims.mjs
 # Review text is plain text that the page turns into links for two shapes only.
 # The external branch has no live instance yet, so its fixtures are the proof.
 run check-linkify      node --experimental-strip-types scripts/test-linkify.mjs
+# The save-path refusal for a raw HTML tag in review text. The page escapes what
+# it renders, so a pasted anchor becomes visible debris with a live URL inside it,
+# and the writer has to hear it at save time. A build guard cannot do this job:
+# the text lives in the database, which a build does not have.
+run check-review-markup node scripts/test-content-guard.mjs
 # The retry decision inside check-source-ledger: whether a page that came back
 # short is still painting or simply short. It is a predicate, so it is tested with
 # fixtures rather than by waiting for the next slow vendor.

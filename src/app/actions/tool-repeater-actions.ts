@@ -2,7 +2,7 @@
 
 import { createAdminClient } from '@/lib/supabase'
 import { requireAdmin } from '@/lib/admin-action-guard'
-import { assertNoCredential } from '@/lib/content-guard'
+import { assertNoCredential, assertPlainReviewText } from '@/lib/content-guard'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -421,6 +421,7 @@ export async function ensureToolReview(toolId: string): Promise<string> {
 export async function addReviewSection(reviewId: string, section: any) {
     await requireAdmin()
     assertNoCredential(section, 'review section')
+    assertPlainReviewText(section, 'this review section')
     const supabase = createAdminClient()
     const { data, error } = await supabase
         .from('tool_review_sections')
@@ -434,6 +435,7 @@ export async function addReviewSection(reviewId: string, section: any) {
 export async function updateReviewSection(id: string, fields: any) {
     await requireAdmin()
     assertNoCredential(fields, 'review section')
+    assertPlainReviewText(fields, 'this review section')
     const supabase = createAdminClient()
     const { error } = await supabase
         .from('tool_review_sections')

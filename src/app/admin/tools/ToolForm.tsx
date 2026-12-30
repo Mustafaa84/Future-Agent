@@ -17,7 +17,7 @@ import CategorySelect from '@/components/admin/CategorySelect'
 import TagsSelect from '@/components/admin/TagsSelect'
 import ImageUpload from '@/components/ImageUpload'
 import { revalidateTool } from '@/app/actions/revalidate-tool'
-import { credentialMessage } from '@/lib/content-guard'
+import { credentialMessage, reviewTextMessage } from '@/lib/content-guard'
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 type Tool = any
@@ -200,6 +200,22 @@ export default function ToolForm({ mode, toolId }: ToolFormProps) {
         window.scrollTo({ top: 0, behavior: 'smooth' })
         return
       }
+    }
+
+    // Review text is plain text that the page escapes and links from two shapes
+    // only, so a pasted <a href> ships as the characters of the tag with its URL
+    // linked inside it. The credential block above runs only for a published
+    // tool; this runs on every save, because a draft with tag soup is a published
+    // page waiting for someone to tick the box.
+    const reviewMarkup = reviewTextMessage(
+      { intro: payload.review_intro, sections: (window as any).__reviewSectionsData },
+      'this tool review'
+    )
+    if (reviewMarkup) {
+      setSaving(false)
+      setError(reviewMarkup)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
     }
 
     try {

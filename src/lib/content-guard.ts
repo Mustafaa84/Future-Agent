@@ -1,4 +1,5 @@
 import { scanRecord } from '@/lib/secret-scan.mjs'
+import { markupMessage } from './review-markup.mjs'
 
 /**
  * The message an editor sees when a save would publish a live credential.
@@ -49,4 +50,28 @@ export function formFields(formData: FormData): Record<string, string> {
     if (typeof value === 'string') fields[name] = value
   }
   return fields
+}
+
+/**
+ * Block a save that would publish a raw HTML tag in review text.
+ *
+ * Review bodies are plain text and the page escapes them, so a pasted anchor
+ * never becomes a link: it becomes the characters of the tag, with its URL
+ * linked in the middle of it, on a live page. Refusing the save is the only
+ * place the writer can still do something about it. The detector and the
+ * wording live in src/lib/review-markup.mjs, and the fixtures in
+ * scripts/test-content-guard.mjs prove both the refusal and the prose it must
+ * not refuse.
+ *
+ * Throws, like assertNoCredential, because the repeater actions already surface
+ * a thrown error to the editor and a failed save must never look successful.
+ */
+export function assertPlainReviewText(value: unknown, where: string) {
+  const message = markupMessage(value, where)
+  if (message) throw new Error(message)
+}
+
+/** The same check for a form that shows the message itself instead of throwing. */
+export function reviewTextMessage(value: unknown, where: string): string | null {
+  return markupMessage(value, where)
 }

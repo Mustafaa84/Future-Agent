@@ -115,6 +115,46 @@ check(
   ]
 )
 
+// The escaping is the thing that protects the component, so the regression that
+// would undo it silently is a raw anchor in a body turning into an element. The
+// tag characters must stay characters; the URL inside them is a bare URL, which
+// this renderer has always linked, and that is the only part that becomes clickable.
+check(
+  'a raw anchor tag in a body stays characters, never an element',
+  tokenize('<a href="https://elevenlabs.io/pricing">plans</a>', known),
+  [
+    { type: 'text', value: '<a href="' },
+    { type: 'external', value: 'https://elevenlabs.io/pricing', host: 'elevenlabs.io' },
+    { type: 'text', value: '">plans</a>' },
+  ]
+)
+check(
+  'a raw anchor to a host we have not vetted keeps its tag as characters',
+  tokenize('<a href="https://not-in-our-ledger.example/x">plans</a>', known),
+  [
+    { type: 'text', value: '<a href="' },
+    { type: 'blocked', value: 'https://not-in-our-ledger.example/x' },
+    { type: 'text', value: '">plans</a>' },
+  ]
+)
+// The markdown form takes an http(s) URL or a path on this site and nothing else,
+// so a scheme that would execute stays the characters the writer typed.
+check(
+  'a javascript: target in link text is text, not an anchor',
+  tokenize('[click](javascript:alert(1))', known),
+  [{ type: 'text', value: '[click](javascript:alert(1))' }]
+)
+check(
+  'a data: target in link text is text, not an anchor',
+  tokenize('[click](data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==)', known),
+  [{ type: 'text', value: '[click](data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==)' }]
+)
+check(
+  'a protocol-relative target in link text is text, not an anchor',
+  tokenize('[click](//not-in-our-ledger.example/x)', known),
+  [{ type: 'text', value: '[click](//not-in-our-ledger.example/x)' }]
+)
+
 check('the allowlist carries a host the site cites', KNOWN_SOURCE_HOSTS.has('elevenlabs.io'), true)
 check('the allowlist is not empty', KNOWN_SOURCE_HOSTS.size > 20, true)
 

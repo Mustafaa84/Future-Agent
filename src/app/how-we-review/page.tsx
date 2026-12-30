@@ -109,6 +109,24 @@ export default function HowWeReviewPage() {
           ))}
 
           <section>
+            <h2 className="text-2xl font-bold text-white mb-3">The counted record</h2>
+            <p className="text-slate-400 leading-relaxed">
+              Every page that quotes a figure carries a block stating what was
+              checked for it: how many figures, how many source pages they came
+              from, when each was last read, and whether any of it came from using
+              the product. The totals behind those blocks, and the definitions they
+              count by, are on{' '}
+              <Link
+                href="/how-we-check"
+                className="text-cyan-400 hover:text-cyan-300 transition-colors"
+              >
+                how we check a figure
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section>
             <h2 className="text-2xl font-bold text-white mb-3">Corrections</h2>
             <p className="text-slate-400 leading-relaxed">
               Prices, limits and features change. If something here is out of

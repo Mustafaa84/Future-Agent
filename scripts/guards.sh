@@ -144,6 +144,11 @@ run check-linkify      node --experimental-strip-types scripts/test-linkify.mjs
 # and the writer has to hear it at save time. A build guard cannot do this job:
 # the text lives in the database, which a build does not have.
 run check-review-markup node scripts/test-content-guard.mjs
+# The block on a page claims what we checked, and a wrong count there is worse
+# than no block: it is a number that looks like rigour. The fixtures fix what
+# each field means, and the last cases run the same functions over the real files
+# so a page cannot print a total the data does not support.
+run check-review-record node scripts/test-review-record.mjs
 # The retry decision inside check-source-ledger: whether a page that came back
 # short is still painting or simply short. It is a predicate, so it is tested with
 # fixtures rather than by waiting for the next slow vendor.

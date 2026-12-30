@@ -7,68 +7,81 @@
         {
           "find": "What it costs, read 18 December 2026 on make.com's pricing page, with the credit slider on its default 10,000 credits a month: Free at $0 with 1,000 credits and a 15-minute minimum interval. Core at 10,000 credits is $12 a month billed annually ($1.20 per 1,000 credits) or $16 billed monthly, which is the page's 25 percent annual discount. Pro at 10,000 credits is $21 billed annually or $28 monthly, and Teams is $38 or $51. The page prices other volumes on the same slider.",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Short answer. For most small businesses, AI automation starts with the job that loses money every week: the missed call, the invoice that goes out late, the enquiry nobody answers first. Price that job before you pick a platform. The four workflows a five-person service firm runs most cost 2,196 credits on Make, 1,622 tasks on Zapier and 574 executions on n8n, which is $12 to $49 a month depending on the platform and how it counts. Then the tool: Make.com for value per operation, Zapier for app coverage and an easy handover, and n8n only if someone on your team can run a server.",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Same four workflows, same month: Make $12, n8n Cloud $20, Zapier $49, n8n self-hosted nothing but the server. On Make the month is 2,196 credits, inside Core's 10,000. On Zapier it is 1,622 tasks, which needs the 2,000-task tier at $49 billed annually, or $73.50 billed monthly. On n8n it is 574 executions, inside Starter's 2,500 at $20 billed annually. Every figure here is the vendor's US dollar list: n8n's own pric",
           "source": "https://www.make.com/en/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Example, using our numbers. Four runs a month of an hour-long job, 30 to 45 minutes saved, $40 an hour, $400 to build, $20 a month to run. The hourly rate, the build cost and the monthly running cost here are assumptions we picked to show the arithmetic, not figures from a vendor, a survey or a client. First year, after costs: $320 to $800. Break-even: 4 to 7 months. That is 2.0 to 3.0 hours a month back, worth $80 to $120 at $40 an hour. It needs 20 minutes saved a task to pay back within a year, less than the 30 to 45 we assumed. Arithmetic on numbers, not a measured result, not a promise.",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-18",
-          "kind": "worked example, our arithmetic"
+          "kind": "worked example, our arithmetic",
+          "volatile": true
         },
         {
           "find": "Zapier Professional $129/mo billed annually 10,000 tasks Covers it",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Power Automate Microsoft 365 shops Free trial; Premium $15 a user a month paid yearly No",
           "source": "https://www.microsoft.com/en-us/power-platform/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Read 18 December 2026 on Microsoft's own pricing page: Premium at $15 a user a month paid yearly, Process at $150 a bot a month for unattended runs, and Hosted Process at $215 a bot a month.",
           "source": "https://www.microsoft.com/en-us/power-platform/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Zapier Widest app coverage, easiest handover Free, 100 tasks; Professional $19.99/mo billed annually, 750 tasks Yes",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "The CRM most small businesses land on. Read 18 December 2026 on hubspot.com/pricing/marketing: free for two users, Starter at $7 a seat a month billed annually or $20 billed monthly, Professional at $800 a month billed annually or $890 monthly for three core seats, and Enterprise at $3,600 a month. Professional also carries a one-time $3,000 onboarding fee and Enterprise $7,000, which the page states separately from the subscription. That last number is the reason this only makes sense if you are already on HubSpot for the CRM rather than buying it for the automation.",
           "source": "https://www.hubspot.com/pricing/marketing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Read 18 December 2026 on customgpt.ai/pricing: a 7-day trial, then Standard at $99 a month or $89 a month billed annually, for 10 agents, 1,000 queries a month and 5,000 documents per agent. Premium at $499 or $449 billed annually for 25 agents and 5,000 queries, Enterprise quoted. Extra queries are $375 a month for 2,500. Read the full CustomGPT.ai review .",
           "source": "https://customgpt.ai/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Read 18 December 2026 on airtable.com/pricing: Free, then Team at $20 a user a month billed annually and Business at $45 a user a month billed annually. Airtable charges per seat with edit permissions, so read-only collaborators and form submissions are not charged.",
           "source": "https://www.airtable.com/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "What it costs, read 18 December 2026 on zapier.com/pricing, with the task selector set to each tier and the pay toggle named: Free at $0 with 100 tasks and two-step Zaps. Professional billed annually is $19.99 a month for 750 tasks, $49 for 2,000 and $129 for 10,000; at 2,000 tasks billed monthly it is $73.50. Team starts at $69 a month billed annually for 2,000 tasks.",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "CustomGPT.ai Customer questions on your own documents $99/mo, or $89/mo billed annually Yes",
           "source": "https://customgpt.ai/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Pro is $20 a month for 4,000 credits, 20 tasks at once and 20 automations",
@@ -1382,12 +1395,14 @@
         {
           "find": "$12 or the $24 above",
           "kind": "derived",
-          "note": "restates the two DigitalOcean rows above; 2 GiB Droplet $12.00 and 4 GiB Droplet $24.00, digitalocean.com/pricing/droplets, read 2026-12-28"
+          "note": "restates the two DigitalOcean rows above; 2 GiB Droplet $12.00 and 4 GiB Droplet $24.00, digitalocean.com/pricing/droplets, read 2026-12-28",
+          "volatile": true
         },
         {
           "find": "cheaper in cash by about $8 a month",
           "kind": "derived",
-          "note": "19.99 minus 12.00 = 7.99, rounded to about $8. Inputs: Zapier Professional $19.99 billed annually (zapier.com/pricing, read 2026-12-16) and DigitalOcean 2 GiB / 1 vCPU Droplet $12.00 (digitalocean.com/pricing/droplets, read 2026-12-28)"
+          "note": "19.99 minus 12.00 = 7.99, rounded to about $8. Inputs: Zapier Professional $19.99 billed annually (zapier.com/pricing, read 2026-12-16) and DigitalOcean 2 GiB / 1 vCPU Droplet $12.00 (digitalocean.com/pricing/droplets, read 2026-12-28)",
+          "volatile": true
         },
         {
           "find": "83% zapier.com/pricing, read 16 December 2026",
@@ -2858,43 +2873,43 @@
           "find": "Free: $0, 10,000 credits, about 10 minutes, limited commercial use",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Starter: $6 a month, $5 a month billed annually ($60 a year), 30,000 credits, about 30 minutes",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Creator: $22 a month, $18.33 billed annually ($220 a year), 121,000 credits, about 121 minutes",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Pro: $99 a month, $82.50 billed annually ($990 a year), 600,000 credits, about 600 minutes",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Scale: $299 a month, $249.17 billed annually ($2,990 a year), 1.8M credits, 660 voice slots, 3 professional clones",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Business: $990 a month, $825 billed annually ($9,900 a year), 6M credits, low-latency TTS from 5c a minute, 10 professional clones",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Extra minute rates: about $0.36 Free, $0.20 Starter, $0.18 Creator, $0.17 Pro, Scale and Business",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Text to speech costs 1 credit per character on the website; Turbo, Flash and v3 Conversational cost 0.5 through the API",
@@ -2948,13 +2963,13 @@
           "find": "Murf Creator: $19 a month, $228 a year, 24 hours of voice generation a year, 200+ voices, commercial rights, 1 editor",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Murf Business: $66 a month, $792 a year, 96 hours a year",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Custom voice clones are listed as an Enterprise add-on at Murf",
@@ -2973,7 +2988,7 @@
           "find": "Murf Creator works out at about $0.16 a minute and ElevenLabs Starter at about $0.20",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false,
+          "volatile": true,
           "note": "our arithmetic: 228/(24x60) and 6/30"
         },
         {
@@ -2998,13 +3013,13 @@
           "find": "Creator: $19 a month, $228 a year, 24 hours of generation a year, 100 projects, 1 editor",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Business: $66 a month, $792 a year, 96 hours a year, 500 projects, 1 editor",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Maximum editor seats: 1 on Creator and Business, custom 5+ on Enterprise",
@@ -3040,7 +3055,7 @@
           "find": "Dubbing: 2 credits a minute, pay as you go from $0.25 a credit, 100 free credits",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "200+ voices across 30+ languages and accents",
@@ -3058,26 +3073,26 @@
           "find": "ElevenLabs Starter: $6 a month or $60 a year, about 30 minutes, 11 full seats",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "ElevenLabs Creator: $22 a month or $220 a year, about 121 minutes",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Creator works out at about $0.16 a minute",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false,
+          "volatile": true,
           "note": "our arithmetic: 228 / 1440"
         },
         {
           "find": "Business works out at about $0.14 a minute",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false,
+          "volatile": true,
           "note": "our arithmetic: 792 / 5760"
         },
         {
@@ -3091,14 +3106,14 @@
           "find": "Three Creator plans cost $684 a year against $220 for ElevenLabs Creator",
           "source": "https://murf.ai/pricing",
           "readOn": "2026-12-18",
-          "volatile": false,
+          "volatile": true,
           "note": "our arithmetic: 3 x 228"
         },
         {
           "find": "ElevenLabs entry rate is about $0.20 a minute",
           "source": "https://elevenlabs.io/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         }
       ]
     },
@@ -3133,13 +3148,13 @@
           "find": "Extra manager seats from $16 a month",
           "source": "https://seranking.com/pricing.html",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Extra keywords from $22.40 on Core and from $32 on Growth",
           "source": "https://seranking.com/pricing.html",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Audit: 250,000 pages a month on Core, 2,000,000 on Growth, with per-project caps of 250,000 and 1,000,000",
@@ -3182,7 +3197,7 @@
           "find": "A three-person team on Core is about $161 a month",
           "source": "https://seranking.com/pricing.html",
           "readOn": "2026-12-18",
-          "volatile": false,
+          "volatile": true,
           "note": "our arithmetic: 129 + 2 x 16"
         }
       ]
@@ -3193,17 +3208,20 @@
         {
           "find": "Short answer. An n8n workflow is a trigger plus a chain of nodes, and n8n bills a whole run as one execution however many nodes sit inside it. That is the number to plan with. A workflow that runs once a day costs 30 executions a month, one that runs hourly costs 720, and one that checks something every 15 minutes costs 2,880, which is more than the 2,500 executions on n8n's entry plan. Starter is $20 a month billed annually for 2,500 executions. The eleven workflows below use about 900 executions a month between them; the twelfth uses 2,880 on its own, which is more than the whole entry plan.",
           "source": "https://n8n.io/vs/mulesoft/",
-          "readOn": "2026-12-28"
+          "readOn": "2026-12-28",
+          "volatile": true
         },
         {
           "find": "Pro 10,000 $50 $600",
           "source": "https://n8n.io/vs/mulesoft/",
-          "readOn": "2026-12-28"
+          "readOn": "2026-12-28",
+          "volatile": true
         },
         {
           "find": "Business, self-hosted only 40,000 $800 $9,600",
           "source": "https://n8n.io/vs/mulesoft/",
-          "readOn": "2026-12-28"
+          "readOn": "2026-12-28",
+          "volatile": true
         },
         {
           "find": "All three paid plans include unlimited users, unlimited workflows and every integration.",
@@ -3234,7 +3252,8 @@
         {
           "find": "Starter 2,500 $20 $240",
           "source": "https://n8n.io/vs/mulesoft/",
-          "readOn": "2026-12-28"
+          "readOn": "2026-12-28",
+          "volatile": true
         },
         {
           "find": "Community Edition is free to self-host from GitHub",
@@ -3298,18 +3317,20 @@
         {
           "find": "The comparison that matters is what each tool counts. n8n counts a whole run. Zapier counts a task each time it completes an action, so its entry paid plan, Professional, starts from $19.99 a month billed annually for 750 tasks, and Team from $69 a month billed annually for 2,000 tasks, both read from Zapier's page on 18 December 2026. Make counts credits per operation instead. Neither number can ",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "The comparison that matters is what each tool counts. n8n counts a whole run. Zapier counts a task each time it completes an action, so its entry paid plan, Professional, starts from $19.99 a month billed annually for 750 tasks, and Team from $69 a month billed annually for 2,000 tasks, both read from Zapier's page on 18 December 2026. Make counts credits per operation instead. Neither number can ",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "The comparison that matters is what each tool counts. n8n counts a whole run. Zapier counts a task each time it completes an action, so its entry paid plan, Professional, starts from $19.99 a month billed annually for 750 tasks, and Team from $69 a month billed annually for 2,000 tasks, both read from Zapier's page on 18 December 2026. Make counts credits per operation instead. Neither number can be compared with n8n's executions without counting the steps in your own workflow, which is the exercise our n8n vs Zapier comparison and our Make vs Zapier comparison both walk through. The three-way version is in Make vs Zapier vs n8n , and if Make is the one you are pricing, what a Make credit actually buys is the number to read before the plan name.",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-18",
-          "volatile": false
+          "volatile": true
         },
         {
           "find": "Set the webhook to respond immediately, not to wait for the workflow.",
@@ -3356,12 +3377,14 @@
         {
           "find": "The stack costs you $12 to $69 a month, and published agency ranges put a small-business retainer at $1,000 to $3,500 a month.",
           "source": "https://www.make.com/en/pricing, https://zapier.com/pricing, https://forge.so/articles/ai-automation-agency-pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Swarmz, writing in 2026, puts light advisory and maintenance at $1,500 to $5,000 a month, embedded weekly delivery at $5,000 to $15,000, and cites Digital Agency Network for automation maintenance retainers around $500 to $5,000.",
           "source": "https://swarmz.net/blog/ai-agency-retainer-pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Platform What it counts Entry paid plan Monthly billing Make.com Credits, one per module, routers and error handlers free Core, $12 a month billed annually at 10,000 credits ($1.20 per 1,000) $16 Zapier Tasks, one per completed action Professional billed annually: $19.99 at 750 tasks, $49 at 2,000, $129 at 10,000; Team $69 at 2,000 and $169 at 10,000 (task-count selector on the pricing page) not quoted n8n Cloud Executions, one per whole run however many steps Starter, 20€ a month billed annually at 2,500 executions ($20 in dollars) 24€ billed monthly",
@@ -3372,23 +3395,27 @@
         {
           "find": "Forge's pricing article, updated October 2026, puts a small-business monthly retainer at $1,000 to $3,500, a mid-market retainer at $4,000 to $12,000, a fixed-fee project at $10,000 to $75,000 or more, and hourly work at $100 to $149.",
           "source": "https://forge.so/articles/ai-automation-agency-pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "A $1,000 retainer that takes eight hours a month is $125 an hour before your costs, which is a real business only if the work is repeatable and the monitoring is automated.",
           "source": "https://forge.so/articles/ai-automation-agency-pricing",
           "readOn": "2026-12-18",
-          "kind": "arithmetic from the published $1,000 retainer"
+          "kind": "arithmetic from the published $1,000 retainer",
+          "volatile": true
         },
         {
           "find": "AI Agency Radar, also 2026, reports Clutch-displayed minimums of $10,000 to $25,000 for most automation agencies and hourly bands from $25 to $49 for offshore delivery up to $200 to $300 for marketing agencies.",
           "source": "https://aiagencyradar.com/for-agencies/guides/how-to-price-ai-agency-services/",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Published guide ranges put a small-business retainer at $1,000 to $3,500 a month and a fixed project at $10,000 to $75,000, with mid-market retainers higher.",
           "source": "https://forge.so/articles/ai-automation-agency-pricing",
-          "readOn": "2026-12-18"
+          "readOn": "2026-12-18",
+          "volatile": true
         },
         {
           "find": "Its own English comparison page prints $20, $50 and $800 for the same annual plans",
@@ -3604,23 +3631,27 @@
         {
           "find": "Prices, each read from the vendor's own page on 21 December 2026, with the currency and billing period as shown: Zapier Free: $0, 100 tasks and two-step Zaps.",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-21"
+          "readOn": "2026-12-21",
+          "volatile": true
         },
         {
           "find": "Professional: from $19.99 a month billed annually for 750 tasks.",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-21"
+          "readOn": "2026-12-21",
+          "volatile": true
         },
         {
           "find": "Team: from $69 a month billed annually for 2,000 tasks.",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-21"
+          "readOn": "2026-12-21",
+          "volatile": true
         },
         {
           "find": "Starter is $20 a month billed annually for 2,500 executions; Pro is $50 for 10,000.",
           "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-28",
-          "note": "US dollar list from n8n.io/vs/mulesoft/, read 2026-12-28; n8n.io/pricing serves euros to this location"
+          "note": "US dollar list from n8n.io/vs/mulesoft/, read 2026-12-28; n8n.io/pricing serves euros to this location",
+          "volatile": true
         },
         {
           "find": "The Cloud trial runs 14 days with Pro features and a limit of 1,000 executions, and if it is not upgraded the instance is deleted, with 90 days to download your workflows.",
@@ -3631,7 +3662,8 @@
           "find": "So at a hundred rows a month this job costs nothing on Zapier's free plan and $20 a month on n8n, and the comparison only starts to favour n8n when the volume is real enough that Zapier's task allowance is the constraint.",
           "source": "https://zapier.com/pricing",
           "readOn": "2026-12-28",
-          "note": "US dollar list from n8n.io/vs/mulesoft/, read 2026-12-28; n8n.io/pricing serves euros to this location"
+          "note": "US dollar list from n8n.io/vs/mulesoft/, read 2026-12-28; n8n.io/pricing serves euros to this location",
+          "volatile": true
         },
         {
           "find": "It is labelled Instant and it is webhook-assisted, but in our runs the delay between the row and the run was 37 to 131 seconds.",
@@ -3651,13 +3683,15 @@
         {
           "find": "Zapier, at $0 on the free plan.",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-21"
+          "readOn": "2026-12-21",
+          "volatile": true
         },
         {
           "find": "n8n's Starter plan is $20 a month billed annually for 2,500 executions, which is more capacity than that job needs.",
           "source": "https://n8n.io/vs/mulesoft/",
           "readOn": "2026-12-28",
-          "note": "US dollar list from n8n.io/vs/mulesoft/, read 2026-12-28; n8n.io/pricing serves euros to this location"
+          "note": "US dollar list from n8n.io/vs/mulesoft/, read 2026-12-28; n8n.io/pricing serves euros to this location",
+          "volatile": true
         },
         {
           "find": "How we put this together Both builds were made on real accounts on 20 and 21 December 2026 and tested with the same sheet, the same columns and the same email address.",
@@ -3761,7 +3795,8 @@
           "find": "Meta publishes the plans on its help centre rather than a pricing page: free with a usage limit that refreshes, Power at $20 a month for 500 million Muse tokens a week and 10 phone calls a day, and Maximum at $100 a month for 3 billion tokens a week and 20 phone calls a day",
           "source": "https://www.meta.com/help/subscriptions/1021145227643680/",
           "readOn": "2026-12-25",
-          "note": "The Meta Help Center page: Power plan ($20/month) 500M Muse tokens per week and 10 phone calls per day; Maximum plan ($100/month) 3B per week and 20 calls per day; free with a usage limit that refreshes. The vendor writes 500M and 3B; the article spells them out."
+          "note": "The Meta Help Center page: Power plan ($20/month) 500M Muse tokens per week and 10 phone calls per day; Maximum plan ($100/month) 3B per week and 20 calls per day; free with a usage limit that refreshes. The vendor writes 500M and 3B; the article spells them out.",
+          "volatile": true
         }
       ]
     },
@@ -3772,13 +3807,15 @@
           "find": "Power, $20 a month: 500 million Muse tokens per week, and 10 phone calls per day.",
           "source": "https://www.meta.com/help/subscriptions/1021145227643680/",
           "readOn": "2026-12-25",
-          "note": "Meta Help Center, \"Muse subscription plans\": Power plan ($20/month), 500M Muse tokens per week, 10 phone calls per day."
+          "note": "Meta Help Center, \"Muse subscription plans\": Power plan ($20/month), 500M Muse tokens per week, 10 phone calls per day.",
+          "volatile": true
         },
         {
           "find": "Maximum, $100 a month: 3 billion Muse tokens per week, and 20 phone calls per day.",
           "source": "https://www.meta.com/help/subscriptions/1021145227643680/",
           "readOn": "2026-12-25",
-          "note": "Same page: Maximum plan ($100/month), 3B Muse tokens per week, 20 phone calls per day."
+          "note": "Same page: Maximum plan ($100/month), 3B Muse tokens per week, 20 phone calls per day.",
+          "volatile": true
         },
         {
           "find": "Meta meters usage in tokens, weekly: 500 million a week on Power, 3 billion a week on Maximum.",
@@ -3796,19 +3833,22 @@
           "find": "When you hit it, you either wait for it to refresh or pay: $20 a month for Power, $100 a month for Maximum",
           "source": "https://www.meta.com/help/subscriptions/1021145227643680/",
           "readOn": "2026-12-25",
-          "note": "The page: \"you can upgrade to a paid subscription or wait until your free usage limit refreshes\", with Power at $20/month and Maximum at $100/month."
+          "note": "The page: \"you can upgrade to a paid subscription or wait until your free usage limit refreshes\", with Power at $20/month and Maximum at $100/month.",
+          "volatile": true
         },
         {
           "find": "Power at $20 and Maximum at $100 a week of tokens",
           "source": "https://www.meta.com/help/subscriptions/1021145227643680/",
           "readOn": "2026-12-25",
-          "note": "The excerpt, from the same two plan rows."
+          "note": "The excerpt, from the same two plan rows.",
+          "volatile": true
         },
         {
           "find": "only then decide about $20",
           "source": "https://www.meta.com/help/subscriptions/1021145227643680/",
           "readOn": "2026-12-25",
-          "note": "The Power plan price on the same page; the sentence names the entry price of the paid tier."
+          "note": "The Power plan price on the same page; the sentence names the entry price of the paid tier.",
+          "volatile": true
         }
       ]
     },
@@ -3876,7 +3916,7 @@
           "kind": "arithmetic",
           "source": "https://smith.ai/pricing",
           "readOn": "2026-12-28",
-          "volatile": false,
+          "volatile": true,
           "note": "$2,000 is a hypothetical job value in an illustration, not a vendor figure; the $10 beside it is Smith.ai's entry bundle divided by its calls."
         }
       ]
@@ -3935,7 +3975,7 @@
           "find": "managed premium is roughly $12 to $18 a month",
           "source": "https://n8n.io/pricing/",
           "readOn": "2026-12-28",
-          "volatile": false,
+          "volatile": true,
           "kind": "arithmetic",
           "note": "Cloud Starter at $24 against a $6 to $12 server: the $12 to $18 gap is our subtraction, not a vendor figure."
         },
@@ -3943,7 +3983,7 @@
           "find": "Whether that is worth $12 depends entirely",
           "source": "https://n8n.io/pricing/",
           "readOn": "2026-12-28",
-          "volatile": false,
+          "volatile": true,
           "kind": "arithmetic",
           "note": "$12 is the difference between Cloud Starter ($24) and the DigitalOcean droplet ($12), our arithmetic."
         },

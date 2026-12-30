@@ -21,6 +21,8 @@ import {
 } from '@/lib/seo/schemas'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import Breadcrumbs from '@/components/SEO/Breadcrumbs'
+import ReviewRecord from '@/components/ReviewRecord'
+import { toolRecordFor } from '@/lib/review-record'
 
 const EmailOptInClient = dynamic(() => import('@/components/EmailOptInClient'))
 import CommentsSection from '@/components/CommentsSection'
@@ -891,6 +893,14 @@ export default async function ToolPage({ params }: PageProps) {
             </div>
           </section>
         )}
+
+        {/* What was checked for this page, from the source ledger. A tool page
+            with no ledger entries prints nothing here rather than a zero. */}
+        <section className="px-4 pb-4">
+          <div className="mx-auto max-w-4xl">
+            <ReviewRecord record={toolRecordFor(tool.slug)} />
+          </div>
+        </section>
 
 
 

@@ -20,6 +20,8 @@ import ComparisonPost from '@/components/blog/ComparisonPost'
 import RoiCalculator from '@/components/blog/RoiCalculator'
 import ContentTable, { parseTables } from '@/components/blog/ContentTable'
 import Breadcrumbs from '@/components/SEO/Breadcrumbs'
+import ReviewRecord from '@/components/ReviewRecord'
+import { articleRecordFor } from '@/lib/review-record'
 
 
 // Article body typography, shared by every HTML fragment the body is split into.
@@ -570,6 +572,10 @@ export default async function BlogPostPage({
                 )}
               </article>
 
+              {/* The record of what was checked, computed from the two data
+                  files rather than typed. It prints nothing for an article with
+                  no record, so a gap stays a gap instead of reading as a zero. */}
+              <ReviewRecord record={articleRecordFor(post.slug)} className="mt-8" />
 
               {/* Tags */}
               {post.tags && post.tags.length > 0 && (

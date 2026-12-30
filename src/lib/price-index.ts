@@ -111,3 +111,69 @@ export function monthLabel(month: string): string {
   const d = new Date(month + '-01T00:00:00Z')
   return d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 }
+
+/** First and last day of a month, as ISO dates: the shape temporalCoverage wants. */
+export function monthBounds(month: string): { start: string; end: string } {
+  const [y, m] = month.split('-').map(Number)
+  const start = `${month}-01`
+  const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate()
+  const end = `${month}-${String(lastDay).padStart(2, '0')}`
+  return { start, end }
+}
+
+/**
+ * schema.org Dataset markup for a pricing index page.
+ *
+ * A dataset search engine is the audience this exists for: without it, the hub
+ * and the month pages are ordinary articles to a crawler. Everything here is a
+ * fact already stated on the page - the licence, the downloads, the dates the
+ * coverage actually spans - and nothing is invented: temporalCoverage comes from
+ * the month bounds of the files that exist, so a wrong interval is not possible
+ * without a wrong file.
+ */
+export function datasetSchema({
+  name,
+  description,
+  url,
+  months,
+  asOf,
+  distributions,
+  isPartOf,
+}: {
+  name: string
+  description: string
+  url: string
+  months: string[]
+  asOf: string
+  distributions: { contentUrl: string; encodingFormat: string }[]
+  isPartOf?: string
+}) {
+  const sorted = [...months].sort()
+  const coverage = sorted.length
+    ? `${monthBounds(sorted[0]).start}/${monthBounds(sorted[sorted.length - 1]).end}`
+    : undefined
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name,
+    description,
+    url,
+    ...(coverage ? { temporalCoverage: coverage } : {}),
+    license: LICENCE_URL,
+    creator: {
+      '@type': 'Organization',
+      name: 'Future Agent',
+      url: process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net',
+    },
+    isAccessibleForFree: true,
+    dateModified: asOf,
+    distribution: distributions.map((d) => ({
+      '@type': 'DataDownload',
+      contentUrl: d.contentUrl,
+      encodingFormat: d.encodingFormat,
+    })),
+    ...(isPartOf ? { isPartOf: { '@type': 'Dataset', url: isPartOf } } : {}),
+    variableMeasured: ['headline price', 'price per month billed annually', 'included unit and unit size', 'free tier'],
+  }
+}

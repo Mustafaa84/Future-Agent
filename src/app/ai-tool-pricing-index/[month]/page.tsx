@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { LICENCE, LICENCE_URL, anchorFor, getMonth, humanDate, listMonths, money, monthLabel, units } from '@/lib/price-index'
+import { LICENCE, LICENCE_URL, anchorFor, datasetSchema, getMonth, humanDate, listMonths, money, monthLabel, units } from '@/lib/price-index'
 import { socialMetadata } from '@/lib/seo/social'
+import JsonLd from '@/components/SEO/JsonLd'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 
@@ -19,7 +20,19 @@ export async function generateMetadata({ params }: { params: Promise<{ month: st
   return {
     title,
     description,
-    ...socialMetadata({ title, description, path: `/ai-tool-pricing-index/${data.month}` }),
+    ...socialMetadata({
+      title,
+      description,
+      path: `/ai-tool-pricing-index/${data.month}`,
+      // A dated snapshot deserves a dated card, so this route uses the
+      // generated opengraph-image instead of the site default.
+      image: {
+        url: `/ai-tool-pricing-index/${data.month}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: `AI tool pricing, ${monthLabel(data.month)}: a frozen snapshot as of ${humanDate(data.asOf)}`,
+      },
+    }),
   }
 }
 
@@ -28,8 +41,22 @@ export default async function PriceIndexMonthPage({ params }: { params: Promise<
   const data = getMonth(month)
   if (!data) notFound()
 
+  const dataset = datasetSchema({
+    name: `AI tool pricing, ${monthLabel(data.month)}`,
+    description: `${data.rows.length} plans from ${new Set(data.rows.map((r) => r.vendor)).size} vendors, each figure read from the vendor's own page and dated. A frozen monthly snapshot: it does not change after publication.`,
+    url: `${siteUrl}/ai-tool-pricing-index/${data.month}`,
+    months: [data.month],
+    asOf: data.asOf,
+    distributions: [
+      { contentUrl: `${siteUrl}/ai-tool-pricing-index/${data.month}/download.csv`, encodingFormat: 'text/csv' },
+      { contentUrl: `${siteUrl}/ai-tool-pricing-index/${data.month}/download.json`, encodingFormat: 'application/json' },
+    ],
+    isPartOf: `${siteUrl}/ai-tool-pricing-index`,
+  })
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200">
+      <JsonLd data={dataset} />
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <p className="text-sm text-slate-400">
           <Link href="/ai-tool-pricing-index" className="underline decoration-slate-600 underline-offset-2">

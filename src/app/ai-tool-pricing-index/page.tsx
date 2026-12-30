@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import ScrollableTable from '@/components/ScrollableTable'
 import { socialMetadata } from '@/lib/seo/social'
+import JsonLd from '@/components/SEO/JsonLd'
 import {
   LICENCE,
   LICENCE_URL,
@@ -13,6 +14,7 @@ import {
   money,
   monthLabel,
   units,
+  datasetSchema,
 } from '@/lib/price-index'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
@@ -31,8 +33,24 @@ export default function PriceIndexPage() {
   const months = listMonths()
   const current = months[0] || null
 
+  const dataset = current
+    ? datasetSchema({
+        name: 'AI tool pricing index',
+        description:
+          'What the major automation and AI tools charge, one row per vendor plan, every figure read from the vendor\'s own page and dated, published as a frozen monthly record.',
+        url: `${siteUrl}/ai-tool-pricing-index`,
+        months: months.map((m) => m.month),
+        asOf: current.asOf,
+        distributions: [
+          { contentUrl: `${siteUrl}/ai-tool-pricing-index/${current.month}/download.csv`, encodingFormat: 'text/csv' },
+          { contentUrl: `${siteUrl}/ai-tool-pricing-index/${current.month}/download.json`, encodingFormat: 'application/json' },
+        ],
+      })
+    : null
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200">
+      {dataset ? <JsonLd data={dataset} /> : null}
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-black text-white sm:text-4xl">AI tool pricing index</h1>
         <p className="mt-3 max-w-3xl text-slate-400">

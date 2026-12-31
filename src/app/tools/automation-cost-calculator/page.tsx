@@ -1,0 +1,81 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { socialMetadata } from '@/lib/seo/social'
+import { latestMonth } from '@/lib/price-index'
+import CostCalculator from './CostCalculator'
+import { N8N_CLOUD, type Plan } from './rates'
+
+const TITLE = 'What your automation will actually cost: Make, Zapier and n8n at your volume'
+const DESCRIPTION =
+  'Put in your runs and steps and see what the same automation costs on Make, Zapier and n8n, each in its own unit and its own currency, with every rate dated and sourced.'
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  ...socialMetadata({ title: TITLE, description: DESCRIPTION, path: '/tools/automation-cost-calculator' }),
+}
+
+function plansFromIndex(vendor: string): Plan[] {
+  const month = latestMonth()
+  if (!month) return []
+  const plans: Plan[] = []
+  for (const r of month.rows) {
+    if (r.vendor !== vendor) continue
+    if (r.unit === 'seats' || r.unit === 'bots') continue
+    const row: Plan = {
+      vendor: r.vendor,
+      plan: r.plan,
+      currency: 'USD',
+      monthly: r.headlinePrice,
+      billing: r.billingPeriod === 'monthly' ? 'monthly' : 'annual',
+      allowance: r.unitSize,
+      unit: r.unit === 'tasks' ? 'tasks' : 'credits',
+      sourceUrl: r.sourceUrl,
+      readOn: r.readOn,
+    }
+    plans.push(row)
+    // A free plan costs the same whichever period you are on, so it is offered in both.
+    if (r.headlinePrice === 0) plans.push({ ...row, billing: row.billing === 'annual' ? 'monthly' : 'annual' })
+  }
+  return plans
+}
+
+export default function Page() {
+  const month = latestMonth()
+  const make = plansFromIndex('Make')
+  const zapier = plansFromIndex('Zapier')
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-200">
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+        <h1 className="text-3xl font-black text-white sm:text-4xl">What will this automation actually cost?</h1>
+        <p className="mt-3 max-w-3xl text-slate-400">
+          Two numbers decide it: how many times the workflow runs a month, and how many steps each run takes. Put them
+          in and the same job is priced on Make, Zapier and n8n - each in the unit that vendor actually bills, with the
+          page each rate came from and the date it was read.
+        </p>
+
+        <div className="mt-8">
+          <CostCalculator
+            indexMonth={month?.month ?? '2026-12'}
+            indexReadOn={month?.asOf ?? '2026-12-28'}
+            makePlans={make}
+            zapierPlans={zapier}
+          />
+        </div>
+
+        <div className="mt-10 space-y-3 text-sm text-slate-400">
+          <p>
+            n8n Cloud is carried separately from the price index because its page changed currency: it now prices in
+            euros, bills annually only, and publishes no month-to-month rate. {N8N_CLOUD.length} plans are modelled.
+          </p>
+          <p>
+            Not modelled here, on purpose: Power Automate prices seats and bots rather than runs, so it does not fit a
+            runs-and-steps question, and self-hosted n8n has no per-run price at all - it costs a server. Both are
+            covered on <Link className="underline decoration-slate-600 hover:text-slate-300" href="/blog/n8n-hosting-cost">the hosting page</Link>.
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}

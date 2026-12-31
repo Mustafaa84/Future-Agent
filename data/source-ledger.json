@@ -16280,6 +16280,93 @@
       "status": "verified",
       "checkMode": "tokens",
       "note": "$129.00 and $279.00 are the monthly-view prices for the same two plans, read on 27 December with the page's Monthly toggle on; the token here is the annual rate because that is what the default view prints, and it is the number the description calls a caveat."
+    },
+    {
+      "id": "calc:n8n:starter",
+      "kind": "price",
+      "claim": "n8n Cloud Starter: €20 a month billed annually for 2,500 executions",
+      "relatedTools": [
+        "n8n"
+      ],
+      "source": {
+        "url": "https://n8n.io/pricing/",
+        "readOn": "2026-12-31",
+        "method": "vendor pricing page, annual view; no month-to-month rate and no dollar figure on it"
+      },
+      "expect": {
+        "contains": [
+          "Starter"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "calculator",
+          "slug": "automation-cost-calculator",
+          "page": "/tools/automation-cost-calculator"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The calculator prints this rate and this read date under the n8n result. The allowance comes from n8n's own comparison page (n8n.io/vs/mulesoft, read the same day), because the pricing page prints only Starter's 2.5K in that position."
+    },
+    {
+      "id": "calc:n8n:pro",
+      "kind": "price",
+      "claim": "n8n Cloud Pro: €50 a month billed annually for 10,000 executions",
+      "relatedTools": [
+        "n8n"
+      ],
+      "source": {
+        "url": "https://n8n.io/pricing/",
+        "readOn": "2026-12-31",
+        "method": "vendor pricing page, annual view; no month-to-month rate and no dollar figure on it"
+      },
+      "expect": {
+        "contains": [
+          "Pro"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "calculator",
+          "slug": "automation-cost-calculator",
+          "page": "/tools/automation-cost-calculator"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The calculator prints this rate and this read date under the n8n result. The allowance comes from n8n's own comparison page (n8n.io/vs/mulesoft, read the same day), because the pricing page prints only Starter's 2.5K in that position."
+    },
+    {
+      "id": "calc:n8n:business",
+      "kind": "price",
+      "claim": "n8n Cloud Business: €667 a month billed annually for 40,000 executions",
+      "relatedTools": [
+        "n8n"
+      ],
+      "source": {
+        "url": "https://n8n.io/pricing/",
+        "readOn": "2026-12-31",
+        "method": "vendor pricing page, annual view; no month-to-month rate and no dollar figure on it"
+      },
+      "expect": {
+        "contains": [
+          "Business"
+        ]
+      },
+      "appearsIn": [
+        {
+          "surface": "calculator",
+          "slug": "automation-cost-calculator",
+          "page": "/tools/automation-cost-calculator"
+        }
+      ],
+      "status": "verified",
+      "volatile": true,
+      "checkMode": "tokens",
+      "note": "The calculator prints this rate and this read date under the n8n result. The allowance comes from n8n's own comparison page (n8n.io/vs/mulesoft, read the same day), because the pricing page prints only Starter's 2.5K in that position."
     }
   ]
 }

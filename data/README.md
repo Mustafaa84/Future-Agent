@@ -101,6 +101,23 @@ This is a documented hole, not a solved one. Do not trust a green build to mean
 the numbers in the charts are right, and do not build a half-check that reads
 images: people would trust it.
 
+## A price computed in a component is outside the guard too
+
+Found 31 December 2026 with `/tools/automation-cost-calculator`. Its rates live in
+a data module (`rates.ts`) and the price index, and the numbers reach the page
+through a client component rather than prose, so `scripts/check-article-facts.mjs`
+sees nothing: it matches claims to stored sentences, and there are none to match.
+
+What does exist is weaker than a check and worth saying plainly. Every rate in the
+calculator carries its source URL and the date it was read beside the number, and
+the page prints both under each result, so a reader can go and look. Three ledger
+entries (`calc:n8n:*`) hold the n8n rates and verify against n8n.io/pricing. But
+nothing compares the component's output to the file it reads, so a rate edited in
+`rates.ts` without its ledger entry would still render.
+
+Same rule as the charts: a documented hole, not a solved one. Do not trust a green
+build to mean a computed price is right, and do not build a half-check for it.
+
 ## Adding a file
 
 If the site or a guard will read it, it belongs in Inputs with a check. If it is

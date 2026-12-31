@@ -2795,6 +2795,13 @@
           "readOn": "2026-12-31",
           "volatile": true,
           "note": "The euro figure read on 31 December 2026. The dollar premium that used to follow it was deleted: it compared a euro price to a dollar one."
+        },
+        {
+          "find": "Starter €20 for 2,500 executions, Pro €50 for 10,000, Business €667 for 40,000.",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-31",
+          "volatile": true,
+          "note": "The chart's caption, which is the only part of that figure the guard can read: the three prices are drawn inside the PNG. All three are printed on n8n.io/pricing billed annually, read on 31 December 2026; the 10,000 and 40,000 allowances are the ones n8n's own comparison page prints (n8n.io/vs/mulesoft, read the same day), because the pricing page's plan blurb prints only Starter's 2.5K in that position."
         }
       ]
     },

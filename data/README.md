@@ -82,6 +82,25 @@ The same rule covers a warning that stays red: two derived figures in
 source URL. They are our arithmetic on two read prices, so there is nothing to
 re-read, and the warning is meant to stay until someone gives it a better shape.
 
+## A price drawn into a chart is outside the guard
+
+`scripts/check-article-facts.mjs` reads text. A figure rendered inside an image is
+invisible to it, so a chart can carry a price nobody can check and no guard will
+say so. Found on 31 December 2026 when `/blog/n8n-hosting-cost`'s hosting chart was
+redrawn: the old PNG drew "n8n Cloud Starter $24" as a bar, the page had already
+been corrected to the euro figure, and the only reason the mismatch surfaced was a
+person looking at the picture.
+
+The rule until an image check exists: every chart that carries a price spells that
+price out in its caption, in text the guard can read. `n8n-hosting-cost`'s first
+figure now has "Starter €20 for 2,500 executions, Pro €50 for 10,000, Business
+€667 for 40,000" in its caption for exactly this reason, and the claim in
+`article-facts.json` quotes the caption rather than the picture.
+
+This is a documented hole, not a solved one. Do not trust a green build to mean
+the numbers in the charts are right, and do not build a half-check that reads
+images: people would trust it.
+
 ## Adding a file
 
 If the site or a guard will read it, it belongs in Inputs with a check. If it is

@@ -37,6 +37,13 @@ import { readFileSync } from 'node:fs'
  * those fields scanned, a claim can quote the row itself, which is what it should have
  * been doing.
  *
+ * A rewritten page is a re-derivation, not an edit: the claims quote the page's
+ * own sentences, so when the prose moves the claims have to be re-read against
+ * the new text. Retire the ones whose sentence is gone rather than patching the
+ * survivors, and record the new ones with their own sources and read dates. This
+ * guard only names the first few stale claims it finds; on 30 December a rewrite
+ * left fourteen, and the six printed here were the ones nobody had looked past.
+ *
  * Anything volatile in the ledger is printed with its source and read date on
  * every build, so the re-check list is the same list the guard uses.
  *

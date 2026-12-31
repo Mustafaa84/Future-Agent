@@ -40,6 +40,41 @@ the list is not empty, and that every entry has a status and an https URL. If a
 check started asserting what a status means, the registry would stop being worked
 the moment someone invented a better status.
 
+## When a page is rewritten, the record is re-derived
+
+`article-facts.json` and `source-ledger.json` quote the page's own sentences. That
+is what makes them checkable: the guard compares each claim's text to the stored
+body, and a claim whose sentence is gone means the prose moved and nobody re-read
+the source.
+
+So a rewrite is not an edit to the record, it is a re-derivation. On 30 December
+`chatgpt-vs-claude-comparison` was rewritten from a plans comparison into a
+twenty-prompt run. Fourteen of its claims described sentences that no longer
+existed, and the guard named six of them before anyone looked at the rest. The fix
+is not to patch the survivors: read the new page, retire every claim whose
+sentence is gone, and record the new ones with their own sources and read dates.
+
+The same night `make-vs-n8n-same-automation` was published with no record at all.
+A page is not finished when it is saved in the admin. It is finished when its
+record exists and `scripts/check-article-facts.mjs` exits 0.
+
+## A missing block is better than an invented one
+
+Three tool pages (`/tools/kit`, `/tools/pabbly-connect`, `/tools/murf`) quote
+prices and carry no review-record block, because their vendor pricing pages do not
+yield a text capture the ledger checker can verify. That is the correct state to
+leave them in.
+
+Do not "fix" it by writing entries marked verified that nothing verified, and do
+not invent a source to silence a warning. A page with no block is a gap a reader
+cannot see; a page with a block nobody checked is a false claim on the page that
+promises checking. If a capture is impossible, say so and leave the page alone.
+
+The same rule covers a warning that stays red: two derived figures in
+`n8n-vs-zapier` are printed as past their re-read date because they carry no
+source URL. They are our arithmetic on two read prices, so there is nothing to
+re-read, and the warning is meant to stay until someone gives it a better shape.
+
 ## Adding a file
 
 If the site or a guard will read it, it belongs in Inputs with a check. If it is

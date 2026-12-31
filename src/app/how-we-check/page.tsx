@@ -96,10 +96,12 @@ export default function HowWeCheckPage() {
         <section className="mt-10">
           <h2 className="text-2xl font-bold text-white">How each entry is checked</h2>
           <p className="mt-3 leading-relaxed text-slate-400">
-            Three ways, recorded per entry. {t.scripted} are re-found on the vendor page by a script that looks for the
-            exact figure; {t.human} needed a person to read the page and judge it; {t.byEye} were read by eye only,
-            which is the weakest of the three and is labelled as such on the page. {t.clicked} were read through a
-            recorded click, meaning a tab, a toggle or a slider was set before the figure was taken.
+            Three ways, recorded per entry, and they add up to the {t.entries}: {t.scripted} are re-found on the vendor
+            page by a script that looks for the exact figure; {t.human} needed a person to read the page and judge it;
+            and {t.byEye} were read by eye only, which is the weakest of the three and is labelled as such on the page.
+            Separately, {t.clicked} of the {t.entries} were read through a recorded click, meaning a tab, a toggle or a
+            slider was set before the figure was taken - that cuts across the three ways rather than sitting beside
+            them, because a script can re-find a figure that only appears once the right tab is open.
           </p>
         </section>
 

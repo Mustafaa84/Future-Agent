@@ -78,7 +78,11 @@ export function articleRecord({ articles, entries, slug }) {
   if (!entry || !Array.isArray(entry.claims) || entry.claims.length === 0) return null
 
   const claims = entry.claims
-  const sourced = claims.filter((c) => c.source)
+  // A source that is a URL is a page somebody read. A source that is not a URL
+  // is our own record - a run log, a timing we took - and it is counted apart,
+  // because "read on a vendor's own page" must not cover a figure we measured.
+  const sourced = claims.filter((c) => c.source && /^https?:\/\//i.test(c.source))
+  const own = claims.filter((c) => c.source && !/^https?:\/\//i.test(c.source))
   const derived = claims.filter((c) => c.kind)
   const moving = claims.filter((c) => c.volatile === true)
   const reads = claims.map((c) => c.readOn).filter(Boolean).sort()
@@ -86,6 +90,7 @@ export function articleRecord({ articles, entries, slug }) {
   const hosts = [...new Set(urls.map(hostOf).filter(Boolean))]
   const unsourced = claims.filter((c) => !c.source && !c.kind).length
   const ledger = entriesForPage(entries, `/blog/${slug}`)
+
 
   return {
     kind: 'article',
@@ -102,6 +107,8 @@ export function articleRecord({ articles, entries, slug }) {
     reviewedOn: entry.reviewedOn || '',
     ledgerEntries: ledger.length,
     ledgerVerified: ledger.filter((e) => e.status === 'verified').length,
+    handsOn: own.length,
+    handsOnDate: own.map((c) => c.readOn).filter(Boolean).sort().pop() || '',
   }
 }
 
@@ -189,7 +196,8 @@ export function articleLines(record) {
   const arithmetic = record.arithmetic
     ? `; ${record.arithmetic} ${record.arithmetic === 1 ? 'is' : 'are'} our own arithmetic on figures we read, with the inputs named in the record`
     : ''
-  lines.push(`${record.figures} figures. ${record.fromVendor} read on a vendor's own page${arithmetic}.`)
+  const own = record.handsOn ? `; ${record.handsOn} come from our own run, recorded in the run log` : ''
+  lines.push(`${record.figures} figures. ${record.fromVendor} read on a vendor's own page${own}${arithmetic}.`)
 
   const read =
     record.firstRead && record.lastRead && record.firstRead !== record.lastRead
@@ -201,7 +209,14 @@ export function articleLines(record) {
     lines.push(`${record.moving} are marked as figures that can move without notice, and are re-read.`)
   }
   lines.push(`Could not be sourced: ${record.unsourced}.`)
-  lines.push('Hands-on testing: none recorded. Nothing in this page\'s record comes from using the product.')
+  if (record.handsOn) {
+    const when = readableDate(record.handsOnDate)
+    lines.push(
+      `Hands-on: our own run${when ? ` on ${when}` : ''}. The timings, counts and screenshots on this page come from it; the rest is the vendor's own published figures.`
+    )
+  } else {
+    lines.push('Hands-on testing: none recorded. Nothing in this page\'s record comes from using the product.')
+  }
 
   return lines
 }

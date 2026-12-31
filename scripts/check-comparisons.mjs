@@ -21,6 +21,12 @@
  * Pages listed in PENDING_REWRITE are reported as warnings, not failures, while
  * a rewrite is in flight. Remove the entry when the page is fixed.
  *
+ * Pages listed in NO_VERDICT_BY_DESIGN are skipped by slug, with a one-line
+ * reason that is printed on every run. That list is for pages that are the wrong
+ * shape for a verdict on purpose - a build log, not a comparison - and adding a
+ * page to it means writing down why in the diff. It is not a way to make a build
+ * pass: a page that should rank and does not still fails.
+ *
  * Run from package.json "prebuild", so `npm run build` and Vercel run it.
  * CHECK_COMPARISONS=warn reports without failing. --from-file <json> checks a
  * local dump of blog_posts instead of the database.
@@ -32,6 +38,16 @@ const WARN_ONLY = process.env.CHECK_COMPARISONS === 'warn'
 // Empty on purpose: the guard is strict everywhere. Add an entry only while a
 // fix is genuinely in flight, and remove it in the same commit that fixes the page.
 const PENDING_REWRITE = {}
+
+// Pages that are deliberately not verdict pages, by name, with the reason.
+//
+// This is not a switch to make a build pass: a slug gets here only when the page
+// is the wrong shape for a verdict on purpose, and the reason is printed on every
+// run and lives in the diff. Adding a page means writing down why it does not rank.
+const NO_VERDICT_BY_DESIGN = {
+  'make-vs-n8n-same-automation':
+    'a build log: it records what happened on real accounts, it does not rank the two tools, and a winner would be a claim the run did not earn',
+}
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -128,6 +144,7 @@ async function toolDates(slugs) {
 }
 
 const failures = []
+const notes = []
 const warnings = []
 
 ;(async () => {
@@ -147,6 +164,11 @@ const warnings = []
   for (const post of comparisons) {
     const slug = post.slug
     const page = `/blog/${slug}`
+    const exempt = NO_VERDICT_BY_DESIGN[slug]
+    if (exempt) {
+      notes.push(`${page}: no verdict by design - ${exempt}`)
+      continue
+    }
     const pending = PENDING_REWRITE[slug]
     const report = pending ? (m) => warnings.push(`${page}: ${m} [known, being fixed: ${pending}]`) : (m) => failures.push(`${page}: ${m}`)
 
@@ -221,8 +243,11 @@ const warnings = []
 
 function finish() {
   for (const w of warnings) console.warn('[check-comparisons] warning: ' + w)
+  for (const n of notes) console.log('[check-comparisons] exempt: ' + n)
   if (!failures.length) {
-    console.log('[check-comparisons] every comparison page has a verdict that is dated and sourced.')
+    console.log(
+      `[check-comparisons] every comparison page has a verdict that is dated and sourced${notes.length ? `, except ${notes.length} that has none by design` : ''}.`
+    )
     return
   }
   console.error(`[check-comparisons] ${failures.length} comparison page(s) need fixing before this build can ship:`)

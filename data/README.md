@@ -58,6 +58,13 @@ The same night `make-vs-n8n-same-automation` was published with no record at all
 A page is not finished when it is saved in the admin. It is finished when its
 record exists and `scripts/check-article-facts.mjs` exits 0.
 
+The record is keyed by slug, and the guard compares it against rendered
+sentences. So a page that is rewritten but keeps its slug looks unchanged to
+everything except this check: the slug still resolves, the record still loads, the
+page still renders, and the deploy still goes green. That is exactly how the
+comparison page shipped on 30 December with fourteen claims describing prose that
+no longer existed. When a rewrite is planned, the record is part of the work.
+
 ## A missing block is better than an invented one
 
 Three tool pages (`/tools/kit`, `/tools/pabbly-connect`, `/tools/murf`) quote

@@ -935,18 +935,19 @@
     {
       "id": "price:n8n:7aa20a18",
       "kind": "price",
-      "claim": "n8n Starter: $20/month billed annually ($24 month-to-month) (price 20.0, period month)",
+      "claim": "n8n Starter: 20€ a month billed annually for 2,500 executions; the page lists no dollar or month-to-month price",
       "relatedTools": [
         "n8n"
       ],
       "source": {
         "url": "https://n8n.io/pricing/",
-        "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
+        "readOn": "2026-12-31",
+        "method": "vendor pricing page, annual view; no month-to-month price, no dollar figure"
       },
       "expect": {
         "contains": [
-          "$20"
+          "Starter",
+          "2.5K"
         ]
       },
       "appearsIn": [
@@ -958,7 +959,8 @@
         }
       ],
       "status": "verified",
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "note": "Corrected on 31 December 2026. The plan card on our page already reads \"billed annually · 20€ in euros\"."
     },
     {
       "id": "price:google-gemini:8f598b3b",
@@ -5599,16 +5601,17 @@
     {
       "id": "article:how-to-build-professional-automation-with-n8n:1",
       "kind": "article-claim",
-      "claim": "Starter plan at $20/month billed annually, $24 month-to-month, gives 2,500 workflow executions",
+      "claim": "The Starter plan is €20 a month billed annually (n8n's page no longer lists a dollar or a month-to-month price; read 31 December 2026), and it gives 2,500 workflow executions.",
       "relatedTools": [],
       "source": {
-        "url": "https://n8n.io/vs/mulesoft/",
-        "readOn": "2026-12-19",
-        "method": "vendor page"
+        "url": "https://n8n.io/pricing/",
+        "readOn": "2026-12-31",
+        "method": "vendor pricing page, annual view; the page lists no month-to-month price and no dollar figure"
       },
       "expect": {
         "contains": [
-          "20"
+          "Starter",
+          "2.5K"
         ]
       },
       "appearsIn": [
@@ -5620,7 +5623,8 @@
       ],
       "status": "verified",
       "volatile": true,
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "note": "Corrected on 31 December 2026: the page no longer prints $20 or a $24 month-to-month price. The euro figure is what it prints."
     },
     {
       "id": "article:how-to-build-professional-automation-with-n8n:3",

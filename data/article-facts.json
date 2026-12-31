@@ -1634,34 +1634,8 @@
       ]
     },
     "how-to-use-n8n-to-automate-basic-daily-tasks": {
-      "reviewedOn": "2026-12-19",
+      "reviewedOn": "2026-12-31",
       "claims": [
-        {
-          "find": "$20 a month billed annually for 2,500 executions",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
-        {
-          "find": "$50 a month billed annually",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-14",
-          "volatile": true,
-          "note": "10,000 execution tier"
-        },
-        {
-          "find": "$800 a month billed annually",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-14",
-          "volatile": true,
-          "note": "40,000 execution tier"
-        },
-        {
-          "find": "Community Edition is free to run",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-14",
-          "volatile": true
-        },
         {
           "find": "Schedule Trigger",
           "source": "https://docs.n8n.io/workflows/executions/",
@@ -1713,23 +1687,119 @@
           "volatile": false
         },
         {
+          "find": "€20 a month billed annually for 2,500 executions (n8n.io/pricing, read 31 December 2026)",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-31",
+          "volatile": true,
+          "note": "Read on 31 December 2026: the page served euros billed annually and printed no dollar figure and no month-to-month rate."
+        },
+        {
+          "find": "€50 a month billed annually",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-31",
+          "volatile": true
+        },
+        {
+          "find": "€667 a month billed annually",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-31",
+          "volatile": true
+        },
+        {
+          "find": "The Community Edition is free to run on your own server",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-31"
+        },
+        {
           "find": "Professional, $49 a month billed yearly at 2,000 tasks",
           "source": "https://zapier.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-31",
+          "volatile": true,
+          "note": "View: USD, task selector set to 2,000 tasks, pay yearly. The page opens on 750 tasks at $19.99, so the 2,000-task selection is part of the reading; Team at the same 2,000 tasks is $69."
         },
         {
           "find": "Core, $12 a month billed annually",
           "source": "https://www.make.com/en/pricing",
           "readOn": "2026-12-14",
-          "volatile": true
+          "volatile": true,
+          "note": "HELD, not re-verified: three readings of this plan since 28 December disagree ($12 annual here, $9 annual and $10.59 monthly on 31 December). Left as published until Make answers."
+        },
+        {
+          "find": "two workflows were installed, run and timed on n8n 1.123.113 on 31 December 2026",
+          "source": "our own run log, 31 December 2026",
+          "readOn": "2026-12-31"
+        },
+        {
+          "find": "103 ms per execution",
+          "source": "our own run log, 31 December 2026",
+          "readOn": "2026-12-31"
+        },
+        {
+          "find": "the HTTP request was 67 ms and the comparison 30 ms",
+          "source": "our own run log, 31 December 2026",
+          "readOn": "2026-12-31"
+        },
+        {
+          "find": "Our runs took 115 ms and 111 ms",
+          "source": "our own run log, 31 December 2026",
+          "readOn": "2026-12-31"
+        },
+        {
+          "find": "192 bytes with no separator",
+          "source": "our own run log, 31 December 2026",
+          "readOn": "2026-12-31"
+        },
+        {
+          "find": "Extra data: line 1 column 49",
+          "source": "our own run log, 31 December 2026",
+          "readOn": "2026-12-31"
+        },
+        {
+          "find": "Missing node to start execution",
+          "source": "our own run log, 31 December 2026",
+          "readOn": "2026-12-31"
+        },
+        {
+          "find": "2 minutes 06 seconds from pressing the credential button to the first screen of Google's setup",
+          "source": "our own run log, 30 December 2026",
+          "readOn": "2026-12-30"
+        },
+        {
+          "find": "8 minutes 05 seconds inside Google Cloud to reach a working connection, with the Sheets API at 22 seconds, the Gmail API at 32 seconds, the consent screen at 1 minute 24, the OAuth client at 2 minutes 49, and the test user at 1 minute 06",
+          "source": "our own run log, 30 December 2026",
+          "readOn": "2026-12-30"
+        },
+        {
+          "find": "8,640 executions in a 30-day month",
+          "source": "arithmetic: five-minute schedule over a 30-day month, from n8n's own execution rule",
+          "readOn": "2026-12-31",
+          "kind": "arithmetic",
+          "note": "12 runs an hour x 24 hours x 30 days."
+        },
+        {
+          "find": "roughly 1,800 tasks",
+          "source": "arithmetic: 600 runs x three billable actions, from Zapier's published definition of a task",
+          "readOn": "2026-12-31",
+          "kind": "arithmetic",
+          "note": "600 runs of four steps = three billable actions after the trigger."
+        },
+        {
+          "find": "roughly 2,400 credits",
+          "source": "arithmetic: 600 runs x four module actions, from Make's published definition of a credit",
+          "readOn": "2026-12-31",
+          "kind": "arithmetic"
+        },
+        {
+          "find": "600 executions, which fits Starter's 2,500",
+          "source": "arithmetic: 600 runs, one execution each, against Starter's 2,500 included",
+          "readOn": "2026-12-31",
+          "kind": "arithmetic"
         },
         {
           "find": "Community Edition $0, plus the server",
           "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-14",
-          "volatile": true,
-          "note": "the $0 is our label for the free Community Edition, not a price n8n prints; read 14 December 2026"
+          "readOn": "2026-12-31",
+          "note": "The software costs nothing on your own machine; the $0 is the licence, not the hosting."
         }
       ]
     },

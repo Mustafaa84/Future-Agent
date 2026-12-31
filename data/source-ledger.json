@@ -12556,14 +12556,14 @@
     {
       "id": "article:how-to-use-n8n-to-automate-basic-daily-tasks:0",
       "kind": "article-claim",
-      "claim": "$20 a month billed annually for 2,500 executions",
+      "claim": "n8n Cloud Starter: EUR 20 a month billed annually for 2,500 executions",
       "relatedTools": [
         "n8n"
       ],
       "source": {
-        "url": "https://n8n.io/vs/mulesoft/",
+        "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-31",
-        "method": "n8n's own English comparison page, which prints the dollar list; n8n.io/pricing geo-serves euros to our location"
+        "method": "vendor pricing page, annual view; the page served euros and printed no dollar figure and no month-to-month rate"
       },
       "expect": {
         "contains": [
@@ -12581,19 +12581,19 @@
       "status": "verified",
       "checkMode": "tokens",
       "volatile": true,
-      "note": "Source moved to n8n.io/vs/mulesoft on 31 December 2026: the pricing page now serves euros, and this comparison page is where n8n itself still prints the dollar figures for the same annual plans."
+      "note": "Re-read 31 December 2026: the page the article now cites prints euros. Until then this entry pointed at n8n.io/vs/mulesoft for the dollar list, which the page no longer says."
     },
     {
       "id": "article:how-to-use-n8n-to-automate-basic-daily-tasks:1",
       "kind": "article-claim",
-      "claim": "$50 a month billed annually",
+      "claim": "n8n Cloud Pro: EUR 50 a month billed annually for 10,000 executions",
       "relatedTools": [
         "n8n"
       ],
       "source": {
-        "url": "https://n8n.io/vs/mulesoft/",
+        "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-31",
-        "method": "n8n's own English comparison page, which prints the dollar list; n8n.io/pricing geo-serves euros to our location"
+        "method": "vendor pricing page, annual view; the page served euros and printed no dollar figure and no month-to-month rate"
       },
       "expect": {
         "contains": [
@@ -12611,19 +12611,19 @@
       "status": "verified",
       "checkMode": "tokens",
       "volatile": true,
-      "note": "Source moved to n8n.io/vs/mulesoft on 31 December 2026: the pricing page now serves euros, and this comparison page is where n8n itself still prints the dollar figures for the same annual plans."
+      "note": "Re-read 31 December 2026: the page the article now cites prints euros. Until then this entry pointed at n8n.io/vs/mulesoft for the dollar list, which the page no longer says."
     },
     {
       "id": "article:how-to-use-n8n-to-automate-basic-daily-tasks:2",
       "kind": "article-claim",
-      "claim": "$800 a month billed annually",
+      "claim": "n8n Cloud Business: EUR 667 a month billed annually for 40,000 executions",
       "relatedTools": [
         "n8n"
       ],
       "source": {
-        "url": "https://n8n.io/vs/mulesoft/",
+        "url": "https://n8n.io/pricing/",
         "readOn": "2026-12-31",
-        "method": "n8n's own English comparison page, which prints the dollar list; n8n.io/pricing geo-serves euros to our location"
+        "method": "vendor pricing page, annual view; the page served euros and printed no dollar figure and no month-to-month rate"
       },
       "expect": {
         "contains": [
@@ -12641,7 +12641,7 @@
       "status": "verified",
       "checkMode": "tokens",
       "volatile": true,
-      "note": "Source moved to n8n.io/vs/mulesoft on 31 December 2026: the pricing page now serves euros, and this comparison page is where n8n itself still prints the dollar figures for the same annual plans."
+      "note": "Re-read 31 December 2026: the page the article now cites prints euros. Until then this entry pointed at n8n.io/vs/mulesoft for the dollar list, which the page no longer says."
     },
     {
       "id": "article:how-to-use-n8n-to-automate-basic-daily-tasks:3",
@@ -12896,8 +12896,8 @@
       ],
       "source": {
         "url": "https://zapier.com/pricing",
-        "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim"
+        "readOn": "2026-12-31",
+        "method": "task selector set to 2,000 tasks, pay yearly, USD; the page opens on 750 tasks at $19.99, so the selection is part of the reading"
       },
       "expect": {
         "contains": []
@@ -12913,7 +12913,7 @@
       "status": "verified",
       "checkMode": "judgement",
       "volatile": true,
-      "note": "no token on the rendered page decides this one; read by eye on 2026-12-14."
+      "note": "Read first-hand on 31 December 2026 in a browser: with the selector on 2,000 tasks the Professional card reads $49/month billed annually, Team at the same tasks reads $69. Kept as judgement because the token does not appear until the selector moves."
     },
     {
       "id": "article:how-to-use-n8n-to-automate-basic-daily-tasks:13",
@@ -12942,7 +12942,8 @@
       ],
       "status": "verified",
       "checkMode": "tokens",
-      "volatile": true
+      "volatile": true,
+      "note": "HELD: not re-verified. Three readings disagree since 28 December ($12 annual here, $9 annual and $10.59 monthly on 31 December). Left as published until Make answers."
     },
     {
       "id": "article:how-to-use-n8n-to-automate-basic-daily-tasks:14",

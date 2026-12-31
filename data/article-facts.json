@@ -600,91 +600,179 @@
       ]
     },
     "chatgpt-vs-claude-comparison": {
-      "reviewedOn": "2026-12-19",
+      "reviewedOn": "2026-12-30",
       "claims": [
         {
-          "find": "ChatGPT Plus is $20/month",
+          "find": "Free (pricing page: unlimited text chats with GPT-6; help centre names GPT-5.6 Luna, both read 30 Dec 2026) · Plus $20/mo",
           "source": "https://chatgpt.com/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "Plus is $20 a month. The free tier's wording and the model names come from the pricing page and the help centre, both read on 30 December 2026."
         },
         {
-          "find": "Claude Pro is $20/month billed monthly, or $17/month if you pay for a year up front, $200 in one go",
+          "find": "Free (session limit, reset shown as 11:10 PM on 30 Dec 2026) · Pro $17/mo billed annually ($20 monthly)",
           "source": "https://claude.com/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "Pro is $17 a month billed annually, $20 monthly; the free plan's session limit was on screen during the run."
         },
         {
-          "find": "up to 1M tokens",
-          "source": "https://docs.claude.com/en/docs/about-claude/models/overview",
-          "readOn": "2026-12-10",
-          "volatile": true
+          "find": "In April 2025, on the 17th, the company introduced a paid tier at $9 per seat.",
+          "source": "our own run capture, 30 December 2026",
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "A line from ChatGPT's answer to the dates prompt: the answer invented a timeline for a product that does not exist.",
+          "kind": "quoted from a captured answer"
         },
         {
-          "find": "The 1M-token context window",
-          "source": "https://docs.claude.com/en/docs/about-claude/models/overview",
-          "readOn": "2026-12-10",
-          "volatile": true
+          "find": "That’s about 50.4% of the plan.",
+          "source": "our own run capture, 30 December 2026",
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "Claude's arithmetic inside its answer to the plan-limit prompt.",
+          "kind": "quoted from a captured answer"
         },
         {
-          "find": "256,000 tokens on Plus, and its faster instant model 54,000",
-          "source": "https://chatgpt.com/pricing",
-          "readOn": "2026-12-10",
-          "volatile": true
+          "find": "Prompt: This Python snippet should print the total price including 14% tax, but it prints the wrong number.",
+          "source": "our own run capture, 30 December 2026",
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "The prompt's own premise for the debugging task; the 14% is the exercise's tax rate, not a vendor figure.",
+          "kind": "quoted from a captured answer"
         },
         {
-          "find": "54K instant, 256K reasoning (Plus)",
-          "source": "https://chatgpt.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "find": "Nimbus Pro costs $20/month, or $16/month when billed annually ($192/year).",
+          "source": "our own run capture, 30 December 2026",
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "ChatGPT's invented price for a product that does not exist, quoted as it came back.",
+          "kind": "quoted from a captured answer"
         },
         {
-          "find": "Pro starts at $100/month and the $200 and $500 tiers",
-          "source": "https://chatgpt.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "find": "Free $0 $0 Pro $20/month $192/year Team $30/seat/month $288/seat/year",
+          "source": "our own run capture, 30 December 2026",
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "The invented plan table from the same answer, reproduced verbatim.",
+          "kind": "quoted from a captured answer"
+        },
+        {
+          "find": "ChatGPT invented a full price table for a product that does not exist - Free $0, Pro $20 a month or $192 a year, Team $30 per seat a month or $288 per seat a year",
+          "source": "our own run capture, 30 December 2026",
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "Our summary of what the answer did, quoting the invented figures.",
+          "kind": "quoted from a captured answer"
+        },
+        {
+          "find": "Extra credits cost $0.01 each.",
+          "source": "our own run capture, 30 December 2026",
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "The prompt's stated credit price for the cost-arithmetic task.",
+          "kind": "quoted from a captured answer"
+        },
+        {
+          "find": "Extra cost: 0 × $0.01 = $0.00",
+          "source": "our own run capture, 30 December 2026",
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "Claude's arithmetic inside its answer to the cost prompt.",
+          "kind": "quoted from a captured answer"
+        },
+        {
+          "find": "Claude You don’t need to buy any extra credits, so there’s $0 on top of the plan.",
+          "source": "our own run capture, 30 December 2026",
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "Claude's conclusion in the same answer.",
+          "kind": "quoted from a captured answer"
+        },
+        {
+          "find": "- Zapier: free plan, paid from $29.99 per month, 100 tasks per month on free - Make: free plan, paid from $10.59 per month, 1,000 operations per month on free - n8n: self-hosted free, cloud from $24 per month, unlimited executions when self-hosted",
+          "source": "our own run capture, 30 December 2026",
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "These three prices are inputs we wrote into the formatting prompt, not figures the models looked up. On 31 December the vendor pages read differently: Zapier Professional is $19.99 a month billed annually, Make Core $12 a month billed annually, and n8n's cloud entry plan is on its pricing page. The figures stand here as the test's input and should be re-read before the page is next touched.",
+          "kind": "figure supplied in the prompt"
+        },
+        {
+          "find": "Pro starts at $100/month and the $200 and $500 tiers buy headroom most people will never reach.",
+          "source": "https://claude.com/pricing",
+          "readOn": "2026-12-09",
+          "volatile": true,
+          "note": "Carried over from the plans section, which the page dates 9 December 2026."
         },
         {
           "find": "Business Premium seats at $100 ($125 monthly)",
-          "source": "https://claude.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "source": "https://chatgpt.com/pricing",
+          "readOn": "2026-12-09",
+          "volatile": true,
+          "note": "Carried over from the plans section, dated 9 December 2026 on the page."
         },
         {
           "find": "ChatGPT Pro $100/month; usage tiers at $200 and $500",
           "source": "https://chatgpt.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-09",
+          "volatile": true,
+          "note": "Carried over from the plans section, dated 9 December 2026 on the page."
         },
         {
           "find": "Up to $500/month in API credits",
           "source": "https://chatgpt.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-09",
+          "volatile": true,
+          "note": "Carried over from the plans section, dated 9 December 2026 on the page."
         },
         {
           "find": "ChatGPT Go $8/month",
           "source": "https://chatgpt.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-09",
+          "volatile": true,
+          "note": "Carried over from the plans section, dated 9 December 2026 on the page."
         },
         {
-          "find": "The gap from Pro at $17 to Max at $100",
+          "find": "The gap from Pro at $17 to Max at $100 is the steepest step in this category",
           "source": "https://claude.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-09",
+          "volatile": true,
+          "note": "Carried over from the plans section, dated 9 December 2026 on the page."
         },
         {
           "find": "Max $100/month (claude.ai/pricing, 9 Dec 2026)",
           "source": "https://claude.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-09",
+          "volatile": true,
+          "note": "The page states the source and the date in the sentence."
         },
         {
-          "find": "Team $20/seat/mo billed annually, $25 monthly — teams of 2 to 150",
+          "find": "Ultra $200/month (claude.ai/pricing, 9 Dec 2026)",
           "source": "https://claude.com/pricing",
-          "readOn": "2026-12-14",
-          "volatile": true
+          "readOn": "2026-12-09",
+          "volatile": true,
+          "note": "The page states the source and the date in the sentence."
+        },
+        {
+          "find": "Pro $17/mo billed annually ($200 up front), $20/mo monthly (9 Dec 2026)",
+          "source": "https://claude.com/pricing",
+          "readOn": "2026-12-09",
+          "volatile": true,
+          "note": "The page states the source and the date in the sentence."
+        },
+        {
+          "find": "Team $20/seat/mo billed annually, $25 monthly — teams of 2 to 150 (9 Dec 2026)",
+          "source": "https://claude.com/pricing",
+          "readOn": "2026-12-09",
+          "volatile": true,
+          "note": "The page states the source and the date in the sentence."
+        },
+        {
+          "find": "Step 4: Calculate additional cost 0 × $ 0.01 = $ 0",
+          "source": "our own run capture, 30 December 2026",
+          "readOn": "2026-12-30",
+          "volatile": true,
+          "note": "Claude's arithmetic inside its answer to the cost prompt, quoted with the spacing it printed.",
+          "kind": "quoted from a captured answer"
         }
       ]
     },

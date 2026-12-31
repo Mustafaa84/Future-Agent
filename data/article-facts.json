@@ -2722,20 +2722,6 @@
       "reviewedOn": "2026-12-28",
       "claims": [
         {
-          "find": "n8n Cloud's Starter plan is $24 a month billed monthly, or €20 a month billed annually",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-28",
-          "volatile": true,
-          "note": "Read 28 Dec: the page has a Monthly/Annually toggle and shows USD in the monthly view ($24) and EUR in the annual view (€20). Both figures are what the page prints in the view the sentence names."
-        },
-        {
-          "find": "at $960 a month billed monthly or €667 billed annually",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-28",
-          "volatile": true,
-          "note": "Enterprise, same two views as Starter: $960 monthly in USD, €667 monthly in EUR on the annual toggle."
-        },
-        {
           "find": "A DigitalOcean droplet with 2GB of RAM is $12 a month",
           "source": "https://www.digitalocean.com/pricing/droplets",
           "readOn": "2026-12-28",
@@ -2769,29 +2755,6 @@
           "volatile": true
         },
         {
-          "find": "managed premium is roughly $12 to $18 a month",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-28",
-          "volatile": true,
-          "kind": "arithmetic",
-          "note": "Cloud Starter at $24 against a $6 to $12 server: the $12 to $18 gap is our subtraction, not a vendor figure."
-        },
-        {
-          "find": "Whether that is worth $12 depends entirely",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-28",
-          "volatile": true,
-          "kind": "arithmetic",
-          "note": "$12 is the difference between Cloud Starter ($24) and the DigitalOcean droplet ($12), our arithmetic."
-        },
-        {
-          "find": "Pro $60 a month €50 a month",
-          "source": "https://n8n.io/pricing/",
-          "readOn": "2026-12-28",
-          "volatile": true,
-          "note": "Pro row: $60 a month in the monthly view (USD), €50 a month in the annual view (EUR)."
-        },
-        {
           "find": "annual billing saves 17%",
           "source": "https://n8n.io/pricing/",
           "readOn": "2026-12-28",
@@ -2804,6 +2767,34 @@
           "readOn": "2026-12-28",
           "volatile": true,
           "note": "The 512 MB, 1 GiB and 2 GiB droplet rows print $4.00, $6.00 and $12.00 a month."
+        },
+        {
+          "find": "n8n Cloud's Starter plan is €20 a month billed annually (n8n.io/pricing, read 31 December 2026; the page no longer lists a month-to-month rate or a dollar price)",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-31",
+          "volatile": true,
+          "note": "Corrected on 31 December 2026: n8n publishes the Starter price in euros, billed annually, and no month-to-month rate or dollar figure."
+        },
+        {
+          "find": "On price alone, no: Cloud Starter is €20 a month billed annually and a 2GB DigitalOcean droplet is $12 (both read 31 December 2026).",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-31",
+          "volatile": true,
+          "note": "The n8n half is the euro figure read on 31 December 2026; the droplet half is DigitalOcean's price read the same day."
+        },
+        {
+          "find": "at €667 a month billed annually (n8n.io/pricing, read 31 December 2026)",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-31",
+          "volatile": true,
+          "note": "Business, self-hosted only, billed annually in euros."
+        },
+        {
+          "find": "n8n Cloud Starter at €20 a month billed annually: the premium over a 2GB droplet buys support, upgrades and someone else's on-call.",
+          "source": "https://n8n.io/pricing/",
+          "readOn": "2026-12-31",
+          "volatile": true,
+          "note": "The euro figure read on 31 December 2026. The dollar premium that used to follow it was deleted: it compared a euro price to a dollar one."
         }
       ]
     },

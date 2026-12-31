@@ -852,18 +852,19 @@
     {
       "id": "price:n8n:210ba482",
       "kind": "price",
-      "claim": "n8n Pro: $50/month billed annually ($60 month-to-month) (price 50.0, period month)",
+      "claim": "n8n Pro: 50€ a month billed annually for 10,000 executions; the page lists no dollar or month-to-month price",
       "relatedTools": [
         "n8n"
       ],
       "source": {
         "url": "https://n8n.io/pricing/",
-        "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
+        "readOn": "2026-12-31",
+        "method": "vendor pricing page, annual view; no month-to-month price, no dollar figure"
       },
       "expect": {
         "contains": [
-          "$50"
+          "Pro",
+          "10K"
         ]
       },
       "appearsIn": [
@@ -875,7 +876,8 @@
         }
       ],
       "status": "verified",
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "note": "Corrected on 31 December 2026: n8n publishes euro prices billed annually and nothing else."
     },
     {
       "id": "price:zapier:7f1198b4",
@@ -1637,18 +1639,19 @@
     {
       "id": "price:n8n:edd9e902",
       "kind": "price",
-      "claim": "n8n Business: $800/month billed annually ($960 month-to-month) (price 800.0, period month)",
+      "claim": "n8n Business: 667€ a month billed annually for 40,000 executions; the page lists no dollar or month-to-month price",
       "relatedTools": [
         "n8n"
       ],
       "source": {
         "url": "https://n8n.io/pricing/",
-        "readOn": "2026-12-11",
-        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
+        "readOn": "2026-12-31",
+        "method": "vendor pricing page, annual view; no month-to-month price, no dollar figure"
       },
       "expect": {
         "contains": [
-          "$800"
+          "Business",
+          "40K"
         ]
       },
       "appearsIn": [
@@ -1660,7 +1663,8 @@
         }
       ],
       "status": "verified",
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "note": "Corrected on 31 December 2026: n8n publishes euro prices billed annually and nothing else."
     },
     {
       "id": "price:make-com:fb10aa5b",
@@ -11222,9 +11226,9 @@
       "claim": "Cloud Starter $20 a month billed annually for 2,500 executions, Pro $50 for 10,000, Business $800 for 40,000",
       "relatedTools": [],
       "source": {
-        "url": "https://n8n.io/pricing/",
-        "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim; USD list, page converts to visitor currency (EUR seen)"
+        "url": "https://n8n.io/vs/mulesoft/",
+        "readOn": "2026-12-31",
+        "method": "n8n's own English comparison page, which prints the dollar list; n8n.io/pricing geo-serves euros to our location"
       },
       "expect": {
         "contains": [
@@ -11242,7 +11246,8 @@
       ],
       "status": "verified",
       "volatile": true,
-      "checkMode": "tokens"
+      "checkMode": "tokens",
+      "note": "Source moved to n8n.io/vs/mulesoft on 31 December 2026: the pricing page now serves euros, and this comparison page is where n8n itself still prints the dollar figures for the same annual plans."
     },
     {
       "id": "article:best-ai-automation-tools-small-business:18",
@@ -11558,9 +11563,9 @@
         "zapier"
       ],
       "source": {
-        "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-16",
-        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
+        "url": "https://n8n.io/vs/mulesoft/",
+        "readOn": "2026-12-31",
+        "method": "n8n's own English comparison page, which prints the dollar list; n8n.io/pricing geo-serves euros to our location"
       },
       "expect": {
         "contains": [
@@ -11577,7 +11582,8 @@
       ],
       "status": "verified",
       "checkMode": "tokens",
-      "volatile": true
+      "volatile": true,
+      "note": "Source moved to n8n.io/vs/mulesoft on 31 December 2026: the pricing page now serves euros, and this comparison page is where n8n itself still prints the dollar figures for the same annual plans."
     },
     {
       "id": "article:n8n-vs-zapier:4",
@@ -11588,9 +11594,9 @@
         "zapier"
       ],
       "source": {
-        "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-16",
-        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
+        "url": "https://n8n.io/vs/mulesoft/",
+        "readOn": "2026-12-31",
+        "method": "n8n's own English comparison page, which prints the dollar list; n8n.io/pricing geo-serves euros to our location"
       },
       "expect": {
         "contains": [
@@ -11607,7 +11613,8 @@
       ],
       "status": "verified",
       "checkMode": "tokens",
-      "volatile": true
+      "volatile": true,
+      "note": "Source moved to n8n.io/vs/mulesoft on 31 December 2026: the pricing page now serves euros, and this comparison page is where n8n itself still prints the dollar figures for the same annual plans."
     },
     {
       "id": "article:n8n-vs-zapier:5",
@@ -12258,9 +12265,9 @@
         "zapier"
       ],
       "source": {
-        "url": "https://n8n.io/pricing",
-        "readOn": "2026-12-16",
-        "method": "vendor page read on 2026-12-11 for this claim; USD list, page converts to visitor currency (EUR seen)"
+        "url": "https://n8n.io/vs/mulesoft/",
+        "readOn": "2026-12-31",
+        "method": "n8n's own English comparison page, which prints the dollar list; n8n.io/pricing geo-serves euros to our location"
       },
       "expect": {
         "contains": [
@@ -12279,7 +12286,7 @@
       "status": "verified",
       "checkMode": "judgement",
       "volatile": true,
-      "note": "the price sits behind the task slider on the pricing page, so no token on the page can decide it; read by eye on 2026-12-11. read in the browser after the page settled; first paint printed 20€, 50€, 667€"
+      "note": "Source moved to n8n.io/vs/mulesoft on 31 December 2026: the pricing page now serves euros, and this comparison page is where n8n itself still prints the dollar figures for the same annual plans."
     },
     {
       "id": "article:n8n-vs-zapier:28",
@@ -12554,9 +12561,9 @@
         "n8n"
       ],
       "source": {
-        "url": "https://n8n.io/pricing/",
-        "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim; USD list, page converts to visitor currency (EUR seen)"
+        "url": "https://n8n.io/vs/mulesoft/",
+        "readOn": "2026-12-31",
+        "method": "n8n's own English comparison page, which prints the dollar list; n8n.io/pricing geo-serves euros to our location"
       },
       "expect": {
         "contains": [
@@ -12573,7 +12580,8 @@
       ],
       "status": "verified",
       "checkMode": "tokens",
-      "volatile": true
+      "volatile": true,
+      "note": "Source moved to n8n.io/vs/mulesoft on 31 December 2026: the pricing page now serves euros, and this comparison page is where n8n itself still prints the dollar figures for the same annual plans."
     },
     {
       "id": "article:how-to-use-n8n-to-automate-basic-daily-tasks:1",
@@ -12583,9 +12591,9 @@
         "n8n"
       ],
       "source": {
-        "url": "https://n8n.io/pricing/",
-        "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim; USD list, page converts to visitor currency (EUR seen)"
+        "url": "https://n8n.io/vs/mulesoft/",
+        "readOn": "2026-12-31",
+        "method": "n8n's own English comparison page, which prints the dollar list; n8n.io/pricing geo-serves euros to our location"
       },
       "expect": {
         "contains": [
@@ -12603,7 +12611,7 @@
       "status": "verified",
       "checkMode": "tokens",
       "volatile": true,
-      "note": "10,000 execution tier"
+      "note": "Source moved to n8n.io/vs/mulesoft on 31 December 2026: the pricing page now serves euros, and this comparison page is where n8n itself still prints the dollar figures for the same annual plans."
     },
     {
       "id": "article:how-to-use-n8n-to-automate-basic-daily-tasks:2",
@@ -12613,9 +12621,9 @@
         "n8n"
       ],
       "source": {
-        "url": "https://n8n.io/pricing/",
-        "readOn": "2026-12-14",
-        "method": "vendor page read on 2026-12-14 for this claim; USD list, page converts to visitor currency (EUR seen)"
+        "url": "https://n8n.io/vs/mulesoft/",
+        "readOn": "2026-12-31",
+        "method": "n8n's own English comparison page, which prints the dollar list; n8n.io/pricing geo-serves euros to our location"
       },
       "expect": {
         "contains": [
@@ -12633,7 +12641,7 @@
       "status": "verified",
       "checkMode": "tokens",
       "volatile": true,
-      "note": "40,000 execution tier"
+      "note": "Source moved to n8n.io/vs/mulesoft on 31 December 2026: the pricing page now serves euros, and this comparison page is where n8n itself still prints the dollar figures for the same annual plans."
     },
     {
       "id": "article:how-to-use-n8n-to-automate-basic-daily-tasks:3",

@@ -83,7 +83,11 @@ export function articleRecord({ articles, entries, slug }) {
   // because "read on a vendor's own page" must not cover a figure we measured.
   const sourced = claims.filter((c) => c.source && /^https?:\/\//i.test(c.source))
   const own = claims.filter((c) => c.source && !/^https?:\/\//i.test(c.source))
-  const derived = claims.filter((c) => c.kind)
+  // `kind` marks a claim that is not a figure read off a page, and the page's
+  // block only calls our arithmetic arithmetic. A claim quoted from a captured
+  // answer, or a figure we wrote into a prompt, is neither: counting those as
+  // arithmetic made the comparison page claim 11 sums it never did.
+  const derived = claims.filter((c) => c.kind && /arithmetic|derived|worked example/i.test(c.kind))
   const moving = claims.filter((c) => c.volatile === true)
   const reads = claims.map((c) => c.readOn).filter(Boolean).sort()
   const urls = [...new Set(sourced.map((c) => c.source))]

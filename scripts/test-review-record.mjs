@@ -107,6 +107,15 @@ const one = articleRecord({ articles, entries, slug: 'one-article' })
 check('an article counts every claim as a figure', one.figures, 4)
 check('read on a vendor page excludes our arithmetic', one.fromVendor, 3)
 check('our arithmetic is counted on its own', one.arithmetic, 1)
+check(
+  'a claim quoted from a capture is not counted as our arithmetic',
+  articleRecord({
+    articles: { q: { reviewedOn: '2026-12-30', claims: [{ find: 'x', source: 'our own run capture, 30 December 2026', readOn: '2026-12-30', kind: 'quoted from a captured answer' }] } },
+    entries: [],
+    slug: 'q',
+  }).arithmetic,
+  0
+)
 check('nothing is unsourced here', one.unsourced, 0)
 check('only claims flagged volatile are counted as moving', one.moving, 2)
 check('sources are distinct URLs', one.sources, 2)

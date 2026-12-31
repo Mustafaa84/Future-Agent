@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { LICENCE, LICENCE_URL, anchorFor, datasetSchema, getMonth, humanDate, listMonths, money, monthLabel, units } from '@/lib/price-index'
 import { socialMetadata } from '@/lib/seo/social'
 import JsonLd from '@/components/SEO/JsonLd'
+import { MONTH_NOTES } from '../notes'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
 
@@ -73,6 +74,21 @@ export default async function PriceIndexMonthPage({ params }: { params: Promise<
           </a>
           .
         </p>
+
+        {MONTH_NOTES[data.month] && (
+          <div className="mt-5 rounded-xl border border-amber-900/60 bg-amber-950/20 p-4">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-300">
+              Note added {humanDate(MONTH_NOTES[data.month].on)}
+            </p>
+            <p className="mt-1 text-sm text-amber-100/90">
+              {MONTH_NOTES[data.month].body}{' '}
+              <Link href={MONTH_NOTES[data.month].link.href} className="underline decoration-amber-500/60 underline-offset-2">
+                {MONTH_NOTES[data.month].link.label}
+              </Link>
+              .
+            </p>
+          </div>
+        )}
 
         <div className="mt-8 space-y-6">
           {data.rows.map((row) => {

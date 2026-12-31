@@ -1800,6 +1800,13 @@
           "source": "https://n8n.io/pricing/",
           "readOn": "2026-12-31",
           "note": "The software costs nothing on your own machine; the $0 is the licence, not the hosting."
+        },
+        {
+          "find": "the page opens on 750 tasks at $19.99",
+          "source": "https://zapier.com/pricing",
+          "readOn": "2026-12-31",
+          "volatile": true,
+          "note": "The default view of the page, before the task selector moves: Professional 750 tasks at $19.99 a month billed annually."
         }
       ]
     },

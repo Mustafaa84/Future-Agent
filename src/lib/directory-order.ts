@@ -16,7 +16,9 @@ export const DIRECTORY_ORDER: readonly string[] = [
   'perplexity-ai',
   'microsoft-copilot',
   'meta-ai',
-  // Automation platforms.
+  // Automation platforms, led by the calculator: it is the one page a reader
+  // with a volume in mind can use before choosing anything.
+  'automation-cost-calculator',
   'n8n',
   'zapier',
   'make-com',

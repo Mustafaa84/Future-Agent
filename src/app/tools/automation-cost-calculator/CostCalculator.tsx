@@ -17,6 +17,18 @@ function money(amount: number, currency: string): string {
   return `${symbol}${rounded.toLocaleString('en-US')}`
 }
 
+// The citation line is the evidence for the rate and must keep going to the
+// vendor's own page, labelled with that page's URL and read date. The call to
+// action is a separate link through the tracked /go/ route, and it says where
+// that link actually goes rather than promising a price: /go/make-com and
+// /go/zapier land on sign-up pages, /go/n8n on n8n.io itself.
+function callToAction(vendor: string): string {
+  if (/^make\b/i.test(vendor)) return 'Create a Make account'
+  if (/^zapier\b/i.test(vendor)) return 'Create a Zapier account'
+  if (/^n8n\b/i.test(vendor)) return 'Visit n8n.io'
+  return 'Visit the vendor'
+}
+
 function Card({ result }: { result: Result }) {
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
@@ -44,15 +56,22 @@ function Card({ result }: { result: Result }) {
       </ol>
       {result.sourceUrl ? (
         <p className="mt-3 text-xs text-slate-500">
-          <a
-            className="underline decoration-slate-600 hover:text-slate-300"
-            href={result.goPath ?? result.sourceUrl}
-            rel={result.goPath ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
-            target="_blank"
-          >
+          <a className="underline decoration-slate-600 hover:text-slate-300" href={result.sourceUrl} rel="noopener noreferrer" target="_blank">
             {result.sourceUrl.replace(/^https?:\/\//, '')}
           </a>{' '}
           &middot; read {result.readOn}
+        </p>
+      ) : null}
+      {result.goPath ? (
+        <p className="mt-2 text-xs">
+          <a
+            className="font-bold uppercase tracking-widest text-sky-400 underline decoration-sky-500/40 underline-offset-2 hover:text-sky-300"
+            href={result.goPath}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {callToAction(result.vendor)}
+          </a>
         </p>
       ) : null}
     </div>

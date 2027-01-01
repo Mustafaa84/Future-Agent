@@ -36,14 +36,31 @@ export default async function ToolsDirectoryPage({ searchParams }: ToolsDirector
     fetchRatingSummaries()
   ])
 
+  // The calculator is a static route, not a row in ai_tools, so it is added to
+  // the directory here rather than through the database. It sits in the
+  // automation category and its card says Calculator instead of Review.
+  const calculator = {
+    id: 'automation-cost-calculator',
+    slug: 'automation-cost-calculator',
+    name: 'Automation cost calculator',
+    tagline:
+      'Put in your runs and steps and see what the same automation costs on Make, Zapier and n8n, each in its own unit and its own currency, with every rate dated and sourced.',
+    category: 'Automation Agents',
+    logo: '',
+    pricing_model: 'Free tool',
+    kind: 'Calculator',
+    published_date: '2026-12-31',
+  }
+  const directoryTools = [calculator, ...tools]
+
   // Only categories that actually hold a published tool get a tab.
-  const categories = categoriesWithPublishedTools(allCategories, tools)
+  const categories = categoriesWithPublishedTools(allCategories, directoryTools)
 
   // Query params are read here, on the server, so the grid is part of the
   // server-rendered HTML instead of waiting for hydration.
   return (
     <ToolsClient
-      tools={tools}
+      tools={directoryTools}
       initialCategories={categories}
       initialQuery={firstValue(params.q)}
       preselectSlug={firstValue(params.preselect)}

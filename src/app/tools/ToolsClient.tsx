@@ -15,6 +15,8 @@ interface Tool {
   starting_price?: string | null
   free_trial?: boolean
   published_date?: string
+  /** What the card's button says. Defaults to Review; the calculator says Calculator. */
+  kind?: string
 }
 
 interface Category {
@@ -426,7 +428,7 @@ function ToolsContent({
                   ? 'bg-cyan-500 border-cyan-400 text-slate-950'
                   : 'bg-slate-900/50 border-slate-700 text-sky-400 group-hover:border-sky-500 shadow-lg'
                   }`}>
-                  Review
+                  {tool.kind ?? 'Review'}
                   <span aria-hidden>→</span>
                 </span>
               </div>

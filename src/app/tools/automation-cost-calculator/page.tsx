@@ -1,13 +1,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import JsonLd from '@/components/SEO/JsonLd'
 import { socialMetadata } from '@/lib/seo/social'
 import { latestMonth } from '@/lib/price-index'
 import CostCalculator from './CostCalculator'
 import { N8N_CLOUD, type Plan } from './rates'
 
-const TITLE = 'What your automation will actually cost: Make, Zapier and n8n at your volume'
+const TITLE = 'Automation cost calculator: Make vs Zapier vs n8n (2026)'
 const DESCRIPTION =
   'Put in your runs and steps and see what the same automation costs on Make, Zapier and n8n, each in its own unit and its own currency, with every rate dated and sourced.'
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://futureagent.net'
+const PATH = '/tools/automation-cost-calculator'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -45,10 +48,38 @@ export default function Page() {
   const make = plansFromIndex('Make')
   const zapier = plansFromIndex('Zapier')
 
+  // No FAQ block: this page answers no questions in text. No Review or rating:
+  // there is nothing here to rate. Only what is actually on the page.
+  const breadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE}/tools` },
+      { '@type': 'ListItem', position: 3, name: 'Automation Agents', item: `${SITE}/tools/category/automation-agents` },
+      { '@type': 'ListItem', position: 4, name: 'Automation cost calculator', item: `${SITE}${PATH}` },
+    ],
+  }
+  const application = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Automation cost calculator',
+    url: `${SITE}${PATH}`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    isAccessibleForFree: true,
+    description: DESCRIPTION,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@type': 'Organization', name: 'Future Agent', url: SITE },
+  }
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200">
+      <JsonLd data={breadcrumbs} />
+      <JsonLd data={application} />
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-black text-white sm:text-4xl">What will this automation actually cost?</h1>
+        <p className="text-xs font-black uppercase tracking-widest text-sky-400">Cost calculator</p>
+        <h1 className="mt-2 text-3xl font-black text-white sm:text-4xl">What will this automation actually cost?</h1>
         <p className="mt-3 max-w-3xl text-slate-400">
           Two numbers decide it: how many times the workflow runs a month, and how many steps each run takes. Put them
           in and the same job is priced on Make, Zapier and n8n - each in the unit that vendor actually bills, with the

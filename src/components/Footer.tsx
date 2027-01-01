@@ -1,11 +1,23 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import EmailLink from '@/components/EmailLink'
 
 export type NavCategory = { name: string; slug: string }
 
 export default function Footer({ categories = [] }: { categories?: NavCategory[] }) {
+  // A prerendered page freezes whatever the year was when it was built, so the
+  // footer disagreed with itself across the site every January: static pages
+  // said the old year, dynamic ones the new one. The server value stays as the
+  // fallback, and the client corrects it as soon as it runs, so a cached page
+  // cannot keep claiming last year.
+  const [year, setYear] = useState(() => new Date().getFullYear())
+  useEffect(() => {
+    const now = new Date().getFullYear()
+    if (now !== year) setYear(now)
+  }, [year])
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -190,7 +202,9 @@ export default function Footer({ categories = [] }: { categories?: NavCategory[]
       <div className="border-t border-slate-900">
         <div className="mx-auto max-w-7xl px-4 py-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-            <p>© {new Date().getFullYear()} Future Agent. All rights reserved.</p>
+            <p>
+              © <span suppressHydrationWarning>{year}</span> Future Agent. All rights reserved.
+            </p>
 
             <p className="text-slate-500">
               Also on{' '}

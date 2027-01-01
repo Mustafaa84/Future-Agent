@@ -22,6 +22,8 @@ export type Plan = {
   unit: 'credits' | 'tasks' | 'executions'
   sourceUrl: string
   readOn: string
+  /** Tracked outbound route for this vendor, when the site has one. */
+  goPath?: string
 }
 
 /** One module action in a Make scenario burns one credit. */
@@ -30,6 +32,17 @@ export const MAKE_UNITS_PER_RUN = (steps: number) => steps
 export const ZAPIER_UNITS_PER_RUN = (steps: number) => steps
 /** n8n bills one execution per workflow run, whatever the number of steps. */
 export const N8N_UNITS_PER_RUN = (_steps: number) => 1
+
+// The calculator's job is to send a reader who is ready to buy to the vendor.
+// Every other page on the site does that through /go/<tool>, which is what the
+// click is logged against; a direct vendor link here earned nothing. The source
+// URL still shows as the citation, the href goes through the tracked route.
+export function goPathFor(vendor: string): string | undefined {
+  if (/^make\b/i.test(vendor)) return '/go/make-com'
+  if (/^zapier\b/i.test(vendor)) return '/go/zapier'
+  if (/^n8n\b/i.test(vendor)) return '/go/n8n'
+  return undefined
+}
 
 export const N8N_CLOUD: Plan[] = [
   { vendor: 'n8n Cloud', plan: 'Starter', currency: 'EUR', monthly: 20, billing: 'annual', allowance: 2500, unit: 'executions', sourceUrl: 'https://n8n.io/pricing/', readOn: '2026-12-31' },
@@ -49,6 +62,8 @@ export type Result = {
   covers: boolean
   sourceUrl: string
   readOn: string
+  /** Tracked outbound route, preferred over sourceUrl for the link itself. */
+  goPath?: string
   note?: string
 }
 
@@ -87,6 +102,7 @@ export function costFor(
       covers: true,
       sourceUrl: fit.sourceUrl,
       readOn: fit.readOn,
+      goPath: fit.goPath ?? goPathFor(fit.vendor),
     }
   }
   const top = largest(plans, billing)
@@ -107,6 +123,7 @@ export function costFor(
     covers: false,
     sourceUrl: top ? top.sourceUrl : '',
     readOn: top ? top.readOn : '',
+    goPath: top ? top.goPath ?? goPathFor(top.vendor) : goPathFor(plans[0]?.vendor ?? ''),
     note: 'we hold no recorded rate at this volume: the vendor may publish a larger plan or an overage price, and this calculator will not guess either',
   }
 }

@@ -44,7 +44,12 @@ function Card({ result }: { result: Result }) {
       </ol>
       {result.sourceUrl ? (
         <p className="mt-3 text-xs text-slate-500">
-          <a className="underline decoration-slate-600 hover:text-slate-300" href={result.sourceUrl} rel="noopener noreferrer" target="_blank">
+          <a
+            className="underline decoration-slate-600 hover:text-slate-300"
+            href={result.goPath ?? result.sourceUrl}
+            rel={result.goPath ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+            target="_blank"
+          >
             {result.sourceUrl.replace(/^https?:\/\//, '')}
           </a>{' '}
           &middot; read {result.readOn}

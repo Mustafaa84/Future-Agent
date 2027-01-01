@@ -95,6 +95,20 @@ export default function Page() {
           />
         </div>
 
+        <p className="mt-6 text-sm text-slate-300">
+          This compares list prices. The automation we built on both platforms, with its run logs, traps and decision
+          sheet, is a paid pack: $29 during launch against $39 regular, at{' '}
+          <a
+            className="font-semibold text-cyan-400 underline decoration-cyan-700 hover:text-cyan-300"
+            href="https://payhip.com/b/6i4Sl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            payhip.com/b/6i4Sl
+          </a>{' '}
+          (price read 1 January 2027).
+        </p>
+
         <div className="mt-10 space-y-3 text-sm text-slate-400">
           <p>
             n8n Cloud is carried separately from the price index because its page changed currency: it now prices in

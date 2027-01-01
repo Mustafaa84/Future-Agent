@@ -59,6 +59,20 @@ export default function SampleGate() {
           Both files stay at those addresses. Keep the note next to the workflow; the failures it lists are the ones that
           cost an afternoon rather than an error message.
         </p>
+        <p className="mt-4 text-sm text-slate-300">
+          The file you just got is the run history from the free workflows. The paid pack has the four workflows with their
+          run logs, the ten traps and the cost decision sheet - it is a paid pack, $29 during launch against $39 regular,
+          at{' '}
+          <a
+            className="font-semibold text-cyan-400 underline decoration-cyan-700 hover:text-cyan-300"
+            href="https://payhip.com/b/6i4Sl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            payhip.com/b/6i4Sl
+          </a>{' '}
+          (price read 1 January 2027).
+        </p>
       </div>
     )
   }

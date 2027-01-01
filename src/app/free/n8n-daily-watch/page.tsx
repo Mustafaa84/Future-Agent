@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { socialMetadata } from '@/lib/seo/social'
 import SampleGate from './SampleGate'
+import { SESSION } from './session'
 
 const TITLE = 'n8n: a daily watch that keeps a readable history (2026)'
 const DESCRIPTION =
@@ -22,12 +23,6 @@ const BREADCRUMB = {
   ],
 }
 
-const RUNS = [
-  { run: '1', previous: 'none stored yet', value: '216,177', changed: 'no', time: '502 ms' },
-  { run: '2', previous: '216,177', value: '216,177', changed: 'no', time: '121 ms' },
-  { run: '3', previous: '216,177', value: '216,177', changed: 'no', time: '195 ms' },
-  { run: '4, stored value set to 1', previous: '1', value: '216,177', changed: 'yes', time: '459 ms' },
-]
 
 export default function Page() {
   return (
@@ -39,19 +34,19 @@ export default function Page() {
           The n8n workflow that watches something for you, and keeps a history of what it saw
         </h1>
         <p className="mt-4 text-lg text-slate-300">
-          One workflow, built and run on 1 January 2027. It checks a number every morning, writes one line to a file, and
+          One workflow, built and run on {SESSION.ranOn}. It checks a number every morning, writes one line to a file, and
           tells you when it moves. The file stays readable because of a fix most tutorials leave out.
         </p>
 
         <h2 className="mt-10 text-2xl font-bold text-white">What it does</h2>
         <p className="mt-3 text-slate-300">
-          Six nodes, counting the trigger the command line needs. A schedule fires at 08:00, an HTTP request reads a public
+          Six nodes, counting the trigger the command line needs. A schedule fires at {SESSION.scheduleTime}, an HTTP request reads a public
           API, and one Code node compares today&apos;s number with the last one it stored, then builds a single line of JSON
           that ends in a newline. Convert to File turns that line into text, and the file node appends it. Nothing else: no
           database, no second service, no Google account.
         </p>
         <p className="mt-3 text-slate-300">
-          What the runs recorded on n8n 1.123.113, on a local install:
+          What the runs recorded on n8n {SESSION.n8nVersion}, on a local install ({SESSION.source}):
         </p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full border-collapse text-sm">
@@ -65,7 +60,7 @@ export default function Page() {
               </tr>
             </thead>
             <tbody>
-              {RUNS.map((row) => (
+              {SESSION.runs.map((row) => (
                 <tr key={row.run}>
                   <td className="border-b border-slate-800/60 py-2 pr-3">{row.run}</td>
                   <td className="border-b border-slate-800/60 py-2 pr-3">{row.previous}</td>
@@ -86,7 +81,7 @@ export default function Page() {
         <p className="mt-3 text-slate-300">
           Append mode adds nothing between one run&apos;s output and the next. Three successful runs write three JSON objects
           onto one line, every run reports success, and the file stops parsing. The first error anyone sees is{' '}
-          <code className="rounded bg-slate-800 px-1 text-slate-200">Extra data: line 1 column 49</code>, weeks later, when
+          <code className="rounded bg-slate-800 px-1 text-slate-200">{SESSION.appendError}</code>, weeks later, when
           they try to read the history they were keeping.
         </p>
         <p className="mt-3 text-slate-300">

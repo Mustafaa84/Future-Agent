@@ -118,6 +118,26 @@ nothing compares the component's output to the file it reads, so a rate edited i
 Same rule as the charts: a documented hole, not a solved one. Do not trust a green
 build to mean a computed price is right, and do not build a half-check for it.
 
+## /free/* is outside every guard
+
+Found 1 January 2027 with `/free/n8n-daily-watch`. Pages under `/free/` are not
+blog posts and not tool pages: `scripts/check-article-facts.mjs` reads
+`blog_posts`, the source ledger reads vendor pages, and neither looks here. The
+figures on that page are our own run log - 502, 121, 195 and 459 ms, the `Extra
+data: line 1 column 49` append error, n8n 1.123.113 - so there is no vendor page
+to compare them to and no record that would fail if they were edited.
+
+What exists instead: those figures sit in one object,
+`src/app/free/n8n-daily-watch/session.ts`, with the run log and its date beside
+them, and the page renders from it. That is a habit, not a check - nothing
+verifies the object against a log, and nothing stops someone editing it.
+
+To guard it properly the run log would have to be committed somewhere the guard
+can read, the way `data/article-facts.json` holds the blog's claims: a record
+keyed by page, with each figure, the log it came from and the date. Until that
+exists, treat any number under `/free/` as unverified, and do not add more pages
+there that carry measurements.
+
 ## Adding a file
 
 If the site or a guard will read it, it belongs in Inputs with a check. If it is

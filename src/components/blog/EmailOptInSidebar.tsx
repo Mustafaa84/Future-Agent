@@ -25,7 +25,11 @@ export default function EmailOptInSidebar() {
       })
 
 
-      if (res.ok) {
+      // A 200 does not mean recorded: the route answers 200 with success:false
+      // when neither the database write nor MailerLite succeeded. Trust the body.
+      const body = await res.json().catch(() => null)
+      const recorded = Boolean(body && (body.success === true || body.recorded === true))
+      if (recorded) {
         setSubmitted(true)
       } else {
         setError(true)

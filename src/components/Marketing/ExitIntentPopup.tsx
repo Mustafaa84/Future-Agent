@@ -71,7 +71,10 @@ export default function ExitIntentPopup() {
                 body: JSON.stringify({ email, source: 'exit_intent' }),
             })
 
-            if (res.ok) {
+            // A 200 does not mean recorded - see /api/subscribe. The body decides.
+            const body = await res.json().catch(() => null)
+            const recorded = Boolean(body && (body.success === true || body.recorded === true))
+            if (recorded) {
                 setStatus('success')
                 // Auto close after success? Maybe keep it open to show success message
                 setTimeout(() => {

@@ -22,7 +22,10 @@ export default function EmailOptInClient() {
         body: JSON.stringify({ email, source: 'tools' }),
       })
 
-      if (res.ok) {
+      // A 200 does not mean recorded - see /api/subscribe. The body decides.
+      const body = await res.json().catch(() => null)
+      const recorded = Boolean(body && (body.success === true || body.recorded === true))
+      if (recorded) {
         setStatus('success')
       } else {
         setStatus('error')

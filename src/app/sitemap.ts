@@ -115,6 +115,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.3,
     },
     {
+      // Static route: a lead-capture page, no slug row behind it.
+      url: `${siteUrl}/free/n8n-daily-watch`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
       // Static route, not a database tool page: no slug row behind it.
       url: `${siteUrl}/tools/automation-cost-calculator`,
       lastModified: new Date(),

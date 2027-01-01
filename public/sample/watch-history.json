@@ -1,0 +1,156 @@
+{
+  "name": "Daily watch with a history",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1",
+      "name": "Test start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "a2",
+      "name": "Every day at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.github.com/repos/n8n-io/n8n",
+        "options": {}
+      },
+      "id": "a3",
+      "name": "Read the number",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const current = Number($json.stargazers_count);\nconst store = $getWorkflowStaticData('global');\nconst previous = store.last === undefined ? null : Number(store.last);\nconst changed = previous !== null && previous !== current;\nstore.last = current;\nconst record = { at: new Date().toISOString().slice(0, 19), value: current, previous, changed };\nreturn [{ json: { ...record, line: JSON.stringify(record) + '\\n' } }];"
+      },
+      "id": "a4",
+      "name": "Remember, compare, and write a line",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "line",
+        "options": {}
+      },
+      "id": "a5",
+      "name": "Turn the line into a file",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "/tmp/n8n/state/watch-history.jsonl",
+        "options": {
+          "append": true
+        }
+      },
+      "id": "a6",
+      "name": "Add it to the history",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Test start": {
+      "main": [
+        [
+          {
+            "node": "Read the number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Read the number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the number": {
+      "main": [
+        [
+          {
+            "node": "Remember, compare, and write a line",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remember, compare, and write a line": {
+      "main": [
+        [
+          {
+            "node": "Turn the line into a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Turn the line into a file": {
+      "main": [
+        [
+          {
+            "node": "Add it to the history",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

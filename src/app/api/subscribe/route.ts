@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
         // sent by /quiz are not persisted anywhere. Add a column if we want them.
         const { data: existing, error: lookupError } = await supabase
             .from('email_subscribers')
-            .select('id')
+            .select('id, source')
             .eq('email', email)
             .maybeSingle()
 
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
             )
         }
 
-        let dbWrite: 'created' | 'skipped_existing' | 'failed' = 'skipped_existing'
+        let dbWrite: 'created' | 'skipped_existing' | 'updated_source' | 'failed' = 'skipped_existing'
         // What actually happened, so the caller does not report success for a
         // signup that was recorded nowhere.
         let mailerlite: 'ok' | 'failed' | 'skipped' = 'skipped'
@@ -63,6 +63,30 @@ export async function POST(request: NextRequest) {
 
         if (existing) {
             dbWrite = 'skipped_existing'
+            // Source is the one field that moves on a returning subscriber, and
+            // the only reason it is asked for. A page that sends its own source
+            // (the free sample page sends "sample-watch-history") is asking to be
+            // able to count the signups it produced; if the address was already
+            // on the list, leaving the original source in place makes every
+            // returning visitor invisible to the page that converted them.
+            // Nothing else changes: no duplicate row, no error, still a 200.
+            if (source && source !== existing.source) {
+                const { error: sourceError } = await supabase
+                    .from('email_subscribers')
+                    .update({ source, updated_at: new Date().toISOString() })
+                    .eq('id', existing.id)
+
+                if (sourceError) {
+                    console.error('[SUBSCRIBE][DB_SOURCE_UPDATE_FAILED] could not move source on existing row', {
+                        code: sourceError.code,
+                        message: sourceError.message,
+                        email,
+                        source,
+                    })
+                } else {
+                    dbWrite = 'updated_source'
+                }
+            }
         } else {
             const { data: inserted, error: insertError } = await supabase
                 .from('email_subscribers')

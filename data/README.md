@@ -118,6 +118,22 @@ nothing compares the component's output to the file it reads, so a rate edited i
 Same rule as the charts: a documented hole, not a solved one. Do not trust a green
 build to mean a computed price is right, and do not build a half-check for it.
 
+## Downloads are listed, not discovered
+
+`data/downloads.json` lists every file a reader can download, with its expected
+content type and an assertion saying what "the file is really there" means for
+that file: an n8n workflow must parse and carry a non-empty `nodes` array, a PDF
+must start with `%PDF` and clear a minimum size. `scripts/check-live.mjs` reads
+the list and checks status, type and assertion.
+
+Why a list: a file behind an email gate is invisible to the sitemap walk (the
+page is listed, the file is not) and to the link crawl (the links do not exist
+until someone signs up). A build that dropped `public/sample`, renamed a file or
+served the PDF as octet-stream would leave the success state handing out dead
+links while every other check stayed green. Add an entry when you publish a
+download; an entry naming an assertion the check does not implement fails
+loudly, so nothing can be listed and quietly not checked.
+
 ## /free/* is outside every guard
 
 Found 1 January 2027 with `/free/n8n-daily-watch`. Pages under `/free/` are not

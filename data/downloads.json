@@ -1,0 +1,23 @@
+{
+  "_note": "Files a reader downloads. A gated file is invisible to the sitemap and to the link crawl until someone signs up, so a build that drops public/, renames a file, or serves the PDF as octet-stream would leave the success state handing out dead links while every other check stayed green. check-live.mjs reads this list and checks three things per entry: the status, the content type, and the assertion that the file is really there and whole. Add an entry when you publish a download; the pack's files need entries the day they are sold.",
+  "assertions": {
+    "n8n-workflow": "JSON.parse, then a non-empty nodes array: a truncated workflow file still answers 200 and would pass a status-only check",
+    "pdf": "the %PDF header and a minimum byte size: a truncated or empty PDF still answers 200"
+  },
+  "downloads": [
+    {
+      "path": "/sample/watch-history.json",
+      "type": "application/json",
+      "assert": "n8n-workflow",
+      "minBytes": 1000,
+      "why": "the free workflow behind /free/n8n-daily-watch"
+    },
+    {
+      "path": "/sample/silent-failures.pdf",
+      "type": "application/pdf",
+      "assert": "pdf",
+      "minBytes": 20000,
+      "why": "the one-page note behind /free/n8n-daily-watch"
+    }
+  ]
+}

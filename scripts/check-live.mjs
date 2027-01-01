@@ -120,6 +120,56 @@ async function main() {
     if (!sitemapUrls.includes(absolute)) problems.push(`${absolute} is linked from the site but missing from sitemap.xml`)
   }
 
+  // 1c. Files a reader downloads. A gated file never appears in the sitemap and
+  //     never appears in a link crawl, because the links do not exist until
+  //     someone signs up, so nothing else here would notice if a build dropped
+  //     public/, renamed a file, or started serving it as octet-stream. The list
+  //     is committed (data/downloads.json) so the next download is covered by
+  //     adding an entry rather than by remembering to write a special case.
+  const downloadList = JSON.parse(readFileSync(new URL('../data/downloads.json', import.meta.url), 'utf8'))
+  const assertions = downloadList.assertions ?? {}
+  for (const entry of downloadList.downloads ?? []) {
+    const url = `${BASE}${entry.path}`
+    checked++
+    try {
+      const res = await fetch(url, { redirect: 'follow', headers: { 'cache-control': 'no-cache' } })
+      if (res.status !== 200) {
+        problems.push(`${url} answered ${res.status} - a download behind a gate fails silently for the reader`)
+        continue
+      }
+      const type = res.headers.get('content-type') || ''
+      if (!type.includes(entry.type)) {
+        problems.push(`${url} served ${type || 'no content-type'}, expected ${entry.type}`)
+      }
+      const body = Buffer.from(await res.arrayBuffer())
+      if (body.length < (entry.minBytes ?? 1)) {
+        problems.push(`${url} is ${body.length} bytes, under the ${entry.minBytes} this entry expects - truncated files still answer 200`)
+      }
+      if (entry.assert === 'n8n-workflow') {
+        let parsed = null
+        try {
+          parsed = JSON.parse(body.toString('utf8'))
+        } catch (e) {
+          problems.push(`${url} is not valid JSON (${e.message})`)
+        }
+        if (parsed && (!Array.isArray(parsed.nodes) || parsed.nodes.length === 0)) {
+          problems.push(`${url} parsed but carries no nodes: the workflow would import empty`)
+        }
+      } else if (entry.assert === 'pdf') {
+        if (body.subarray(0, 4).toString('latin1') !== '%PDF') {
+          problems.push(`${url} does not start with a PDF header`)
+        }
+      } else {
+        // An entry naming an assertion nobody implements must fail loudly, or a
+        // new download can be added to the list and never actually be checked.
+        problems.push(`${url} names assertion "${entry.assert}", which this check does not implement (known: ${Object.keys(assertions).join(', ') || 'none'})`)
+      }
+    } catch (err) {
+      problems.push(`${url} did not load: ${err.message}`)
+    }
+  }
+  console.log(`downloads: ${(downloadList.downloads ?? []).length} file(s) checked for type and content`)
+
   // 2. Every tool page's call to action goes through /go/. A direct vendor link
   //    still works for the reader and records nothing, which is how nine tool
   //    pages shipped with zero clicks. The link is the money; this fails it.

@@ -4,7 +4,7 @@ import { socialMetadata } from '@/lib/seo/social'
 import SampleGate from './SampleGate'
 import { SESSION } from './session'
 
-const TITLE = 'n8n: a daily watch that keeps a readable history (2026)'
+const TITLE = 'n8n: a daily watch that keeps a readable history'
 const DESCRIPTION =
   'One n8n workflow that checks a number every morning, writes a line to a file and tells you when it moves, with the fix that keeps the file parseable.'
 

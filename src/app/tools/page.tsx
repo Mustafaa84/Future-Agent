@@ -51,7 +51,23 @@ export default async function ToolsDirectoryPage({ searchParams }: ToolsDirector
     kind: 'Calculator',
     published_date: '2026-12-31',
   }
-  const directoryTools = [calculator, ...tools]
+  // The pricing index is not a tool review either: it is the dataset the
+  // calculator reads, published under CC BY with JSON and CSV downloads. It
+  // sits beside the calculator and is worded as what it is.
+  const pricingIndex = {
+    id: 'ai-tool-pricing-index',
+    slug: 'ai-tool-pricing-index',
+    href: '/ai-tool-pricing-index',
+    name: 'AI tool pricing index',
+    tagline:
+      'What Make, Zapier, n8n and three others charge, plan by plan, each figure read from the vendor page on the date shown: a monthly snapshot published under CC BY 4.0, free to cite, with JSON and CSV downloads.',
+    category: 'Automation Agents',
+    logo: '',
+    pricing_model: 'CC BY 4.0',
+    kind: 'Price data',
+    published_date: '2026-12-31',
+  }
+  const directoryTools = [calculator, pricingIndex, ...tools]
 
   // Only categories that actually hold a published tool get a tab.
   const categories = categoriesWithPublishedTools(allCategories, directoryTools)

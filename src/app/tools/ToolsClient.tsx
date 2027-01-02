@@ -17,6 +17,8 @@ interface Tool {
   published_date?: string
   /** What the card's button says. Defaults to Review; the calculator says Calculator. */
   kind?: string
+  /** Where the card goes when it is not a /tools/<slug> page. */
+  href?: string
 }
 
 interface Category {
@@ -349,16 +351,16 @@ function ToolsContent({
             >
               {/* Overlay Link for the whole card */}
               <Link
-                href={`/tools/${tool.slug}`}
+                href={tool.href ?? `/tools/${tool.slug}`}
                 className="absolute inset-0 z-0"
                 aria-label={`View details for ${tool.name}`}
               />
 
               {/* Compare Toggle */}
-                            {/* A calculator has no plans to compare against, so it carries no
-                  compare toggle: a card that can be added to a comparison tray and
-                  then cannot be compared is worse than no toggle. */}
-              {tool.kind !== 'Calculator' && (
+                            {/* Cards that are not tool reviews - the calculator, the pricing
+                  index - carry no compare toggle: a card you can add to a
+                  comparison tray and then cannot compare is worse than none. */}
+              {!tool.kind && (
   <button
                   onClick={(e) => {
                     e.preventDefault()

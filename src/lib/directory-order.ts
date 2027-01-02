@@ -19,6 +19,7 @@ export const DIRECTORY_ORDER: readonly string[] = [
   // Automation platforms, led by the calculator: it is the one page a reader
   // with a volume in mind can use before choosing anything.
   'automation-cost-calculator',
+  'ai-tool-pricing-index',
   'n8n',
   'zapier',
   'make-com',

@@ -85,10 +85,8 @@ export default function SampleGate() {
         the four ways a workflow like it fails.
       </p>
       <p className="mt-2 text-sm text-slate-400">
-        That address joins the Future Agent list, which is a newsletter: one email a week at most, usually less, and only
-        when there is a new workflow or a price change worth knowing. If a paid build kit ever exists you will hear about it
-        once; the workflow above is yours either way and does not depend on it. Reply &quot;stop&quot; to any email and you are
-        off the list that day, no link to hunt for.
+        That address joins the Future Agent list: at most one email a week, and only when something is actually worth
+        knowing.
       </p>
       <form className="mt-4 space-y-3" onSubmit={submit}>
         <input

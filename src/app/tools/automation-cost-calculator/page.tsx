@@ -96,6 +96,17 @@ export default function Page() {
         </div>
 
         <p className="mt-6 text-sm text-slate-300">
+          The third workflow, the one that watches a number and keeps a readable history, is free:{' '}
+          <Link
+            className="font-semibold text-cyan-400 underline decoration-cyan-700 hover:text-cyan-300"
+            href="/free/n8n-daily-watch"
+          >
+            the n8n workflow that watches something for you
+          </Link>
+          , at futureagent.net/free/n8n-daily-watch (an email address, and it joins the list).
+        </p>
+
+        <p className="mt-4 text-sm text-slate-300">
           This compares list prices. The automation we built on both platforms, with its run logs, traps and decision
           sheet, is a paid pack: $29 during launch against $39 regular, at{' '}
           <a

@@ -111,6 +111,21 @@ export async function generateMetadata({
 }
 
 
+// dateModified is what the page itself says changed last, not the row's
+// updated_at. A save that touches nothing a reader can see - a re-publish, a
+// background write - moves the column and leaves the sentence alone, and then
+// the page tells Google one date and the reader another. The sentence in the
+// body is the record; use it when it is there and fall back to the column.
+function modifiedFromContent(content: string | null | undefined, fallback: string) {
+  const match = /Last updated ([0-9]{1,2}) ([A-Za-z]+) ([0-9]{4})/.exec(content || '')
+  if (!match) return fallback
+  const months = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
+  const month = months.indexOf(match[2].toLowerCase())
+  if (month === -1) return fallback
+  const iso = `${match[3]}-${String(month + 1).padStart(2, '0')}-${String(Number(match[1])).padStart(2, '0')}`
+  return iso
+}
+
 export default async function BlogPostPage({
   params,
   searchParams,
@@ -207,7 +222,7 @@ export default async function BlogPostPage({
     url: `${seoConfig.siteUrl}/blog/${post.slug}`,
     image: post.featured_image || seoConfig.defaultOgImage,
     datePublished: post.published_date || post.created_at,
-    dateModified: post.updated_at || post.published_date || post.created_at,
+    dateModified: modifiedFromContent(post.content, post.updated_at || post.published_date || post.created_at),
     author: post.author || 'Future Agent Team',
   })
 
